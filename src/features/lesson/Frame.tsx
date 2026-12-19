@@ -6,19 +6,32 @@ interface Props {
   title: string;
   /** Steps finished and in total, for the bar at the top. */
   progress?: { at: number; of: number };
-  footer: ReactNode;
+  /** Buttons that stay at the bottom of the screen. */
+  footer?: ReactNode;
+  closeTo?: string;
+  closeLabel?: string;
   children: ReactNode;
 }
 
-/** A screen with nothing on it but the lesson. */
-export function Frame({ stage, title, progress, footer, children }: Props) {
+/** A screen with nothing on it but the lesson or song. */
+export function Frame({
+  stage,
+  title,
+  progress,
+  footer,
+  closeTo = '/path',
+  closeLabel = 'Close and go to the path',
+  children,
+}: Props) {
   return (
-    <div className={`stage-${stage} flex min-h-dvh flex-col`}>
+    <div
+      className={`stage-${stage} flex min-h-dvh flex-col ${footer ? '[--footer:4.5rem]' : '[--footer:0rem]'}`}
+    >
       <header className="bg-accent px-4 pt-2 pb-3 text-on-accent">
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <Link
-            to="/path"
-            aria-label="Close and go to the path"
+            to={closeTo}
+            aria-label={closeLabel}
             className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-on-accent"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
@@ -48,9 +61,11 @@ export function Frame({ stage, title, progress, footer, children }: Props) {
         )}
       </header>
       <main className="mx-auto w-full max-w-2xl grow px-4 pt-5 pb-6">{children}</main>
-      <footer className="sticky bottom-0 border-t border-muted/40 bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-2xl gap-3">{footer}</div>
-      </footer>
+      {footer && (
+        <footer className="sticky bottom-0 border-t border-muted/40 bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <div className="mx-auto flex max-w-2xl gap-3">{footer}</div>
+        </footer>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,9 +29,9 @@ describe('routes', () => {
     ['/tools', 'Tools'],
     ['/settings', 'Settings'],
     ['/no-such-page', 'Page not found'],
-  ])('shows the page for %s', (path, title) => {
+  ])('shows the page for %s', async (path, title) => {
     renderAt(path);
-    expect(pageHeading()).toHaveTextContent(title);
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(title);
     expect(document.title).toBe(`${title} | LearnMusic`);
   });
 
@@ -43,7 +43,7 @@ describe('routes', () => {
 
     await user.click(nav.getByRole('link', { name: 'Songs' }));
 
-    expect(pageHeading()).toHaveTextContent('Songs');
+    await waitFor(() => expect(pageHeading()).toHaveTextContent('Songs'));
     expect(nav.getByRole('link', { name: 'Songs' })).toHaveAttribute('aria-current', 'page');
     expect(nav.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('main')).toHaveFocus();

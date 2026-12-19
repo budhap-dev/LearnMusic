@@ -1,0 +1,104 @@
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router';
+import type { Song } from '../../../content/schema.ts';
+import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
+import { tunes } from '../../generated/lessons.ts';
+import { songs, teaches } from '../../generated/songs.ts';
+import type { Instrument } from '../../storage/preferences.ts';
+import { Frame } from '../lesson/Frame.tsx';
+import { linkTo } from '../path/steps.ts';
+import { TunePlayer } from '../player/TunePlayer.tsx';
+import { inWords, lessonFor } from './library.ts';
+import { useReadiness } from './useSongs.ts';
+
+/** What to learn first, with a link to each lesson that is written. */
+function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instrument }) {
+  if (missing.length === 0) return null;
+  return (
+    <section className="rounded-2xl bg-surface p-4">
+      <h2 className="text-xl">Learn these first</h2>
+      <p>You can still try the song now.</p>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {missing.map((thing) => {
+          const lesson = lessonFor(thing, instrument, teaches);
+          return (
+            <li key={thing}>
+              {lesson ? (
+                <Link
+                  to={linkTo(lesson)}
+                  className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 font-bold text-on-accent"
+                >
+                  {inWords(thing)}
+                </Link>
+              ) : (
+                <span className="inline-flex min-h-11 items-center rounded-full border-2 border-muted px-4 font-semibold">
+                  {inWords(thing)}, lesson coming later
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function NotChecked({ song }: { song: Song }) {
+  if (song.status === 'verified') return null;
+  return (
+    <details className="rounded-2xl border-2 border-muted p-4">
+      <summary className="min-h-6 cursor-pointer font-bold">Not checked yet</summary>
+      <p className="mt-2">Nobody has confirmed these parts of the song:</p>
+      <ul className="list-disc pl-6">
+        {song.toVerify.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function SongView({ song }: { song: Song }) {
+  const { instrument, missing } = useReadiness();
+  const part = song[instrument];
+
+  useEffect(() => {
+    document.title = `${song.title} | LearnMusic`;
+  }, [song]);
+
+  return (
+    <Frame stage={part?.stage ?? 1} title="Song" closeTo="/songs" closeLabel="Close and go to songs">
+      <div className="animate-page-enter space-y-4">
+        <div>
+          <h1 className="text-4xl">{song.title}</h1>
+          <p className="text-lg text-muted">{song.artist}</p>
+        </div>
+        {part ? (
+          song.kind === 'full-score' && (
+            <TunePlayer
+              key={instrument}
+              tune={tunes.find(({ id }) => id === song.score)!}
+              bpm={song.bpm ?? 60}
+              instrument={instrument}
+            />
+          )
+        ) : (
+          <p className="text-lg">This song has no {instrument} part yet.</p>
+        )}
+        <ToLearn missing={missing(song)} instrument={instrument} />
+        <NotChecked song={song} />
+      </div>
+    </Frame>
+  );
+}
+
+export function SongPage() {
+  const { id } = useParams();
+  const song = songs.find((item) => item.id === id);
+  if (song) return <SongView key={id} song={song} />;
+  return (
+    <main className="p-4">
+      <NotFoundPage />
+    </main>
+  );
+}
