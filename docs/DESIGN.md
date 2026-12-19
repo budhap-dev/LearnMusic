@@ -4,7 +4,9 @@
 
 One colour, marigold, always means **play this now**. It moves across the chord timeline, strumming arrows, fretboard and keys on the same beat. Nothing else in the app uses it, so a student always knows where to look.
 
-Everything around it stays calm: one main diagram per screen, few words and plenty of space.
+**Bold outside, calm inside.** Home, the path and the finish screens use large blocks of solid colour, big type and short animations. Inside a lesson there is one main diagram, few words and plenty of space.
+
+Use solid colours, not gradients. Colour themes follow the music: copper for guitar, blue for piano, and one colour for each stage.
 
 ## Colour
 
@@ -46,15 +48,21 @@ Both are open source and served from the app. Body text is at least 16 px. The c
 | Hand | Finger numbering | Guitar: 1 to 4 from the index finger. Piano: 1 to 5 from the thumb |
 | Strum pattern | One bar | Arrows for down and up, with the count written below |
 | Timeline | Song progress | Current chord large, next chord visible before it is needed |
-| Path map | Five stages | Completed, current and upcoming differ by shape as well as colour |
+| Path map | Five stages, each with a staff that gains a filled note for every finished lesson | Completed, current and upcoming differ by shape as well as colour |
+| Staff | Notes to read | Treble clef, with note names when they are being taught |
+| Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
 
 Each finger keeps its own colour in every diagram, always with its number.
+
+The same colours mark the five stages, always with the stage number: 1 teal, 2 violet, 3 pink, 4 blue, 5 red. A lesson uses its stage colour for its header, buttons and timeline.
 
 Every diagram is SVG, has a text description such as "G major: middle finger on string 6, fret 3…", and has a left-handed version where it applies.
 
 ## Motion
 
-Animation explains timing or movement. If it does neither, leave it out.
+While music plays, animation only explains timing or movement.
+
+Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip, notes that pop in. It never runs for more than five seconds, never runs while music plays, and stops with reduced motion. Give it the `decor` class.
 
 | Movement | How it behaves |
 |---|---|

@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -23,7 +24,7 @@ beforeEach(() => {
 describe('routes', () => {
   it.each([
     ['/', 'Learn guitar'],
-    ['/path', 'Path'],
+    ['/path', 'Your guitar path'],
     ['/songs', 'Songs'],
     ['/tools', 'Tools'],
     ['/settings', 'Settings'],

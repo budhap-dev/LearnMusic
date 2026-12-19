@@ -2,6 +2,8 @@
 
 Each item below is one pull request. Work from top to bottom, because later items depend on earlier ones.
 
+**Order changed on 19 December 2026:** lessons come first, so PRs 12 to 14 are built before PRs 7 to 11. The numbers stay the same.
+
 **First usable release = Phases 0 to 3:** stages 1 to 3 for both instruments, three chord charts and five full scores.
 
 ## Phase 0: Foundations
@@ -31,7 +33,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 ## Phase 2: Songs
 
 - [ ] **PR 7. Song format and library** (`feat/song-library`)
-  Zod schema, build-time validation, search, and filters for instrument, stage and type.
+  Zod schema, build-time validation, search, and filters for instrument, stage and type. Song unlocks, worked out from finished lessons.
 - [ ] **PR 8. Chord chart player** (`feat/chord-chart-player`)
   Sections, moving chord timeline, next-chord preview, loop, slow-down, transpose, capo and easy version.
 - [ ] **PR 9. First three chord charts** (`content/first-chord-charts`)
@@ -44,8 +46,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Phase 3: Learning paths
 
-- [ ] **PR 12. Path engine** (`feat/learning-path`)
-  Path map, lesson page, stage checks, song unlocks, progress saved on the device, export and import of progress.
+- [x] **PR 12. Path engine** (`feat/learning-path`)
+  Path map, lesson page, stage checks, progress saved on the device, export and import of progress.
 - [ ] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
 - [ ] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
 - [ ] **PR 15. Stage 3 for both** (`content/stage-3`)

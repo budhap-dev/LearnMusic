@@ -1,0 +1,116 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+const heading = (page: Page) => page.getByRole('heading', { level: 1 });
+
+/** Presses Next until the lesson is finished. */
+async function finishLesson(page: Page) {
+  const finish = page.getByRole('button', { name: 'Finish' });
+  while (!(await finish.isVisible())) {
+    const before = await heading(page).textContent();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(heading(page)).not.toHaveText(before!);
+  }
+  await finish.click();
+}
+
+test('finish a lesson, reload, and progress is kept', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Start lesson 1' }).click();
+  await finishLesson(page);
+  await expect(heading(page)).toHaveText('Lesson done!');
+  await expect(heading(page)).toBeFocused();
+
+  await page.getByRole('link', { name: 'Back to the path' }).click();
+  await expect(page.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
+});
+
+test('a lesson works by keyboard, and focus follows each step', async ({ page }) => {
+  await page.goto('/learn/guitar-1-01');
+  const first = await heading(page).textContent();
+  await page.getByRole('button', { name: 'Next' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(heading(page)).not.toHaveText(first!);
+  await expect(heading(page)).toBeFocused();
+});
+
+test('a stage check needs every box ticked', async ({ page }) => {
+  await page.goto('/learn/guitar-1-check');
+  const ready = page.getByRole('button', { name: 'I am ready' });
+  await expect(ready).toBeDisabled();
+  for (const box of await page.getByRole('checkbox').all()) await box.check();
+  await ready.click();
+  await expect(heading(page)).toHaveText('Stage 1 done!');
+});
+
+test('progress can be saved to a file and opened on another device', async ({ page, browser }) => {
+  await page.goto('/learn/guitar-1-01');
+  await finishLesson(page);
+  await expect(heading(page)).toHaveText('Lesson done!');
+  await page.goto('/settings');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save to a file' }).click();
+  const file = await (await download).path();
+  expect(readFileSync(file, 'utf8')).toContain('guitar-1-01');
+
+  const other = await (await browser.newContext()).newPage();
+  await other.goto('/settings');
+  await other.locator('input[type=file]').setInputFiles({
+    name: 'progress.json',
+    mimeType: 'application/json',
+    buffer: readFileSync(file),
+  });
+  await expect(other.getByRole('status')).toHaveText('Added 1 finished lesson.');
+  await other.goto('/path');
+  await expect(other.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
+});
+
+test('an unknown lesson says so', async ({ page }) => {
+  await page.goto('/learn/guitar-9-99');
+  await expect(heading(page)).toHaveText('Page not found');
+});
+
+// Every lesson in the path, so a new one is checked without changing this file.
+const paths = ['guitar', 'piano'].map(
+  (name) =>
+    JSON.parse(readFileSync(`content/paths/${name}.json`, 'utf8')) as {
+      stages: { lessons: string[] }[];
+    },
+);
+
+for (const id of paths.flatMap((path) => path.stages.flatMap((stage) => stage.lessons))) {
+  test(`${id} is accessible and fits the screen at every step`, async ({ page }, info) => {
+    test.slow();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    // Light on the phone and dark on the desktop covers both without doubling the time.
+    await page.emulateMedia({ colorScheme: info.project.name === 'phone' ? 'light' : 'dark' });
+    await page.goto(`/learn/${id}`);
+
+    const finish = page.getByRole('button', { name: 'Finish' });
+    for (;;) {
+      await expect(heading(page)).toBeVisible();
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations, await heading(page).innerText()).toEqual([]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      ).toBeLessThanOrEqual(0);
+      if (await finish.isVisible()) break;
+      const before = await heading(page).textContent();
+      await page.getByRole('button', { name: 'Next' }).click();
+      await expect(heading(page)).not.toHaveText(before!);
+    }
+    await finish.click();
+    await expect(heading(page)).toHaveText('Lesson done!');
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

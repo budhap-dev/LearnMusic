@@ -12,6 +12,8 @@ interface Props {
   /** Where the music is now. Negative during the count-in. */
   beat: number;
   loop?: boolean;
+  /** False before playing, when no block is highlighted. */
+  started?: boolean;
   description: string;
   className?: string;
 }
@@ -29,6 +31,7 @@ export function Timeline({
   beatsPerBar,
   beat,
   loop = false,
+  started = true,
   description,
   className,
 }: Props) {
@@ -69,7 +72,7 @@ export function Timeline({
             .filter((item) => inView(item.beat + offset, item.length))
             .map((item) => {
               const start = item.beat + offset;
-              const active = beat + 1e-6 >= start && beat + 1e-6 < start + item.length;
+              const active = started && beat + 1e-6 >= start && beat + 1e-6 < start + item.length;
               // The label stays by the marker while a long block passes under it.
               const firstSpot = start + Math.min(item.length, 1) / 2;
               const lastSpot = start + item.length - Math.min(item.length, 1) / 2;

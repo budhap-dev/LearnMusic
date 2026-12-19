@@ -51,7 +51,7 @@ export function LabPage() {
         onPress={setKey}
       />
       <ul className="grid gap-4 sm:grid-cols-2">
-        {pianoVoicings.map((voicing) => (
+        {pianoVoicings.filter(({ hand }) => hand === 'right').map((voicing) => (
           <li key={voicing.chord} className="rounded-xl bg-surface p-3 text-center">
             <span className="text-2xl font-bold">{voicing.chord}</span>
             <Keyboard

@@ -1,7 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const paths = ['/', '/path', '/songs', '/tools', '/settings', '/lab', '/no-such-page'];
+const paths = [
+  '/',
+  '/path',
+  '/songs',
+  '/tools',
+  '/settings',
+  '/lab',
+  '/no-such-page',
+];
 const LIGHT_PAGE = 'rgb(245, 248, 251)';
 const DARK_PAGE = 'rgb(15, 24, 40)';
 
@@ -105,7 +113,7 @@ test('works by keyboard alone', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Home' })).toBeFocused();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
-  await expect(heading(page)).toHaveText('Path');
+  await expect(heading(page)).toHaveText('Your piano path');
   await expect(page.getByRole('main')).toBeFocused();
 });
 
