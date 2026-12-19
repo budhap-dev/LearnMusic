@@ -1,7 +1,11 @@
+import { usePreferences } from '../../storage/preferences.ts';
+import { Page } from '../components/Page.tsx';
+
 export function HomePage() {
+  const { instrument } = usePreferences();
   return (
-    <main className="p-4">
-      <h1 className="text-2xl font-bold">LearnMusic</h1>
-    </main>
+    <Page title={`Learn ${instrument}`}>
+      <p>We are still building the lessons. They will start here.</p>
+    </Page>
   );
 }

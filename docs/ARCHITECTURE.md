@@ -1,6 +1,6 @@
 # Architecture
 
-A static web app. There is no server and no database. Content is checked when the app is built, and progress is stored in the browser.
+A static web app. There is no server and no database. Content is checked when the app is built, and progress and settings are stored in the browser.
 
 ```mermaid
 flowchart LR
@@ -27,11 +27,12 @@ flowchart LR
 | App | React 19, TypeScript strict, Vite | MIT, Apache-2.0 |
 | Styling | Tailwind CSS 4 with CSS variables | MIT |
 | Routing | React Router | MIT |
-| Animation | Motion for interface transitions, plain SVG for diagrams | MIT |
+| Animation | CSS for interface transitions, plain SVG for diagrams. Add Motion only if CSS is not enough | MIT |
 | Sound and timing | Tone.js | MIT |
 | Music theory | Tonal, wrapped by `src/music/` | MIT |
 | Full scores | alphaTab, subject to the PR 10 trial | MPL-2.0 |
-| Storage | Dexie over IndexedDB | Apache-2.0 |
+| Storage | Dexie over IndexedDB for progress and imports. `localStorage` for settings, so the theme is right from the first paint | Apache-2.0 |
+| Fonts | Fontsource packages, served from the app | OFL-1.1 |
 | Validation | Zod | MIT |
 | Tests | Vitest, Testing Library, Playwright, axe | MIT, Apache-2.0, MPL-2.0 |
 
@@ -54,7 +55,8 @@ src/
   audio/          transport, metronome, instruments
   diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, Timeline
   features/       path, lesson, songs, player, tools, settings
-  storage/        progress and imported files
+  storage/        settings, progress and imported files
+e2e/              browser and accessibility tests
 ```
 
 `music/` imports nothing from the rest of the app. `diagrams/` receives data through props and does not load content or play sound.

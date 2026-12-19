@@ -1,32 +1,64 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { setPreferences } from '../storage/preferences.ts';
 import { routes } from './routes.tsx';
 
 function renderAt(path: string) {
   render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
 }
 
+const pageHeading = () => screen.getByRole('heading', { level: 1 });
+
+beforeAll(() => {
+  // jsdom has no scrolling, which the router restores after a page change.
+  vi.stubGlobal('scrollTo', vi.fn());
+});
+
+beforeEach(() => {
+  setPreferences({ theme: 'system', motion: 'system', instrument: 'guitar' });
+});
+
 describe('routes', () => {
-  it('shows the home page at /', () => {
-    renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: 'LearnMusic' })).toBeInTheDocument();
+  it.each([
+    ['/', 'Learn guitar'],
+    ['/path', 'Path'],
+    ['/songs', 'Songs'],
+    ['/tools', 'Tools'],
+    ['/settings', 'Settings'],
+    ['/no-such-page', 'Page not found'],
+  ])('shows the page for %s', (path, title) => {
+    renderAt(path);
+    expect(pageHeading()).toHaveTextContent(title);
+    expect(document.title).toBe(`${title} | LearnMusic`);
   });
 
-  it('shows the not-found page at an unknown address', () => {
-    renderAt('/no-such-page');
-    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
-  });
-
-  it('goes back to the home page from the not-found page by keyboard', async () => {
+  it('marks the current page, and moves focus to the content after a page change', async () => {
     const user = userEvent.setup();
-    renderAt('/no-such-page');
+    renderAt('/');
+    const nav = within(screen.getByRole('navigation', { name: 'Main' }));
+    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
-    await user.tab();
-    expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveFocus();
-    await user.keyboard('{Enter}');
+    await user.click(nav.getByRole('link', { name: 'Songs' }));
 
-    expect(await screen.findByRole('heading', { name: 'LearnMusic' })).toBeInTheDocument();
+    expect(pageHeading()).toHaveTextContent('Songs');
+    expect(nav.getByRole('link', { name: 'Songs' })).toHaveAttribute('aria-current', 'page');
+    expect(nav.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+});
+
+describe('instrument switch', () => {
+  it('changes the instrument across the app', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    expect(screen.getByRole('radio', { name: 'Guitar' })).toBeChecked();
+
+    await user.click(screen.getByRole('radio', { name: 'Piano' }));
+
+    expect(screen.getByRole('radio', { name: 'Piano' })).toBeChecked();
+    expect(pageHeading()).toHaveTextContent('Learn piano');
+    expect(document.documentElement).toHaveAttribute('data-instrument', 'piano');
   });
 });

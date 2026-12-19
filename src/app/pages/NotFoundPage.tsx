@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
+import { Page } from '../components/Page.tsx';
 
 export function NotFoundPage() {
   return (
-    <main className="p-4">
-      <h1 className="text-2xl font-bold">Page not found</h1>
-      <Link to="/" className="inline-flex min-h-11 items-center underline">
+    <Page title="Page not found">
+      <Link to="/" className="inline-flex min-h-11 items-center font-semibold text-accent underline">
         Go to the home page
       </Link>
-    </main>
+    </Page>
   );
 }

@@ -32,6 +32,6 @@ npm install
 npm run dev
 ```
 
-The checks to run before a pull request are listed in [AGENTS.md](AGENTS.md).
+The checks to run before a pull request are listed in [AGENTS.md](AGENTS.md). The browser tests need `npx playwright install chromium` once.
 
 To build the next plan item with an AI assistant, open the repo in VS Code and paste [docs/prompts/start-development.md](docs/prompts/start-development.md) into your AI assistant. To add a song later, use [docs/prompts/add-song.md](docs/prompts/add-song.md).
