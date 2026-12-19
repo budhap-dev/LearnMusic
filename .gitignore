@@ -8,7 +8,7 @@ test-results
 .env*
 !.env.example
 .DS_Store
-.wrangler
+.vercel
 src/generated/
 
 # Licensed music files belong to whoever bought them. Keep them out of the repo.

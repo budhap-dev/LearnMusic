@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router';
 import { HomePage } from '../features/home/HomePage.tsx';
 import { PathPage } from '../features/path/PathPage.tsx';
 import { Layout } from './Layout.tsx';
+import { ErrorPage } from './pages/ErrorPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { Root } from './Root.tsx';
@@ -9,6 +10,7 @@ import { Root } from './Root.tsx';
 export const routes: RouteObject[] = [
   {
     element: <Root />,
+    errorElement: <ErrorPage />,
     // Shown for a moment when the first page opened is one that loads separately.
     hydrateFallbackElement: <p className="p-4">Loading…</p>,
     children: [

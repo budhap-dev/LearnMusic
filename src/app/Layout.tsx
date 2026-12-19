@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import { InstrumentSwitch } from './components/InstrumentSwitch.tsx';
 import { Logo } from './components/Logo.tsx';
 import { MainNav } from './components/MainNav.tsx';
+import { UpdateNotice } from './components/UpdateNotice.tsx';
 import { Scene } from './components/Scene.tsx';
 
 /** The header and navigation. Lessons leave these out. */
@@ -48,6 +49,7 @@ export function Layout() {
           tabIndex={-1}
           className="px-safe pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:p-8"
         >
+          <UpdateNotice />
           <div key={pathname} className="animate-page-enter">
             <Outlet />
           </div>

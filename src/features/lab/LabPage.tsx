@@ -71,10 +71,10 @@ export function LabPage() {
 
       <h2 className="text-xl">Hands</h2>
       <div className="grid grid-cols-2 gap-4">
-        <Hand hand="left" instrument="piano" />
-        <Hand hand="right" instrument="piano" active={[1]} />
-        <Hand hand="left" instrument="guitar" active={[2, 3]} />
-        <Hand hand="right" instrument="guitar" />
+        <Hand className="w-full" hand="left" instrument="piano" />
+        <Hand className="w-full" hand="right" instrument="piano" active={[1]} />
+        <Hand className="w-full" hand="left" instrument="guitar" active={[2, 3]} />
+        <Hand className="w-full" hand="right" instrument="guitar" />
       </div>
     </Page>
   );

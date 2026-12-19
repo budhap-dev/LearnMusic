@@ -22,6 +22,7 @@ Learn guitar and piano step by step, with animated diagrams that show you exactl
 | [Architecture](docs/ARCHITECTURE.md) | Stack, folder structure, data model, audio and timing |
 | [Design](docs/DESIGN.md) | Colours, type, diagrams and animation rules |
 | [Song content](docs/SONG_CONTENT.md) | What can and cannot go in the library, and the song format |
+| [Release](docs/RELEASE.md) | Hosting, updates and the phone check |
 | [Contributing](CONTRIBUTING.md) | Branches, pull requests and checks |
 | [AGENTS.md](AGENTS.md) | Rules for AI assistants working in this repo |
 

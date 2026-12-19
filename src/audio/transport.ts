@@ -1,4 +1,8 @@
-import { Context, getContext, getTransport, setContext } from 'tone';
+// Only the clock of Tone.js. Importing 'tone' itself brings every instrument and effect, and
+// makes an audio context at once, which holds up the page on a phone.
+import 'tone/build/esm/core/clock/Transport.js';
+import { Context } from 'tone/build/esm/core/context/Context.js';
+import { getContext, setContext } from 'tone/build/esm/core/Global.js';
 import type { Instrument } from '../storage/preferences.ts';
 import { drumBar, type DrumId, type DrumSound } from '../music/drums.ts';
 import { frequency, midi } from '../music/notes.ts';
@@ -22,6 +26,8 @@ export interface TransportState {
 
 export const MIN_BPM = 30;
 export const MAX_BPM = 160;
+
+const getTransport = () => getContext().transport;
 
 let state: TransportState = { status: 'stopped', bpm: 60, metronome: true, drums: 'none', loop: true };
 const listeners = new Set<() => void>();
