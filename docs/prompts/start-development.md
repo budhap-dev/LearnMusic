@@ -4,7 +4,7 @@ Paste everything below the line into your AI assistant in VS Code, with this rep
 
 ---
 
-You are helping me build LearnMusic, a web app that teaches guitar and piano with a step-by-step path, animated diagrams and a songs library. The planning is finished and lives in this repo. You have no memory of those conversations, so the repo is your source of truth.
+You are helping me build Pick & Keys, a web app that teaches guitar and piano with a step-by-step path, animated diagrams and a songs library. The planning is finished and lives in this repo. You have no memory of those conversations, so the repo is your source of truth.
 
 Read these in full before you reply:
 1. `AGENTS.md`

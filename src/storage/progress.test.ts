@@ -40,5 +40,5 @@ it.each([
   file([{ ...item, completedAt: 'soon' }]),
   'x'.repeat(300_000),
 ])('refuses a file that is not progress: %.30s', (text) => {
-  expect(() => parseProgress(text)).toThrow('not a LearnMusic progress file');
+  expect(() => parseProgress(text)).toThrow('not a Pick & Keys progress file');
 });

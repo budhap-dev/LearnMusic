@@ -54,6 +54,7 @@ export const completeSoon = (lessonId: string) =>
   Promise.race([complete(lessonId), new Promise<void>((resolve) => setTimeout(resolve, 600))]);
 
 export function exportProgress(): string {
+  // The app's first name stays in the file, so that files saved earlier can still be opened.
   return JSON.stringify({ app: 'LearnMusic', version: 1, progress: [...state.done.values()] }, null, 2);
 }
 
@@ -61,7 +62,7 @@ const MAX_FILE = 200_000;
 
 /** Reads an exported file. Throws a message for the student if it is not one. */
 export function parseProgress(text: string): Progress[] {
-  const wrong = new Error('This is not a LearnMusic progress file.');
+  const wrong = new Error('This is not a Pick & Keys progress file.');
   if (text.length > MAX_FILE) throw wrong;
   let file: unknown;
   try {

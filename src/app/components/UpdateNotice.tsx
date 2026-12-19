@@ -1,3 +1,4 @@
+import { APP_NAME } from '../name.ts';
 import { updateNow, useOffline } from '../offline.ts';
 import { Icon } from './icons.tsx';
 
@@ -7,7 +8,7 @@ export function UpdateNotice() {
   if (!update) return null;
   return (
     <section aria-label="Update" className="card mb-6 flex max-w-2xl flex-wrap items-center justify-between gap-3 p-4">
-      <p className="font-semibold">A new version of LearnMusic is ready.</p>
+      <p className="font-semibold">A new version of {APP_NAME} is ready.</p>
       <button type="button" onClick={updateNow} className="btn btn-primary">
         <Icon name="again" />
         Update now

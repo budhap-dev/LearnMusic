@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { setPageTitle } from '../name.ts';
 import { Motif } from './Motif.tsx';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 
 export function Page({ title, hideTitle = false, className = 'max-w-2xl space-y-6', children }: Props) {
   useEffect(() => {
-    document.title = `${title} | LearnMusic`;
+    setPageTitle(title);
   }, [title]);
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import type { LearningPath } from '../../../content/schema.ts';
+import { setPageTitle } from '../../app/name.ts';
 import { completeSoon } from '../../storage/progress.ts';
 import { stepAfter, type Stage } from '../path/steps.ts';
 import { Done } from './Done.tsx';
@@ -19,7 +20,7 @@ export function StageCheck({ id, path, stage }: Props) {
   const next = stepAfter(path, id);
 
   useEffect(() => {
-    document.title = `Stage ${stage.stage} check | LearnMusic`;
+    setPageTitle(`Stage ${stage.stage} check`);
   }, [stage]);
 
   if (finished) {

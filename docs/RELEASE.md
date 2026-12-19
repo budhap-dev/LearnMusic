@@ -17,7 +17,7 @@ Vercel's free Hobby plan is for personal, non-commercial use. Check its terms be
 
 Every merge to `main` goes live by itself. Every pull request gets a preview address of its own, which is a good place to try it on a phone.
 
-A student who has the app open sees "A new version of LearnMusic is ready" on the main pages. Lessons and songs are never interrupted. Without pressing the button, they get the new version after closing every tab.
+A student who has the app open sees "A new version of Pick & Keys is ready" on the main pages. Lessons and songs are never interrupted. Without pressing the button, they get the new version after closing every tab.
 
 **To undo a release:** open the project on Vercel, choose the last good deployment under **Deployments**, and use **Instant Rollback**.
 

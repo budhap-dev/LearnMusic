@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { InstrumentSwitch } from './components/InstrumentSwitch.tsx';
+import { APP_NAME } from './name.ts';
 import { Logo } from './components/Logo.tsx';
 import { MainNav } from './components/MainNav.tsx';
 import { UpdateNotice } from './components/UpdateNotice.tsx';
@@ -34,7 +35,7 @@ export function Layout() {
       <header className="bar flex flex-wrap items-center justify-between gap-2 px-safe py-2">
         <span className="flex items-center gap-2 font-heading text-lg font-bold md:text-2xl">
           <Logo className="size-7 md:size-9" />
-          LearnMusic
+          {APP_NAME}
         </span>
         {/* The smallest phones have no room for the icons as well as the words. */}
         <div className="max-[24.25rem]:[&_svg]:hidden">
