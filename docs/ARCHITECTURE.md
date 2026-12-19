@@ -37,7 +37,7 @@ flowchart LR
 
 ChordSheetJS is GPL-2.0, so we do not use it. ChordPro import needs only a small parser of our own.
 
-Use npm and Node 22. Check the current stable versions when setting up the project.
+Use npm and Node 24, set in `.nvmrc`. TypeScript stays on 6.0 until typescript-eslint supports version 7.
 
 ## Folders
 
