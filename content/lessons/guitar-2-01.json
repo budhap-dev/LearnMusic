@@ -1,0 +1,48 @@
+{
+  "id": "guitar-2-01",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "Your first chord: Em",
+  "teaches": ["chord:Em"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "E minor",
+      "text": "A chord is several notes played together. Em needs only two fingers, and you play all six strings.",
+      "show": {
+        "type": "chord",
+        "chord": "Em"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 2, then finger 3 next to it. Strum down slowly with your pick or thumb.",
+      "tip": "Curl your fingers so that they do not touch the strings next to them.",
+      "show": {
+        "type": "chord",
+        "chord": "Em"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum once, count to four",
+      "text": "Strum on 1. Let it ring while you count 2, 3 and 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Keep it ringing",
+      "text": "The same at speed 60. Listen for every string.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "bpm": 60
+      }
+    }
+  ]
+}

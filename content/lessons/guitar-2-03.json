@@ -1,0 +1,48 @@
+{
+  "id": "guitar-2-03",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "The C chord",
+  "teaches": ["chord:C"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "C major",
+      "text": "Your fingers make a slope across three strings. The cross means leave out string 6.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 3, then 2, then 1. Strum from string 5 down.",
+      "tip": "String 1 should ring. If it does not, lift the base of finger 1.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum once, count to four",
+      "text": "Strum on 1 and let it ring.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From C to Em",
+      "text": "Fingers 2 and 3 swap strings, and finger 1 lifts off. Watch them move on beat 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Em"],
+        "bpm": 50
+      }
+    }
+  ]
+}

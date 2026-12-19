@@ -1,0 +1,59 @@
+{
+  "id": "guitar-1-05",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Pluck a string",
+  "teaches": ["technique:plucking"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Your plucking hand",
+      "text": "Hold a pick between your thumb and index finger, or use your thumb. Rest your arm on top of the body.",
+      "tip": "Pluck over the sound hole, with a small, relaxed movement.",
+      "show": {
+        "type": "picture",
+        "name": "guitar-parts",
+        "highlight": "body"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Strings 1 and 2",
+      "text": "Pluck string 1, then string 2. Let each one ring.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 2,
+            "fret": 0
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One pluck on each beat",
+      "text": "Press Play. You will hear four clicks first. Then pluck each string as its block reaches the marker.",
+      "tip": "Yellow always means: play this now.",
+      "show": {
+        "type": "play-tune",
+        "tune": "open-strings",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A little faster",
+      "text": "The same pattern at speed 70. If it feels rushed, press the minus button.",
+      "show": {
+        "type": "play-tune",
+        "tune": "open-strings",
+        "bpm": 70
+      }
+    }
+  ]
+}

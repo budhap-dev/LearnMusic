@@ -1,0 +1,50 @@
+{
+  "id": "guitar-2-06",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "Change in pairs",
+  "teaches": ["technique:chord-changes"],
+  "steps": [
+    {
+      "phase": "slow",
+      "title": "G and C",
+      "text": "Change on beat 1. Use beat 4 to move. It is fine if the chord stops ringing while you move.",
+      "tip": "Look at the next shape before you move.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "G and D",
+      "text": "You will meet these two chords side by side in many songs.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "C and D",
+      "text": "Keep your fingers close to the strings. Small movements are quick movements.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "D"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Pick up the speed",
+      "text": "G and C at speed 60. Press minus if it feels rushed.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "bpm": 60
+      }
+    }
+  ]
+}

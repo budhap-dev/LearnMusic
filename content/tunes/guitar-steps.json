@@ -1,0 +1,124 @@
+{
+  "id": "guitar-steps",
+  "title": "Six steps up and down",
+  "rights": {
+    "basis": "original-exercise",
+    "source": "Written for LearnMusic."
+  },
+  "beatsPerBar": 4,
+  "notes": [
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 1,
+        "finger": 1
+      }
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 3,
+        "finger": 3
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 1,
+        "finger": 1
+      }
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 3,
+        "finger": 3
+      }
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 3,
+        "finger": 3
+      }
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 1,
+        "finger": 1
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 3,
+        "finger": 3
+      }
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 1,
+        "finger": 1
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "C4",
+      "length": 4,
+      "guitar": {
+        "string": 2,
+        "fret": 1,
+        "finger": 1
+      }
+    }
+  ]
+}

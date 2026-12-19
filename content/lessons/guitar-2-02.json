@@ -1,0 +1,48 @@
+{
+  "id": "guitar-2-02",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "The G chord",
+  "teaches": ["chord:G"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "G major",
+      "text": "Three fingers this time. Finger 2 is on the thickest string and finger 3 is on the thinnest.",
+      "show": {
+        "type": "chord",
+        "chord": "G"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 1 first, then 2, then 3. Strum all six strings.",
+      "tip": "If it feels like a stretch, bring your wrist forward a little.",
+      "show": {
+        "type": "chord",
+        "chord": "G"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum once, count to four",
+      "text": "Strum on 1 and let it ring.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "G"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From Em to G",
+      "text": "Your fingers start to move on beat 4. Watch where they go.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "G"],
+        "bpm": 50
+      }
+    }
+  ]
+}

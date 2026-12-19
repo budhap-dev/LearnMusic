@@ -1,0 +1,90 @@
+{
+  "id": "guitar-1-04",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Read the pictures",
+  "teaches": ["technique:chord-diagrams", "technique:tab"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A chord diagram",
+      "text": "Imagine the guitar standing up, facing you. Lines going down are strings, and lines across are frets.",
+      "tip": "The thickest string is on the left. In left-handed mode it is on the right.",
+      "show": {
+        "type": "chord",
+        "chord": "Em"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Dots, circles and crosses",
+      "text": "A dot shows which finger to press. A circle means play the string open. A cross means do not play it.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Tab",
+      "text": "Tab has one line for each string, with the thinnest at the top. The number is the fret to press. 0 means open.",
+      "tip": "Read tab from left to right, like words.",
+      "show": {
+        "type": "tab",
+        "notes": [
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 1,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 1,
+            "fret": 0
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find the place",
+      "text": "Read the string and fret, then tap it on the neck.",
+      "show": {
+        "type": "find-frets",
+        "places": [
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 2,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    }
+  ]
+}

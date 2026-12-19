@@ -1,0 +1,38 @@
+{
+  "id": "guitar-1-03",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Tune up",
+  "teaches": ["technique:tuning"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Six strings, six notes",
+      "text": "From thickest to thinnest, the strings are E, A, D, G, B and E. Each one has its own peg on the head.",
+      "tip": "Follow the string up to the head to find the right peg.",
+      "show": {
+        "type": "picture",
+        "name": "guitar-parts",
+        "highlight": "head"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Match each string",
+      "text": "Tap a string here, then pluck the same one on your guitar. Turn its peg slowly until the two sound the same.",
+      "tip": "Too low? Tighten the string. Too high? Loosen it. Never force a peg that feels very tight.",
+      "show": {
+        "type": "strings"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Check them again",
+      "text": "Tuning one string can shift the others, so go through all six once more.",
+      "tip": "Tune every time you play. Even great players do.",
+      "show": {
+        "type": "strings"
+      }
+    }
+  ]
+}

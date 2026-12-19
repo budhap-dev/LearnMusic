@@ -1,0 +1,46 @@
+{
+  "id": "guitar-2-05",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "Make every string ring",
+  "teaches": ["technique:clean-notes"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Move closer to the fret",
+      "text": "A buzz usually means that your finger is too far from the fret, or needs to press a little harder.",
+      "show": {
+        "type": "picture",
+        "name": "press-near-fret"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Test G, string by string",
+      "text": "Hold G and pluck the strings one at a time. Fix any that buzz or sound dead.",
+      "show": {
+        "type": "chord",
+        "chord": "G"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Test C",
+      "text": "Now C. Check string 1 most carefully, because finger 1 often touches it.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Test D",
+      "text": "Last, D. Check string 1 here too.",
+      "tip": "A dead string is usually being touched by another finger. Curl your fingers more.",
+      "show": {
+        "type": "chord",
+        "chord": "D"
+      }
+    }
+  ]
+}
