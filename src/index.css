@@ -179,6 +179,10 @@
   transform: translateY(4px);
   transition-duration: var(--duration-key-press);
 }
+.piano-key-in {
+  transform: translateX(4px);
+  transition-duration: var(--duration-key-press);
+}
 
 .tuner-needle {
   transition: transform 120ms ease-out;
@@ -190,7 +194,7 @@
   touch-action: manipulation;
 }
 .press-area:hover {
-  fill: color-mix(in srgb, var(--text) 12%, transparent);
+  fill: color-mix(in srgb, var(--pearl) 14%, transparent);
 }
 
 @keyframes page-enter {
@@ -256,6 +260,48 @@
 
 @utility animate-ring {
   animation: ring 420ms linear;
+}
+
+/* A string on the neck: it shakes from side to side and dies away. */
+@keyframes ring-across {
+  8%,
+  32%,
+  56% {
+    transform: translateX(-3px);
+  }
+  20%,
+  44% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(1.5px);
+  }
+  84% {
+    transform: translateX(-0.75px);
+  }
+}
+@utility animate-ring-across {
+  animation: ring-across 600ms linear;
+}
+@keyframes ring-down {
+  8%,
+  32%,
+  56% {
+    transform: translateY(-3px);
+  }
+  20%,
+  44% {
+    transform: translateY(3px);
+  }
+  70% {
+    transform: translateY(1.5px);
+  }
+  84% {
+    transform: translateY(-0.75px);
+  }
+}
+@utility animate-ring-down {
+  animation: ring-down 600ms linear;
 }
 
 @keyframes vibrate {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { playNow } from '../../audio/transport.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
 import { Staff } from '../../diagrams/Staff.tsx';
 import { noteAt } from '../../music/guitar.ts';
 import { pitchClass, soundsSame } from '../../music/notes.ts';
@@ -86,7 +86,7 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
           className="mx-auto w-56"
         />
       )}
-      <Keyboard
+      <Keys
         from={from}
         to={to}
         names={ask === 'staff' ? 'all' : 'marked'}

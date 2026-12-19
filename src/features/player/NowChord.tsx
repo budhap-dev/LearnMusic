@@ -1,7 +1,7 @@
 import type { GuitarShape } from '../../../content/schema.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
 
 interface Props {
   chord: string;
@@ -49,7 +49,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
             sounding ? strings.filter((string) => shape.frets[6 - string] !== 'x') : []
           }
           leftHanded={leftHanded}
-          className="w-44 short:w-36"
+          className="w-44 short:w-32"
         />
       </div>
     );
@@ -62,7 +62,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
         <ChordName className="text-6xl">{chord}</ChordName>
         <span className="text-lg text-muted">{hint}</span>
       </p>
-      <Keyboard
+      <Keys
         from={piano.from}
         to={piano.to}
         description={piano.description}

@@ -4,6 +4,7 @@ import { APP_NAME } from '../name.ts';
 import { useOffline } from '../offline.ts';
 import { Page } from '../components/Page.tsx';
 import { RadioGroup } from '../components/RadioGroup.tsx';
+import { ThemePreview } from '../components/ThemePreview.tsx';
 import { ThemePicker } from '../components/ThemePicker.tsx';
 
 const lights = [
@@ -28,6 +29,7 @@ export function SettingsPage() {
   return (
     <Page title="Settings">
       <ThemePicker />
+      <ThemePreview />
       <RadioGroup
         legend="Lights"
         options={lights}

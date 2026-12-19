@@ -4,7 +4,7 @@ import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { BeatCount } from '../../diagrams/BeatCount.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
 import { Timeline } from '../../diagrams/Timeline.tsx';
 import { midi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
@@ -101,7 +101,7 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
           className={`mx-auto w-full max-w-lg short:max-h-52 ${score ? 'short:hidden' : ''}`}
         />
       ) : (
-        <Keyboard
+        <Keys
           from="C4"
           to={notes.some(({ note }) => midi(note) > midi('G4')) ? 'C5' : 'G4'}
           description="Which key and finger to use for each note"
