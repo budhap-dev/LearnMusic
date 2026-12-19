@@ -175,6 +175,16 @@ describe('checkSong', () => {
     expect(checkSong({ ...chart, piano: { ...chart.piano, requires: ['chord:C'] } }, [])[0]).toContain('Am');
   });
 
+  it('lets only our own songs start with a rhythm, and only one the student has learned', () => {
+    const ours = { ...chart, rights: { basis: 'original' as const }, drums: 'simple' as const };
+    const guitar = { ...chart.guitar, rhythm: 'folk' as const };
+    expect(checkSong({ ...chart, drums: 'simple' }, [])[0]).toContain('our own');
+    expect(checkSong({ ...ours, guitar }, [])[0]).toContain('technique:up-strums');
+    const learned = { ...guitar, requires: [...guitar.requires, 'technique:up-strums'] };
+    expect(checkSong({ ...ours, guitar: learned }, [])).toEqual([]);
+    expect(checkSong({ ...ours, piano: { ...chart.piano, rhythm: 'pick' } }, [])[0]).toContain('for guitar');
+  });
+
   it('does not let an unfinished song be verified', () => {
     expect(checkSong({ ...chart, status: 'verified' }, [])).toHaveLength(4);
     expect(checkSong({ ...chart, toVerify: [] }, [])).toHaveLength(1);

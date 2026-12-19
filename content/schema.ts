@@ -57,6 +57,9 @@ const rhythmId = z.literal([
   'beats',
   'eighths',
   'down-up',
+  'folk',
+  'offbeat',
+  'long-short',
   'muted',
   'accents',
   'pick',
@@ -223,6 +226,8 @@ const songBase = {
   key,
   timeSignature: z.literal(['3/4', '4/4', '6/8']),
   bpm: z.int().min(30).max(220).nullable(),
+  /** Our own drum beat to start with. Leave it out for a song by someone else. */
+  drums: z.literal(['soft', 'simple', 'busy']).optional(),
   links: z.strictObject({ recording: z.url().nullable(), sheetMusic: z.url().nullable() }),
 };
 
@@ -244,6 +249,8 @@ export const chordChart = z.strictObject({
     stage,
     capo: z.int().min(0).max(9),
     shapesKey: key,
+    /** Our own rhythm to start with. Leave it out for a song by someone else. */
+    rhythm: rhythmId.optional(),
     requires: z.array(requirement).min(1),
     /** Simpler shapes to use in place of harder ones. */
     easier: z.record(z.string(), z.string()).default({}),
@@ -253,6 +260,7 @@ export const chordChart = z.strictObject({
     easyKey: key,
     /** The number to set on a keyboard's transpose button so that the easy key sounds right. */
     keyboardTranspose: z.int().min(-6).max(6),
+    rhythm: rhythmId.optional(),
     requires: z.array(requirement).min(1),
   }),
   /** Chords as they sound, one for each bar. */

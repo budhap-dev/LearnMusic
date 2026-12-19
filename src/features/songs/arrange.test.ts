@@ -90,7 +90,7 @@ describe('rhythm', () => {
 
   it('fills a bar in any metre', () => {
     for (const beats of [3, 4, 6]) {
-      for (const id of ['hold', 'beats', 'down-up', 'muted', 'accents'] as const) {
+      for (const id of ['hold', 'beats', 'eighths', 'down-up', 'folk', 'long-short', 'muted', 'accents'] as const) {
         const events = eventsFor([{ notes: ['C4'] }, { notes: ['G4'] }], rhythm(id, beats), beats, true);
         const end = events.at(-1)!;
         expect(end.beat + end.length).toBe(beats * 2);
@@ -98,6 +98,12 @@ describe('rhythm', () => {
         events.slice(1).forEach((event, i) => expect(event.beat).toBe(events[i]!.beat + events[i]!.length));
       }
     }
+  });
+
+  it('plays only up strums, half a beat late, between the beats', () => {
+    const events = eventsFor([{ notes: ['C4'] }], rhythm('offbeat', 4), 4, true);
+    expect(events.map(({ beat }) => beat)).toEqual([0.5, 1.5, 2.5, 3.5]);
+    expect(events.every(({ strum }) => strum === 'up')).toBe(true);
   });
 
   it('lets picked notes ring until the chord changes', () => {

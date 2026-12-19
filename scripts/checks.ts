@@ -1,4 +1,5 @@
 import type {
+  ChordChart,
   GuitarShape,
   LearningPath,
   Lesson,
@@ -188,6 +189,20 @@ export function checkLessons({
 }
 
 /** Checks one song against music theory and against the rules in docs/SONG_CONTENT.md. */
+/** What a student must have learned before a song starts with a rhythm. */
+const rhythmNeeds: Partial<Record<NonNullable<ChordChart['guitar']['rhythm']>, string>> = {
+  beats: 'technique:down-strums',
+  eighths: 'technique:up-strums',
+  'down-up': 'technique:up-strums',
+  folk: 'technique:up-strums',
+  offbeat: 'technique:up-strums',
+  muted: 'technique:muting',
+  accents: 'technique:dynamics',
+  pick: 'technique:fingerpicking',
+  'pick-flow': 'technique:picking-pattern',
+  'pick-pinch': 'technique:pinch',
+};
+
 export function checkSong(song: Song, tunes: Tune[]): string[] {
   const problems: string[] = [];
   const say = (problem: string) => problems.push(`${song.id}: ${problem}`);
@@ -220,6 +235,16 @@ export function checkSong(song: Song, tunes: Tune[]): string[] {
 
   const { key, guitar, piano, progressions, sections } = song;
   const sounding = [...new Set(Object.values(progressions).flat())];
+
+  const need = guitar.rhythm && rhythmNeeds[guitar.rhythm];
+  if (need && !guitar.requires.includes(need)) say(`the rhythm "${guitar.rhythm}" needs ${need}`);
+  if (piano.rhythm && !['hold', 'beats', 'eighths', 'long-short'].includes(piano.rhythm)) {
+    say(`the rhythm "${piano.rhythm}" is for guitar`);
+  }
+  // We cannot know the real rhythm of a recording, so a song by someone else does not suggest one.
+  if (song.rights.basis !== 'original' && (guitar.rhythm || piano.rhythm || song.drums)) {
+    say('only a song of our own can have a rhythm or drums to start with');
+  }
 
   for (const { label, progression } of sections) {
     if (!progressions[progression]) say(`${label} uses a progression that does not exist: "${progression}"`);

@@ -76,7 +76,8 @@ This is the part most likely to go wrong, so it has firm rules.
 - Audio starts only after a tap or key press, as browsers require.
 - Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
 - The tuner reads the microphone in `src/audio/microphone.ts` and finds the note with the McLeod pitch method in `src/music/pitch.ts`. Tests check that it is within 4 cents on all six strings, using generated sound. It is for one note at a time and cannot read chords. Browsers allow the microphone only on HTTPS pages and on `localhost`.
-- Instrument sounds are generated in `src/audio/tones.ts`, so there are no recordings to download or license. Their tuning is tested, because students tune to them.
+- Drum beats are data in `src/music/drums.ts`. The transport schedules them one beat at a time on the audio clock, so they can change while the music plays.
+- Instrument and drum sounds are generated in `src/audio/tones.ts`, so there are no recordings to download or license. Their tuning is tested, because students tune to them.
 - `/lab` shows every moving diagram and measures the gap between sound and picture. A browser test keeps it under 25 ms.
 
 ```ts
@@ -84,6 +85,7 @@ interface TransportState {
   status: 'stopped' | 'playing' | 'paused';
   bpm: number;
   metronome: boolean;
+  drums: 'none' | 'soft' | 'simple' | 'busy';
   loop: boolean;
 }
 

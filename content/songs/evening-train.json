@@ -8,17 +8,20 @@
   "key": "G major",
   "timeSignature": "4/4",
   "bpm": 84,
+  "drums": "busy",
   "guitar": {
     "stage": 4,
     "capo": 0,
     "shapesKey": "G major",
-    "requires": ["chord:Em", "chord:Bm", "chord:C", "chord:G", "chord:D", "technique:down-strums", "technique:song-map"],
+    "rhythm": "folk",
+    "requires": ["chord:Em", "chord:Bm", "chord:C", "chord:G", "chord:D", "technique:down-strums", "technique:up-strums", "technique:song-map"],
     "easier": { "Bm": "Bm7" }
   },
   "piano": {
     "stage": 3,
     "easyKey": "C major",
     "keyboardTranspose": -5,
+    "rhythm": "long-short",
     "requires": ["chord:Am", "chord:Em", "chord:F", "chord:C", "chord:G"]
   },
   "progressions": {

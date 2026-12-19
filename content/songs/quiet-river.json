@@ -8,10 +8,12 @@
   "key": "C major",
   "timeSignature": "4/4",
   "bpm": 76,
+  "drums": "soft",
   "guitar": {
     "stage": 5,
     "capo": 0,
     "shapesKey": "C major",
+    "rhythm": "pick",
     "requires": ["chord:C", "chord:G/B", "chord:Am", "chord:F", "chord:G", "technique:fingerpicking", "technique:song-map"],
     "easier": { "F": "Small F" }
   },
@@ -19,6 +21,7 @@
     "stage": 4,
     "easyKey": "C major",
     "keyboardTranspose": 0,
+    "rhythm": "hold",
     "requires": ["chord:C", "chord:G/B", "chord:Am", "chord:F", "chord:G"]
   },
   "progressions": {

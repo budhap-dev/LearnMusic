@@ -8,16 +8,19 @@
   "key": "G major",
   "timeSignature": "4/4",
   "bpm": 80,
+  "drums": "simple",
   "guitar": {
     "stage": 3,
     "capo": 0,
     "shapesKey": "G major",
+    "rhythm": "beats",
     "requires": ["chord:G", "chord:D", "chord:Em", "chord:C", "technique:down-strums", "technique:song-map"]
   },
   "piano": {
     "stage": 3,
     "easyKey": "C major",
     "keyboardTranspose": -5,
+    "rhythm": "beats",
     "requires": ["chord:C", "chord:G", "chord:Am", "chord:F"]
   },
   "progressions": {
