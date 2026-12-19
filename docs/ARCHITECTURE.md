@@ -96,7 +96,7 @@ beatNow(): number | null   // from 0, with fractions; negative in the count-in; 
 | Question | Result |
 |---|---|
 | Notation with guitar tab | Works |
-| Piano grand staff | Works. Set `\\displaytranspose 0`, or notes are drawn an octave too high |
+| Piano grand staff | Works. Set `\displaytranspose 0`, or notes are drawn an octave too high |
 | Light and dark | Works. Colours are set when the score is drawn, so a theme change must draw it again |
 | Cursor on our clock | Works with alphaTab's own player switched off. It gives the beat and position of every note, and we draw the cursor from `beatNow()` |
 | Speed | Drawn in about 70 ms, or about 290 ms with the processor slowed six times |
