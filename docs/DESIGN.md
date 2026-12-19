@@ -17,9 +17,10 @@ Everything around it stays calm: one main diagram per screen, few words and plen
 | `guitar` | `#A8480F` | `#F09A5E` | Guitar accents, after copper strings |
 | `piano` | `#1D5AB8` | `#7FB0FF` | Piano accents |
 | `now` | `#FFC53D` | `#FFC53D` | Play this now. Text on it is always `#14213A` |
-| `ok` | `#1B7A4B` | Choose in PR 2 | Completed |
+| `ok` | `#1B7A4B` | `#5FCB94` | Completed |
+| `on-accent` | `#FFFFFF` | `#0F1828` | Text on a guitar or piano accent |
 
-The text and accent colours above reach at least 4.5:1 against the page background. Check any new pair.
+These are CSS variables in `src/index.css`. The text, accent and `ok` colours reach at least 4.5:1 against both `bg` and `surface`. Check any new pair.
 
 `now` does not stand out enough on a light page by itself. Always give it a dark outline or a shape change as well.
 
@@ -59,11 +60,13 @@ Animation explains timing or movement. If it does neither, leave it out.
 | Stage complete | The path draws itself to the next stage, once, in under 1.5 s |
 
 - Animate only `transform` and `opacity`, at 60 frames per second on a mid-range phone.
-- **With reduced motion on:** no sliding or rippling. The highlight steps from beat to beat, so the app stays usable.
+- Use the duration and distance variables in `src/index.css`. They become zero with reduced motion on.
+- **With reduced motion on**, from the device or from Settings: no sliding or rippling. The highlight steps from beat to beat, so the app stays usable.
 - Nothing flashes more than three times a second, including at fast tempos.
 
 ## Layout
 
+- The main navigation is a bottom bar on phones and a side bar from 768 px wide.
 - Design for a phone first, from 360 px wide. Song pages also support landscape, because phones sit on music stands.
 - Play, tempo and loop stay within thumb reach at the bottom. Touch targets are at least 44 px.
 - While a song plays, hide everything except the diagram, timeline and controls, and keep the screen awake.

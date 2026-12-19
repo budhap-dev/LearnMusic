@@ -9,7 +9,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 1. Project setup** (`chore/project-setup`)
   Vite, React, TypeScript strict, Tailwind, router, lint, unit tests and a CI workflow with a job named `build`. Also add `.github/pull_request_template.md` from the checklist in [CONTRIBUTING.md](../CONTRIBUTING.md).
   *Done when:* CI passes and an empty page loads. **Owner step after merge:** make `build` a required check on `main`.
-- [ ] **PR 2. Design system and app shell** (`feat/app-shell`)
+- [x] **PR 2. Design system and app shell** (`feat/app-shell`)
   Colours, fonts, light and dark themes, navigation, the instrument switch and motion tokens from [DESIGN.md](DESIGN.md).
   *Done when:* the shell works on phone and desktop, by keyboard and with reduced motion.
 - [ ] **PR 3. Music core** (`feat/music-core`)
@@ -66,6 +66,16 @@ Each item below is one pull request. Work from top to bottom, because later item
 ## Later
 
 Ideas go here, not into a current pull request: listening to the student play and giving feedback, teacher view with several students, MIDI keyboard input, ukulele and bass.
+
+More full scores, after the first five. Check each one's rights as described in [SONG_CONTENT.md](SONG_CONTENT.md) before adding it.
+
+| Song | Origin | Watch out for |
+|---|---|---|
+| Für Elise (opening) | Beethoven, published 1867 | Needs our own simplified version |
+| Silent Night | Music by Franz Gruber, words by Joseph Mohr | Use John Freeman Young's 19th-century English words. Newer translations may be protected |
+| Jingle Bells | James Pierpont, 1857 | The 1857 chorus tune differs from today's. Find an old source for the version people know |
+| Canon in D | Pachelbel, first published 1919 | Do not copy modern piano arrangements |
+| House of the Rising Sun | Traditional, recorded in 1933 | Do not copy The Animals' 1964 arrangement |
 
 ## Decisions
 
