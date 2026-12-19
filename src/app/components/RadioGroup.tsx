@@ -21,7 +21,7 @@ export function RadioGroup<T extends string>({
   return (
     <fieldset>
       <legend className={hideLegend ? 'sr-only' : 'mb-2 font-semibold'}>{legend}</legend>
-      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-muted bg-surface p-1">
+      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-muted bg-surface p-1 in-[header]:border-transparent">
         {options.map((option) => (
           <label
             key={option.value}

@@ -1,19 +1,13 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router';
-import { usePreferences } from '../storage/preferences.ts';
+import { useEffect, useRef } from 'react';
+import { Outlet, useLocation } from 'react-router';
 import { InstrumentSwitch } from './components/InstrumentSwitch.tsx';
 import { MainNav } from './components/MainNav.tsx';
 
+/** The header and navigation. Lessons leave these out. */
 export function Layout() {
-  const { theme, motion, instrument } = usePreferences();
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
   const lastPath = useRef(pathname);
-
-  // index.css reads these attributes.
-  useLayoutEffect(() => {
-    Object.assign(document.documentElement.dataset, { theme, motion, instrument });
-  }, [theme, motion, instrument]);
 
   // After a page change, keyboard and screen reader users start at the new content.
   useEffect(() => {
@@ -30,8 +24,8 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-muted/40 bg-surface px-4 py-2">
-        <span className="font-heading text-lg font-bold md:text-xl">LearnMusic</span>
+      <header className="flex flex-wrap items-center justify-between gap-2 bg-accent px-4 py-2 text-text">
+        <span className="font-heading text-lg font-bold text-on-accent md:text-2xl">LearnMusic</span>
         <InstrumentSwitch />
       </header>
       <div className="grow md:grid md:grid-cols-[14rem_1fr]">
@@ -47,7 +41,6 @@ export function Layout() {
           </div>
         </main>
       </div>
-      <ScrollRestoration />
     </div>
   );
 }

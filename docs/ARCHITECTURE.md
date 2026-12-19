@@ -5,7 +5,7 @@ A static web app. There is no server and no database. Content is checked when th
 ```mermaid
 flowchart LR
   subgraph Build
-    C[content/ JSON and Markdown] --> V[Validate with Zod] --> G[src/generated]
+    C[content/ JSON] --> V[Validate with Zod] --> G[src/generated]
   end
   subgraph Browser
     G --> P[Path and lessons]
@@ -46,7 +46,8 @@ Use npm and Node 24, set in `.nvmrc`. TypeScript stays on 6.0 until typescript-e
 content/
   songs/          one JSON file per song
   paths/          guitar.json, piano.json
-  lessons/        one Markdown file per lesson
+  lessons/        one JSON file per lesson
+  tunes/          public-domain melodies and original exercises, with their source
   chords/         guitar shapes and piano voicings
   schema.ts       the Zod schema for all of the above
 scripts/          checks content, then writes it to src/generated/
@@ -119,7 +120,13 @@ interface Lesson {
   stage: 1 | 2 | 3 | 4 | 5;
   title: string;
   teaches: string[];              // "chord:G", "technique:capo"
-  steps: ('see' | 'hear' | 'slow' | 'in-time')[];
+  steps: {
+    phase: 'see' | 'hear' | 'slow' | 'in-time';
+    title: string;
+    text: string;                 // one or two short sentences
+    tip?: string;
+    show: Visual;                 // the one main picture, game or player
+  }[];
 }
 
 interface Progress {
@@ -127,6 +134,8 @@ interface Progress {
   completedAt: string;
 }
 ```
+
+Lessons are JSON, not Markdown, because every step needs a picture that can be checked. `content/schema.ts` lists the kinds of `Visual`. To add a lesson, write its file, add its id to `content/paths/` and run `npm run content`.
 
 Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
 

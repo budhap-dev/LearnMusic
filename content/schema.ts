@@ -29,3 +29,145 @@ export const pianoVoicing = z.strictObject({
 
 export type GuitarShape = z.infer<typeof guitarShape>;
 export type PianoVoicing = z.infer<typeof pianoVoicing>;
+
+// Lessons
+
+const instrument = z.literal(['guitar', 'piano']);
+const stage = z.literal([1, 2, 3, 4, 5]);
+const noteName = z.string().regex(/^[A-G][#b]?[1-7]$/, 'must be a note such as "C4"');
+/** Short enough to read at a glance from a music stand. */
+const line = z.string().min(1).max(190);
+
+const fretPlace = z.strictObject({
+  string: z.int().min(1).max(6),
+  fret: z.int().min(0).max(12),
+  finger: z.int().min(1).max(4).optional(),
+});
+
+const keyPlace = z.strictObject({
+  note: noteName,
+  finger: z.int().min(1).max(5).optional(),
+  hand: z.literal(['left', 'right']).optional(),
+});
+
+/** The one main picture of a lesson step. */
+export const visual = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('picture'),
+    name: z.literal(['guitar-parts', 'guitar-posture', 'piano-posture', 'press-near-fret']),
+    /** The part to point out, for `guitar-parts`. */
+    highlight: z.literal(['body', 'neck', 'head', 'strings']).optional(),
+  }),
+  z.strictObject({
+    type: z.literal('hand'),
+    hand: z.literal(['left', 'right']),
+    active: z.array(z.int()).optional(),
+  }),
+  /** One button for each guitar string. */
+  z.strictObject({ type: z.literal('strings') }),
+  z.strictObject({ type: z.literal('fretboard'), notes: z.array(fretPlace).min(1) }),
+  z.strictObject({ type: z.literal('tab'), notes: z.array(fretPlace).min(1) }),
+  z.strictObject({
+    type: z.literal('keyboard'),
+    from: noteName,
+    to: noteName,
+    marks: z.array(keyPlace),
+    names: z.literal(['all', 'marked', 'none']).default('marked'),
+  }),
+  z.strictObject({ type: z.literal('staff'), notes: z.array(noteName).min(1) }),
+  z.strictObject({
+    type: z.literal('chord'),
+    chord: z.string(),
+    hand: z.literal(['left', 'right']).default('right'),
+  }),
+  /** A game: find each note in turn. */
+  z.strictObject({
+    type: z.literal('find-keys'),
+    from: noteName,
+    to: noteName,
+    notes: z.array(noteName).min(2),
+    ask: z.literal(['name', 'staff']).default('name'),
+  }),
+  z.strictObject({ type: z.literal('find-frets'), places: z.array(fretPlace).min(2) }),
+  /** Play along with a tune from content/tunes. */
+  z.strictObject({
+    type: z.literal('play-tune'),
+    tune: z.string(),
+    /** First and last bar, counted from 1. */
+    bars: z.tuple([z.int().min(1), z.int().min(1)]).optional(),
+    bpm: z.int().min(30).max(160),
+  }),
+  /** Play one chord a bar, and count. */
+  z.strictObject({
+    type: z.literal('play-chords'),
+    chords: z.array(z.string()).min(1),
+    hand: z.literal(['left', 'right']).default('right'),
+    bpm: z.int().min(30).max(160),
+  }),
+]);
+
+export const lesson = z.strictObject({
+  id: z.string().regex(/^(guitar|piano)-[1-5]-\d\d$/),
+  instrument,
+  stage,
+  title: line,
+  /** Such as "chord:G" or "technique:capo". Songs compare these with what they need. */
+  teaches: z.array(z.string().regex(/^(chord|technique|notes):/)).min(1),
+  steps: z
+    .array(
+      z.strictObject({
+        phase: z.literal(['see', 'hear', 'slow', 'in-time']),
+        title: line,
+        text: line,
+        tip: line.optional(),
+        show: visual,
+      }),
+    )
+    .min(2)
+    .max(8),
+});
+
+export const path = z.strictObject({
+  instrument,
+  stages: z
+    .array(
+      z.strictObject({
+        stage,
+        title: line,
+        /** Lesson ids, in order. Empty until the stage is written. */
+        lessons: z.array(z.string()),
+        /** "Ready to move on when you can…" */
+        check: z.array(line).min(1),
+      }),
+    )
+    .length(5),
+});
+
+/** A public-domain melody or an original exercise. Never a copyrighted one. */
+export const tune = z.strictObject({
+  id: z.string(),
+  title: line,
+  rights: z.strictObject({
+    basis: z.literal(['public-domain', 'original-exercise']),
+    source: z.string().min(1),
+  }),
+  beatsPerBar: z.int().min(2).max(6),
+  notes: z
+    .array(
+      z.strictObject({
+        note: noteName,
+        /** In beats. */
+        length: z.number().positive(),
+        guitar: fretPlace.optional(),
+        /** Right-hand finger. */
+        pianoFinger: z.int().min(1).max(5).optional(),
+      }),
+    )
+    .min(1),
+});
+
+export type Visual = z.infer<typeof visual>;
+export type Lesson = z.infer<typeof lesson>;
+export type LessonStep = Lesson['steps'][number];
+export type LearningPath = z.infer<typeof path>;
+export type Tune = z.infer<typeof tune>;

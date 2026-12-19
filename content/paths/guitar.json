@@ -1,0 +1,10 @@
+{
+  "instrument": "guitar",
+  "stages": [
+    { "stage": 1, "title": "First sounds", "lessons": ["guitar-1-01"], "check": ["I can tune my guitar.", "I can play Ode to Joy slowly without stopping."] },
+    { "stage": 2, "title": "First chords", "lessons": [], "check": ["I can play G, C and D so that every string rings.", "I can change between G, C and D every four beats at speed 60."] },
+    { "stage": 3, "title": "First songs", "lessons": [], "check": ["I can play one whole song at 75% speed."] },
+    { "stage": 4, "title": "Fuller playing", "lessons": [], "check": ["I can play a song with a barre chord at 75% speed."] },
+    { "stage": 5, "title": "Confident player", "lessons": [], "check": ["I can play three songs at full speed."] }
+  ]
+}

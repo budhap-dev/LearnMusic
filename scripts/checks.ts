@@ -1,6 +1,6 @@
-import type { GuitarShape, PianoVoicing } from '../content/schema.ts';
+import type { GuitarShape, LearningPath, Lesson, PianoVoicing, Tune } from '../content/schema.ts';
 import { invert, parseChord } from '../src/music/chords.ts';
-import { shapeNotes } from '../src/music/guitar.ts';
+import { noteAt, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
 
 // Checks that a schema cannot make: does the data agree with music theory?
@@ -43,7 +43,9 @@ export function checkGuitarShape({ chord, frets, fingers, barre }: GuitarShape):
 export function checkPianoVoicing(voicing: PianoVoicing): string[] {
   const { chord, hand, notes, fingers, inversion } = voicing;
   const problems: string[] = [];
-  const expected = invert(chord, inversion);
+  // In the left hand a single note is the bass note of the chord.
+  const isBass = hand === 'left' && notes.length === 1;
+  const expected = isBass ? [parseChord(chord).bass] : invert(chord, inversion);
   if (notes.map(chroma).join() !== expected.map(chroma).join()) {
     problems.push(`${chord}: notes must be ${expected.join(' ')} for inversion ${inversion}`);
   }
@@ -59,4 +61,97 @@ export function checkPianoVoicing(voicing: PianoVoicing): string[] {
 export function checkUnique(names: string[], what: string): string[] {
   const repeated = names.filter((name, index) => names.indexOf(name) !== index);
   return repeated.map((name) => `${what} "${name}" appears twice`);
+}
+
+export function checkTune({ id, notes, beatsPerBar }: Tune): string[] {
+  const problems: string[] = [];
+  let beat = 0;
+  notes.forEach(({ note, length, guitar }, index) => {
+    if (guitar && midi(noteAt(guitar.string, guitar.fret)) !== midi(note)) {
+      problems.push(
+        `${id}: note ${index + 1} is ${note}, but string ${guitar.string} fret ${guitar.fret} sounds ${noteAt(guitar.string, guitar.fret)}`,
+      );
+    }
+    const bar = Math.floor(beat / beatsPerBar);
+    beat += length;
+    if (beat > (bar + 1) * beatsPerBar) problems.push(`${id}: note ${index + 1} crosses a bar line`);
+  });
+  if (beat % beatsPerBar !== 0) problems.push(`${id}: the last bar is not full`);
+  return problems;
+}
+
+interface Library {
+  lessons: Lesson[];
+  paths: LearningPath[];
+  tunes: Tune[];
+  guitarShapes: GuitarShape[];
+  pianoVoicings: PianoVoicing[];
+}
+
+/** Checks that lessons, paths, tunes and chords refer to things that exist. */
+export function checkLessons({
+  lessons,
+  paths,
+  tunes,
+  guitarShapes,
+  pianoVoicings,
+}: Library): string[] {
+  const problems: string[] = [];
+  const listed = paths.flatMap((path) => path.stages.flatMap((stage) => stage.lessons));
+  problems.push(...checkUnique(listed, 'Path lesson'));
+
+  for (const path of paths) {
+    path.stages.forEach(({ stage, lessons: ids }, index) => {
+      if (stage !== index + 1) problems.push(`${path.instrument}: stages must run from 1 to 5`);
+      for (const id of ids) {
+        if (!lessons.some((lesson) => lesson.id === id)) problems.push(`${id} is in a path but has no file`);
+        if (!id.startsWith(`${path.instrument}-${stage}-`)) problems.push(`${id} is in the wrong stage`);
+      }
+    });
+  }
+
+  for (const { id, instrument, stage, steps } of lessons) {
+    if (!listed.includes(id)) problems.push(`${id} is not in a path`);
+    if (!id.startsWith(`${instrument}-${stage}-`)) problems.push(`${id} does not match its stage`);
+
+    const hasChord = (chord: string, hand: 'left' | 'right') =>
+      instrument === 'guitar'
+        ? guitarShapes.some((shape) => shape.chord === chord)
+        : pianoVoicings.some((voicing) => voicing.chord === chord && voicing.hand === hand);
+
+    steps.forEach(({ show }, index) => {
+      const where = `${id}, step ${index + 1}`;
+      if (show.type === 'chord' && !hasChord(show.chord, show.hand)) {
+        problems.push(`${where}: no shape for ${show.chord}`);
+      }
+      if (show.type === 'play-chords') {
+        for (const chord of show.chords) {
+          if (!hasChord(chord, show.hand)) problems.push(`${where}: no shape for ${chord}`);
+        }
+      }
+      if (show.type === 'find-keys') {
+        for (const note of show.notes) {
+          if (midi(note) < midi(show.from) || midi(note) > midi(show.to)) {
+            problems.push(`${where}: ${note} is not on this keyboard`);
+          }
+        }
+      }
+      if (show.type === 'play-tune') {
+        const tune = tunes.find((item) => item.id === show.tune);
+        if (!tune) {
+          problems.push(`${where}: no tune "${show.tune}"`);
+          return;
+        }
+        const bars = tune.notes.reduce((sum, note) => sum + note.length, 0) / tune.beatsPerBar;
+        if (show.bars && (show.bars[0] > show.bars[1] || show.bars[1] > bars)) {
+          problems.push(`${where}: ${tune.title} has only ${bars} bars`);
+        }
+        const playable = tune.notes.every((note) =>
+          instrument === 'guitar' ? note.guitar : note.pianoFinger,
+        );
+        if (!playable) problems.push(`${where}: ${tune.title} has no ${instrument} fingering`);
+      }
+    });
+  }
+  return problems;
 }

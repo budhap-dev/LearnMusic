@@ -58,6 +58,23 @@
   --accent: var(--piano);
 }
 
+/* Each stage has its own solid colour, always shown with its number. */
+.stage-1 {
+  --accent: var(--pop-2);
+}
+.stage-2 {
+  --accent: var(--pop-3);
+}
+.stage-3 {
+  --accent: var(--pop-5);
+}
+.stage-4 {
+  --accent: var(--pop-4);
+}
+.stage-5 {
+  --accent: var(--pop-1);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -150,6 +167,134 @@
 
 @utility animate-page-enter {
   animation: page-enter var(--duration-page) var(--ease-settle);
+}
+
+/*
+ * Decoration. Short, never repeated for more than five seconds, never used while
+ * music plays, and switched off by reduced motion. Always add the `decor` class.
+ */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@utility animate-pop {
+  animation: pop 320ms var(--ease-settle) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 380ms var(--ease-settle) backwards;
+}
+
+/* A string settling after it is plucked. */
+@keyframes ring {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  8%,
+  36%,
+  64% {
+    transform: translateY(-4px);
+  }
+  22%,
+  50% {
+    transform: translateY(4px);
+  }
+  78% {
+    transform: translateY(2px);
+  }
+}
+
+@utility animate-ring {
+  animation: ring 420ms linear;
+}
+
+@keyframes vibrate {
+  0%,
+  60%,
+  100% {
+    transform: scaleY(0.02);
+  }
+  4%,
+  20%,
+  36% {
+    transform: scaleY(1);
+  }
+  12%,
+  28% {
+    transform: scaleY(-0.8);
+  }
+  44% {
+    transform: scaleY(-0.4);
+  }
+  52% {
+    transform: scaleY(0.2);
+  }
+}
+
+@utility animate-vibrate {
+  animation: vibrate 1.6s linear 2 both;
+}
+
+@keyframes key-dip {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+  10%,
+  20% {
+    transform: translateY(8px);
+  }
+}
+
+@utility animate-key-dip {
+  animation: key-dip 1.6s var(--ease-settle) 2 both;
+}
+
+@keyframes equaliser {
+  0% {
+    transform: scaleY(0);
+  }
+  35% {
+    transform: scaleY(1);
+  }
+  55% {
+    transform: scaleY(0.6);
+  }
+  75% {
+    transform: scaleY(0.9);
+  }
+  100% {
+    transform: scaleY(0.75);
+  }
+}
+
+@utility animate-equaliser {
+  animation: equaliser 1.3s var(--ease-settle) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor {
+    animation: none !important;
+  }
+}
+:root[data-motion='reduced'] .decor {
+  animation: none !important;
 }
 
 /* Reduced motion, from the device or from Settings: nothing slides or fades. */

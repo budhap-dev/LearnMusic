@@ -1,4 +1,5 @@
 import { setPreferences, usePreferences } from '../../storage/preferences.ts';
+import { ProgressFile } from '../../features/settings/ProgressFile.tsx';
 import { Page } from '../components/Page.tsx';
 import { RadioGroup } from '../components/RadioGroup.tsx';
 
@@ -40,7 +41,7 @@ export function SettingsPage() {
         value={guitarHand}
         onChange={(value) => setPreferences({ guitarHand: value })}
       />
-      <p className="text-muted">Your settings are saved on this device only.</p>
+      <ProgressFile />
     </Page>
   );
 }

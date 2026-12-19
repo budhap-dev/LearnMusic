@@ -1,0 +1,10 @@
+{
+  "instrument": "piano",
+  "stages": [
+    { "stage": 1, "title": "First sounds", "lessons": ["piano-1-01"], "check": ["I can find any C on the keyboard.", "I can play Ode to Joy with my right hand without stopping."] },
+    { "stage": 2, "title": "First chords", "lessons": [], "check": ["I can play C, F, G and Am with my right hand.", "I can change between C, F and G every four beats at speed 60."] },
+    { "stage": 3, "title": "First songs", "lessons": [], "check": ["I can play one whole song at 75% speed."] },
+    { "stage": 4, "title": "Fuller playing", "lessons": [], "check": ["I can play a song that uses inversions at 75% speed."] },
+    { "stage": 5, "title": "Confident player", "lessons": [], "check": ["I can play three songs at full speed."] }
+  ]
+}
