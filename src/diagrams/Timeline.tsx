@@ -74,8 +74,10 @@ export function Timeline({
               const start = item.beat + offset;
               const active = started && beat + 1e-6 >= start && beat + 1e-6 < start + item.length;
               // The label stays by the marker while a long block passes under it.
-              const firstSpot = start + Math.min(item.length, 1) / 2;
-              const lastSpot = start + item.length - Math.min(item.length, 1) / 2;
+              // Long names such as "D/F#" need more room from the edge.
+              const edge = Math.min(item.length / 2, Math.max(0.5, (item.label.length * 6 + 10) / BEAT));
+              const firstSpot = start + edge;
+              const lastSpot = start + item.length - edge;
               const spot = Math.min(lastSpot, Math.max(firstSpot, beat + 0.5));
               return (
                 <g key={`item ${start}`} data-active={active || undefined}>

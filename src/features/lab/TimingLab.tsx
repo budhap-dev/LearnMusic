@@ -4,7 +4,7 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { beatNow, getState, heardNow, onBeatScheduled } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { Keyboard } from '../../diagrams/Keyboard.tsx';
-import { StrumPattern, type Strum } from '../../diagrams/StrumPattern.tsx';
+import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
 import { Timeline } from '../../diagrams/Timeline.tsx';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { shapeNotes } from '../../music/guitar.ts';
@@ -12,7 +12,7 @@ import { usePreferences } from '../../storage/preferences.ts';
 import { PlayerControls } from '../player/PlayerControls.tsx';
 
 const chords = ['G', 'C', 'Am', 'G'];
-const strums: Strum[] = ['down', null, 'down', 'up', null, 'up', 'down', 'up'];
+const strums: ('down' | 'up' | null)[] = ['down', null, 'down', 'up', null, 'up', 'down', 'up'];
 const BEATS = 4;
 
 /** The largest gap, in milliseconds, between a beat being heard and being drawn. */

@@ -1,0 +1,54 @@
+{
+  "id": "guitar-4-06",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Muted strums",
+  "teaches": ["technique:muting"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A strum with no notes",
+      "text": "The cross means a muted strum. Let the side of your strumming hand land on the strings as you strum.",
+      "tip": "You should hear a short \"chk\", like a small drum.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "rhythm": "muted",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum, chk, strum, chk",
+      "text": "Let the chord ring on 1 and 3. Stop it on 2 and 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Em"],
+        "rhythm": "muted",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Through a chord change",
+      "text": "The muted strum gives your other hand extra time to move.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "Em"],
+        "rhythm": "muted",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Be your own drummer",
+      "text": "Keep the mutes as even as the strums.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C"],
+        "rhythm": "muted",
+        "bpm": 75
+      }
+    }
+  ]
+}

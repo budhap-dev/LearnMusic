@@ -46,7 +46,7 @@ export function ChordPlayer({ chords, hand, bpm, instrument, rhythm: rhythmId, b
   const inBar = beat === null ? null : ((beat % beatsPerBar) + beatsPerBar) % beatsPerBar;
   // Strings light up for a moment at each strum. Piano keys stay lit while they are held.
   const event = playing ? track.events[eventAt(track.events, at)] : undefined;
-  const sounding = event !== undefined && (!guitar || at - event.beat < (rhythmId === 'hold' ? 1 : 0.5));
+  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || at - event.beat < (rhythmId === 'hold' ? 1 : 0.5));
 
   return (
     <PlayerLayout

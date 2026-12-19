@@ -1,0 +1,56 @@
+{
+  "id": "guitar-4-07",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Loud and soft",
+  "teaches": ["technique:dynamics"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Big and small arrows",
+      "text": "A big arrow is a loud strum and a small one is soft. Here 2 and 4 are loud.",
+      "tip": "For a loud strum, move your hand faster. Do not squeeze the pick harder.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "rhythm": "accents",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Keep the speed the same",
+      "text": "It is easy to rush when you play loudly. Count out loud and stay with the click.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "rhythm": "accents",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One, two, three",
+      "text": "In three, the 1 is loud and the others are soft.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "beatsPerBar": 3,
+        "rhythm": "accents",
+        "bpm": 70
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Give it shape",
+      "text": "Play the first two chords gently and the last two with more energy.",
+      "tip": "Try this in songs: a quiet verse makes the chorus feel bigger.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "C", "G", "D"],
+        "rhythm": "accents",
+        "bpm": 70
+      }
+    }
+  ]
+}

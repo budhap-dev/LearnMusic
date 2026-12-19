@@ -29,7 +29,7 @@ interface Props {
 /** The chord to play now, large enough to read from a music stand, and the one after it. */
 export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: Props) {
   const hint = countingIn ? 'Get ready…' : next === chord ? 'Keep going' : `Next: ${next}`;
-  const size = chord.length > 4 ? 'text-5xl' : 'text-6xl';
+  const size = chord.length > 6 ? 'text-4xl' : chord.length > 4 ? 'text-5xl' : 'text-6xl';
 
   if (guitar) {
     const { shape, nextShape, progress, leftHanded } = guitar;

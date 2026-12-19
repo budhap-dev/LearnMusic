@@ -6,6 +6,8 @@ const level = z.literal([1, 2, 3, 4, 5]);
 
 export const guitarShape = z.strictObject({
   chord: z.string(),
+  /** For a second shape of the same chord, such as "Small F". Lessons and songs use this name. */
+  name: z.string().optional(),
   /** String 6 to string 1. */
   frets: z.array(z.union([z.int().min(0).max(15), z.literal('x')])).length(6),
   /** String 6 to string 1. 0 means no finger. */
@@ -102,7 +104,7 @@ export const visual = z.discriminatedUnion('type', [
     type: z.literal('play-chords'),
     chords: z.array(z.string()).min(1),
     hand: z.literal(['left', 'right']).default('right'),
-    rhythm: z.literal(['hold', 'beats', 'eighths', 'down-up']).default('hold'),
+    rhythm: z.literal(['hold', 'beats', 'eighths', 'down-up', 'muted', 'accents']).default('hold'),
     beatsPerBar: z.literal([3, 4]).default(4),
     /** Guitar only. The same shapes sound this many semitones higher. */
     capo: z.int().min(0).max(7).default(0),

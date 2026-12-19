@@ -1,0 +1,60 @@
+{
+  "id": "guitar-4-02",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Bm, your first barre chord",
+  "teaches": ["chord:Bm", "technique:barre"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One finger, five strings",
+      "text": "Finger 1 lies flat across strings 5 to 1. This is called a barre. The others make the shape of Am, moved up.",
+      "show": {
+        "type": "chord",
+        "chord": "Bm"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Put finger 1 down first, close to the fret, and roll it slightly onto its side. Then add 3, 4 and 2.",
+      "tip": "Pull back gently with your whole arm, so that your thumb does not do all the work.",
+      "show": {
+        "type": "chord",
+        "chord": "Bm"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Press and rest",
+      "text": "Play Bm for one bar, then rest your hand during Em. Short tries work better than long ones.",
+      "tip": "Stop if your hand hurts. Barre chords take most people weeks, not days.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Bm", "Em"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From A to Bm",
+      "text": "Slide your hand up and let finger 1 land first.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["A", "Bm"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Use it in a loop",
+      "text": "If Bm is not ready yet, play Bm7 in its place and keep the beat.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "A", "Bm", "G"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

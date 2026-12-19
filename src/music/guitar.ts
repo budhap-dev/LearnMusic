@@ -19,3 +19,6 @@ export function noteAt(string: number, fret: number): string {
 export function shapeNotes(frets: readonly (number | 'x')[]): string[] {
   return frets.flatMap((fret, index) => (fret === 'x' ? [] : [noteAt(6 - index, fret)]));
 }
+
+/** What lessons and songs call a shape. */
+export const shapeName = ({ name, chord }: { name?: string; chord: string }) => name ?? chord;

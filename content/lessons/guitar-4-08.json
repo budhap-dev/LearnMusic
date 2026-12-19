@@ -1,0 +1,112 @@
+{
+  "id": "guitar-4-08",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Sharps on strings 3 and 4",
+  "teaches": ["notes:guitar-sharps"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One fret higher",
+      "text": "A sharp is one fret higher than the note it is named after. On string 4, F is fret 3, so F sharp is fret 4.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 4,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 4,
+            "fret": 4,
+            "finger": 4
+          }
+        ]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "G sharp",
+      "text": "G is open string 3, so G sharp is fret 1.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 3,
+            "fret": 0
+          },
+          {
+            "string": 3,
+            "fret": 1,
+            "finger": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find them",
+      "text": "Tap each place, then play it on your guitar and say its name.",
+      "show": {
+        "type": "find-frets",
+        "places": [
+          {
+            "string": 4,
+            "fret": 4,
+            "finger": 4
+          },
+          {
+            "string": 3,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 4,
+            "fret": 2,
+            "finger": 2
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "finger": 2
+          },
+          {
+            "string": 4,
+            "fret": 4,
+            "finger": 4
+          },
+          {
+            "string": 3,
+            "fret": 0
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Sharp steps",
+      "text": "Use finger 4 for F sharp. One finger for each fret.",
+      "show": {
+        "type": "play-tune",
+        "tune": "sharp-steps",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Greensleeves",
+      "text": "The first half of the verse. It counts in three and starts on beat 3.",
+      "tip": "The whole tune is waiting for you in Songs.",
+      "show": {
+        "type": "play-tune",
+        "tune": "greensleeves",
+        "bars": [
+          1,
+          9
+        ],
+        "bpm": 60
+      }
+    }
+  ]
+}

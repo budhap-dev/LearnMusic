@@ -64,6 +64,13 @@ describe('guitar shapes', () => {
     }
   });
 
+  it('can use small F in place of the barre chord in any song', () => {
+    const shapes = (easy: boolean) =>
+      guitarShapesFor(song, ['E'], { shift: 1, capo: 0, easy }, (chord) => ['F', 'Small F'].includes(chord));
+    expect(shapes(true)).toEqual(['Small F']);
+    expect(shapes(false)).toEqual(['F']);
+  });
+
   it('sounds higher with a capo', () => expect(withCapo(['E2', 'B3'], 2)).toEqual(['F#2', 'C#4']));
 });
 
@@ -74,9 +81,16 @@ describe('rhythm', () => {
     expect(rhythm('eighths', 3)).toEqual(['down', 'up', 'down', 'up', 'down', 'up']);
   });
 
+  it('marks muted, loud and soft strums, which all go down', () => {
+    const touches = (id: 'muted' | 'accents', beats: number) =>
+      eventsFor([{ notes: ['C4'] }], rhythm(id, beats), beats, true).map(({ strum, touch }) => [strum, touch]);
+    expect(touches('muted', 4)).toEqual([['down', undefined], ['down', 'mute'], ['down', undefined], ['down', 'mute']]);
+    expect(touches('accents', 3)).toEqual([['down', 'loud'], ['down', 'soft'], ['down', 'soft']]);
+  });
+
   it('fills a bar in any metre', () => {
     for (const beats of [3, 4, 6]) {
-      for (const id of ['hold', 'beats', 'down-up'] as const) {
+      for (const id of ['hold', 'beats', 'down-up', 'muted', 'accents'] as const) {
         const events = eventsFor([{ notes: ['C4'] }, { notes: ['G4'] }], rhythm(id, beats), beats, true);
         const end = events.at(-1)!;
         expect(end.beat + end.length).toBe(beats * 2);

@@ -8,8 +8,9 @@ export const withCapo = (notes: string[], capo: number) =>
 
 /**
  * One strum a bar, one on every beat, one on every half beat, or a mix with gaps.
+ * `muted` stops the strings on some beats, and `accents` makes some beats louder.
  */
-export type RhythmId = 'hold' | 'beats' | 'eighths' | 'down-up';
+export type RhythmId = 'hold' | 'beats' | 'eighths' | 'down-up' | 'muted' | 'accents';
 
 /** Our own patterns, not copied from any recording. */
 export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
@@ -17,6 +18,12 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
   if (id === 'beats') return Array<Strum>(beatsPerBar).fill('down');
   if (id === 'eighths') {
     return Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 ? 'up' : 'down'));
+  }
+  if (id === 'muted') return Array.from({ length: beatsPerBar }, (_, i) => (i % 2 ? 'mute' : 'down'));
+  if (id === 'accents') {
+    // Loud on 2 and 4, or on 1 when there are three beats.
+    const loud = (i: number) => (beatsPerBar === 4 ? i % 2 === 1 : i === 0);
+    return Array.from({ length: beatsPerBar }, (_, i) => (loud(i) ? 'loud' : 'soft'));
   }
   return beatsPerBar === 4
     ? ['down', null, 'down', 'up', null, 'up', 'down', 'up']
@@ -32,8 +39,9 @@ export function eventsFor(
 ): TrackEvent[] {
   const size = beatsPerBar / steps.length;
   return bars.flatMap(({ notes, bass }, bar) =>
-    steps.flatMap((direction, step) => {
-      if (!direction) return [];
+    steps.flatMap((kind, step) => {
+      if (!kind) return [];
+      const touch = kind === 'down' || kind === 'up' ? undefined : kind;
       const rest = steps.slice(step + 1).findIndex(Boolean);
       const length = (rest < 0 ? steps.length - step : rest + 1) * size;
       return [
@@ -41,7 +49,8 @@ export function eventsFor(
           beat: bar * beatsPerBar + step * size,
           length,
           notes: bass ? [bass, ...notes] : notes,
-          ...(strum && { strum: direction }),
+          ...(strum && { strum: kind === 'up' ? ('up' as const) : ('down' as const) }),
+          ...(touch && { touch }),
         },
       ];
     }),
