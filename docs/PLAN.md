@@ -38,6 +38,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   Sections, moving chord timeline, next-chord preview, loop, slow-down, transpose, capo and easy version.
 - [ ] **PR 9. First three chord charts** (`content/first-chord-charts`)
   Yellow, Thinking Out Loud, Photograph.
+  All three are in the app as drafts, as a practice loop of the main chords.
   *Done when:* the owner has played each one against the recording and marked it `verified`.
 - [ ] **PR 10. Full score player** (`feat/full-score-player`)
   Start with a half-day trial of alphaTab: notation, guitar tab, piano grand staff, cursor, loading cost. Record the result in [ARCHITECTURE.md](ARCHITECTURE.md), then build.
