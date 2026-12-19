@@ -177,11 +177,10 @@ function closeBus() {
   ringing = [];
 }
 
-/** Chooses what to play next. Stops anything playing now. */
-export function load(next: Track, bpm: number) {
+/** Chooses what to play next. Stops anything playing now. The speed stays as it was. */
+export function load(next: Track) {
   stop();
   track = next;
-  change({ bpm });
 }
 
 /** Call from a tap or key press. Starts with a one-bar count-in, or carries on after a pause. */

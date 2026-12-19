@@ -24,7 +24,11 @@ export function describeShape({ chord, frets, fingers, barre }: GuitarShape): st
 }
 
 /** "Right hand: C with finger 1, E with finger 3, G with finger 5." */
-export function describeVoicing({ hand, notes, fingers }: PianoVoicing): string {
+export function describeVoicing({
+  hand,
+  notes,
+  fingers,
+}: Pick<PianoVoicing, 'hand' | 'notes'> & { fingers: readonly number[] }): string {
   const keys = notes.map((note, i) => `${pitchClass(note)} with finger ${fingers[i]}`);
   return `${hand === 'left' ? 'Left' : 'Right'} hand: ${keys.join(', ')}.`;
 }

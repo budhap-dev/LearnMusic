@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import type { ChordChart } from '../../../content/schema.ts';
+import { guitarShapes } from '../../generated/content.ts';
+import { capoChoices, eventsFor, guitarShapesFor, rhythm, sectionsOf, withCapo } from './arrange.ts';
+
+// An invented chart.
+const song: ChordChart = {
+  id: 'test',
+  title: 'Test',
+  artist: 'Nobody',
+  kind: 'chord-chart',
+  status: 'draft',
+  toVerify: ['all'],
+  key: 'E major',
+  timeSignature: '4/4',
+  bpm: null,
+  links: { recording: null, sheetMusic: null },
+  guitar: {
+    stage: 4,
+    capo: 2,
+    shapesKey: 'D major',
+    requires: ['chord:D'],
+    easier: { Bm: 'Bm7' },
+  },
+  piano: { stage: 3, easyKey: 'C major', keyboardTranspose: 4, requires: ['chord:C'] },
+  progressions: { main: ['E', 'C#m', 'B', 'A'] },
+  sections: [],
+  rights: { basis: 'chords-and-structure-only' },
+};
+const all = song.progressions.main!;
+const has = (chord: string) => guitarShapes.some((shape) => shape.chord === chord);
+
+describe('sectionsOf', () => {
+  it('loops the chords when the structure is not confirmed', () => {
+    expect(sectionsOf(song)).toEqual([{ label: 'Practice loop', chords: all }]);
+  });
+
+  it('repeats a progression to fill a section', () => {
+    const sections = [{ label: 'Verse', progression: 'main', bars: 6 }];
+    expect(sectionsOf({ ...song, sections })[0]!.chords).toEqual([...all, 'E', 'C#m']);
+  });
+});
+
+describe('guitar shapes', () => {
+  it('uses the full or the easier shapes', () => {
+    expect(guitarShapesFor(song, all, { shift: 0, capo: 2, easy: false }, has)).toEqual(['D', 'Bm', 'A', 'G']);
+    expect(guitarShapesFor(song, all, { shift: 0, capo: 2, easy: true }, has)).toEqual(['D', 'Bm7', 'A', 'G']);
+  });
+
+  it('falls back to the easier shape when there is no diagram for the full one', () => {
+    const noBm = (chord: string) => chord !== 'Bm' && has(chord);
+    expect(guitarShapesFor(song, all, { shift: 0, capo: 2, easy: false }, noBm)).toContain('Bm7');
+  });
+
+  it('offers only capo positions with a diagram for every chord', () => {
+    expect(capoChoices(song, 0, true, has)).toContain(2);
+    expect(capoChoices(song, 0, true, has)).not.toContain(0); // C#m has no diagram.
+  });
+
+  it('finds at least one capo position in every key', () => {
+    for (let shift = -6; shift <= 5; shift++) {
+      expect(capoChoices(song, shift, true, has), `shift ${shift}`).not.toEqual([]);
+    }
+  });
+
+  it('sounds higher with a capo', () => expect(withCapo(['E2', 'B3'], 2)).toEqual(['F#2', 'C#4']));
+});
+
+describe('rhythm', () => {
+  it('fills a bar in any metre', () => {
+    for (const beats of [3, 4, 6]) {
+      for (const id of ['hold', 'beats', 'down-up'] as const) {
+        const events = eventsFor([{ notes: ['C4'] }, { notes: ['G4'] }], rhythm(id, beats), beats, true);
+        const end = events.at(-1)!;
+        expect(end.beat + end.length).toBe(beats * 2);
+        // No gaps and no overlaps.
+        events.slice(1).forEach((event, i) => expect(event.beat).toBe(events[i]!.beat + events[i]!.length));
+      }
+    }
+  });
+
+  it('adds the bass note below the chord', () => {
+    expect(eventsFor([{ notes: ['C4', 'E4'], bass: 'C3' }], rhythm('hold', 4), 4, false)).toEqual([
+      { beat: 0, length: 4, notes: ['C3', 'C4', 'E4'] },
+    ]);
+  });
+});

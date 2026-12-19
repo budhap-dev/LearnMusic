@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { beatNow, getState, load, stop, subscribe } from './transport.ts';
+import { beatNow, getState, load, setBpm, stop, subscribe } from './transport.ts';
 import type { Track } from './track.ts';
 
 export const useTransport = () => useSyncExternalStore(subscribe, getState);
@@ -33,10 +33,14 @@ export function useBeat<T extends string | number | boolean | null>(
   return value;
 }
 
-/** Loads a track while a component is on screen, and stops it when the component goes. */
+/**
+ * Loads a track while a component is on screen, and stops it when the component goes.
+ * Changing the track keeps the speed the student has chosen.
+ */
 export function useTrack(track: Track, bpm: number) {
+  useEffect(() => setBpm(bpm), [bpm]);
   useEffect(() => {
-    load(track, bpm);
+    load(track);
     return stop;
-  }, [track, bpm]);
+  }, [track]);
 }

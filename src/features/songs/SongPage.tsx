@@ -8,6 +8,7 @@ import type { Instrument } from '../../storage/preferences.ts';
 import { Frame } from '../lesson/Frame.tsx';
 import { linkTo } from '../path/steps.ts';
 import { TunePlayer } from '../player/TunePlayer.tsx';
+import { ChartPlayer } from './ChartPlayer.tsx';
 import { inWords, lessonFor } from './library.ts';
 import { useReadiness } from './useSongs.ts';
 
@@ -74,7 +75,17 @@ function SongView({ song }: { song: Song }) {
           <p className="text-lg text-muted">{song.artist}</p>
         </div>
         {part ? (
-          song.kind === 'full-score' && (
+          song.kind === 'chord-chart' ? (
+            <>
+              {song.sections.length === 0 && (
+                <p>
+                  This loop gives each chord one bar, for practice. The song itself may change
+                  chords at other times.
+                </p>
+              )}
+              <ChartPlayer key={instrument} song={song} instrument={instrument} />
+            </>
+          ) : (
             <TunePlayer
               key={instrument}
               tune={tunes.find(({ id }) => id === song.score)!}

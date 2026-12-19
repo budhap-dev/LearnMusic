@@ -24,7 +24,7 @@ export function PlayerControls() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const onControl = (event.target as Element).closest('button, a, input, [role=button]');
+      const onControl = (event.target as Element).closest('button, a, input, select, summary, [role=button]');
       if (event.key !== ' ' || event.repeat || onControl) return;
       event.preventDefault();
       toggle();
