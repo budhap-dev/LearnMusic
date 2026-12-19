@@ -9,7 +9,7 @@ import { Timeline } from '../../diagrams/Timeline.tsx';
 import { midi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
-import { PlayerControls } from './PlayerControls.tsx';
+import { PlayerLayout } from './PlayerLayout.tsx';
 
 interface Props {
   tune: Tune;
@@ -56,7 +56,7 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
   const inBar = (b: number) => Math.floor(((b % tune.beatsPerBar) + tune.beatsPerBar) % tune.beatsPerBar);
 
   return (
-    <div className="space-y-3">
+    <PlayerLayout>
       <Timeline
         items={notes.map(({ beat: start, length, note }) => ({ beat: start, length, label: pitchClass(note) }))}
         length={trackLength(track)}
@@ -94,10 +94,6 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
         />
       )}
       <BeatCount beatsPerBar={tune.beatsPerBar} active={beat === null ? null : inBar(beat)} />
-      <p aria-live="polite" className="min-h-6 text-center font-semibold">
-        {beat !== null && beat < 0 && 'Get ready…'}
-      </p>
-      <PlayerControls />
-    </div>
+    </PlayerLayout>
   );
 }

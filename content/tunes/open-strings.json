@@ -1,0 +1,131 @@
+{
+  "id": "open-strings",
+  "title": "Two open strings",
+  "rights": {
+    "basis": "original-exercise",
+    "source": "Written for LearnMusic."
+  },
+  "beatsPerBar": 4,
+  "notes": [
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    },
+    {
+      "note": "B3",
+      "length": 1,
+      "guitar": {
+        "string": 2,
+        "fret": 0
+      }
+    },
+    {
+      "note": "E4",
+      "length": 2,
+      "guitar": {
+        "string": 1,
+        "fret": 0
+      }
+    }
+  ]
+}

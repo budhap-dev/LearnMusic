@@ -1,0 +1,154 @@
+{
+  "id": "guitar-1-06",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Notes on strings 1 and 2",
+  "teaches": ["notes:guitar-strings-1-2"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "E, F and G",
+      "text": "String 1 gives you three notes: open, fret 1 with finger 1, and fret 3 with finger 3.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 1,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find E, F and G",
+      "text": "Tap each note on string 1. Say its name out loud as you play it on your guitar.",
+      "show": {
+        "type": "find-frets",
+        "places": [
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 1,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 1,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "B, C and D",
+      "text": "String 2 uses the same pattern: open, fret 1 and fret 3.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 2,
+            "fret": 0
+          },
+          {
+            "string": 2,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find B, C and D",
+      "text": "Now the same on string 2.",
+      "show": {
+        "type": "find-frets",
+        "places": [
+          {
+            "string": 2,
+            "fret": 0
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 2,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 2,
+            "fret": 0
+          },
+          {
+            "string": 2,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Up and down",
+      "text": "Play all six notes, up and back down. Wait for each block to reach the marker.",
+      "tip": "Keep finger 1 near fret 1 and finger 3 near fret 3, so they are ready.",
+      "show": {
+        "type": "play-tune",
+        "tune": "guitar-steps",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A steady climb",
+      "text": "Once more at speed 65. Even notes matter more than fast ones.",
+      "show": {
+        "type": "play-tune",
+        "tune": "guitar-steps",
+        "bpm": 65
+      }
+    }
+  ]
+}

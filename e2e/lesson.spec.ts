@@ -114,3 +114,24 @@ for (const id of paths.flatMap((path) => path.stages.flatMap((stage) => stage.le
     expect(errors).toEqual([]);
   });
 }
+
+test('playing along: controls stay on screen and the right place lights up', async ({ page }) => {
+  await page.goto('/learn/guitar-1-07');
+  const play = page.getByRole('button', { name: 'Play' });
+  await expect(play).toBeInViewport({ ratio: 1 });
+
+  // Space plays, as long as no button has focus.
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('img', { name: /Notes in order/ })).toBeInViewport({ ratio: 1 });
+
+  // The tune starts E E F G, so the lights must follow that order.
+  const lit = page.locator('svg [data-note][data-active]');
+  for (const note of ['E4', 'F4', 'G4', 'F4']) {
+    await expect(lit).toHaveAttribute('data-note', note, { timeout: 10_000 });
+  }
+
+  // Leaving the step stops the music.
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+});

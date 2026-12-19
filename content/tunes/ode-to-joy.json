@@ -9,33 +9,138 @@
   "notes": [
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "F4", "length": 1, "guitar": { "string": 1, "fret": 1, "finger": 1 }, "pianoFinger": 4 },
-    { "note": "G4", "length": 1, "guitar": { "string": 1, "fret": 3, "finger": 3 }, "pianoFinger": 5 },
-    { "note": "G4", "length": 1, "guitar": { "string": 1, "fret": 3, "finger": 3 }, "pianoFinger": 5 },
-    { "note": "F4", "length": 1, "guitar": { "string": 1, "fret": 1, "finger": 1 }, "pianoFinger": 4 },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 1, "finger": 1 },
+      "pianoFinger": 4
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 3, "finger": 3 },
+      "pianoFinger": 5
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 3, "finger": 3 },
+      "pianoFinger": 5
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 1, "finger": 1 },
+      "pianoFinger": 4
+    },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
-    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 },
-    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 },
-    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
     { "note": "E4", "length": 1.5, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "D4", "length": 0.5, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
-    { "note": "D4", "length": 2, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
+    {
+      "note": "D4",
+      "length": 0.5,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
+    {
+      "note": "D4",
+      "length": 2,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "F4", "length": 1, "guitar": { "string": 1, "fret": 1, "finger": 1 }, "pianoFinger": 4 },
-    { "note": "G4", "length": 1, "guitar": { "string": 1, "fret": 3, "finger": 3 }, "pianoFinger": 5 },
-    { "note": "G4", "length": 1, "guitar": { "string": 1, "fret": 3, "finger": 3 }, "pianoFinger": 5 },
-    { "note": "F4", "length": 1, "guitar": { "string": 1, "fret": 1, "finger": 1 }, "pianoFinger": 4 },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 1, "finger": 1 },
+      "pianoFinger": 4
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 3, "finger": 3 },
+      "pianoFinger": 5
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 3, "finger": 3 },
+      "pianoFinger": 5
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "guitar": { "string": 1, "fret": 1, "finger": 1 },
+      "pianoFinger": 4
+    },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
-    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 },
-    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 },
-    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
     { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 }, "pianoFinger": 3 },
-    { "note": "D4", "length": 1.5, "guitar": { "string": 2, "fret": 3, "finger": 3 }, "pianoFinger": 2 },
-    { "note": "C4", "length": 0.5, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 },
-    { "note": "C4", "length": 2, "guitar": { "string": 2, "fret": 1, "finger": 1 }, "pianoFinger": 1 }
+    {
+      "note": "D4",
+      "length": 1.5,
+      "guitar": { "string": 2, "fret": 3, "finger": 3 },
+      "pianoFinger": 2
+    },
+    {
+      "note": "C4",
+      "length": 0.5,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    },
+    {
+      "note": "C4",
+      "length": 2,
+      "guitar": { "string": 2, "fret": 1, "finger": 1 },
+      "pianoFinger": 1
+    }
   ]
 }

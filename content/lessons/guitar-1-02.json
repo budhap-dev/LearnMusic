@@ -1,0 +1,58 @@
+{
+  "id": "guitar-1-02",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Hold it comfortably",
+  "teaches": ["technique:guitar-posture", "technique:finger-numbers"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Sit up and let it rest",
+      "text": "Sit near the front of a chair. Rest the guitar on your leg, with the body close to yours and the neck tilted up a little.",
+      "tip": "Keep your shoulders loose. If something aches, stop and shake your hands out.",
+      "show": {
+        "type": "picture",
+        "name": "guitar-posture"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Number your fingers",
+      "text": "Finger 1 is your index finger and finger 4 is your little finger. These numbers and colours are the same in every picture.",
+      "tip": "Your thumb has no number. It rests behind the neck.",
+      "show": {
+        "type": "hand",
+        "hand": "left"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Press close to the fret",
+      "text": "Press with a fingertip, just behind the metal bar. You need less strength there, and the note is clearer.",
+      "tip": "Sore fingertips are normal at first. Play for a few minutes, then rest.",
+      "show": {
+        "type": "picture",
+        "name": "press-near-fret"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press and pluck",
+      "text": "Put finger 1 on string 1, fret 1. Pluck the string. Then lift your finger and hear the difference.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 1,
+            "fret": 1,
+            "finger": 1
+          },
+          {
+            "string": 1,
+            "fret": 0
+          }
+        ]
+      }
+    }
+  ]
+}

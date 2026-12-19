@@ -1,0 +1,48 @@
+{
+  "id": "guitar-2-04",
+  "instrument": "guitar",
+  "stage": 2,
+  "title": "The D chord",
+  "teaches": ["chord:D"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "D major",
+      "text": "Your fingers make a small triangle. Play only the four thinnest strings.",
+      "show": {
+        "type": "chord",
+        "chord": "D"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 1, then 2, then 3. Strum from string 4 down.",
+      "tip": "Aim slowly at first. Missing the two thick strings takes practice.",
+      "show": {
+        "type": "chord",
+        "chord": "D"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum once, count to four",
+      "text": "Strum on 1 and let it ring.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "D"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From D to G",
+      "text": "Lift your fingers together and land them together.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "G"],
+        "bpm": 50
+      }
+    }
+  ]
+}

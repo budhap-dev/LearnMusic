@@ -9,7 +9,7 @@ import { shapeNotes } from '../../music/guitar.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
-import { PlayerControls } from './PlayerControls.tsx';
+import { PlayerLayout } from './PlayerLayout.tsx';
 
 interface Props {
   chords: string[];
@@ -49,7 +49,7 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
   const shape = instrument === 'guitar' ? shapeOf(chord) : undefined;
 
   return (
-    <div className="space-y-3">
+    <PlayerLayout>
       <Timeline
         items={chords.map((label, i) => ({ beat: i * BEATS, length: BEATS, label }))}
         length={trackLength(track)}
@@ -100,7 +100,6 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
         )}
       </div>
       <BeatCount beatsPerBar={BEATS} active={inBar} />
-      <PlayerControls />
-    </div>
+    </PlayerLayout>
   );
 }
