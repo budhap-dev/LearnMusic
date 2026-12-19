@@ -127,6 +127,7 @@ type Instrument = 'guitar' | 'piano';
 
 interface GuitarShape {
   chord: string;                  // "Bm7"
+  name?: string;                  // "Small F", for a second shape of a chord
   frets: (number | 'x')[];        // string 6 to string 1
   fingers: (0 | 1 | 2 | 3 | 4)[]; // 0 = none
   barre?: { fret: number; from: number; to: number };

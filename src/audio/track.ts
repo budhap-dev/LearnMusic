@@ -10,6 +10,8 @@ export interface TrackEvent {
   notes: readonly string[];
   /** Plays the notes one after another, quickly, as a guitarist does. */
   strum?: 'down' | 'up';
+  /** A muted strum is a short scratch with no ringing. */
+  touch?: 'mute' | 'loud' | 'soft';
 }
 
 export interface Track {

@@ -1,0 +1,59 @@
+{
+  "id": "guitar-4-05",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Slash chords",
+  "teaches": ["chord:D/F#", "chord:G/B", "technique:slash-chords"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "D over F sharp",
+      "text": "The letter after the slash is the lowest note. Finger 1 plays it on string 6. Leave string 5 out.",
+      "tip": "Let the tip of finger 1 lean against string 5 to keep it quiet.",
+      "show": {
+        "type": "chord",
+        "chord": "D/F#"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "G over B",
+      "text": "Take G, lift the finger from string 6, and start your strum on string 5.",
+      "show": {
+        "type": "chord",
+        "chord": "G/B"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Walk down from G",
+      "text": "Listen to the lowest note: G, F sharp, then E.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D/F#", "Em", "Em"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Walk down from C",
+      "text": "The lowest note goes C, B, A.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G/B", "Am", "Am"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Join them up",
+      "text": "Slash chords turn jumps into small steps.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D/F#", "Em", "C", "G/B", "Am", "D", "G"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

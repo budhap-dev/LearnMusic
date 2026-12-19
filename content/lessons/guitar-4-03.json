@@ -1,0 +1,49 @@
+{
+  "id": "guitar-4-03",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Small F",
+  "teaches": ["chord:Small F"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "F on four strings",
+      "text": "Finger 1 presses strings 2 and 1 together. Leave strings 6 and 5 out.",
+      "show": {
+        "type": "chord",
+        "chord": "Small F"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Lay finger 1 flat on two strings, then add 2 and 3. Strum from string 4 down to string 1.",
+      "tip": "It looks like C with fingers 2 and 3 each moved one string over.",
+      "show": {
+        "type": "chord",
+        "chord": "Small F"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From C to F",
+      "text": "Fingers 2 and 3 each move one string towards the thinnest. Finger 1 flattens.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Small F"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "C, Am, F and G",
+      "text": "Four chords you will meet again and again.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "Small F", "G"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

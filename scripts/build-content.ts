@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 import { guitarShape, lesson, path, pianoVoicing, song, tune } from '../content/schema.ts';
+import { shapeName } from '../src/music/guitar.ts';
 import {
   checkGuitarShape,
   checkLessons,
@@ -43,7 +44,7 @@ const paths = [load('content/paths/guitar.json', path), load('content/paths/pian
 const problems = [
   ...guitarShapes.flatMap(checkGuitarShape),
   ...pianoVoicings.flatMap(checkPianoVoicing),
-  ...checkUnique(guitarShapes.map((shape) => shape.chord), 'Guitar chord'),
+  ...checkUnique(guitarShapes.map(shapeName), 'Guitar chord'),
   ...checkUnique(pianoVoicings.map((v) => `${v.chord} ${v.hand}`), 'Piano chord'),
   ...tunes.flatMap(checkTune),
   ...songs.flatMap((item) => checkSong(item, tunes)),

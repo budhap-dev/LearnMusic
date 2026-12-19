@@ -14,7 +14,7 @@ import {
   transposeKey,
 } from '../src/music/chords.ts';
 import { writtenLength } from '../src/features/score/tex.ts';
-import { noteAt, shapeNotes } from '../src/music/guitar.ts';
+import { noteAt, shapeName, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
 
 // Checks that a schema cannot make: does the data agree with music theory?
@@ -132,7 +132,7 @@ export function checkLessons({
 
     const hasChord = (chord: string, hand: 'left' | 'right') =>
       instrument === 'guitar'
-        ? guitarShapes.some((shape) => shape.chord === chord)
+        ? guitarShapes.some((shape) => shapeName(shape) === chord)
         : pianoVoicings.some((voicing) => voicing.chord === chord && voicing.hand === hand);
 
     steps.forEach(({ show }, index) => {

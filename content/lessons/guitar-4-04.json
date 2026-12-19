@@ -1,0 +1,60 @@
+{
+  "id": "guitar-4-04",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "Full F",
+  "teaches": ["chord:F"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "F on all six strings",
+      "text": "This is the shape of E, moved up one fret. Finger 1 does the job of the nut.",
+      "show": {
+        "type": "chord",
+        "chord": "F"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Finger 1 goes flat across fret 1. Then add 3, 4 and 2. Strum all six strings.",
+      "tip": "Fret 1 is the hardest place for a barre. Try the same shape at fret 5 first: that one is called A.",
+      "show": {
+        "type": "chord",
+        "chord": "F"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From E to F",
+      "text": "Play E with fingers 2, 3 and 4, then slide up one fret and lay finger 1 down.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["E", "F"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From C to F",
+      "text": "Aim finger 1 first and let the others follow.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Keep the beat",
+      "text": "When a change is late, strum what you have and carry on.",
+      "tip": "Small F is always a good choice too. Many players use it all the time.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "rhythm": "beats",
+        "bpm": 55
+      }
+    }
+  ]
+}

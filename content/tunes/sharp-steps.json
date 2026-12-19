@@ -1,0 +1,22 @@
+{
+  "id": "sharp-steps",
+  "title": "Sharp steps",
+  "rights": {
+    "basis": "original-exercise",
+    "source": "Written for LearnMusic."
+  },
+  "beatsPerBar": 4,
+  "notes": [
+    { "note": "E3", "length": 1, "guitar": { "string": 4, "fret": 2, "finger": 2 } },
+    { "note": "F#3", "length": 1, "guitar": { "string": 4, "fret": 4, "finger": 4 } },
+    { "note": "G#3", "length": 1, "guitar": { "string": 3, "fret": 1, "finger": 1 } },
+    { "note": "A3", "length": 1, "guitar": { "string": 3, "fret": 2, "finger": 2 } },
+    { "note": "B3", "length": 2, "guitar": { "string": 2, "fret": 0 } },
+    { "note": "A3", "length": 2, "guitar": { "string": 3, "fret": 2, "finger": 2 } },
+    { "note": "G#3", "length": 1, "guitar": { "string": 3, "fret": 1, "finger": 1 } },
+    { "note": "F#3", "length": 1, "guitar": { "string": 4, "fret": 4, "finger": 4 } },
+    { "note": "G#3", "length": 1, "guitar": { "string": 3, "fret": 1, "finger": 1 } },
+    { "note": "F#3", "length": 1, "guitar": { "string": 4, "fret": 4, "finger": 4 } },
+    { "note": "E3", "length": 4, "guitar": { "string": 4, "fret": 2, "finger": 2 } }
+  ]
+}

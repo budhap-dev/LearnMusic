@@ -1,7 +1,7 @@
 import { Context, getContext, getTransport, setContext } from 'tone';
 import type { Instrument } from '../storage/preferences.ts';
 import { frequency, midi } from '../music/notes.ts';
-import { click, pianoNote, pluckedString } from './tones.ts';
+import { click, mutedString, pianoNote, pluckedString } from './tones.ts';
 import { trackLength, type Track, type TrackEvent } from './track.ts';
 
 // The only source of musical time in the app. Sounds are scheduled here, slightly
@@ -85,6 +85,11 @@ const noteBuffer = (instrument: Instrument, note: string) =>
       : pianoNote(frequency(note), rate),
   );
 
+const mutedBuffer = (note: string) =>
+  buffer(`muted ${midi(note)}`, (rate) => mutedString(frequency(note), rate));
+
+const loudness = { mute: 0.8, loud: 1.3, soft: 0.4 };
+
 function play(sound: AudioBuffer, time: number, volume: number, into: AudioNode): GainNode {
   const source = output.createBufferSource();
   const gain = output.createGain();
@@ -103,14 +108,15 @@ const STRUM_GAP = 0.022;
 
 function playNotes(
   instrument: Instrument,
-  { notes, strum }: Pick<TrackEvent, 'notes' | 'strum'>,
+  { notes, strum, touch }: Pick<TrackEvent, 'notes' | 'strum' | 'touch'>,
   time: number,
   into: AudioNode,
 ): GainNode[] {
   const order = strum === 'up' ? [...notes].reverse() : notes;
-  const volume = 0.55 / Math.sqrt(notes.length);
+  const volume = ((touch ? loudness[touch] : 1) * 0.55) / Math.sqrt(notes.length);
+  const sound = (note: string) => (touch === 'mute' ? mutedBuffer(note) : noteBuffer(instrument, note));
   return order.map((note, i) =>
-    play(noteBuffer(instrument, note), time + (strum ? i * STRUM_GAP : 0), volume, into),
+    play(sound(note), time + (strum ? i * STRUM_GAP : 0), volume, into),
   );
 }
 
@@ -187,7 +193,9 @@ export function load(next: Track) {
 export function start() {
   if (!track || state.status === 'playing') return;
   wake();
-  for (const event of track.events) event.notes.forEach((note) => noteBuffer(track!.instrument, note));
+  for (const { notes, touch } of track.events) {
+    notes.forEach((note) => (touch === 'mute' ? mutedBuffer(note) : noteBuffer(track!.instrument, note)));
+  }
   if (state.status === 'stopped') schedule(track);
   openBus();
   getTransport().start('+0.05');

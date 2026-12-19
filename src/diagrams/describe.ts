@@ -5,7 +5,7 @@ import { pitchClass } from '../music/notes.ts';
 const fingerNames = ['', 'index', 'middle', 'ring', 'little'];
 
 /** "E minor: middle finger on string 5, fret 2; ... Play strings 6 to 1." */
-export function describeShape({ chord, frets, fingers, barre }: GuitarShape): string {
+export function describeShape({ chord, name, frets, fingers, barre }: GuitarShape): string {
   const parts: string[] = [];
   if (barre) {
     parts.push(`index finger flat across strings ${barre.from} to ${barre.to}, fret ${barre.fret}`);
@@ -20,7 +20,7 @@ export function describeShape({ chord, frets, fingers, barre }: GuitarShape): st
     muted.length === 0
       ? 'Play all six strings.'
       : `Do not play ${muted.length === 1 ? 'string' : 'strings'} ${muted.join(' and ')}.`;
-  return `${chordInWords(chord)}: ${parts.join('; ')}. ${silent}`;
+  return `${name ? `${name}, ` : ''}${chordInWords(chord)}: ${parts.join('; ')}. ${silent}`;
 }
 
 /** "Right hand: C with finger 1, E with finger 3, G with finger 5." */

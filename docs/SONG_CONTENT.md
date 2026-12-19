@@ -93,7 +93,7 @@ These are starting points and all need checking by ear.
 
 These are the main chords only. Other sections may use more.
 
-We also wrote **Morning Road** (G, D, Em, C) for the last lessons of guitar stage 3.
+We also wrote **Morning Road** (G, D, Em, C) for the last lessons of guitar stage 3, and **Evening Train** (Em, Bm, C, G, D) for the last lesson of stage 4.
 
 ### Full scores
 

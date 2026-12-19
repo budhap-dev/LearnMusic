@@ -1,0 +1,49 @@
+{
+  "id": "guitar-4-01",
+  "instrument": "guitar",
+  "stage": 4,
+  "title": "The Bm7 chord",
+  "teaches": ["chord:Bm7"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "B minor seven",
+      "text": "Three fingers on fret 2, with an open string between each. Leave string 6 out.",
+      "show": {
+        "type": "chord",
+        "chord": "Bm7"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 1, then 2, then 3. Pluck strings 5 to 1 one at a time and listen for the two open strings.",
+      "tip": "If an open string sounds dull, stand your fingers up on their tips.",
+      "show": {
+        "type": "chord",
+        "chord": "Bm7"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From D to Bm7",
+      "text": "Finger 3 leaves string 2 and finger 1 jumps to string 5. Move all three together.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "Bm7"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Four chords in a row",
+      "text": "Bm7 is an easy stand-in for B minor, a chord many songs use.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "Bm7", "G", "A"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

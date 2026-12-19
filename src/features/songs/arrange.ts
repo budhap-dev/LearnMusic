@@ -28,6 +28,9 @@ export function firstBars(sections: Section[]): { label: string; first: number }
   });
 }
 
+/** Simpler shapes for any song, as a new key can bring in a barre chord. */
+const easierAnywhere: Record<string, string> = { F: 'Small F', Bm: 'Bm7' };
+
 type HasShape = (chord: string) => boolean;
 
 /** Guitar shapes for some sounding chords, or null if the app has no diagram for one of them. */
@@ -41,7 +44,7 @@ export function guitarShapesFor(
     transposeChords(sounding, song.key, shift),
     transposeKey(song.key, shift),
     capo,
-  ).map((shape) => (easy || !hasShape(shape) ? (song.guitar.easier[shape] ?? shape) : shape));
+  ).map((shape) => (easy || !hasShape(shape) ? (song.guitar.easier[shape] ?? easierAnywhere[shape] ?? shape) : shape));
   return shapes.every(hasShape) ? shapes : null;
 }
 

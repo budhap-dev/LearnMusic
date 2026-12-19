@@ -57,6 +57,12 @@ export function pluckedString(frequency: number, sampleRate: number, seconds = 3
   return normalise(out);
 }
 
+/** A string touched by a resting finger: the same pluck, stopped almost at once. */
+export function mutedString(frequency: number, sampleRate: number): Float32Array {
+  const ring = pluckedString(frequency, sampleRate, 0.18);
+  return normalise(ring.map((sample, i) => sample * Math.exp((-38 * i) / sampleRate)));
+}
+
 /** A struck piano string: overtones that fade at different speeds. */
 export function pianoNote(frequency: number, sampleRate: number, seconds = 3): Float32Array {
   const out = new Float32Array(Math.floor(seconds * sampleRate));

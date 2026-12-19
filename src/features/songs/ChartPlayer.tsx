@@ -6,14 +6,13 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
 import { Timeline } from '../../diagrams/Timeline.tsx';
-import { guitarShapes } from '../../generated/content.ts';
 import { transposeChords } from '../../music/chords.ts';
 import { shapeNotes } from '../../music/guitar.ts';
 import { midi, noteFromMidi, isBlackKey, pitchClass } from '../../music/notes.ts';
 import { leftHand, rightHand } from '../../music/piano.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
-import { shapeOf } from '../chords.ts';
+import { hasShape, shapeOf } from '../chords.ts';
 import { NowChord } from '../player/NowChord.tsx';
 import { PlayerLayout } from '../player/PlayerLayout.tsx';
 import { eventsFor, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
@@ -22,13 +21,13 @@ import { capoChoices, firstBars, guitarShapesFor, keyChoices, sectionsOf } from 
 /** A comfortable speed for practice when the song's own is not confirmed. */
 const PRACTICE_BPM = 70;
 
-const hasShape = (chord: string) => guitarShapes.some((shape) => shape.chord === chord);
-
 const rhythmNames: Record<Instrument, [RhythmId, string][]> = {
   guitar: [
     ['hold', 'One strum a bar'],
     ['beats', 'Down on every beat'],
     ['down-up', 'Down and up'],
+    ['muted', 'Strum and mute'],
+    ['accents', 'Soft and loud'],
   ],
   piano: [
     ['hold', 'Hold each chord'],
@@ -115,7 +114,7 @@ export function ChartPlayer({ song, instrument }: Props) {
 
   // Strings light up for a moment at each strum. Piano keys stay lit while they are held.
   const event = playing ? track.events[eventAt(track.events, at)] : undefined;
-  const sounding = event !== undefined && (!guitar || at - event.beat < 0.5);
+  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || at - event.beat < 0.5);
 
   // Left and right arrows choose a section, unless a control is using them.
   useEffect(() => {
@@ -140,13 +139,16 @@ export function ChartPlayer({ song, instrument }: Props) {
     if (!choices.includes(capo)) setCapo(choices[0]!);
   };
 
-  const voicing = rightHand(chord);
-  const top = Math.max(midi('E5'), ...bars.flatMap((name) => rightHand(name).notes.map(midi)));
+  const voicing = guitar ? undefined : rightHand(chord);
+  const top = guitar ? 0 : Math.max(midi('E5'), ...bars.flatMap((name) => rightHand(name).notes.map(midi)));
   const highest = noteFromMidi(isBlackKey(noteFromMidi(top)) ? top + 1 : top);
   // How far the keyboard must be raised for these keys to match the recording.
   const toRecording = ((((-shift + 6) % 12) + 12) % 12) - 6;
   const keys = keyChoices(song);
-  const hasEasier = bars.length > 0 && Object.entries(song.guitar.easier).some(([hard]) => hasShape(hard));
+  // Offer easier shapes only when they would change something.
+  const shapes = (simple: boolean) =>
+    guitarShapesFor(song, Object.values(song.progressions).flat(), { shift, capo, easy: simple }, hasShape)?.join();
+  const hasEasier = shapes(true) !== shapes(false);
 
   return (
     <div className="space-y-5">
@@ -193,15 +195,13 @@ export function ChartPlayer({ song, instrument }: Props) {
               : undefined
           }
           piano={
-            guitar
-              ? undefined
-              : {
-                  ...voicing,
-                  from: 'C4',
-                  to: highest,
-                  description: describeVoicing({ hand: 'right', ...voicing }),
-                  bass: bass ? pitchClass(leftHand(chord)) : undefined,
-                }
+            voicing && {
+              ...voicing,
+              from: 'C4',
+              to: highest,
+              description: describeVoicing({ hand: 'right', ...voicing }),
+              bass: bass ? pitchClass(leftHand(chord)) : undefined,
+            }
           }
         />
       </PlayerLayout>

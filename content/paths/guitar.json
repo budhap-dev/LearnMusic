@@ -60,8 +60,19 @@
     {
       "stage": 4,
       "title": "Fuller playing",
-      "lessons": [],
+      "lessons": [
+        "guitar-4-01",
+        "guitar-4-02",
+        "guitar-4-03",
+        "guitar-4-04",
+        "guitar-4-05",
+        "guitar-4-06",
+        "guitar-4-07",
+        "guitar-4-08",
+        "guitar-4-09"
+      ],
       "check": [
+        "I can play Bm or F so that every string rings.",
         "I can play a song with a barre chord at 75% speed."
       ]
     },
