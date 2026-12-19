@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
-import { guitarShapes } from '../../generated/content.ts';
+import { Hand } from '../../diagrams/Hand.tsx';
+import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { describeVoicing } from '../../diagrams/describe.ts';
+import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { noteAt } from '../../music/guitar.ts';
 import { usePreferences } from '../../storage/preferences.ts';
 import { Page } from '../components/Page.tsx';
@@ -10,6 +13,8 @@ import { Page } from '../components/Page.tsx';
 export function LabPage() {
   const leftHanded = usePreferences().guitarHand === 'left';
   const [pressed, setPressed] = useState<{ string: number; fret: number }>();
+
+  const [key, setKey] = useState<string>();
 
   return (
     <Page title="Lab">
@@ -31,6 +36,43 @@ export function LabPage() {
         notes={pressed ? [{ ...pressed, active: true, label: noteAt(pressed.string, pressed.fret) }] : []}
         onPress={(string, fret) => setPressed({ string, fret })}
       />
+
+      <h2 className="text-xl">Keyboard</h2>
+      <Keyboard
+        className="w-full"
+        from="C4"
+        to="C5"
+        names="all"
+        description="One octave of keys. Press a key to see it move."
+        marks={key ? [{ note: key, active: true }] : []}
+        onPress={setKey}
+      />
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {pianoVoicings.map((voicing) => (
+          <li key={voicing.chord} className="rounded-xl bg-surface p-3 text-center">
+            <span className="text-2xl font-bold">{voicing.chord}</span>
+            <Keyboard
+              className="w-full"
+              from="C4"
+              to="E5"
+              description={describeVoicing(voicing)}
+              marks={voicing.notes.map((note, i) => ({
+                note,
+                finger: voicing.fingers[i],
+                hand: voicing.hand,
+              }))}
+            />
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="text-xl">Hands</h2>
+      <div className="grid grid-cols-2 gap-4">
+        <Hand hand="left" instrument="piano" />
+        <Hand hand="right" instrument="piano" active={[1]} />
+        <Hand hand="left" instrument="guitar" active={[2, 3]} />
+        <Hand hand="right" instrument="guitar" />
+      </div>
     </Page>
   );
 }

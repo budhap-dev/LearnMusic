@@ -1,5 +1,6 @@
-import type { GuitarShape } from '../../content/schema.ts';
+import type { GuitarShape, PianoVoicing } from '../../content/schema.ts';
 import { chordInWords } from '../music/chords.ts';
+import { pitchClass } from '../music/notes.ts';
 
 const fingerNames = ['', 'index', 'middle', 'ring', 'little'];
 
@@ -20,4 +21,10 @@ export function describeShape({ chord, frets, fingers, barre }: GuitarShape): st
       ? 'Play all six strings.'
       : `Do not play ${muted.length === 1 ? 'string' : 'strings'} ${muted.join(' and ')}.`;
   return `${chordInWords(chord)}: ${parts.join('; ')}. ${silent}`;
+}
+
+/** "Right hand: C with finger 1, E with finger 3, G with finger 5." */
+export function describeVoicing({ hand, notes, fingers }: PianoVoicing): string {
+  const keys = notes.map((note, i) => `${pitchClass(note)} with finger ${fingers[i]}`);
+  return `${hand === 'left' ? 'Left' : 'Right'} hand: ${keys.join(', ')}.`;
 }
