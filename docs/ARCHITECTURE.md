@@ -51,7 +51,7 @@ content/
   chords/         guitar shapes and piano voicings
   schema.ts       the Zod schema for all of the above
 public/           icons, and the manifest for adding the app to a home screen
-scripts/          checks content, then writes it to src/generated/
+scripts/          checks content, then writes it to src/generated/, and finishes the build
 src/
   app/            router, layout, themes
   music/          notes, chords, transposing, capo (pure functions)
@@ -59,6 +59,7 @@ src/
   diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, PickPattern, Timeline
   features/       path, lesson, songs, score, player, tools, settings, lab
   storage/        settings, progress and imported files
+  worker/         keeps the app on the device
 e2e/              browser and accessibility tests
 ```
 
@@ -68,7 +69,7 @@ e2e/              browser and accessibility tests
 
 This is the part most likely to go wrong, so it has firm rules.
 
-- One `Transport` wraps Tone.js and is the only source of musical time.
+- One `Transport` wraps Tone.js and is the only source of musical time. Import only its clock, as `src/audio/transport.ts` does. Importing `tone` itself loads every instrument and holds up a phone for a third of a second.
 - Notes are scheduled slightly ahead on the audio clock.
 - Diagrams read the transport's position on each animation frame and draw that state. They never count time themselves.
 - Allow for the delay between scheduling a sound and hearing it, so the picture matches what the student hears.
@@ -171,7 +172,18 @@ Lessons are JSON, not Markdown, because every step needs a picture that can be c
 
 Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
 
+## Working offline
+
+`src/worker/sw.ts` is a small service worker of our own. After the first visit it keeps the app on the device, about 1 MB.
+
+- The score library and rare font files are kept the first time they are used. Until then, a full score opened offline shows the simple timeline.
+- A new version downloads in the background and waits. The student is offered it on the main pages, never in a lesson or song.
+- `scripts/release.ts` writes the list of files into the worker at build time. The worker runs only in the built app, not with `npm run dev`.
+- Browser tests block the worker, except in `e2e/offline.spec.ts`, which turns a real server off and on.
+
 ## Privacy and safety
+
+The built page carries a content security policy, also written by `scripts/release.ts`. It allows scripts, files and requests only from the app's own address, so nothing can be loaded from or sent to another site. `vercel.json` adds the other security headers.
 
 No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
 
@@ -185,4 +197,4 @@ No accounts, cookies, analytics or third-party trackers. Microphone access is us
 | Accessibility | axe on every main screen |
 | By hand | Sound and timing on a real iPhone and Android phone before release |
 
-Targets for PR 16: Lighthouse scores of 90 or more for performance and 100 for accessibility, and no full score code loaded on other pages.
+Lighthouse targets are 90 or more for performance and 100 for accessibility, and no full score code loaded on other pages. Measured on 19 December 2026 on a simulated phone, with files compressed as a host does: 91 to 99 for performance and 100 for accessibility, on eight pages. Scores vary by a few points between runs.

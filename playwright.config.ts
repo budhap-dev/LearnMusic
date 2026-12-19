@@ -7,7 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: inCI,
   reporter: inCI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4173' },
+  // Most tests change or block requests, which a service worker would answer itself.
+  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
   projects: [
     {
       name: 'phone',

@@ -71,6 +71,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   *Done when:* the drums stay on the beat, and can change while the music plays.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
+  Offline support, the security policy and the checks are done. Still to do by the owner: connect Vercel, then the phone check. Both are in [RELEASE.md](RELEASE.md).
+  *Done when:* the app is live and every line of the phone check is ticked.
 
 ## Phase 4: After the first release
 
@@ -108,7 +110,7 @@ More full scores, after the first five. Check each one's rights as described in 
 |---|---|---|
 | Name | LearnMusic | Yes. GitHub redirects old links after a rename |
 | Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
-| Hosting | Cloudflare Pages, as the app is fully static | Yes, until PR 16 |
+| Hosting | Vercel, as the app is fully static. Chosen by the owner on 19 December 2026 | Yes. Progress does not follow to a new address |
 | Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). | No |
 | Code licence | **Open.** Without one, the code is public to read but not licensed for reuse | Owner to decide |
 
