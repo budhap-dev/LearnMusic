@@ -1,0 +1,41 @@
+{
+  "id": "piano-2-07",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "Count four beats",
+  "teaches": ["technique:counting-four"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Beats and bars",
+      "text": "Most songs count 1, 2, 3, 4 and start again. Each group of four is called a bar.",
+      "tip": "Tap your foot on every number.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Three chords, slowly",
+      "text": "C, F, G and back to C, with your right hand. Each lasts one bar. Say the numbers out loud.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "At speed 60",
+      "text": "This is the goal for stage 2. Keep going round until it feels calm.",
+      "tip": "If you miss a change, keep counting and catch the next one.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "bpm": 60
+      }
+    }
+  ]
+}

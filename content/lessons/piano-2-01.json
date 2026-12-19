@@ -1,0 +1,48 @@
+{
+  "id": "piano-2-01",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "Your first chord: C",
+  "teaches": ["chord:C"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "C major",
+      "text": "A chord is several notes played together. For C, play C, E and G with fingers 1, 3 and 5.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press them together",
+      "text": "Rest all three fingers on the keys first, then press them down at the same moment.",
+      "tip": "Keep fingers 2 and 4 loose, just above their keys.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Press once, count to four",
+      "text": "Play on 1 and hold the keys down while you count 2, 3 and 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Hold it steady",
+      "text": "The same at speed 60. Listen for all three notes starting together.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "bpm": 60
+      }
+    }
+  ]
+}

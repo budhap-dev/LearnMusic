@@ -1,0 +1,48 @@
+{
+  "id": "piano-2-02",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "The F chord",
+  "teaches": ["chord:F"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "F major",
+      "text": "The same hand shape, moved up so that your thumb is on F. Play a key, skip a key, play a key.",
+      "show": {
+        "type": "chord",
+        "chord": "F"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press and listen",
+      "text": "Play F, A and C together. Compare the sound with C major.",
+      "show": {
+        "type": "chord",
+        "chord": "F"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Press once, count to four",
+      "text": "Play on 1 and hold.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["F", "F"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From C to F",
+      "text": "On beat 4, lift your whole hand and move it to the right.",
+      "tip": "Look at the key your thumb is going to. The other fingers will follow.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F"],
+        "bpm": 50
+      }
+    }
+  ]
+}

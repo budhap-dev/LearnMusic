@@ -1,0 +1,49 @@
+{
+  "id": "piano-1-06",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Read notes on the staff",
+  "teaches": ["notes:treble-c-to-g", "technique:treble-staff"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Higher on the page, higher in sound",
+      "text": "Music is written on five lines called a staff. The curly sign is a treble clef, often used for the right hand.",
+      "show": {
+        "type": "staff",
+        "notes": ["C4", "D4", "E4", "F4", "G4"]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Middle C has its own line",
+      "text": "C sits on a short extra line below the staff. D hangs just under the staff, and E is on the bottom line.",
+      "show": {
+        "type": "staff",
+        "notes": ["C4", "D4", "E4"]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Lines and spaces take turns",
+      "text": "E is on a line, F is in the space above it, and G is on the next line.",
+      "tip": "The treble clef curls around the G line.",
+      "show": {
+        "type": "staff",
+        "notes": ["E4", "F4", "G4"]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Read and press",
+      "text": "Look at the note, then press its key.",
+      "show": {
+        "type": "find-keys",
+        "from": "C4",
+        "to": "G4",
+        "notes": ["C4", "E4", "G4", "D4", "F4", "E4", "C4", "G4"],
+        "ask": "staff"
+      }
+    }
+  ]
+}

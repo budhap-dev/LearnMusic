@@ -1,0 +1,70 @@
+{
+  "id": "piano-2-06",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "Left-hand bass notes",
+  "teaches": ["technique:bass-notes"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One low note for each chord",
+      "text": "The left hand plays the letter that names the chord. For C, play a low C with your little finger.",
+      "show": {
+        "type": "chord",
+        "chord": "C",
+        "hand": "left"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "C, F and G",
+      "text": "In the home position, these are fingers 5, 2 and 1.",
+      "show": {
+        "type": "keyboard",
+        "from": "C3",
+        "to": "B3",
+        "marks": [
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "F3",
+            "finger": 2,
+            "hand": "left"
+          },
+          {
+            "note": "G3",
+            "finger": 1,
+            "hand": "left"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One note a bar",
+      "text": "Left hand only. Play on 1 and hold.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "left",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Add A",
+      "text": "For Am, move your thumb up one key from G to A.",
+      "tip": "You will put both hands together in stage 3.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "hand": "left",
+        "bpm": 60
+      }
+    }
+  ]
+}

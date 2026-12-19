@@ -49,7 +49,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 12. Path engine** (`feat/learning-path`)
   Path map, lesson page, stage checks, progress saved on the device, export and import of progress.
 - [x] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
-- [ ] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
+- [x] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
 - [ ] **PR 15. Stage 3 for both** (`content/stage-3`)
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.

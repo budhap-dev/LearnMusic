@@ -1,0 +1,107 @@
+{
+  "id": "piano-1-05",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Five fingers, five keys",
+  "teaches": ["technique:five-finger-position"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Your home position",
+      "text": "Right thumb on middle C, then one finger for each white key up to G.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "G4",
+        "marks": [
+          {
+            "note": "C4",
+            "finger": 1,
+            "hand": "right"
+          },
+          {
+            "note": "D4",
+            "finger": 2,
+            "hand": "right"
+          },
+          {
+            "note": "E4",
+            "finger": 3,
+            "hand": "right"
+          },
+          {
+            "note": "F4",
+            "finger": 4,
+            "hand": "right"
+          },
+          {
+            "note": "G4",
+            "finger": 5,
+            "hand": "right"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "The left hand has one too",
+      "text": "Little finger on a lower C, and thumb on G. Press each key to hear it.",
+      "tip": "Keep your wrists level and your thumbs relaxed.",
+      "show": {
+        "type": "keyboard",
+        "from": "C3",
+        "to": "G3",
+        "marks": [
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "D3",
+            "finger": 4,
+            "hand": "left"
+          },
+          {
+            "note": "E3",
+            "finger": 3,
+            "hand": "left"
+          },
+          {
+            "note": "F3",
+            "finger": 2,
+            "hand": "left"
+          },
+          {
+            "note": "G3",
+            "finger": 1,
+            "hand": "left"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Step up and down",
+      "text": "Press Play. You will hear four clicks first. Then play each key as its block reaches the marker.",
+      "tip": "Yellow always means: play this now.",
+      "show": {
+        "type": "play-tune",
+        "tune": "five-fingers",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A little faster",
+      "text": "The same notes at speed 70. If it feels rushed, press the minus button.",
+      "show": {
+        "type": "play-tune",
+        "tune": "five-fingers",
+        "bpm": 70
+      }
+    }
+  ]
+}

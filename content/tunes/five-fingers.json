@@ -1,0 +1,76 @@
+{
+  "id": "five-fingers",
+  "title": "Five steps",
+  "rights": {
+    "basis": "original-exercise",
+    "source": "Written for LearnMusic."
+  },
+  "beatsPerBar": 4,
+  "notes": [
+    {
+      "note": "C4",
+      "length": 1,
+      "pianoFinger": 1
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "pianoFinger": 2
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "pianoFinger": 3
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "pianoFinger": 4
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "pianoFinger": 5
+    },
+    {
+      "note": "F4",
+      "length": 1,
+      "pianoFinger": 4
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "pianoFinger": 3
+    },
+    {
+      "note": "D4",
+      "length": 1,
+      "pianoFinger": 2
+    },
+    {
+      "note": "C4",
+      "length": 1,
+      "pianoFinger": 1
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "pianoFinger": 3
+    },
+    {
+      "note": "G4",
+      "length": 1,
+      "pianoFinger": 5
+    },
+    {
+      "note": "E4",
+      "length": 1,
+      "pianoFinger": 3
+    },
+    {
+      "note": "C4",
+      "length": 4,
+      "pianoFinger": 1
+    }
+  ]
+}

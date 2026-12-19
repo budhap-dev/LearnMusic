@@ -1,0 +1,53 @@
+{
+  "id": "piano-1-07",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Ode to Joy",
+  "teaches": ["technique:first-tune"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Listen first",
+      "text": "Beethoven wrote this tune about 200 years ago. Press Play and just watch the keys.",
+      "tip": "Every note is under your five fingers. It starts on finger 3.",
+      "show": {
+        "type": "play-tune",
+        "tune": "ode-to-joy",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The first half",
+      "text": "Play four bars slowly. Near the end there is one long note and one short one.",
+      "show": {
+        "type": "play-tune",
+        "tune": "ode-to-joy",
+        "bars": [1, 4],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The second half",
+      "text": "It starts the same way and ends on C. It keeps going round, so join in when you are ready.",
+      "show": {
+        "type": "play-tune",
+        "tune": "ode-to-joy",
+        "bars": [5, 8],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "The whole tune",
+      "text": "All eight bars at speed 60. If you slip, keep counting and come back in.",
+      "tip": "When it feels easy, press plus. You have just played your first piece.",
+      "show": {
+        "type": "play-tune",
+        "tune": "ode-to-joy",
+        "bpm": 60
+      }
+    }
+  ]
+}
