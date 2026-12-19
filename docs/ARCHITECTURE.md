@@ -30,7 +30,7 @@ flowchart LR
 | Animation | CSS for interface transitions, plain SVG for diagrams. Add Motion only if CSS is not enough | MIT |
 | Sound and timing | Tone.js | MIT |
 | Music theory | Tonal, wrapped by `src/music/` | MIT |
-| Full scores | alphaTab, subject to the PR 10 trial | MPL-2.0 |
+| Full scores | alphaTab for drawing only. See [Full scores](#full-scores) | MPL-2.0 |
 | Storage | Dexie over IndexedDB for progress and imports. `localStorage` for settings, so the theme is right from the first paint | Apache-2.0 |
 | Fonts | Fontsource packages, served from the app | OFL-1.1 |
 | Validation | Zod | MIT |
@@ -88,6 +88,31 @@ interface TransportState {
 
 beatNow(): number | null   // from 0, with fractions; negative in the count-in; null when stopped
 ```
+
+## Full scores
+
+**Trial on 19 December 2026:** alphaTab 1.9.0, tried with eight bars of *Ode to Joy* in Chromium and in WebKit, the engine behind Safari. Result: use it, for drawing only.
+
+| Question | Result |
+|---|---|
+| Notation with guitar tab | Works |
+| Piano grand staff | Works. Set `\\displaytranspose 0`, or notes are drawn an octave too high |
+| Light and dark | Works. Colours are set when the score is drawn, so a theme change must draw it again |
+| Cursor on our clock | Works with alphaTab's own player switched off. It gives the beat and position of every note, and we draw the cursor from `beatNow()` |
+| Speed | Drawn in about 70 ms, or about 290 ms with the processor slowed six times |
+| Loading cost | 304 kB of code and 313 kB for the Bravura music font, compressed. Nothing on other pages |
+
+Rules that follow from it:
+
+- Never use alphaTab's player, sounds or timing. They would be a second clock, and the sound files add about 1 MB.
+- Load it only when a full score is opened.
+- Use one long line that moves with the music. At 360 px wide, the page layout fits only one bar on a line.
+- Its drawing has no text for screen readers, so add a description.
+- Its licence allows use in this app. Keep the licence notices for alphaTab and Bravura (OFL-1.1) with the app.
+
+VexFlow is smaller, at 184 kB compressed before its font, but leaves line layout and reading scores to us. It stays the fallback.
+
+Not tried yet: a real phone, and a score longer than eight bars.
 
 ## Data
 
