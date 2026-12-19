@@ -9,7 +9,7 @@ const places = ['thickest, lowest', '', '', '', '', 'thinnest, highest'];
 export function StringButtons() {
   const [last, setLast] = useState<{ string: number; times: number }>();
   return (
-    <ul className="mx-auto max-w-md space-y-2">
+    <ul className="ground mx-auto max-w-md space-y-1 p-2">
       {[6, 5, 4, 3, 2, 1].map((string, i) => {
         const now = last?.string === string;
         const note = pitchClass(openString(string));
@@ -21,8 +21,8 @@ export function StringButtons() {
                 playNow('guitar', [openString(string)]);
                 setLast({ string, times: (last?.times ?? 0) + 1 });
               }}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-(--r-field) border-3 px-3 text-left ${
-                now ? 'border-on-now bg-now text-on-now' : 'border-transparent bg-surface'
+              className={`flex min-h-12 w-full items-center gap-3 rounded-lg border-3 px-3 text-left ${
+                now ? 'border-on-now bg-now text-on-now' : 'border-transparent'
               }`}
             >
               <span className="w-6 text-center text-lg font-bold">

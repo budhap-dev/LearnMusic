@@ -27,7 +27,7 @@ export function BarPattern({ id, beatsPerBar, inBar, shape }: Props) {
         steps={steps}
         beatsPerBar={beatsPerBar}
         active={at(steps)}
-        className="mx-auto h-36 w-full max-w-sm short:h-24"
+        className="mx-auto h-40 w-full max-w-sm short:h-28"
       />
     );
   }
@@ -39,7 +39,7 @@ export function BarPattern({ id, beatsPerBar, inBar, shape }: Props) {
       beatsPerBar={beatsPerBar}
       active={at(steps)}
       name={shape ? 'Strumming pattern' : 'Rhythm'}
-      className="mx-auto h-20 w-full max-w-sm short:h-14"
+      className="mx-auto h-24 w-full max-w-sm short:h-18"
     />
   );
 }

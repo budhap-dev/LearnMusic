@@ -55,7 +55,7 @@ function Frame({ prompt, index, total, answer, onRestart, children }: FrameProps
       {children}
       <p role="status" className="min-h-7 text-center text-lg font-semibold">
         {answer && (
-          <span key={`${index} ${answer.pressed}`} className={`decor inline-block animate-pop ${answer.right ? 'text-ok' : ''}`}>
+          <span key={`${index} ${answer.pressed}`} className="decor inline-block animate-pop">
             {answer.right ? `✓ Yes, that is ${answer.pressed}.` : `That was ${answer.pressed}. Have another go.`}
           </span>
         )}

@@ -71,7 +71,7 @@ export function Tuner({ whileOff }: { whileOff?: ReactNode }) {
         </p>
       </div>
       <TunerMeter cents={reading?.cents ?? null} inTune={verdict === 'in tune'} className="mx-auto w-full max-w-md short:max-h-24" />
-      <p role="status" className={`min-h-14 text-center text-xl font-bold short:min-h-8 ${verdict === 'in tune' ? 'text-ok' : ''}`}>
+      <p role="status" className="min-h-14 text-center text-xl font-bold short:min-h-8">
         {verdict ? `${verdict === 'in tune' ? '✓ ' : ''}${advice[verdict]}` : 'Listening…'}
       </p>
       <fieldset className="short:col-span-2">
@@ -83,8 +83,8 @@ export function Tuner({ whileOff }: { whileOff?: ReactNode }) {
             return (
               <label
                 key={option}
-                className={`relative grid min-h-14 cursor-pointer place-items-center rounded-(--r-field) border-3 text-center leading-tight font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 ${
-                  on ? 'border-accent bg-accent text-on-accent' : 'border-transparent bg-surface'
+                className={`relative grid min-h-14 cursor-pointer place-items-center rounded-xl text-center leading-tight font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 ${
+                  on ? 'bg-text text-on-text' : 'bg-tint'
                 }`}
               >
                 <input

@@ -1,9 +1,11 @@
-import { useId, type ReactNode } from 'react';
+import { useId } from 'react';
 
 interface Props<T extends string> {
   legend: string;
   hideLegend?: boolean;
-  options: readonly { value: T; label: string; icon?: ReactNode }[];
+  /** A dark track, for the switch in the header. */
+  onLane?: boolean;
+  options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
 }
@@ -12,6 +14,7 @@ interface Props<T extends string> {
 export function RadioGroup<T extends string>({
   legend,
   hideLegend = false,
+  onLane = false,
   options,
   value,
   onChange,
@@ -21,11 +24,11 @@ export function RadioGroup<T extends string>({
   return (
     <fieldset>
       <legend className={hideLegend ? 'sr-only' : 'mb-2 font-semibold'}>{legend}</legend>
-      <div className="seg inline-flex flex-wrap gap-1 p-1">
+      <div className={`seg ${onLane ? 'ground' : ''} flex flex-wrap gap-1 p-1`}>
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative flex min-h-11 cursor-pointer items-center gap-1.5 px-3 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-text"
+            className="relative flex min-h-11 grow cursor-pointer items-center justify-center px-3.5 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-text"
           >
             <input
               type="radio"
@@ -35,7 +38,6 @@ export function RadioGroup<T extends string>({
               onChange={() => onChange(option.value)}
               className="absolute inset-0 cursor-pointer appearance-none rounded-lg outline-none forced-colors:checked:border-4"
             />
-            {option.icon}
             {option.label}
           </label>
         ))}

@@ -49,15 +49,15 @@ export function Fretboard({
       role={onPress ? 'group' : 'img'}
       aria-label={description}
       viewBox={`0 0 ${width} ${bottom + 46}`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
-      <rect x={boardLeft} y={TOP - 14} width={frets * FRET_GAP} height={bottom - TOP + 28} rx="4" className="fill-board" />
+      <rect x={boardLeft} y={TOP - 14} width={frets * FRET_GAP} height={bottom - TOP + 28} rx="4" className="fill-wood" />
       {inlays
         .filter((fret) => fret <= frets)
         .map((fret) => (
-          <circle key={fret} cx={placeX(fret)} cy={(TOP + bottom) / 2} r="8" className="fill-board-mark" />
+          <circle key={fret} cx={placeX(fret)} cy={(TOP + bottom) / 2} r="8" className="fill-fret" />
         ))}
       {Array.from({ length: frets + 1 }, (_, fret) => (
         <line
@@ -66,7 +66,7 @@ export function Fretboard({
           x2={flip(NUT + fret * FRET_GAP)}
           y1={TOP - 14}
           y2={bottom + 14}
-          className={fret === 0 ? 'stroke-text' : 'stroke-board-mark'}
+          className={fret === 0 ? 'stroke-text' : 'stroke-fret'}
           strokeWidth={fret === 0 ? 8 : 3}
         />
       ))}
@@ -126,7 +126,7 @@ export function Fretboard({
             className={active ? 'fill-now stroke-on-now' : finger ? 'fill-(--finger)' : 'fill-surface stroke-text'}
             strokeWidth="3"
           />
-          <text y="6" fontSize="16" className={active ? 'fill-on-now' : finger ? 'fill-on-accent' : 'fill-text'}>
+          <text y="6" fontSize="16" className={active ? 'fill-on-now' : finger ? 'fill-on-finger' : 'fill-text'}>
             {label ?? (finger || noteAt(string, fret).replace(/\d/, ''))}
           </text>
         </g>

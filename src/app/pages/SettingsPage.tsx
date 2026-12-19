@@ -5,12 +5,11 @@ import { useOffline } from '../offline.ts';
 import { Page } from '../components/Page.tsx';
 import { RadioGroup } from '../components/RadioGroup.tsx';
 import { ThemePicker } from '../components/ThemePicker.tsx';
-import { Icon } from '../components/icons.tsx';
 
-const modes = [
-  { value: 'system', label: 'Same as device', icon: <Icon name="device" /> },
-  { value: 'light', label: 'Light', icon: <Icon name="sun" /> },
-  { value: 'dark', label: 'Dark', icon: <Icon name="moon" /> },
+const lights = [
+  { value: 'light', label: 'Up' },
+  { value: 'dark', label: 'Down' },
+  { value: 'system', label: 'Device' },
 ] as const;
 
 const motions = [
@@ -30,8 +29,8 @@ export function SettingsPage() {
     <Page title="Settings">
       <ThemePicker />
       <RadioGroup
-        legend="Light or dark"
-        options={modes}
+        legend="Lights"
+        options={lights}
         value={theme}
         onChange={(value) => setPreferences({ theme: value })}
       />
@@ -49,7 +48,7 @@ export function SettingsPage() {
       />
       <ProgressFile />
       <section className="space-y-1">
-        <h2 className="font-sans text-base font-semibold">Without a connection</h2>
+        <h2 className="font-sans text-base font-semibold font-stretch-normal">Without a connection</h2>
         <p className="text-muted">
           {ready
             ? `${APP_NAME} is saved on this device and opens without a connection. Written music is saved the first time you open a full score.`

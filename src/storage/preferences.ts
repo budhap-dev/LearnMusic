@@ -5,27 +5,36 @@ import { useSyncExternalStore } from 'react';
 
 const options = {
   theme: ['system', 'light', 'dark'],
-  palette: ['sunset', 'neon', 'lounge', 'campfire', 'blossom'],
   motion: ['system', 'reduced'],
   instrument: ['guitar', 'piano'],
   guitarHand: ['right', 'left'],
 } as const;
 
+const palettes = ['surf', 'jazz', 'hall', 'synth', 'folk', 'vinyl'] as const;
+
+/** The themes before the redesign, when both instruments shared one. "sunset" was the default. */
+const oldPalettes = { campfire: 'folk', neon: 'synth', lounge: 'vinyl', blossom: 'hall' } as const;
+
 export type Theme = (typeof options.theme)[number];
-export type Palette = (typeof options.palette)[number];
+export type Palette = (typeof palettes)[number];
 export type Motion = (typeof options.motion)[number];
 export type Instrument = (typeof options.instrument)[number];
 export type GuitarHand = (typeof options.guitarHand)[number];
 
 export interface Preferences {
   theme: Theme;
-  /** The theme: colours, shapes, icons and pictures. Works with light and dark. */
-  palette: Palette;
+  /** Each instrument has its own theme, like two real instruments in a room. */
+  guitarPalette: Palette;
+  pianoPalette: Palette;
   motion: Motion;
   instrument: Instrument;
   /** Left turns the guitar diagrams around. */
   guitarHand: GuitarHand;
 }
+
+/** The theme of the instrument in use. */
+export const paletteOf = (preferences: Preferences): Palette =>
+  preferences.instrument === 'piano' ? preferences.pianoPalette : preferences.guitarPalette;
 
 // index.html uses the same key.
 export const STORAGE_KEY = 'learnmusic:preferences';
@@ -34,18 +43,22 @@ function pick<T extends string>(allowed: readonly [T, ...T[]], value: unknown): 
   return allowed.find((option) => option === value) ?? allowed[0];
 }
 
-/** Reads stored settings. Anything missing or unknown becomes the first option. */
+/** Reads stored settings. Anything missing or unknown becomes the default. */
 export function parsePreferences(json: string | null): Preferences {
-  let stored: Partial<Record<keyof Preferences, unknown>> = {};
+  let stored: Partial<Record<keyof Preferences | 'palette', unknown>> = {};
   try {
     const value: unknown = JSON.parse(json ?? '{}');
     if (typeof value === 'object' && value !== null) stored = value;
   } catch {
     // Damaged settings are replaced by the defaults.
   }
+  const old = Object.entries(oldPalettes).find(([name]) => name === stored.palette)?.[1];
+  const palette = (value: unknown, usual: Palette): Palette =>
+    palettes.find((name) => name === value) ?? old ?? usual;
   return {
     theme: pick(options.theme, stored.theme),
-    palette: pick(options.palette, stored.palette),
+    guitarPalette: palette(stored.guitarPalette, 'surf'),
+    pianoPalette: palette(stored.pianoPalette, 'hall'),
     motion: pick(options.motion, stored.motion),
     instrument: pick(options.instrument, stored.instrument),
     guitarHand: pick(options.guitarHand, stored.guitarHand),

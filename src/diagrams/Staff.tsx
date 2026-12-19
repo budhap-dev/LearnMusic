@@ -30,7 +30,7 @@ export function Staff({ notes, showNames = false, active, description, className
       role="img"
       aria-label={description}
       viewBox={`0 18 ${width} ${showNames ? 142 : 122}`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >

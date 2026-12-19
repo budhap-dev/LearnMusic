@@ -22,17 +22,17 @@ function Card({ song, stage, missing }: { song: Song; stage: number; missing: nu
   return (
     <Link
       to={`/songs/${song.id}`}
-      className={`stage-${stage} card lift flex min-h-24 overflow-hidden`}
+      className="card lift flex min-h-24 overflow-hidden"
     >
-      <span className="grid w-16 shrink-0 place-content-center bg-accent text-center text-on-accent">
+      <span className="grid w-16 shrink-0 place-content-center bg-text text-on-text text-center">
         <span className="text-sm font-semibold">Stage</span>
-        <span className="font-heading text-4xl leading-none font-bold">{stage}</span>
+        <span className="font-heading text-3xl leading-none font-[850] font-stretch-[130%]">{stage}</span>
       </span>
       <span className="flex min-w-0 grow flex-col justify-center px-4 py-3">
         <span className="text-xl leading-tight font-bold">{song.title}</span>
         <span className="text-muted">{song.artist}</span>
         <span className="mt-1 flex flex-wrap gap-x-3 font-semibold">
-          <span className={ready ? 'text-ok' : ''}>
+          <span>
             {ready ? '✓ Ready to play' : `${missing} ${missing === 1 ? 'thing' : 'things'} to learn first`}
           </span>
           {song.status === 'draft' && <span className="text-muted">Not checked yet</span>}
@@ -40,7 +40,7 @@ function Card({ song, stage, missing }: { song: Song; stage: number; missing: nu
       </span>
       <Icon
         name={song.kind === 'full-score' ? 'songs' : 'chords'}
-        className="mr-4 size-8 self-center text-accent"
+        className="mr-4 size-8 self-center"
       />
     </Link>
   );
@@ -84,7 +84,7 @@ export function SongsPage() {
               type="checkbox"
               checked={filters.readyOnly}
               onChange={(event) => change({ readyOnly: event.target.checked })}
-              className="size-6 accent-(--accent)"
+              className="size-6 accent-(--text)"
             />
             Only songs I am ready for
           </label>

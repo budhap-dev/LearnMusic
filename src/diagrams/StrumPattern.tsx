@@ -27,7 +27,7 @@ export function StrumPattern({ steps, beatsPerBar, active, name = 'Strumming pat
       role="img"
       aria-label={`${name}: ${words}`}
       viewBox={`0 0 ${steps.length * GAP} 92`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >

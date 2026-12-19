@@ -10,15 +10,16 @@ const paths = [
   '/lab',
   '/no-such-page',
 ];
-const LIGHT_PAGE = 'rgb(255, 245, 238)';
-const DARK_PAGE = 'rgb(29, 16, 36)';
+const LIGHT_PAGE = 'rgb(185, 218, 205)';
+const DARK_PAGE = 'rgb(15, 56, 51)';
 
 const palettes = {
-  'Sunset stage': 'sunset',
-  'Neon synth': 'neon',
-  'Vinyl lounge': 'lounge',
-  Campfire: 'campfire',
-  Blossom: 'blossom',
+  Surf: 'surf',
+  'Jazz club': 'jazz',
+  'Concert hall': 'hall',
+  Synthwave: 'synth',
+  Campfire: 'folk',
+  'Record shop': 'vinyl',
 };
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
@@ -41,6 +42,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
           'background-color',
           colorScheme === 'light' ? LIGHT_PAGE : DARK_PAGE,
         );
+        await expect(page.locator('.backdrop svg')).toHaveCount(4);
 
         for (const instrument of ['Guitar', 'Piano']) {
           await page.getByRole('radio', { name: instrument }).check();
@@ -74,52 +76,74 @@ for (const [name, id] of Object.entries(palettes)) {
       }
     }
   });
-
-  test(`the ${name} pictures move once, for five seconds at most, or not at all`, async ({ page }) => {
-    const movement = () =>
-      page.evaluate(() =>
-        document
-          .getAnimations()
-          .filter(({ effect }) => (effect as KeyframeEffect).target?.closest('.scene'))
-          .map(({ effect }) => Number(effect!.getComputedTiming().endTime)),
-      );
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/settings');
-    await page.getByRole('radio', { name }).check();
-    for (const path of ['/settings', '/']) {
-      await page.goto(path);
-      await expect(heading(page)).toBeVisible();
-      const ends = await movement();
-      expect(ends.length).toBeGreaterThan(0);
-      expect(Math.max(...ends)).toBeLessThanOrEqual(5000);
-    }
-    // Nothing but the music moves on a song screen.
-    await page.goto('/songs/yellow');
-    await expect(heading(page)).toBeVisible();
-    await expect(page.locator('.scene')).toHaveCount(0);
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    await expect(heading(page)).toBeVisible();
-    expect(await movement()).toEqual([]);
-  });
 }
+
+test('each instrument keeps its own theme', async ({ page }) => {
+  const html = page.locator('html');
+  await page.goto('/settings');
+  await expect(html).toHaveAttribute('data-palette', 'surf');
+  await page.getByRole('radio', { name: 'Jazz club' }).check();
+  await page.getByRole('radio', { name: 'Piano' }).check();
+  await expect(html).toHaveAttribute('data-palette', 'hall');
+  await page.getByRole('radio', { name: 'Record shop' }).check();
+  await page.reload();
+  await expect(html).toHaveAttribute('data-palette', 'vinyl');
+  await page.getByRole('radio', { name: 'Guitar' }).check();
+  await expect(html).toHaveAttribute('data-palette', 'jazz');
+  await expect(page.getByRole('radio', { name: 'Jazz club' })).toBeChecked();
+});
+
+test('settings saved before the redesign carry over', async ({ page }) => {
+  await page.goto('/no-such-page');
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'learnmusic:preferences',
+      JSON.stringify({ theme: 'dark', palette: 'neon', motion: 'reduced', instrument: 'piano', guitarHand: 'left' }),
+    ),
+  );
+  await page.goto('/settings');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'synth');
+  for (const name of ['Synthwave', 'Down', 'Reduced', 'Piano', 'Left-handed']) {
+    await expect(page.getByRole('radio', { name })).toBeChecked();
+  }
+  await page.getByRole('radio', { name: 'Guitar' }).check();
+  await expect(page.getByRole('radio', { name: 'Synthwave' })).toBeChecked();
+});
+
+test('the drawings never appear in a lesson or a song', async ({ page }) => {
+  for (const path of ['/songs/yellow', '/learn/guitar-1-01']) {
+    await page.goto(path);
+    await expect(heading(page)).toBeVisible();
+    await expect(page.locator('.backdrop')).toHaveCount(0);
+  }
+  await page.goto('/learn/guitar-1-check');
+  await expect(page.locator('.backdrop')).toHaveCount(1);
+});
+
+test('the toolbar of the browser takes the colour of the page', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/settings');
+  const toolbar = page.locator('meta[name="theme-color"]');
+  await expect(toolbar).toHaveAttribute('content', LIGHT_PAGE);
+  await page.getByRole('radio', { name: 'Down' }).check();
+  await expect(toolbar).toHaveAttribute('content', DARK_PAGE);
+});
 
 test('a theme applies before the app loads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/settings');
-  await page.getByRole('radio', { name: 'Blossom' }).check();
+  await page.getByRole('radio', { name: 'Synthwave' }).check();
   // Without the app's own code, only the script in index.html can set the colours.
   await page.route('**/assets/*.js', (route) => route.abort());
   await page.reload();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(30, 19, 31)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(42, 29, 94)');
 });
 
 test('touch targets are at least 44 px', async ({ page }) => {
   const smallest = 44 - 0.01; // Browsers report sizes with tiny rounding errors.
   await page.goto('/settings');
   const targets = await page.locator('nav a, label').all();
-  expect(targets).toHaveLength(19);
+  expect(targets).toHaveLength(20);
   for (const target of targets) {
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(smallest);
@@ -138,12 +162,12 @@ test('the header stays on one line', async ({ page }) => {
 test('settings survive a reload and apply before the app loads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/settings');
-  await page.getByRole('radio', { name: 'Dark' }).check();
+  await page.getByRole('radio', { name: 'Down' }).check();
   await page.getByRole('radio', { name: 'Reduced' }).check();
   await page.getByRole('radio', { name: 'Piano' }).check();
 
   await page.reload();
-  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Down' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Reduced' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Piano' })).toBeChecked();
 
@@ -151,14 +175,14 @@ test('settings survive a reload and apply before the app loads', async ({ page }
   await page.route('**/assets/*.js', (route) => route.abort());
   await page.reload();
   await expect(page.locator('#root')).toBeEmpty();
-  await expect(page.locator('body')).toHaveCSS('background-color', DARK_PAGE);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(74, 23, 51)');
 });
 
 test('a light theme can be chosen on a dark device', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/settings');
   await expect(page.locator('body')).toHaveCSS('background-color', DARK_PAGE);
-  await page.getByRole('radio', { name: 'Light' }).check();
+  await page.getByRole('radio', { name: 'Up' }).check();
   await expect(page.locator('body')).toHaveCSS('background-color', LIGHT_PAGE);
 });
 

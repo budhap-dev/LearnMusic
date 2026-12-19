@@ -30,7 +30,7 @@ export function ProgressFile() {
 
   return (
     <section className="space-y-3">
-      <h2 className="font-sans text-base font-semibold">Your progress</h2>
+      <h2 className="font-sans text-base font-semibold font-stretch-normal">Your progress</h2>
       <p className="text-muted">
         Settings and progress are saved on this device only. To move your progress to another device,
         save it to a file and open it there.

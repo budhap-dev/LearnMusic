@@ -33,7 +33,7 @@ function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instr
                   {inWords(thing)}
                 </Link>
               ) : (
-                <span className="inline-flex min-h-11 items-center rounded-(--r-btn) border-2 border-dashed border-muted px-4 font-semibold">
+                <span className="inline-flex min-h-11 items-center rounded-xl border-2 border-dashed border-muted px-4 font-semibold">
                   {inWords(thing)}, lesson coming later
                 </span>
               )}
@@ -48,7 +48,7 @@ function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instr
 function NotChecked({ song }: { song: Song }) {
   if (song.status === 'verified') return null;
   return (
-    <details className="rounded-(--r-card) border-2 border-muted p-4">
+    <details className="card p-4">
       <summary className="min-h-6 cursor-pointer font-bold">Not checked yet</summary>
       <p className="mt-2">Nobody has confirmed these parts of the song:</p>
       <ul className="list-disc pl-6">
@@ -69,10 +69,10 @@ function SongView({ song }: { song: Song }) {
   }, [song]);
 
   return (
-    <Frame stage={part?.stage ?? 1} title="Song" closeTo="/songs" closeLabel="Close and go to songs">
+    <Frame title="Song" closeTo="/songs" closeLabel="Close and go to songs">
       <div className="animate-page-enter space-y-4">
         <div>
-          <h1 className="text-4xl">{song.title}</h1>
+          <h1>{song.title}</h1>
           <p className="text-lg text-muted">{song.artist}</p>
         </div>
         {part ? (

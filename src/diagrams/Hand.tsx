@@ -32,12 +32,12 @@ export function Hand({ hand, instrument, active = [], letters = false, className
       role="img"
       aria-label={`Back of the ${hand} hand. ${names}`}
       viewBox="-20 0 230 232"
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
       <g transform={mirror ? 'translate(190 0) scale(-1 1)' : undefined}>
-        <rect x="80" y="176" width="66" height="70" rx="10" className="fill-hand" />
+        <rect x="80" y="176" width="66" height="70" rx="10" className="fill-lane-block" />
         {digits.map(({ x, y, length, angle }, index) => {
           const number = instrument === 'piano' ? index + 1 : index;
           const label = letters ? 'pima'[index] : number || undefined;
@@ -50,7 +50,7 @@ export function Hand({ hand, instrument, active = [], letters = false, className
                 width={WIDTH}
                 height={length + 34}
                 rx={WIDTH / 2}
-                className="fill-hand stroke-bg"
+                className="fill-lane-block stroke-lane"
                 strokeWidth="2.5"
               />
               {label && (
@@ -63,7 +63,7 @@ export function Hand({ hand, instrument, active = [], letters = false, className
                     className={isActive ? 'fill-now stroke-on-now' : letters ? 'fill-accent' : 'fill-(--finger)'}
                     strokeWidth="3"
                   />
-                  <text y="6" fontSize="17" className={isActive ? 'fill-on-now' : 'fill-on-accent'}>
+                  <text y="6" fontSize="17" className={isActive ? 'fill-on-now' : 'fill-on-finger'}>
                     {label}
                   </text>
                 </g>
@@ -71,7 +71,7 @@ export function Hand({ hand, instrument, active = [], letters = false, className
             </g>
           );
         })}
-        <rect x="62" y="106" width="108" height="98" rx="34" className="fill-hand" />
+        <rect x="62" y="106" width="108" height="98" rx="34" className="fill-lane-block" />
       </g>
     </svg>
   );

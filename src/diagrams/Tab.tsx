@@ -17,7 +17,7 @@ export function Tab({ notes, className }: Props) {
       role="img"
       aria-label={`Tab: ${words}`}
       viewBox={`0 0 ${width} ${TOP * 2 + GAP * 5}`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >

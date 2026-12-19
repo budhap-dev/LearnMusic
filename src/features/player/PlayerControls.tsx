@@ -49,7 +49,7 @@ export function PlayerControls() {
         <button
           type="button"
           onClick={toggle}
-          className="btn btn-primary min-h-14 w-34 px-2 short:min-h-12 short:w-full"
+          className="btn btn-primary min-h-15 w-34 px-2 short:min-h-12 short:w-full"
         >
           <Icon name={playing ? 'pause' : 'play'} />
           {playing ? 'Pause' : 'Play'}
@@ -61,7 +61,7 @@ export function PlayerControls() {
             type="checkbox"
             checked={metronome}
             onChange={(event) => setMetronome(event.target.checked)}
-            className="size-6 accent-(--accent)"
+            className="size-6 accent-(--text)"
           />
           Click on each beat
         </label>

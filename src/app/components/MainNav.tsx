@@ -9,25 +9,21 @@ const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
-/** A bottom bar on phones and a side bar from 768 px. */
+/** A dark bar at the bottom on phones, and a plain list at the side from 768 px. */
 export function MainNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-muted/40 bg-surface px-[env(safe-area-inset-left)] pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:border-r md:p-4"
+      className="main-nav fixed inset-x-0 bottom-0 z-20 px-[max(0.5rem,env(safe-area-inset-left))] pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] short:py-1 md:static md:px-4 md:py-6"
     >
-      <ul className="mx-auto flex max-w-md md:sticky md:top-4 md:flex-col md:gap-1">
+      <ul className="mx-auto flex max-w-md gap-1 md:sticky md:top-4 md:flex-col">
         {items.map((item) => (
           <li key={item.to} className="flex-1">
             <NavLink
               to={item.to}
-              className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm text-muted -outline-offset-4 short:min-h-11 short:flex-row short:gap-1.5 aria-[current=page]:font-bold aria-[current=page]:text-accent md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-(--r-field) md:px-2 md:text-base md:hover:bg-bg"
+              className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[0.8125rem] font-semibold text-text aria-[current=page]:bg-text aria-[current=page]:text-on-text short:min-h-11 short:flex-row short:gap-1.5 md:min-h-12 md:flex-row md:justify-start md:gap-3 md:px-3 md:text-base"
             >
-              <span className="nav-icon">
-                <span className="decor block">
-                  <Icon name={item.icon} />
-                </span>
-              </span>
+              <Icon name={item.icon} />
               {item.label}
             </NavLink>
           </li>

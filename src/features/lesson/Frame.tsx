@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { Icon } from '../../app/components/icons.tsx';
 
 interface Props {
-  stage: number;
   title: string;
   /** Steps finished and in total, for the bar at the top. */
   progress?: { at: number; of: number };
@@ -16,7 +15,6 @@ interface Props {
 
 /** A screen with nothing on it but the lesson or song. */
 export function Frame({
-  stage,
   title,
   progress,
   footer,
@@ -26,18 +24,18 @@ export function Frame({
 }: Props) {
   return (
     <div
-      className={`stage-${stage} flex min-h-dvh flex-col ${footer ? '[--footer:4.5rem] short:[--footer:0rem]' : '[--footer:0rem]'}`}
+      className={`flex min-h-dvh flex-col ${footer ? '[--footer:5.25rem] short:[--footer:0rem]' : '[--footer:0rem]'}`}
     >
-      <header className="bar px-safe pt-2 pb-3">
+      <header className="px-safe pt-2 pb-3">
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <Link
             to={closeTo}
             aria-label={closeLabel}
-            className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-current"
+            className="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl"
           >
             <Icon name="close" className="size-7" />
           </Link>
-          <p className="grow truncate font-heading text-lg font-bold">{title}</p>
+          <p className="grow truncate text-lg font-bold">{title}</p>
           {progress && (
             <p className="shrink-0 font-semibold">
               <span className="sr-only">Step </span>
@@ -61,7 +59,7 @@ export function Frame({
       </header>
       <main className="mx-auto w-full max-w-2xl grow px-safe pt-5 pb-6 short:max-w-4xl">{children}</main>
       {footer && (
-        <footer className="sticky bottom-0 border-t border-muted/40 bg-surface px-safe pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] short:static">
+        <footer className="paint sticky bottom-0 px-safe pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] short:static">
           <div className="mx-auto flex max-w-2xl gap-3">{footer}</div>
         </footer>
       )}
@@ -69,5 +67,5 @@ export function Frame({
   );
 }
 
-export const primaryButton = 'btn btn-primary grow';
-export const secondaryButton = 'btn btn-quiet';
+export const primaryButton = 'btn btn-primary min-h-15 grow';
+export const secondaryButton = 'btn btn-quiet min-h-15';

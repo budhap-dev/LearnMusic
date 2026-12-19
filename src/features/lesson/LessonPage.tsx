@@ -51,7 +51,6 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
   if (!step) {
     return (
       <Done
-        stage={lesson.stage}
         title="Lesson done!"
         text={`You finished “${lesson.title}”.`}
         next={stepAfter(pathFor(lesson.instrument), lesson.id)}
@@ -62,7 +61,6 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
   const last = index === lesson.steps.length - 1;
   return (
     <Frame
-      stage={lesson.stage}
       title={lesson.title}
       progress={{ at: index, of: lesson.steps.length }}
       footer={
@@ -79,16 +77,16 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
       }
     >
       <div key={index} className="animate-page-enter space-y-4">
-        <p className="pill inline-block px-3 py-1 text-sm">
+        <p className="inline-block rounded-lg bg-text px-3 py-1 text-[0.9375rem] font-bold text-on-text">
           {phases[step.phase]}
         </p>
-        <h1 ref={heading} tabIndex={-1} className="text-3xl outline-none">
+        <h1 ref={heading} tabIndex={-1} className="outline-none">
           {step.title}
         </h1>
         <p className="text-lg">{step.text}</p>
         <StepVisual show={step.show} instrument={lesson.instrument} />
         {step.tip && (
-          <p className="rounded-(--r-field) border-l-8 border-accent bg-surface p-3">
+          <p className="card p-3">
             <strong>Tip: </strong>
             {step.tip}
           </p>

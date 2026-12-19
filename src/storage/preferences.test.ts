@@ -1,7 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { parsePreferences, STORAGE_KEY } from './preferences.ts';
+import { paletteOf, parsePreferences, STORAGE_KEY } from './preferences.ts';
 
-const defaults = { theme: 'system', palette: 'sunset', motion: 'system', instrument: 'guitar', guitarHand: 'right' };
+const defaults = {
+  theme: 'system',
+  guitarPalette: 'surf',
+  pianoPalette: 'hall',
+  motion: 'system',
+  instrument: 'guitar',
+  guitarHand: 'right',
+};
+
+/** Themes as saved by the version before the redesign, and what they become. */
+const moved = [
+  ['campfire', 'folk', 'folk'],
+  ['neon', 'synth', 'synth'],
+  ['lounge', 'vinyl', 'vinyl'],
+  ['blossom', 'hall', 'hall'],
+  ['sunset', 'surf', 'hall'],
+  ['something else', 'surf', 'hall'],
+] as const;
 
 describe('parsePreferences', () => {
   it('uses the defaults when nothing is stored', () => {
@@ -9,7 +26,14 @@ describe('parsePreferences', () => {
   });
 
   it('reads stored settings', () => {
-    const stored = { theme: 'dark', palette: 'neon', motion: 'reduced', instrument: 'piano', guitarHand: 'left' };
+    const stored = {
+      theme: 'dark',
+      guitarPalette: 'synth',
+      pianoPalette: 'jazz',
+      motion: 'reduced',
+      instrument: 'piano',
+      guitarHand: 'left',
+    };
     expect(parsePreferences(JSON.stringify(stored))).toEqual(stored);
   });
 
@@ -20,8 +44,27 @@ describe('parsePreferences', () => {
     });
   });
 
-  it('moves an old theme to the default', () => {
-    expect(parsePreferences('{"palette":"jazz"}')).toEqual(defaults);
+  it.each(moved)('keeps the old theme %s for both instruments', (palette, guitarPalette, pianoPalette) => {
+    const old = { theme: 'dark', palette, motion: 'reduced', instrument: 'piano', guitarHand: 'left' };
+    expect(parsePreferences(JSON.stringify(old))).toEqual({
+      theme: 'dark',
+      guitarPalette,
+      pianoPalette,
+      motion: 'reduced',
+      instrument: 'piano',
+      guitarHand: 'left',
+    });
+  });
+
+  it('shows the theme of the instrument in use', () => {
+    const stored = { guitarPalette: 'jazz', pianoPalette: 'vinyl' };
+    expect(paletteOf(parsePreferences(JSON.stringify(stored)))).toBe('jazz');
+    expect(paletteOf(parsePreferences(JSON.stringify({ ...stored, instrument: 'piano' })))).toBe('vinyl');
+  });
+
+  it('uses a new choice before an old one', () => {
+    const { guitarPalette, pianoPalette } = parsePreferences('{"palette":"neon","guitarPalette":"folk"}');
+    expect([guitarPalette, pianoPalette]).toEqual(['folk', 'synth']);
   });
 
   it.each(['not json', 'null', '"dark"', '[]'])('uses the defaults for %s', (json) => {
@@ -41,7 +84,8 @@ describe('setPreferences', () => {
     setPreferences({ instrument: 'piano' });
     expect(parsePreferences(localStorage.getItem(STORAGE_KEY))).toEqual({
       theme: 'dark',
-      palette: 'sunset',
+      guitarPalette: 'surf',
+      pianoPalette: 'hall',
       motion: 'system',
       instrument: 'piano',
       guitarHand: 'right',

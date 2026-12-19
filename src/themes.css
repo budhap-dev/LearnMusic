@@ -1,183 +1,112 @@
 /*
- * Colour themes. The rules are in docs/DESIGN.md, and scripts/colours.test.ts checks the
- * contrast of every theme.
+ * Six themes. Each is a kind of music and the place it is played. The rules are in
+ * docs/DESIGN.md, and scripts/colours.test.ts checks the contrast of every theme.
  *
- * Each theme sets its colours, its shapes and how things arrive on the page. The rules
- * further down give its buttons, cards and bars their own look.
+ * Only the page has a gradient, from --bg to --bg-2. Never put --tint on --surface: in the
+ * dark, the text on both together is too faint.
  */
-:root,
-[data-palette='sunset'] {
-  --bg: light-dark(#fff5ee, #1d1024);
-  --bg-2: light-dark(#ffece9, #2b1431);
-  --surface: light-dark(#ffffff, #321d3b);
-  --text: light-dark(#3a1530, #ffeee6);
-  --muted: light-dark(#714459, #d8b2c1);
-  --guitar: light-dark(#bf3527, #ff9a82);
-  --piano: light-dark(#7a2f8f, #d9a6ff);
-  --blend: light-dark(#a02a6a, #ff8fb4);
-  --on-accent: light-dark(#ffffff, #1d1024);
-  --stage-1: light-dark(#b43a1a, #ffa27a);
-  --stage-2: light-dark(#b12561, #ff8fb0);
-  --stage-3: light-dark(#84329b, #dba0f5);
-  --stage-4: light-dark(#4a45b5, #b3b4ff);
-  --stage-5: light-dark(#0f687e, #6fd0e0);
-
-  --scene-1: light-dark(#ffd8bd, #fff0e2);
-  --scene-2: light-dark(#7d1c50, #b5406e);
-  --scene-3: light-dark(#521239, #6b2049);
-  --scene-4: light-dark(#ffb199, #ffd2c4);
-
-  --r-btn: 999px;
-  --r-card: 1.5rem;
-  --r-field: 1rem;
-  --r-seg: 999px;
-  --r-mark: 999px;
-  --enter: translateY(0.75rem);
-  --rise: translateY(1.5rem);
+[data-palette='surf'] {
+  --bg: light-dark(#b9dacd, #0f3833);
+  --bg-2: light-dark(#b9dacd, #0f3833);
+  --text: light-dark(#0c2b2a, #eef5f2);
+  --muted: light-dark(#153432, #e3ece8);
+  --on-text: light-dark(#f3f8f5, #0f3833);
+  --lane: #0c2b2a;
+  --lane-block: #1f524b;
+  --wood: #33201c;
+  --felt: #1f6f63;
+  --spark: #f3f8f5;
+}
+[data-palette='jazz'] {
+  --bg: light-dark(#a8c8f4, #12295a);
+  --bg-2: light-dark(#b6ecdc, #0d4a4f);
+  --text: light-dark(#10263d, #eef5f2);
+  --muted: light-dark(#182f46, #e3ecea);
+  --on-text: light-dark(#f3f8f5, #12295a);
+  --lane: #10263d;
+  --lane-block: #274866;
+  --wood: #1f1e24;
+  --felt: #2b5b94;
+  --spark: #cfe6f7;
+}
+[data-palette='hall'] {
+  --bg: light-dark(#f7b9c8, #4a1733);
+  --bg-2: light-dark(#ffdcb4, #6a2f1b);
+  --text: light-dark(#3a1420, #eef5f2);
+  --muted: light-dark(#441d28, #e7eae8);
+  --on-text: light-dark(#f3f8f5, #4a1733);
+  --lane: #3a1420;
+  --lane-block: #66303f;
+  --wood: #3b2417;
+  --felt: #a3202f;
+  --spark: #ffdcd6;
+}
+[data-palette='synth'] {
+  --bg: light-dark(#cbb8f6, #2a1d5e);
+  --bg-2: light-dark(#f6c0da, #5c1f50);
+  --text: light-dark(#251a40, #eef5f2);
+  --muted: light-dark(#2e2248, #e5eaea);
+  --on-text: light-dark(#f3f8f5, #2a1d5e);
+  --lane: #251a40;
+  --lane-block: #483970;
+  --wood: #341d31;
+  --felt: #5b3f9e;
+  --spark: #e9dfff;
+}
+[data-palette='folk'] {
+  --bg: light-dark(#cbdcab, #25381c);
+  --bg-2: light-dark(#cbdcab, #25381c);
+  --text: light-dark(#1f2e14, #eef5f2);
+  --muted: light-dark(#28371c, #e4ece7);
+  --on-text: light-dark(#f3f8f5, #25381c);
+  --lane: #1f2e14;
+  --lane-block: #3d5430;
+  --wood: #2c2316;
+  --felt: #47702b;
+  --spark: #dff5b0;
+}
+[data-palette='vinyl'] {
+  --bg: light-dark(#d3dadd, #273035);
+  --bg-2: light-dark(#d3dadd, #273035);
+  --text: light-dark(#1d2326, #eef5f2);
+  --muted: light-dark(#262c2f, #e4ebe9);
+  --on-text: light-dark(#f3f8f5, #273035);
+  --lane: #1d2326;
+  --lane-block: #3f4b52;
+  --wood: #1b1c1f;
+  --felt: #5a6870;
+  --spark: #ffffff;
 }
 
-[data-palette='neon'] {
-  --bg: light-dark(#f5f3ff, #0a0820);
-  --bg-2: light-dark(#e8f3ff, #190a38);
-  --surface: light-dark(#ffffff, #15112f);
-  --text: light-dark(#1a1240, #eeeaff);
-  --muted: light-dark(#554d83, #aca5d6);
-  --guitar: light-dark(#bd1275, #ff6bbd);
-  --piano: light-dark(#0a6288, #35dcf5);
-  --blend: light-dark(#6a2be0, #b199ff);
-  --on-accent: light-dark(#ffffff, #0a0820);
-  --stage-1: light-dark(#0b6874, #2fe6e0);
-  --stage-2: light-dark(#bd1275, #ff6bbd);
-  --stage-3: light-dark(#6a2be0, #b199ff);
-  --stage-4: light-dark(#1f54d0, #7fb0ff);
-  --stage-5: light-dark(#b3301e, #ff8a70);
-
-  --scene-1: light-dark(#ff7cc3, #ff5fb8);
-  --scene-2: light-dark(#38b8d8, #35dcf5);
-  --scene-3: light-dark(#8f6bf0, #a98bff);
-  --scene-4: light-dark(#c9bcff, #4a3a94);
-
-  --r-btn: 3px;
-  --r-card: 4px;
-  --r-field: 3px;
-  --r-seg: 2px;
-  --r-mark: 3px;
-  --enter: translateX(-1rem);
-  --rise: translateX(-2rem);
-}
-
-[data-palette='lounge'] {
-  --bg: light-dark(#fcf5e8, #1f1713);
-  --bg-2: light-dark(#f9efdf, #2b1e18);
-  --surface: light-dark(#fffbf2, #35271f);
-  --text: light-dark(#33201a, #f9ecd9);
-  --muted: light-dark(#664b40, #d0b6a2);
-  --guitar: light-dark(#a3401b, #f2986f);
-  --piano: light-dark(#17605b, #6cc9bf);
-  --blend: light-dark(#8a2f3a, #ee908a);
-  --on-accent: light-dark(#fffbf2, #1f1713);
-  --stage-1: light-dark(#17605b, #6cc9bf);
-  --stage-2: light-dark(#a3401b, #f2986f);
-  --stage-3: light-dark(#7c3b63, #e3a1c6);
-  --stage-4: light-dark(#35568a, #98baed);
-  --stage-5: light-dark(#962a33, #f59494);
-
-  --scene-1: light-dark(#2a1a15, #2a1a15);
-  --scene-2: light-dark(#6b5044, #6b5044);
-  --scene-3: light-dark(#f6dcb8, #fbe9cf);
-  --scene-4: light-dark(#2f8a82, #1f7069);
-
-  --r-btn: 0.75rem;
-  --r-card: 1rem;
-  --r-field: 0.6rem;
-  --r-seg: 0.5rem;
-  --r-mark: 999px;
-  --enter: scale(0.98);
-  --rise: translateY(1rem) rotate(-2deg);
-}
-
-[data-palette='campfire'] {
-  --bg: light-dark(#f7f7ec, #101a14);
-  --bg-2: light-dark(#edf3e1, #18281c);
-  --surface: light-dark(#fffef8, #1f3024);
-  --text: light-dark(#1f2e1f, #eef3e0);
-  --muted: light-dark(#4b5c46, #b1c4a6);
-  --guitar: light-dark(#2d5e33, #93d08a);
-  --piano: light-dark(#8f4319, #eca077);
-  --blend: light-dark(#1b5566, #7ccbd3);
-  --on-accent: light-dark(#fffef8, #101a14);
-  --stage-1: light-dark(#2d5e33, #93d08a);
-  --stage-2: light-dark(#8f4319, #eca077);
-  --stage-3: light-dark(#1d6070, #7ccbd3);
-  --stage-4: light-dark(#5a4a9a, #bdb2f4);
-  --stage-5: light-dark(#98323a, #f59da4);
-
-  --scene-1: light-dark(#1d4a37, #3d7050);
-  --scene-2: light-dark(#0f2c1f, #1b3d29);
-  --scene-3: light-dark(#f28a4f, #d8582a);
-  --scene-4: light-dark(#ffe8c4, #fff3dc);
-
-  --r-btn: 1rem 1rem 1.75rem 1.75rem;
-  --r-card: 1rem 1rem 2rem 2rem;
-  --r-field: 0.9rem 0.6rem 1rem 0.7rem;
-  --r-seg: 0.7rem 0.7rem 1.1rem 1.1rem;
-  --r-mark: 45% 45% 50% 50% / 35% 35% 65% 65%;
-  --enter: translateY(0.75rem) rotate(0.4deg);
-  --rise: translateY(1.25rem) rotate(1.5deg);
-}
-
-[data-palette='blossom'] {
-  --bg: light-dark(#fff6f9, #1e131f);
-  --bg-2: light-dark(#f7f0fd, #2a1b33);
-  --surface: light-dark(#ffffff, #332232);
-  --text: light-dark(#3d1f33, #fbebf2);
-  --muted: light-dark(#745063, #d6b5c7);
-  --guitar: light-dark(#b02f65, #ff9dc0);
-  --piano: light-dark(#2a6857, #8fd6bd);
-  --blend: light-dark(#8345a3, #d8aef0);
-  --on-accent: light-dark(#ffffff, #1e131f);
-  --stage-1: light-dark(#b02f65, #ff9dc0);
-  --stage-2: light-dark(#7548ab, #cfacf8);
-  --stage-3: light-dark(#2a6857, #8fd6bd);
-  --stage-4: light-dark(#3a5da3, #a8c1f8);
-  --stage-5: light-dark(#a0402c, #ffa48c);
-
-  --scene-1: light-dark(#5b2843, #5b2843);
-  --scene-2: light-dark(#ffdbe8, #fff1f6);
-  --scene-3: light-dark(#d9588b, #c9447a);
-  --scene-4: light-dark(#ffffff, #5b2843);
-
-  --r-btn: 1.4rem 0.4rem 1.4rem 0.4rem;
-  --r-card: 2rem 0.5rem 2rem 0.5rem;
-  --r-field: 1rem 0.3rem 1rem 0.3rem;
-  --r-seg: 1rem 0.3rem 1rem 0.3rem;
-  --r-mark: 70% 30% 70% 30%;
-  --enter: translateY(-0.6rem);
-  --rise: translateY(-1.25rem) rotate(2deg);
-}
-
-:root,
+/* The same in every theme. */
 [data-palette] {
-  --accent: var(--guitar);
-  --lane: color-mix(in srgb, var(--text) 12%, var(--bg));
-  --hand: color-mix(in srgb, var(--text) 26%, var(--bg));
+  --tint: light-dark(color-mix(in srgb, var(--text) 15%, transparent), color-mix(in srgb, var(--text) 13%, transparent));
+  --surface: light-dark(rgb(255 255 255 / 42%), rgb(255 255 255 / 10%));
+  --picture: 0.13;
+
+  /* Names from the old design, until every screen is rebuilt. */
+  --accent: var(--text);
+  --on-accent: var(--on-text);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --picture: 0.1;
+  }
+}
+:root[data-theme='dark'] {
+  --picture: 0.1;
 }
 
-/*
- * Components. Every button, card and bar uses these classes, so a theme can change them
- * all. Anything that depends on --accent is written out here rather than kept in a
- * variable, because each stage sets its own --accent.
- */
+/* Buttons, panels and bars. */
 @layer components {
   .btn {
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
+    min-height: 3.125rem;
     padding: 0.25rem 1.5rem;
-    border-radius: var(--r-btn);
+    border-radius: 0.75rem;
     font-size: 1.125rem;
     font-weight: 700;
     text-align: center;
@@ -188,395 +117,98 @@
     cursor: default;
   }
   .btn-primary {
-    background: var(--accent);
-    color: var(--on-accent);
+    border-radius: 0.875rem;
+    background: var(--text);
+    color: var(--on-text);
   }
   .btn-quiet {
-    border: 2px solid var(--muted);
-    background: var(--surface);
+    background: var(--tint);
     color: var(--text);
-  }
-  /* A button on a block of accent colour. */
-  .btn-invert {
-    background: var(--on-accent);
-    color: var(--accent);
   }
 
   .btn,
   .lift {
-    transition: transform var(--duration-hover) var(--ease-settle);
+    transition: transform var(--duration-press) var(--ease-settle);
   }
   .btn:not(:disabled):active,
   .lift:active {
-    transform: var(--pressed);
-  }
-  @media (hover: hover) {
-    .btn:not(:disabled, :active):hover,
-    .lift:not(:active):hover {
-      transform: var(--lifted);
-    }
+    transform: scale(0.97);
   }
 
+  /* A panel that must stand out from the page. */
   .card {
-    border-radius: var(--r-card);
+    border-radius: 0.75rem;
     background: var(--surface);
+  }
+  /* A solid block, for the one thing that matters most. */
+  .tile {
+    border-radius: 0.75rem;
+    background: var(--text);
+    color: var(--on-text);
   }
   .field {
     min-height: 3rem;
     border: 2px solid var(--muted);
-    border-radius: var(--r-field);
-    background: var(--surface);
+    border-radius: 0.75rem;
     padding-inline: 0.75rem;
   }
-  .pill {
-    border-radius: var(--r-seg);
-    background: var(--accent);
-    color: var(--on-accent);
-    font-weight: 700;
-  }
-
-  /* A block of the stage's colour, such as a stage on Home. */
-  .tile {
-    --tile: var(--accent);
-    position: relative;
-    border-radius: var(--r-card);
-    background: var(--tile);
-    color: var(--on-accent);
-  }
-  .tile-off {
-    border: 2px solid var(--accent);
-    border-radius: var(--r-card);
-    background: var(--surface);
-  }
-
-  /* The large block on Home, and the finish screen. */
-  .hero {
-    background: linear-gradient(135deg, var(--accent), var(--blend));
-    color: var(--on-accent);
-  }
-  .hero-card {
-    border-radius: var(--r-card);
-  }
-
-  /* The header. */
-  .bar {
-    background: linear-gradient(100deg, var(--accent), var(--blend));
-    color: var(--on-accent);
-  }
-
-  .seg {
-    border: 1px solid var(--muted);
-    border-radius: calc(var(--r-field) + 0.25rem);
-    background: var(--surface);
+  .field option {
+    background: var(--bg);
     color: var(--text);
   }
-  [data-palette='campfire'] .seg,
-  [data-palette='blossom'] .seg {
-    border-radius: var(--r-field);
-  }
-  .bar .seg {
-    border-color: transparent;
+
+  /* A row of choices. */
+  .seg {
+    border-radius: 0.75rem;
+    background: var(--tint);
+    color: var(--text);
   }
   .seg label {
-    border-radius: var(--r-seg);
+    border-radius: 0.5rem;
   }
   .seg label:has(:checked) {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--text);
+    color: var(--on-text);
   }
 
-  .mark {
-    border-radius: var(--r-mark);
+  /* Covers what scrolls behind it with the same paint as the page. */
+  .paint {
+    background: linear-gradient(160deg, var(--bg), var(--bg-2)) fixed;
   }
-
-  /* The page you are on has its icon on a solid shape. */
-  .nav-icon {
-    border-radius: var(--r-mark);
-    padding: 0.125rem 0.75rem;
-  }
-  [aria-current='page'] > .nav-icon {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  [aria-current='page'] > .nav-icon > .decor {
-    animation: nav-hop 450ms var(--ease-settle);
-  }
-
-  /* Behind the pages. The text on it stays easy to read, because it is nearly the page colour. */
-  .page-sky {
-    background: linear-gradient(160deg, var(--bg) 30%, var(--bg-2));
-  }
-  .tint {
-    --scene-1: color-mix(in srgb, var(--accent) 11%, var(--bg-2));
-    --scene-2: color-mix(in srgb, var(--blend) 9%, var(--bg-2));
-    --scene-3: color-mix(in srgb, var(--piano) 8%, var(--bg-2));
-    --scene-4: color-mix(in srgb, var(--accent) 6%, var(--bg-2));
-    color: color-mix(in srgb, var(--blend) 12%, var(--bg-2));
-  }
-
-  /* Sunset stage: soft and round, with a warm shadow. */
-  :root[data-palette='sunset'] :is(.btn-primary, .tile) {
-    background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--blend)));
-  }
-  :root[data-palette='sunset'] :is(.btn-primary, .btn-invert, .tile, .card, .hero-card) {
-    box-shadow: 0 0.6rem 1.4rem -0.7rem color-mix(in srgb, var(--accent) 60%, transparent);
-  }
-  :root[data-palette='sunset'] .seg {
-    border-radius: 1.75rem;
-  }
-
-  /* Neon synth: dark panels with glowing outlines. */
-  :root[data-palette='neon'] :is(.btn-primary, .tile, .bar) {
-    --tile: var(--surface);
-    background: var(--surface);
-    color: var(--text);
-  }
-  :root[data-palette='neon'] .btn-primary {
-    border: 2px solid var(--accent);
-    color: var(--accent);
-  }
-  :root[data-palette='neon'] .hero {
-    background: linear-gradient(160deg, var(--surface), var(--bg-2));
-    color: var(--text);
-  }
-  :root[data-palette='neon'] .btn-invert {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  :root[data-palette='neon'] :is(.tile, .hero-card) {
-    border: 2px solid var(--accent);
-  }
-  :root[data-palette='neon'] .card {
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--surface));
-  }
-  :root[data-palette='neon'] .bar {
-    border-bottom: 2px solid var(--accent);
-  }
-  :root[data-palette='neon'] .bar .seg {
-    border-color: var(--muted);
-  }
-  :root[data-palette='neon'] :is(.btn-primary, .btn-invert, .tile, .hero-card, .bar, .nav-icon:where([aria-current='page'] > *)) {
-    box-shadow:
-      0 0 1rem -0.1rem color-mix(in srgb, var(--accent) 55%, transparent),
-      inset 0 0 0.9rem -0.4rem color-mix(in srgb, var(--accent) 60%, transparent);
-  }
-  :root[data-palette='neon'] .tile-mark {
-    color: var(--accent);
-  }
-
-  /* Vinyl lounge: thick outlines and a solid shadow, like an old record sleeve. */
-  :root[data-palette='lounge'] :is(.btn, .tile, .card, .hero-card, .seg, .field) {
-    border: 2px solid var(--text);
-  }
-  :root[data-palette='lounge'] :is(.btn, .tile, .hero-card) {
-    border-width: 3px;
-    box-shadow: 4px 4px 0 var(--text);
-  }
-  :root[data-palette='lounge'] .card {
-    box-shadow: 3px 3px 0 color-mix(in srgb, var(--text) 45%, var(--bg));
-  }
-  :root[data-palette='lounge'] .btn:not(:disabled):active {
-    box-shadow: 1px 1px 0 var(--text);
-  }
-  :root[data-palette='lounge'] .bar {
-    background: var(--accent);
-    border-bottom: 4px solid var(--text);
-  }
-
-  /* Campfire: guitar-pick curves with a stitched edge, like a leather strap. */
-  :root[data-palette='campfire'] :is(.btn-primary, .tile, .hero-card)::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  :root[data-palette='campfire'] .card {
-    border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--surface));
-  }
-  :root[data-palette='campfire'] .bar {
-    background: var(--accent);
-    box-shadow: inset 0 -0.45rem 0 -0.1rem color-mix(in srgb, var(--blend) 70%, var(--accent));
-  }
-
-  /* Blossom: white petals with fine borders. */
-  :root[data-palette='blossom'] .tile {
-    --tile: var(--surface);
-    border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--surface));
-    color: var(--text);
-  }
-  :root[data-palette='blossom'] .card {
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--surface));
-  }
-  :root[data-palette='blossom'] .tile-mark {
-    border-radius: var(--r-mark);
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  :root[data-palette='blossom'] .bar {
-    border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--surface));
-    background: var(--surface);
-    color: var(--accent);
-  }
-  :root[data-palette='blossom'] .bar .seg {
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--surface));
-  }
-}
-
-/* How a button moves when it is pointed at and pressed. */
-:root {
-  --lifted: translateY(-2px);
-  --pressed: scale(0.96);
-  --duration-hover: 140ms;
-}
-:root[data-palette='neon'] {
-  --lifted: scale(1.02);
-}
-:root[data-palette='lounge'] {
-  --lifted: translate(-1px, -1px);
-  --pressed: translate(3px, 3px);
-}
-:root[data-palette='campfire'] {
-  --lifted: rotate(-0.6deg);
-}
-:root[data-palette='blossom'] {
-  --lifted: translateY(-2px) rotate(0.4deg);
 }
 
 /*
- * The pictures. Each plays once and then rests. Nothing lasts more than five seconds,
- * counting its delay.
+ * The dark ground that every diagram sits on, the same with the lights up or down. It
+ * swaps the text colours too, so that everything inside is easy to see.
  */
-@keyframes nav-hop {
-  40% {
-    transform: var(--hop);
+@layer components {
+  .ground {
+    --text: var(--pearl);
+    --muted: var(--inlay);
+    --on-text: var(--lane);
+    --accent: var(--pearl);
+    --on-accent: var(--lane);
+    --tint: var(--lane-block);
+    --surface: var(--lane-block);
+    border-radius: 0.75rem;
+    background: var(--lane);
+    color: var(--text);
   }
-}
-:root {
-  --hop: translateY(-4px);
-}
-:root[data-palette='neon'] {
-  --hop: scale(1.25);
-}
-:root[data-palette='lounge'] {
-  --hop: rotate(180deg);
-}
-:root[data-palette='campfire'] {
-  --hop: rotate(-14deg);
-}
-:root[data-palette='blossom'] {
-  --hop: scale(0.8) rotate(20deg);
+  svg.ground {
+    padding: 0.75rem;
+  }
+  @media (orientation: landscape) and (max-height: 30rem) {
+    svg.ground {
+      padding: 0.375rem;
+    }
+  }
 }
 
-.scene .decor {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes scene-up {
-  from {
-    transform: translateY(5rem);
+/* The bar at the bottom of a phone. Beside the page on wider screens, it has no ground. */
+@media (width < 48rem) {
+  .main-nav {
+    --text: var(--pearl);
+    --on-text: var(--lane);
+    background: var(--lane);
   }
-}
-@utility animate-scene-up {
-  animation: scene-up 2.6s var(--ease-settle) both;
-}
-
-@keyframes scene-sweep {
-  0% {
-    transform: rotate(-24deg);
-  }
-  50% {
-    transform: rotate(16deg);
-  }
-}
-@utility animate-scene-sweep {
-  animation: scene-sweep 4.4s ease-in-out both;
-}
-
-@keyframes scene-spin {
-  from {
-    transform: rotate(-900deg);
-  }
-}
-@utility animate-scene-spin {
-  animation: scene-spin 4.8s cubic-bezier(0.2, 0.4, 0.4, 1) both;
-}
-
-@keyframes scene-arm {
-  from {
-    transform: rotate(-26deg);
-  }
-}
-@utility animate-scene-arm {
-  animation: scene-arm 1.2s var(--ease-settle) both;
-}
-
-@keyframes scene-bars {
-  0% {
-    transform: scaleY(0.1);
-  }
-  20% {
-    transform: scaleY(1);
-  }
-  40% {
-    transform: scaleY(0.45);
-  }
-  60% {
-    transform: scaleY(0.9);
-  }
-  80% {
-    transform: scaleY(0.6);
-  }
-}
-@utility animate-scene-bars {
-  animation: scene-bars 3.8s ease-in-out both;
-}
-
-@keyframes scene-flame {
-  0%,
-  40%,
-  80% {
-    transform: scale(1, 1);
-  }
-  20%,
-  60% {
-    transform: scale(0.9, 1.14);
-  }
-}
-@utility animate-scene-flame {
-  animation: scene-flame 2.2s ease-in-out 2 both;
-}
-
-@keyframes scene-float {
-  from {
-    opacity: 0;
-    transform: translate(-0.75rem, 4rem);
-  }
-  40% {
-    opacity: 1;
-  }
-  60% {
-    transform: translate(0.75rem, 1.25rem);
-  }
-}
-@utility animate-scene-float {
-  animation: scene-float 3.6s ease-out both;
-}
-
-@keyframes scene-fall {
-  from {
-    opacity: 0;
-    transform: translate(3rem, -7rem) rotate(-220deg);
-  }
-  30% {
-    opacity: 1;
-  }
-  55% {
-    transform: translate(-0.5rem, -3rem) rotate(-90deg);
-  }
-}
-@utility animate-scene-fall {
-  animation: scene-fall 3.6s ease-in-out both;
 }

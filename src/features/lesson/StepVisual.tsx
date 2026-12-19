@@ -3,6 +3,7 @@ import type { ChordChart, Visual } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
 import { playNow } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
+import { ChordName } from '../../diagrams/ChordName.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
@@ -64,7 +65,9 @@ function GuitarChord({ chord }: Of<'chord'>) {
   const played = [6, 5, 4, 3, 2, 1].filter((string) => shape.frets[6 - string] !== 'x');
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-5xl font-bold">{chord}</p>
+      <p>
+        <ChordName className="text-6xl">{chord}</ChordName>
+      </p>
       <ChordDiagram shape={shape} activeStrings={strings ?? []} leftHanded={leftHanded} className="w-56" />
       <HearButton
         onClick={() => {
@@ -83,7 +86,9 @@ function PianoChord({ chord, hand }: Of<'chord'>) {
   const voicing = voicingOf(chord, hand);
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-5xl font-bold">{chord}</p>
+      <p>
+        <ChordName className="text-6xl">{chord}</ChordName>
+      </p>
       <Keyboard
         from={hand === 'left' ? 'C3' : 'C4'}
         to={hand === 'left' ? 'B3' : 'E5'}

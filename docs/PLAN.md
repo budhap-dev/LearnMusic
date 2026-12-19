@@ -96,11 +96,11 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 
 - [x] **PR 28. Redesign spec** (`docs/redesign`)
   The target design, the mock-ups, this phase and the prompt.
-- [ ] **PR 29. Six music themes and new type** (`feat/new-look`)
+- [x] **PR 29. Six music themes and new type** (`feat/new-look`)
   Surf, Jazz club, Concert hall, Synthwave, Campfire and Record shop: the colours, the three page gradients and the background pictures. Also the Anybody font, `ChordName`, plain buttons and corners, the theme tiles and Lights in Settings, and a theme for each instrument. Old colour names point at the new ones. `Scene`, `Motif` and the five old themes go.
   *Done when:* every page looks right in all six themes, light and dark, the new contrast checks pass at both ends of each gradient and over the pictures, and a student's old theme carries over.
 - [ ] **PR 30. The neck and the keyboard** (`feat/neck-and-keys`)
-  `Neck` and `Keys`, upright and sideways, with inlays, lit strings and left-handed mode. Chord diagrams, the fretboard, tab, staff, hands and pictures move onto a dark ground.
+  `Neck` and `Keys`, upright and sideways, with inlays, lit strings and left-handed mode. Chord diagrams and the fretboard move from the plain `lane` panel they got in PR 29 onto wood. The piece of neck or keyboard below the theme tiles in Settings.
   *Done when:* `/lab` shows each part in every theme, and lessons still read clearly.
 - [ ] **PR 31. Learn page** (`feat/learn-page`)
   The path as a neck or keyboard, in place of Home and Path. Four items in the navigation, and links in the header on desktop. Old `/path` links still work.

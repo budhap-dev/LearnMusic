@@ -13,12 +13,12 @@ type Status = 'done' | 'next' | 'later';
 /** Done, next and later differ by shape and words as well as colour. */
 function Marker({ status, label }: { status: Status; label: ReactNode }) {
   const shape = {
-    done: 'bg-accent text-on-accent',
-    next: 'decor animate-pop bg-surface text-text ring-4 ring-accent scale-110',
-    later: 'border-3 border-muted bg-surface text-text',
+    done: 'bg-text text-on-text',
+    next: 'decor animate-pop border-4 border-text scale-110',
+    later: 'border-2 border-muted',
   }[status];
   return (
-    <span aria-hidden="true" className={`relative z-10 grid size-12 shrink-0 mark place-items-center text-xl font-bold ${shape}`}>
+    <span aria-hidden="true" className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full text-xl font-bold ${shape}`}>
       {status === 'done' ? (
         <Icon name="check" className="size-7" />
       ) : (
@@ -30,8 +30,8 @@ function Marker({ status, label }: { status: Status; label: ReactNode }) {
 
 function Row({ id, status, label, title }: { id: string; status: Status; label: ReactNode; title: string }) {
   return (
-    <li className="relative not-last:before:absolute not-last:before:top-8 not-last:before:-bottom-6 not-last:before:left-[calc(1.5rem-2px)] not-last:before:w-1 not-last:before:bg-accent/40">
-      <Link to={linkTo(id)} className="lift flex min-h-16 items-center gap-4 rounded-(--r-card) py-1">
+    <li className="relative not-last:before:absolute not-last:before:top-14 not-last:before:-bottom-4 not-last:before:left-[calc(1.5rem-2px)] not-last:before:w-1 not-last:before:bg-tint">
+      <Link to={linkTo(id)} className="lift flex min-h-16 items-center gap-4 rounded-xl py-1">
         <Marker status={status} label={label} />
         <span
           className={`flex min-h-14 grow items-center justify-between gap-3 px-5 py-2 ${
@@ -70,13 +70,13 @@ export function PathPage() {
             key={stage.stage}
             id={`stage-${stage.stage}`}
             aria-labelledby={`stage-${stage.stage}-title`}
-            className={`stage-${stage.stage} scroll-mt-4 space-y-4`}
+            className="scroll-mt-4 space-y-4"
           >
             {open ? (
               <>
-                <header className="tile p-5">
+                <header>
                   <p className="font-semibold">Stage {stage.stage}</p>
-                  <h2 id={`stage-${stage.stage}-title`} className="text-3xl">
+                  <h2 id={`stage-${stage.stage}-title`}>
                     {stage.title}
                   </h2>
                   <StageStaff total={stage.lessons.length} done={lessonsDone(stage, done)} />
@@ -94,9 +94,9 @@ export function PathPage() {
                 </ol>
               </>
             ) : (
-              <div className="tile-off p-5">
+              <div className="pb-2">
                 <p className="font-semibold">Stage {stage.stage}, coming later</p>
-                <h2 id={`stage-${stage.stage}-title`} className="text-2xl">
+                <h2 id={`stage-${stage.stage}-title`}>
                   {stage.title}
                 </h2>
                 <p className="mt-1 text-muted">Goal: “{stage.check[0]}”</p>

@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
 import { setPageTitle } from '../name.ts';
-import { Motif } from './Motif.tsx';
 
 interface Props {
   title: string;
@@ -17,12 +16,7 @@ export function Page({ title, hideTitle = false, className = 'max-w-2xl space-y-
 
   return (
     <div className={className}>
-      {!hideTitle && (
-        <div className="flex items-center gap-3">
-          <Motif className="decor size-10 shrink-0 animate-pop text-accent" />
-          <h1 className="text-4xl">{title}</h1>
-        </div>
-      )}
+      {!hideTitle && <h1>{title}</h1>}
       {children}
     </div>
   );
