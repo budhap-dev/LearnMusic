@@ -4,6 +4,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **Order changed on 19 December 2026:** lessons come first, so PRs 12 to 14 are built before PRs 7 to 11. The numbers stay the same.
 
+**Added on 19 December 2026:** PRs 22 to 24. PR 22 is built next, before PR 10.
+
 **First usable release = Phases 0 to 3:** stages 1 to 3 for both instruments, three chord charts and five full scores.
 
 ## Phase 0: Foundations
@@ -52,6 +54,12 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
 - [x] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
 - [ ] **PR 15. Stage 3 for both** (`content/stage-3`)
+- [ ] **PR 22. Logo and phone landscape** (`feat/logo-and-landscape`)
+  A logo for the header, the browser tab and the phone's home screen. A landscape layout for the song and lesson players.
+  *Done when:* on a phone held sideways, the timeline, the main diagram and the controls are all visible while music plays, and the app can be added to the home screen.
+- [ ] **PR 23. Colour themes** (`feat/colour-themes`)
+  A choice of music-inspired colour themes in Settings, following the rules in [DESIGN.md](DESIGN.md). Show the owner the colours before building.
+  *Done when:* every theme passes the contrast checks in light and dark, and the choice applies from the first paint.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
 
@@ -64,11 +72,14 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [ ] **PR 20. Import your own files** (`feat/import`)
   MusicXML and ChordPro, stored only on the user's device.
 - [ ] **PR 21. Guitar tuner** (`feat/tuner`)
-  Microphone pitch detection, processed on the device.
+  Shows the note, and whether to tighten or loosen the string. Microphone pitch detection, processed on the device.
+- [ ] **PR 24. Listen to the student** (`feat/listen`)
+  Uses the tuner's pitch detection to check what the student plays, as described in [PRODUCT.md](PRODUCT.md#listening-to-the-student). Start with a trial: record how often it is right for single notes and for chords, on a real guitar and a real piano. Then build only the parts that are reliable.
+  *Done when:* the trial results are in [ARCHITECTURE.md](ARCHITECTURE.md), and a student can play *Ode to Joy* and see which notes matched.
 
 ## Later
 
-Ideas go here, not into a current pull request: listening to the student play and giving feedback, teacher view with several students, MIDI keyboard input, ukulele and bass.
+Ideas go here, not into a current pull request: teacher view with several students, MIDI keyboard input, ukulele and bass.
 
 More full scores, after the first five. Check each one's rights as described in [SONG_CONTENT.md](SONG_CONTENT.md) before adding it.
 
@@ -99,4 +110,5 @@ More full scores, after the first five. Check each one's rights as described in 
 | Copyrighted material gets in | Schema has no lyrics or melody fields for chord charts, and the pull request checklist asks |
 | Full score library is heavy | Loaded only on full score pages. Size measured in PR 10 |
 | Sound blocked on phones | Audio starts only after a tap, and is tested on a real iPhone |
+| The app says a correct note is wrong | Trial before building PR 24. When it is not sure, it says so and never marks the note wrong |
 | Scope grows | The release line is the end of Phase 3 |

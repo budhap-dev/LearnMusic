@@ -141,7 +141,7 @@ Song unlocks are worked out by comparing a song's `requires` with the `teaches` 
 
 ## Privacy and safety
 
-No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner, and sound is processed on the device. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
+No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
 
 ## Tests
 

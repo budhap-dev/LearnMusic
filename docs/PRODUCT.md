@@ -22,7 +22,7 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | Songs | Searches and filters. Sees which songs are ready to play |
 | Song | Plays along with a chord chart or full score |
 | Tools | Metronome, chord finder and, later, a tuner |
-| Settings | Theme, left-handed mode, note names, reduced motion, export of progress |
+| Settings | Light or dark, colour theme, left-handed mode, note names, reduced motion, export of progress |
 
 ## Learning paths
 
@@ -59,6 +59,22 @@ A song is marked "ready to play" when the student has finished the lessons for e
 | Photograph | D, Bm, A, G, capo | Stage 4 | C, Am, G, F | Stage 3 |
 
 Guitar requirements are for the easier versions in [SONG_CONTENT.md](SONG_CONTENT.md).
+
+## Listening to the student
+
+Planned for after the first release. The app uses the device's microphone to hear whether the student is playing the right thing.
+
+| What it checks | How far to trust it |
+|---|---|
+| One note at a time: tuning, melodies, scales | Reliable in a quiet room |
+| Timing of each note | Good, once the device's delay has been measured |
+| Chords | Less certain. It can tell whether the expected chord is likely, but not always which string or finger is wrong |
+| Posture, hand shape and finger choice | Not possible from sound |
+
+- It is always optional, and starts only when the student turns it on.
+- It shows "matched", "not sure" or "try again". There are no scores, and it never blocks a lesson.
+- The app's own sound can confuse it, so it suggests headphones or plays only a visual beat.
+- Sound is processed on the device. It is never recorded, saved or sent anywhere.
 
 ## Not in the first release
 
