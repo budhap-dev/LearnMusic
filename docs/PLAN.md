@@ -46,8 +46,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   *Done when:* the owner has played each one against the recording and marked it `verified`.
 - [x] **PR 10. Full score player** (`feat/full-score-player`)
   Notation with guitar tab, drawn by alphaTab and moved by our own clock. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Piano shows the right hand only. The left hand comes with the next piano work.
-- [ ] **PR 11. First five full scores** (`content/first-full-scores`)
-  Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday.
+- [x] **PR 11. First five full scores** (`content/first-full-scores`)
+  Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday. The last four have a guitar part only. All are drafts until the owner has played them through.
 
 ## Phase 3: Learning paths
 

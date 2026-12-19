@@ -1,0 +1,14 @@
+{
+  "id": "greensleeves",
+  "title": "Greensleeves",
+  "artist": "Traditional English",
+  "kind": "full-score",
+  "status": "draft",
+  "toVerify": ["played through by a person on guitar"],
+  "key": "A minor",
+  "timeSignature": "3/4",
+  "bpm": 100,
+  "score": "greensleeves",
+  "guitar": { "stage": 4, "requires": ["notes:guitar-strings-1-2", "notes:guitar-strings-3-4", "notes:guitar-sharps", "technique:three-beats"] },
+  "links": { "recording": null, "sheetMusic": null }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "happy-birthday",
+  "title": "Happy Birthday",
+  "rights": {
+    "basis": "public-domain",
+    "source": "Melody by Patty Hill (1868-1946) and Mildred Hill (1859-1916), published as \"Good Morning to All\" in 1893. Free to use in the US after a 2016 court judgment, and in the EU since 1 January 2017. Our own arrangement, in C major."
+  },
+  "beatsPerBar": 3,
+  "notes": [
+    { "note": null, "length": 2 },
+    { "note": "G3", "length": 0.75, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "G3", "length": 0.25, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "A3", "length": 1, "guitar": { "string": 3, "fret": 2, "finger": 2 } },
+    { "note": "G3", "length": 1, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 } },
+    { "note": "B3", "length": 2, "guitar": { "string": 2, "fret": 0 } },
+    { "note": "G3", "length": 0.75, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "G3", "length": 0.25, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "A3", "length": 1, "guitar": { "string": 3, "fret": 2, "finger": 2 } },
+    { "note": "G3", "length": 1, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 } },
+    { "note": "C4", "length": 2, "guitar": { "string": 2, "fret": 1, "finger": 1 } },
+    { "note": "G3", "length": 0.75, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "G3", "length": 0.25, "guitar": { "string": 3, "fret": 0 } },
+    { "note": "G4", "length": 1, "guitar": { "string": 1, "fret": 3, "finger": 3 } },
+    { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 } },
+    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 } },
+    { "note": "B3", "length": 1, "guitar": { "string": 2, "fret": 0 } },
+    { "note": "A3", "length": 1, "guitar": { "string": 3, "fret": 2, "finger": 2 } },
+    { "note": "F4", "length": 0.75, "guitar": { "string": 1, "fret": 1, "finger": 1 } },
+    { "note": "F4", "length": 0.25, "guitar": { "string": 1, "fret": 1, "finger": 1 } },
+    { "note": "E4", "length": 1, "guitar": { "string": 1, "fret": 0 } },
+    { "note": "C4", "length": 1, "guitar": { "string": 2, "fret": 1, "finger": 1 } },
+    { "note": "D4", "length": 1, "guitar": { "string": 2, "fret": 3, "finger": 3 } },
+    { "note": "C4", "length": 3, "guitar": { "string": 2, "fret": 1, "finger": 1 } }
+  ]
+}

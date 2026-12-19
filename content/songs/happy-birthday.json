@@ -1,0 +1,14 @@
+{
+  "id": "happy-birthday",
+  "title": "Happy Birthday",
+  "artist": "Patty and Mildred Hill",
+  "kind": "full-score",
+  "status": "draft",
+  "toVerify": ["played through by a person on guitar"],
+  "key": "C major",
+  "timeSignature": "3/4",
+  "bpm": 90,
+  "score": "happy-birthday",
+  "guitar": { "stage": 3, "requires": ["notes:guitar-strings-1-2", "notes:guitar-strings-3-4", "technique:three-beats"] },
+  "links": { "recording": null, "sheetMusic": null }
+}
