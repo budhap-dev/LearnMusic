@@ -63,6 +63,9 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 23. Colour themes** (`feat/colour-themes`)
   A choice of music-inspired colour themes in Settings, following the rules in [DESIGN.md](DESIGN.md). The owner chose the colours on 19 December 2026.
   *Done when:* every theme passes the contrast checks in light and dark, and the choice applies from the first paint.
+- [x] **PR 26. New themes** (`feat/new-themes`)
+  Five new themes in place of the first five. Each changes the colours, shapes, icons, pictures and movement of every page, as described in [DESIGN.md](DESIGN.md#themes).
+  *Done when:* every theme passes the contrast and accessibility checks in light and dark, and fits a screen 360 px wide.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
 

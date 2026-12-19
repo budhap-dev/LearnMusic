@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react';
 
 const options = {
   theme: ['system', 'light', 'dark'],
-  palette: ['classic', 'vinyl', 'concert', 'jazz', 'festival'],
+  palette: ['sunset', 'neon', 'lounge', 'campfire', 'blossom'],
   motion: ['system', 'reduced'],
   instrument: ['guitar', 'piano'],
   guitarHand: ['right', 'left'],
@@ -19,7 +19,7 @@ export type GuitarHand = (typeof options.guitarHand)[number];
 
 export interface Preferences {
   theme: Theme;
-  /** The colour theme. Works with light and dark. */
+  /** The theme: colours, shapes, icons and pictures. Works with light and dark. */
   palette: Palette;
   motion: Motion;
   instrument: Instrument;

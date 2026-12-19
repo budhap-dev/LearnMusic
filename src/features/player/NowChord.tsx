@@ -77,7 +77,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
         <p className="flex items-center gap-3 font-semibold short:flex-col short:gap-1">
           Left hand
           <span
-            className={`grid h-11 min-w-14 place-items-center rounded-xl border-3 px-3 text-2xl font-bold ${
+            className={`grid h-11 min-w-14 place-items-center rounded-(--r-field) border-3 px-3 text-2xl font-bold ${
               sounding ? 'border-on-now bg-now text-on-now' : 'border-muted bg-surface'
             }`}
           >

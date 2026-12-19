@@ -1,71 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import '@fontsource-variable/bricolage-grotesque';
+@import './themes.css';
 
-/*
- * Design tokens. Values and rules are in docs/DESIGN.md.
- *
- * Colour themes. A theme changes only these colours. scripts/colours.test.ts checks the
- * contrast of every theme.
- */
-:root,
-[data-palette='classic'] {
-  --bg: light-dark(#f5f8fb, #0f1828);
-  --surface: light-dark(#ffffff, #1a2639);
-  --text: light-dark(#14213a, #eaf0f8);
-  --muted: light-dark(#51607a, #9dacc4);
-  --guitar: light-dark(#a8480f, #f09a5e);
-  --piano: light-dark(#1d5ab8, #7fb0ff);
-  --on-accent: light-dark(#ffffff, #0f1828);
-  --lane: light-dark(#dde6f1, #22314a);
-  --hand: light-dark(#c6d3e6, #3d4f6d);
-}
-
-[data-palette='vinyl'] {
-  --bg: light-dark(#f6f5f3, #141213);
-  --surface: light-dark(#ffffff, #252122);
-  --text: light-dark(#1f1a1b, #f3efee);
-  --muted: light-dark(#625858, #b5a9a9);
-  --guitar: light-dark(#b3242b, #ff7f62);
-  --piano: light-dark(#155e75, #6cc5dc);
-  --on-accent: light-dark(#ffffff, #141213);
-}
-
-[data-palette='concert'] {
-  --bg: light-dark(#fbf5f7, #1c0f18);
-  --surface: light-dark(#ffffff, #2e1b28);
-  --text: light-dark(#2e1420, #f8ecf1);
-  --muted: light-dark(#6e5261, #c4a6b5);
-  --guitar: light-dark(#8c1d40, #dfa3b3);
-  --piano: light-dark(#3f3d9e, #afb0ff);
-  --on-accent: light-dark(#ffffff, #1c0f18);
-}
-
-[data-palette='jazz'] {
-  --bg: light-dark(#f1f8f7, #081b1e);
-  --surface: light-dark(#ffffff, #122b2f);
-  --text: light-dark(#0c2a2e, #e4f3f2);
-  --muted: light-dark(#476266, #97b5b7);
-  --guitar: light-dark(#0b6470, #5fd0d6);
-  --piano: light-dark(#7b2f7f, #e7a0e6);
-  --on-accent: light-dark(#ffffff, #081b1e);
-}
-
-[data-palette='festival'] {
-  --bg: light-dark(#f9f6fe, #170f2b);
-  --surface: light-dark(#ffffff, #261b42);
-  --text: light-dark(#22143f, #f1ecfc);
-  --muted: light-dark(#62557e, #b3a6d3);
-  --guitar: light-dark(#c01860, #ff78c8);
-  --piano: light-dark(#5b32c9, #bba2ff);
-  --on-accent: light-dark(#ffffff, #170f2b);
-}
-
-[data-palette]:not([data-palette='classic']) {
-  --lane: color-mix(in srgb, var(--text) 12%, var(--bg));
-  --hand: color-mix(in srgb, var(--text) 26%, var(--bg));
-}
-
+/* Design tokens that are the same in every theme. Values and rules are in docs/DESIGN.md. */
 :root {
   color-scheme: light dark;
 
@@ -74,8 +12,6 @@
   /* "Play this now" and nothing else. Always add an outline or a shape change. */
   --now: #ffc53d;
   --on-now: #14213a;
-
-  --accent: var(--guitar);
 
   /* Solid colours for fingers 1 to 5. Always shown with a number. */
   --pop-1: light-dark(#c42e3f, #ff8a8f);
@@ -97,7 +33,6 @@
   --duration-key-press: 80ms;
   --duration-key-release: 120ms;
   --duration-stage: 1400ms;
-  --slide: 0.5rem;
 }
 
 :root[data-theme='light'] {
@@ -112,21 +47,21 @@
   --accent: var(--piano);
 }
 
-/* Each stage has its own solid colour, always shown with its number. */
+/* Each stage has its own colour in every theme, always shown with its number. */
 .stage-1 {
-  --accent: var(--pop-2);
+  --accent: var(--stage-1);
 }
 .stage-2 {
-  --accent: var(--pop-3);
+  --accent: var(--stage-2);
 }
 .stage-3 {
-  --accent: var(--pop-5);
+  --accent: var(--stage-3);
 }
 .stage-4 {
-  --accent: var(--pop-4);
+  --accent: var(--stage-4);
 }
 .stage-5 {
-  --accent: var(--pop-1);
+  --accent: var(--stage-5);
 }
 
 @theme inline {
@@ -140,6 +75,7 @@
   --color-now: var(--now);
   --color-on-now: var(--on-now);
   --color-accent: var(--accent);
+  --color-blend: var(--blend);
   --color-on-accent: var(--on-accent);
   --color-pop-1: var(--pop-1);
   --color-pop-2: var(--pop-2);
@@ -247,7 +183,7 @@
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--slide));
+    transform: var(--enter);
   }
 }
 
@@ -277,7 +213,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: var(--rise);
   }
 }
 
@@ -352,35 +288,20 @@
   animation: key-dip 1.6s var(--ease-settle) 2 both;
 }
 
-@keyframes equaliser {
-  0% {
-    transform: scaleY(0);
-  }
-  35% {
-    transform: scaleY(1);
-  }
-  55% {
-    transform: scaleY(0.6);
-  }
-  75% {
-    transform: scaleY(0.9);
-  }
-  100% {
-    transform: scaleY(0.75);
-  }
-}
-
-@utility animate-equaliser {
-  animation: equaliser 1.3s var(--ease-settle) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .decor {
     animation: none !important;
   }
+  .btn,
+  .lift {
+    transform: none !important;
+  }
 }
 :root[data-motion='reduced'] .decor {
   animation: none !important;
+}
+:root[data-motion='reduced'] :is(.btn, .lift) {
+  transform: none !important;
 }
 
 /* Reduced motion, from the device or from Settings: nothing slides or fades. */
@@ -390,7 +311,7 @@
     --duration-key-press: 0s;
     --duration-key-release: 0s;
     --duration-stage: 0s;
-    --slide: 0rem;
+    --duration-hover: 0s;
   }
 }
 
@@ -399,5 +320,5 @@
   --duration-key-press: 0s;
   --duration-key-release: 0s;
   --duration-stage: 0s;
-  --slide: 0rem;
+  --duration-hover: 0s;
 }

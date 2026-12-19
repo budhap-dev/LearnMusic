@@ -6,7 +6,7 @@ One colour, marigold, always means **play this now**. It moves across the chord 
 
 **Bold outside, calm inside.** Home, the path and the finish screens use large blocks of solid colour, big type and short animations. Inside a lesson there is one main diagram, few words and plenty of space.
 
-Use solid colours, not gradients. Guitar, piano and each stage have their own colour.
+Guitar, piano and each stage have their own colour in every theme. Gradients and glows belong to headers, buttons and the theme pictures. Diagrams use solid colours only.
 
 ## Logo
 
@@ -16,43 +16,42 @@ The shape is in `src/app/components/Logo.tsx`, `public/favicon.svg` and `public/
 
 ## Colour
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `bg` | `#F5F8FB` | `#0F1828` | Page |
-| `surface` | `#FFFFFF` | `#1A2639` | Panels |
-| `text` | `#14213A` | `#EAF0F8` | Main text |
-| `muted` | `#51607A` | `#9DACC4` | Secondary text |
-| `guitar` | `#A8480F` | `#F09A5E` | Guitar accents, after copper strings |
-| `piano` | `#1D5AB8` | `#7FB0FF` | Piano accents |
-| `now` | `#FFC53D` | `#FFC53D` | Play this now. Text on it is always `#14213A` |
-| `ok` | `#1B7A4B` | `#5FCB94` | Completed |
-| `on-accent` | `#FFFFFF` | `#0F1828` | Text on any solid colour except `now` |
-| `pop-1` | `#C42E3F` | `#FF8A8F` | Finger 1, red |
-| `pop-2` | `#0A7A70` | `#46D1BF` | Finger 2, teal |
-| `pop-3` | `#6A3FD0` | `#B9A0FF` | Finger 3, violet |
-| `pop-4` | `#1D5AB8` | `#7FB0FF` | Finger 4, blue |
-| `pop-5` | `#AD2A7C` | `#FF8CCB` | Finger 5, pink |
+| Token | Use | Same in every theme? |
+|---|---|---|
+| `bg`, `bg-2` | Page, and the colour it fades to | No |
+| `surface` | Panels | No |
+| `text`, `muted` | Main and secondary text | No |
+| `guitar`, `piano` | The instrument's accent | No |
+| `stage-1` to `stage-5` | The stage's accent, always with its number | No |
+| `blend` | The colour an accent fades to in headers and buttons | No |
+| `on-accent` | Text on any accent colour | No |
+| `scene-1` to `scene-4` | The theme's picture. Never text | No |
+| `now` | Play this now. `#FFC53D`, and text on it is always `#14213A` | Yes |
+| `ok` | Completed. `#1B7A4B` light, `#5FCB94` dark | Yes |
+| `pop-1` to `pop-5` | Fingers: 1 red, 2 teal, 3 violet, 4 blue, 5 pink | Yes |
 
-These are CSS variables in `src/index.css`. The text, accent and `ok` colours reach at least 4.5:1 against both `bg` and `surface`. Check any new pair.
+The fixed colours are in `src/index.css`, and the rest are in `src/themes.css`. Text and accent colours reach at least 4.5:1 against `bg`, `bg-2` and `surface`, and `on-accent` reaches it along the whole fade from an accent to `blend`. `scripts/colours.test.ts` checks this for every theme, light and dark.
 
 `now` does not stand out enough on a light page by itself. Always give it a dark outline or a shape change as well.
 
-### Colour themes
+### Themes
 
-The student picks a theme in Settings, separately from light or dark. The table above shows the default.
+The student picks a theme in Settings, separately from light or dark. A theme changes the whole look: colours, button and card shapes, icons, pictures and how things arrive on the page.
 
-| Theme | `data-palette` | Idea |
-|---|---|---|
-| Copper and ivory (default) | `classic` | Guitar strings and piano keys. |
-| Vinyl | `vinyl` | A black record with a red label, and its petrol-blue sleeve. |
-| Concert hall | `concert` | Velvet seats, the curtain and the dark above the stage. |
-| Jazz club | `jazz` | Late, low light: deep teal walls and a plum spotlight. |
-| Festival | `festival` | Posters and stage lights on a summer evening. |
+| Theme | `data-palette` | Colours | Buttons and cards | Icons | Picture |
+|---|---|---|---|---|---|
+| Sunset stage (default) | `sunset` | Coral, plum and peach | Round, with a soft shadow | Solid, with the detail cut out | The sun rises between two stage lights |
+| Neon synth | `neon` | Hot pink, cyan and indigo | Square, with glowing outlines | Thin double lines | Equaliser bars jump beside a striped sun |
+| Vinyl lounge | `lounge` | Terracotta, teal and cream | Thick outlines and a solid shadow | Bold, with an offset tint | A record spins up and the arm drops |
+| Campfire | `campfire` | Forest green, wood and cream | Guitar-pick curves with a stitched edge | Drawn twice by hand | A fire flickers and sparks rise |
+| Blossom | `blossom` | Rose, jade and lilac | Petal corners and fine borders | Fine lines with a small flower | Petals fall from a branch |
 
-- A theme may change only `bg`, `surface`, `text`, `muted`, `guitar`, `piano` and `on-accent`. The neutral colours in the timeline and the hand are mixed from `text` and `bg`.
-- A theme never changes `now`, `ok`, the finger colours or the stage colours, because those carry meaning.
-- Every theme has a light and a dark version, uses solid colours, and passes the same contrast checks. `scripts/colours.test.ts` runs them on `src/index.css`.
-- Themes take their colours from music, such as an instrument, a stage or a style. They do not use band names, logos or album art.
+- A theme never changes `now`, `ok` or the finger colours, because those carry meaning. It never changes a diagram's shape or size.
+- Build every button, card and bar from the classes in `src/themes.css`, such as `btn`, `card`, `tile`, `hero` and `bar`, so that all themes reach it. Use the corner variables, such as `rounded-(--r-field)`, for anything else.
+- Draw icons with `Icon`. Each one is a single set of shapes that every theme draws in its own way.
+- A theme's picture (`Scene`) appears on Home, on the finish screens, in Settings and, very faintly, behind the main pages. It never appears on a lesson or song screen.
+- Every theme has a light and a dark version and passes the same checks.
+- Themes take their ideas from music and the places it is played. They do not use band names, logos or album art.
 
 ## Type
 
@@ -79,7 +78,7 @@ Both are open source and served from the app. Body text is at least 16 px. The c
 
 Each finger keeps its own colour in every diagram, always with its number.
 
-The same colours mark the five stages, always with the stage number: 1 teal, 2 violet, 3 pink, 4 blue, 5 red. A lesson uses its stage colour for its header, buttons and timeline.
+Each theme has its own five stage colours, always shown with the stage number. A lesson uses its stage colour for its header, buttons and timeline.
 
 Every diagram is SVG, has a text description such as "G major: middle finger on string 6, fret 3…", and has a left-handed version where it applies.
 
@@ -87,7 +86,7 @@ Every diagram is SVG, has a text description such as "G major: middle finger on 
 
 While music plays, animation only explains timing or movement.
 
-Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip, notes that pop in. It never runs for more than five seconds, never runs while music plays, and stops with reduced motion. Give it the `decor` class.
+Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip, the theme's picture. It never runs for more than five seconds, never runs while music plays, and stops with reduced motion. Give it the `decor` class.
 
 | Movement | How it behaves |
 |---|---|
@@ -96,7 +95,8 @@ Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip
 | Strum | The arrow lights up and strings ripple in the order they are played |
 | Piano key | Presses down in 80 ms and releases in 120 ms |
 | Timeline | Moves steadily with the music, with no jumps |
-| Page and panel changes | 200 ms fade with a small slide |
+| Page and panel changes | 200 ms fade with a small movement, which each theme sets |
+| Buttons and cards | A small movement when pointed at and pressed, which each theme sets |
 | Stage complete | The path draws itself to the next stage, once, in under 1.5 s |
 
 - Animate only `transform` and `opacity`, at 60 frames per second on a mid-range phone.

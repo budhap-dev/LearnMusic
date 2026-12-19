@@ -10,8 +10,16 @@ const paths = [
   '/lab',
   '/no-such-page',
 ];
-const LIGHT_PAGE = 'rgb(245, 248, 251)';
-const DARK_PAGE = 'rgb(15, 24, 40)';
+const LIGHT_PAGE = 'rgb(255, 245, 238)';
+const DARK_PAGE = 'rgb(29, 16, 36)';
+
+const palettes = {
+  'Sunset stage': 'sunset',
+  'Neon synth': 'neon',
+  'Vinyl lounge': 'lounge',
+  Campfire: 'campfire',
+  Blossom: 'blossom',
+};
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 
@@ -48,28 +56,63 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('every colour theme is accessible, survives a reload and applies before the app loads', async ({ page }) => {
-  test.slow();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const palettes = { Vinyl: 'vinyl', 'Concert hall': 'concert', 'Jazz club': 'jazz', Festival: 'festival' };
-  for (const [name, id] of Object.entries(palettes)) {
+for (const [name, id] of Object.entries(palettes)) {
+  test(`the ${name} theme is accessible and fits the screen`, async ({ page }) => {
+    test.slow();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/settings');
     await page.getByRole('radio', { name }).check();
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
-      for (const path of ['/settings', '/', '/songs/yellow']) {
+      for (const path of ['/settings', '/', '/path', '/songs', '/tools', '/songs/yellow', '/learn/guitar-1-check']) {
         await page.goto(path);
         await expect(heading(page)).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('data-palette', id);
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow).toBeLessThanOrEqual(0);
       }
     }
-  }
+  });
 
+  test(`the ${name} pictures move once, for five seconds at most, or not at all`, async ({ page }) => {
+    const movement = () =>
+      page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter(({ effect }) => (effect as KeyframeEffect).target?.closest('.scene'))
+          .map(({ effect }) => Number(effect!.getComputedTiming().endTime)),
+      );
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/settings');
+    await page.getByRole('radio', { name }).check();
+    for (const path of ['/settings', '/']) {
+      await page.goto(path);
+      await expect(heading(page)).toBeVisible();
+      const ends = await movement();
+      expect(ends.length).toBeGreaterThan(0);
+      expect(Math.max(...ends)).toBeLessThanOrEqual(5000);
+    }
+    // Nothing but the music moves on a song screen.
+    await page.goto('/songs/yellow');
+    await expect(heading(page)).toBeVisible();
+    await expect(page.locator('.scene')).toHaveCount(0);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(heading(page)).toBeVisible();
+    expect(await movement()).toEqual([]);
+  });
+}
+
+test('a theme applies before the app loads', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/settings');
+  await page.getByRole('radio', { name: 'Blossom' }).check();
   // Without the app's own code, only the script in index.html can set the colours.
   await page.route('**/assets/*.js', (route) => route.abort());
   await page.reload();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(23, 15, 43)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(30, 19, 31)');
 });
 
 test('touch targets are at least 44 px', async ({ page }) => {

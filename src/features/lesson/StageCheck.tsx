@@ -50,7 +50,7 @@ export function StageCheck({ id, path, stage }: Props) {
           </Link>
           <button
             type="button"
-            className={`${primaryButton} disabled:opacity-40`}
+            className={primaryButton}
             disabled={ticked.length < stage.check.length}
             onClick={() => {
               void completeSoon(id).then(() => setFinished(true));
@@ -67,7 +67,7 @@ export function StageCheck({ id, path, stage }: Props) {
         <ul className="space-y-3">
           {stage.check.map((statement) => (
             <li key={statement}>
-              <label className="flex min-h-16 cursor-pointer items-center gap-4 rounded-xl bg-surface p-4 text-lg font-semibold">
+              <label className="flex min-h-16 cursor-pointer items-center card gap-4 p-4 text-lg font-semibold">
                 <input
                   type="checkbox"
                   checked={ticked.includes(statement)}

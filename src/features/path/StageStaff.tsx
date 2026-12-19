@@ -16,7 +16,7 @@ export function StageStaff({ total, done }: Props) {
       role="img"
       aria-label={`${done} of ${total} lessons finished`}
       viewBox={`0 0 ${width} 72`}
-      className="w-full text-on-accent"
+      className="w-full"
       stroke="currentColor"
     >
       {[0, 1, 2, 3, 4].map((line) => (
@@ -36,7 +36,7 @@ export function StageStaff({ total, done }: Props) {
               ry="6"
               transform={`rotate(-20 ${x} ${y})`}
               strokeWidth="2.5"
-              className={filled ? 'fill-current' : 'fill-accent'}
+              className={filled ? 'fill-current' : 'fill-(--tile)'}
             />
           </g>
         );

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import { InstrumentSwitch } from './components/InstrumentSwitch.tsx';
 import { Logo } from './components/Logo.tsx';
 import { MainNav } from './components/MainNav.tsx';
+import { Scene } from './components/Scene.tsx';
 
 /** The header and navigation. Lessons leave these out. */
 export function Layout() {
@@ -19,14 +20,18 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      {/* The theme's picture, very faint, behind every page. */}
+      <div aria-hidden="true" className="page-sky fixed inset-0 -z-10 overflow-hidden">
+        <Scene key={pathname} className="tint absolute inset-x-0 bottom-0 h-1/2 w-full overflow-visible" />
+      </div>
       <a
         href="#main"
         className="fixed top-2 left-2 z-30 -translate-y-20 rounded-lg bg-text px-4 py-3 font-semibold text-bg focus:translate-y-0"
       >
         Skip to content
       </a>
-      <header className="flex flex-wrap items-center justify-between gap-2 bg-accent px-safe py-2 text-text">
-        <span className="flex items-center gap-2 font-heading text-lg font-bold text-on-accent md:text-2xl">
+      <header className="bar flex flex-wrap items-center justify-between gap-2 px-safe py-2">
+        <span className="flex items-center gap-2 font-heading text-lg font-bold md:text-2xl">
           <Logo className="size-7 md:size-9" />
           LearnMusic
         </span>

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useTransport } from '../../audio/hooks.ts';
+import { Icon } from '../../app/components/icons.tsx';
 import { getState, pause, setBpm, setMetronome, start, stop } from '../../audio/transport.ts';
 
-const round =
-  'grid size-12 shrink-0 place-items-center rounded-full border-2 border-muted bg-surface text-2xl font-bold';
+const round = 'btn btn-quiet size-12 shrink-0 p-0 text-2xl';
 
 const toggle = () => (getState().status === 'playing' ? pause() : start());
 
@@ -49,11 +49,9 @@ export function PlayerControls() {
         <button
           type="button"
           onClick={toggle}
-          className="flex min-h-14 w-34 items-center justify-center gap-2 rounded-full short:min-h-12 short:w-full bg-accent text-lg font-bold text-on-accent"
+          className="btn btn-primary min-h-14 w-34 px-2 short:min-h-12 short:w-full"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="currentColor">
-            <path d={playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'} />
-          </svg>
+          <Icon name={playing ? 'pause' : 'play'} />
           {playing ? 'Pause' : 'Play'}
         </button>
       </div>
@@ -71,8 +69,9 @@ export function PlayerControls() {
           type="button"
           onClick={stop}
           disabled={status === 'stopped'}
-          className="min-h-11 px-2 font-semibold underline disabled:text-muted disabled:no-underline"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 font-semibold underline disabled:text-muted disabled:no-underline"
         >
+          <Icon name="again" className="size-5" />
           Start again
         </button>
       </div>

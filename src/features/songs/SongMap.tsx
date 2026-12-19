@@ -18,7 +18,7 @@ export function SongMap({ song, instrument }: Props) {
   return (
     <ol aria-label={`Map of ${song.title}`} className="mx-auto max-w-md space-y-3">
       {sectionsOf(song).map(({ label, chords }, i) => (
-        <li key={i} className="rounded-2xl bg-surface p-3">
+        <li key={i} className="card p-4">
           <p className="mb-2 flex justify-between font-bold">
             <span>{label}</span>
             <span className="font-normal text-muted">{chords.length} bars</span>
@@ -27,7 +27,7 @@ export function SongMap({ song, instrument }: Props) {
             {written(chords).map((chord, bar) => (
               <li
                 key={bar}
-                className="grid min-h-10 place-items-center rounded-lg border-2 border-accent text-lg font-bold"
+                className="grid min-h-10 place-items-center rounded-(--r-field) border-2 border-accent text-lg font-bold"
               >
                 {chord}
               </li>

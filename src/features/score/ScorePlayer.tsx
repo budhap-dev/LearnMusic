@@ -25,12 +25,12 @@ export function ScorePlayer({ song, tune, instrument }: Props) {
         score={{ songKey: song.key, timeSignature: song.timeSignature }}
       />
       {choices.length > 1 && (
-        <label className="block rounded-2xl bg-surface p-4 font-semibold">
+        <label className="card block p-4 font-semibold">
           <span className="mb-1 block">Practise</span>
           <select
             value={chosen}
             onChange={(event) => setChosen(Number(event.target.value))}
-            className="min-h-12 w-full rounded-xl border-2 border-muted bg-surface px-3"
+            className="field w-full"
           >
             <option value={-1}>The whole piece</option>
             {choices.map(([first, last], i) => (

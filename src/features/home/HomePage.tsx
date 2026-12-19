@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Icon } from '../../app/components/icons.tsx';
 import { Page } from '../../app/components/Page.tsx';
 import { lessonTitles } from '../../generated/paths.ts';
 import { usePreferences } from '../../storage/preferences.ts';
@@ -17,8 +18,8 @@ export function HomePage() {
     <Page title={`Learn ${instrument}`} hideTitle
       className="max-w-2xl space-y-6 xl:grid xl:max-w-6xl xl:grid-cols-[3fr_2fr] xl:items-start xl:gap-10 xl:space-y-0"
     >
-      <section className="-mx-4 -mt-6 overflow-hidden bg-accent text-on-accent sm:mx-0 sm:mt-0 sm:rounded-3xl">
-        <div className="space-y-4 px-5 pt-8 pb-6 md:px-8">
+      <section className="hero hero-card relative overflow-hidden">
+        <div className="space-y-4 px-4 pt-8 short:pt-4 sm:px-5 pb-6 md:px-8">
           <h1 className="text-5xl leading-none md:text-6xl">Learn {instrument}</h1>
           <p className="max-w-sm text-xl">Short lessons. Clear pictures. See what to play, hear it, then play along.</p>
           <div className="min-h-16">
@@ -26,10 +27,15 @@ export function HomePage() {
               (next ? (
                 <Link
                   to={linkTo(next)}
-                  className="decor inline-flex min-h-16 animate-pop flex-col justify-center rounded-2xl bg-on-accent px-6 py-2 text-accent focus-visible:outline-on-accent"
+                  className="btn btn-invert min-h-16 gap-3 py-2 text-left focus-visible:outline-current"
                 >
-                  <span className="text-xl font-bold">{started ? 'Carry on' : 'Start lesson 1'}</span>
-                  <span className="font-semibold">{lessonTitles[next] ?? 'Check that you are ready to move on'}</span>
+                  <Icon name="play" className="size-7" />
+                  <span>
+                    <span className="block text-xl leading-tight">{started ? 'Carry on' : 'Start lesson 1'}</span>{' '}
+                    <span className="block text-base leading-tight font-semibold">
+                      {lessonTitles[next] ?? 'Check that you are ready to move on'}
+                    </span>
+                  </span>
                 </Link>
               ) : (
                 <p className="text-lg font-semibold">
@@ -59,11 +65,11 @@ export function HomePage() {
               >
                 <Link
                   to={`/path#stage-${stage.stage}`}
-                  className={`flex min-h-18 items-center gap-4 rounded-2xl px-4 py-3 ${
-                    open ? 'bg-accent text-on-accent' : 'border-2 border-accent bg-surface'
-                  }`}
+                  className={`lift flex min-h-18 items-center gap-4 px-4 py-3 ${open ? 'tile' : 'tile-off'}`}
                 >
-                  <span className="w-8 text-center font-heading text-4xl font-bold">{stage.stage}</span>
+                  <span className="tile-mark grid size-12 shrink-0 place-items-center font-heading text-4xl font-bold">
+                    {stage.stage}
+                  </span>
                   <span className="grow text-lg font-bold">{stage.title}</span>
                   <span className="shrink-0 font-semibold">
                     {open ? `${count} of ${stage.lessons.length}` : 'Coming later'}
