@@ -1,0 +1,49 @@
+{
+  "id": "guitar-3-02",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "The Am chord",
+  "teaches": ["chord:Am"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A minor",
+      "text": "Three fingers close together. Start from string 5, which is open, and leave string 6 out.",
+      "show": {
+        "type": "chord",
+        "chord": "Am"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 1 first, then 2, then 3. Strum from string 5 down to string 1.",
+      "tip": "If string 1 sounds dull, curl finger 1 so that it does not lean on it.",
+      "show": {
+        "type": "chord",
+        "chord": "Am"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Am to C",
+      "text": "Fingers 1 and 2 stay where they are. Only finger 3 moves.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "C"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Four chords in a row",
+      "text": "Strum on every beat and keep going round.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "G", "D"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

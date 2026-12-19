@@ -1,0 +1,49 @@
+{
+  "id": "guitar-3-04",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "The A chord",
+  "teaches": ["chord:A"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A major",
+      "text": "Three fingers side by side, all on fret 2. Leave string 6 out.",
+      "show": {
+        "type": "chord",
+        "chord": "A"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Squeeze your fingers close together, near the fret. Strum from string 5 down.",
+      "tip": "It is a tight fit. Try turning your hand slightly until all three have room.",
+      "show": {
+        "type": "chord",
+        "chord": "A"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From A to D",
+      "text": "Both chords sit on fret 2, so your hand hardly moves.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["A", "D"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A, D and E",
+      "text": "Countless songs use only these three chords.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["A", "D", "E", "A"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

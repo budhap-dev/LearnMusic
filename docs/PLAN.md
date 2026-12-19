@@ -6,7 +6,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **Added on 19 December 2026:** PRs 22 to 24. PR 22 is built next, before PR 10.
 
-**First usable release = Phases 0 to 3:** stages 1 to 3 for both instruments, three chord charts and five full scores.
+**First usable release = Phases 0 to 3:** guitar stages 1 to 3, piano stages 1 and 2, three chord charts and five full scores.
 
 **Guitar first, from 19 December 2026:** the owner wants the guitar side nearly finished before more piano work. New piano lessons and piano parts wait.
 
@@ -55,7 +55,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   Path map, lesson page, stage checks, progress saved on the device, export and import of progress.
 - [x] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
 - [x] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
-- [ ] **PR 15. Stage 3 for both** (`content/stage-3`)
+- [x] **PR 15. Guitar stage 3** (`content/guitar-stage-3`)
+  Eleven lessons, with strumming rhythms, three-beat bars, a capo, a song map and a first whole song. The song, Morning Road, is our own.
 - [x] **PR 22. Logo and phone landscape** (`feat/logo-and-landscape`)
   A logo for the header, the browser tab and the phone's home screen. A landscape layout for the song and lesson players.
   *Done when:* on a phone held sideways, the timeline, the main diagram and the controls are all visible while music plays, and the app can be added to the home screen.
@@ -67,8 +68,10 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Phase 4: After the first release
 
-- [ ] **PR 17. Stage 4 for both** (`content/stage-4`)
-- [ ] **PR 18. Stage 5 for both** (`content/stage-5`)
+- [ ] **PR 17. Guitar stage 4** (`content/guitar-stage-4`)
+- [ ] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
+- [ ] **PR 25. Piano stages 3 to 5** (`content/piano-stages-3-5`)
+  Waits until the owner is ready to go back to piano. Includes the left hand in full scores, and piano parts for the four scores that have none.
 - [ ] **PR 19. Play along with a recording** (`feat/play-along`)
   Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time.
 - [ ] **PR 20. Import your own files** (`feat/import`)

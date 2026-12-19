@@ -1,0 +1,38 @@
+{
+  "id": "guitar-3-11",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Your first whole song",
+  "teaches": ["technique:first-song"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Listen and follow the map",
+      "text": "We wrote Morning Road for this moment. Press Play and follow the chords with your eyes.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One part at a time",
+      "text": "Under \"Practise\", choose Verse 1, then Chorus. Press 75% to slow it down.",
+      "tip": "One strum a bar is enough at first.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From start to finish",
+      "text": "Choose the whole song and play to the end. Keep going, whatever happens.",
+      "tip": "Missed a chord? Wait for the next bar and join in again.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    }
+  ]
+}

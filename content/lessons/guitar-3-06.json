@@ -1,0 +1,55 @@
+{
+  "id": "guitar-3-06",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Down and up strums",
+  "teaches": ["technique:up-strums"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Up strums fill the gaps",
+      "text": "Strum down on the number and up on the \"and\" between numbers: 1 and 2 and 3 and 4 and.",
+      "tip": "On the way up, brush only the three or four thinnest strings.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "rhythm": "eighths",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Even and relaxed",
+      "text": "Your hand swings like a pendulum and never stops.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Em"],
+        "rhythm": "eighths",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Leave some strums out",
+      "text": "Keep your hand swinging, but miss the strings where there is no arrow.",
+      "tip": "Say it out loud: down, down-up, up, down-up.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "G"],
+        "rhythm": "down-up",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Use it with three chords",
+      "text": "This pattern fits a great many songs.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "rhythm": "down-up",
+        "bpm": 60
+      }
+    }
+  ]
+}

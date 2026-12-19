@@ -1,0 +1,129 @@
+{
+  "id": "guitar-3-08",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Notes on strings 3 and 4",
+  "teaches": ["notes:guitar-strings-3-4"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "G and A",
+      "text": "String 3 gives you G when it is open, and A on fret 2 with finger 2.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 3,
+            "fret": 0
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "finger": 2
+          }
+        ]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "D, E and F",
+      "text": "String 4 gives you D when it is open, E on fret 2 and F on fret 3.",
+      "show": {
+        "type": "fretboard",
+        "notes": [
+          {
+            "string": 4,
+            "fret": 0
+          },
+          {
+            "string": 4,
+            "fret": 2,
+            "finger": 2
+          },
+          {
+            "string": 4,
+            "fret": 3,
+            "finger": 3
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find them all",
+      "text": "Tap each place, then play it on your guitar and say its name.",
+      "show": {
+        "type": "find-frets",
+        "places": [
+          {
+            "string": 4,
+            "fret": 0
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "finger": 2
+          },
+          {
+            "string": 4,
+            "fret": 2,
+            "finger": 2
+          },
+          {
+            "string": 3,
+            "fret": 0
+          },
+          {
+            "string": 4,
+            "fret": 3,
+            "finger": 3
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "finger": 2
+          }
+        ]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Step by step",
+      "text": "Up from D to A, and back down again.",
+      "show": {
+        "type": "play-tune",
+        "tune": "low-steps",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Twinkle Twinkle",
+      "text": "The first four bars. It uses strings 1, 2 and 3.",
+      "show": {
+        "type": "play-tune",
+        "tune": "twinkle-twinkle",
+        "bars": [
+          1,
+          4
+        ],
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Amazing Grace",
+      "text": "This one counts in three and starts on beat 3. Wait for 1 and 2.",
+      "tip": "The whole of both tunes is waiting for you in Songs.",
+      "show": {
+        "type": "play-tune",
+        "tune": "amazing-grace",
+        "bars": [
+          1,
+          5
+        ],
+        "bpm": 60
+      }
+    }
+  ]
+}

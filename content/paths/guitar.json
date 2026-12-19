@@ -13,7 +13,10 @@
         "guitar-1-06",
         "guitar-1-07"
       ],
-      "check": ["I can tune my guitar.", "I can play Ode to Joy slowly without stopping."]
+      "check": [
+        "I can tune my guitar.",
+        "I can play Ode to Joy slowly without stopping."
+      ]
     },
     {
       "stage": 2,
@@ -35,20 +38,40 @@
     {
       "stage": 3,
       "title": "First songs",
-      "lessons": [],
-      "check": ["I can play one whole song at 75% speed."]
+      "lessons": [
+        "guitar-3-01",
+        "guitar-3-02",
+        "guitar-3-03",
+        "guitar-3-04",
+        "guitar-3-05",
+        "guitar-3-06",
+        "guitar-3-07",
+        "guitar-3-08",
+        "guitar-3-09",
+        "guitar-3-10",
+        "guitar-3-11"
+      ],
+      "check": [
+        "I can change between any two chords I know without stopping the beat.",
+        "I can strum down and up while I count.",
+        "I can play one whole song at 75% speed."
+      ]
     },
     {
       "stage": 4,
       "title": "Fuller playing",
       "lessons": [],
-      "check": ["I can play a song with a barre chord at 75% speed."]
+      "check": [
+        "I can play a song with a barre chord at 75% speed."
+      ]
     },
     {
       "stage": 5,
       "title": "Confident player",
       "lessons": [],
-      "check": ["I can play three songs at full speed."]
+      "check": [
+        "I can play three songs at full speed."
+      ]
     }
   ]
 }

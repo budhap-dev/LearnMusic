@@ -98,6 +98,7 @@ interface Library {
   lessons: Lesson[];
   paths: LearningPath[];
   tunes: Tune[];
+  songs: Song[];
   guitarShapes: GuitarShape[];
   pianoVoicings: PianoVoicing[];
 }
@@ -107,6 +108,7 @@ export function checkLessons({
   lessons,
   paths,
   tunes,
+  songs,
   guitarShapes,
   pianoVoicings,
 }: Library): string[] {
@@ -141,6 +143,14 @@ export function checkLessons({
       if (show.type === 'play-chords') {
         for (const chord of show.chords) {
           if (!hasChord(chord, show.hand)) problems.push(`${where}: no shape for ${chord}`);
+        }
+      }
+      if (show.type === 'song-map' || show.type === 'play-song') {
+        const song = songs.find((item) => item.id === show.song);
+        if (song?.kind !== 'chord-chart' || song.sections.length === 0) {
+          problems.push(`${where}: no chord chart with sections called "${show.song}"`);
+        } else if (song.rights.basis !== 'original') {
+          problems.push(`${where}: a lesson may use only our own songs`);
         }
       }
       if (show.type === 'find-keys') {

@@ -54,7 +54,7 @@ const keyPlace = z.strictObject({
 export const visual = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('picture'),
-    name: z.literal(['guitar-parts', 'guitar-posture', 'piano-posture', 'press-near-fret']),
+    name: z.literal(['guitar-parts', 'guitar-posture', 'piano-posture', 'press-near-fret', 'capo']),
     /** The part to point out, for `guitar-parts`. */
     highlight: z.literal(['body', 'neck', 'head', 'strings']).optional(),
   }),
@@ -97,13 +97,21 @@ export const visual = z.discriminatedUnion('type', [
     bars: z.tuple([z.int().min(1), z.int().min(1)]).optional(),
     bpm: z.int().min(30).max(160),
   }),
-  /** Play one chord a bar, and count. */
+  /** Play one chord a bar, in a rhythm. */
   z.strictObject({
     type: z.literal('play-chords'),
     chords: z.array(z.string()).min(1),
     hand: z.literal(['left', 'right']).default('right'),
+    rhythm: z.literal(['hold', 'beats', 'eighths', 'down-up']).default('hold'),
+    beatsPerBar: z.literal([3, 4]).default(4),
+    /** Guitar only. The same shapes sound this many semitones higher. */
+    capo: z.int().min(0).max(7).default(0),
     bpm: z.int().min(30).max(160),
   }),
+  /** The sections of a chord chart from content/songs, as a map. */
+  z.strictObject({ type: z.literal('song-map'), song: z.string() }),
+  /** Play a whole chord chart, with its choices. */
+  z.strictObject({ type: z.literal('play-song'), song: z.string() }),
 ]);
 
 export const lesson = z.strictObject({
@@ -228,7 +236,8 @@ export const chordChart = z.strictObject({
   sections: z.array(
     z.strictObject({ label: sectionLabel, progression: z.string(), bars: z.int().min(1).max(64) }),
   ),
-  rights: z.strictObject({ basis: z.literal('chords-and-structure-only') }),
+  /** `original` is a song written for LearnMusic. */
+  rights: z.strictObject({ basis: z.literal(['chords-and-structure-only', 'original']) }),
 });
 
 /** A public-domain work or an original exercise, with its melody in content/tunes. */

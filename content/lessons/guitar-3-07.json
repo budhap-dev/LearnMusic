@@ -1,0 +1,45 @@
+{
+  "id": "guitar-3-07",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Count three beats",
+  "teaches": ["technique:three-beats"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "1, 2, 3",
+      "text": "Some music has three beats in a bar. Count 1, 2, 3 and make the 1 a little stronger.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "G"],
+        "beatsPerBar": 3,
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Strum all three",
+      "text": "One strum for each beat: strong, light, light.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "beatsPerBar": 3,
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Round and round",
+      "text": "Four chords in threes. It should feel like a slow dance.",
+      "tip": "Waltzes and lullabies are often in three.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "beatsPerBar": 3,
+        "rhythm": "beats",
+        "bpm": 75
+      }
+    }
+  ]
+}
