@@ -20,7 +20,7 @@ export function PlayerLayout({ children }: { children: ReactNode }) {
   return (
     <div ref={top} className="scroll-mt-3 space-y-3">
       {children}
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] -mx-4 bg-bg px-4 pt-2">
+      <div className="sticky bottom-[calc(var(--footer)+env(safe-area-inset-bottom))] -mx-4 bg-bg px-4 pt-2">
         <PlayerControls />
       </div>
     </div>

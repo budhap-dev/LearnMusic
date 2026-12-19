@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { GuitarShape, LearningPath, Lesson, PianoVoicing, Tune } from '../content/schema.ts';
-import { checkGuitarShape, checkLessons, checkPianoVoicing, checkTune, checkUnique } from './checks.ts';
+import { song } from '../content/schema.ts';
+import {
+  checkGuitarShape,
+  checkLessons,
+  checkPianoVoicing,
+  checkSong,
+  checkTune,
+  checkUnique,
+} from './checks.ts';
 
 const c: GuitarShape = {
   chord: 'C',
@@ -121,5 +129,62 @@ describe('checkLessons', () => {
     expect(
       withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),
     ).toHaveLength(1);
+  });
+});
+
+describe('checkSong', () => {
+  // Invented for this test. Not a real song.
+  const chart = {
+    id: 'test-song',
+    title: 'Test Song',
+    artist: 'Nobody',
+    kind: 'chord-chart' as const,
+    status: 'draft' as const,
+    toVerify: ['bpm'],
+    key: 'E major',
+    timeSignature: '4/4' as const,
+    bpm: null,
+    links: { recording: null, sheetMusic: null },
+    guitar: {
+      stage: 4 as const,
+      capo: 2,
+      shapesKey: 'D major',
+      requires: ['chord:D', 'chord:Bm7', 'technique:capo'],
+      easier: { Bm: 'Bm7' },
+    },
+    piano: {
+      stage: 3 as const,
+      easyKey: 'C major',
+      keyboardTranspose: 4,
+      requires: ['chord:C', 'chord:Am'],
+    },
+    progressions: { main: ['E', 'C#m'] },
+    sections: [],
+    rights: { basis: 'chords-and-structure-only' as const },
+  };
+
+  it('accepts a song whose capo, keys and chords agree', () => {
+    expect(checkSong(chart, [])).toEqual([]);
+    expect(song.safeParse(chart).success).toBe(true);
+  });
+
+  it('finds a wrong capo, a wrong transpose and a missing chord', () => {
+    expect(checkSong({ ...chart, guitar: { ...chart.guitar, shapesKey: 'C major' } }, [])[0]).toContain('D major');
+    expect(checkSong({ ...chart, piano: { ...chart.piano, easyKey: 'D major' } }, [])[0]).toContain('C major');
+    expect(checkSong({ ...chart, piano: { ...chart.piano, requires: ['chord:C'] } }, [])[0]).toContain('Am');
+  });
+
+  it('does not let an unfinished song be verified', () => {
+    expect(checkSong({ ...chart, status: 'verified' }, [])).toHaveLength(4);
+    expect(checkSong({ ...chart, toVerify: [] }, [])).toHaveLength(1);
+  });
+
+  it.each([
+    ['lyrics', { ...chart, lyrics: 'la la la' }],
+    ['a melody', { ...chart, melody: ['C4'] }],
+    ['words as a section name', { ...chart, sections: [{ label: 'La la la', progression: 'main', bars: 4 }] }],
+    ['lyrics inside a section', { ...chart, sections: [{ label: 'Verse', progression: 'main', bars: 4, lyrics: 'la' }] }],
+  ])('refuses a chord chart with %s', (_, bad) => {
+    expect(song.safeParse(bad).success).toBe(false);
   });
 });

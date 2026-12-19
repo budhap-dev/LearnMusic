@@ -36,12 +36,14 @@ One JSON file per song in `content/songs/`.
   "timeSignature": "4/4",
   "bpm": null,
   "guitar": {
+    "stage": 4,
     "capo": 2,
     "shapesKey": "D major",
     "requires": ["chord:D", "chord:Bm", "chord:A", "chord:G", "technique:capo"],
     "easier": { "Bm": "Bm7" }
   },
   "piano": {
+    "stage": 3,
     "easyKey": "C major",
     "keyboardTranspose": 4,
     "requires": ["chord:C", "chord:Am", "chord:G", "chord:F"]
@@ -56,9 +58,12 @@ One JSON file per song in `content/songs/`.
 ```
 
 - Chords are stored as they **sound**. The app works out guitar shapes from the capo and piano chords from the easy key.
-- Each section has a `label`, a `progression` and a number of `bars`.
+- A progression has one chord for each bar.
+- Each section has a `label`, a `progression` and a number of `bars`. Labels are limited to names such as "Verse 1" and "Chorus", so words from a song cannot be used.
+- `stage` is when a student has learned everything in `requires`. The app works out whether a song is ready from the lessons a student has finished.
+- `npm run content` checks that the capo, keys, shapes and chords all agree.
 - The schema has no `lyrics` or `melody` field for `chord-chart`, so the build fails if one is added.
-- Full scores add `score`, a path to a MusicXML or alphaTex file.
+- Full scores have `score`, the id of a melody in `content/tunes/`, which records its source. PR 10 decides whether longer pieces need another format.
 
 ### Status
 

@@ -4,7 +4,6 @@ import { PathPage } from '../features/path/PathPage.tsx';
 import { Layout } from './Layout.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
-import { SongsPage } from './pages/SongsPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { Root } from './Root.tsx';
 
@@ -19,7 +18,12 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/', element: <HomePage /> },
           { path: '/path', element: <PathPage /> },
-          { path: '/songs', element: <SongsPage /> },
+          {
+            path: '/songs',
+            lazy: async () => ({
+              Component: (await import('../features/songs/SongsPage.tsx')).SongsPage,
+            }),
+          },
           { path: '/tools', element: <ToolsPage /> },
           { path: '/settings', element: <SettingsPage /> },
           // For checking every diagram in one place. Not in the navigation.
@@ -30,12 +34,16 @@ export const routes: RouteObject[] = [
           { path: '*', element: <NotFoundPage /> },
         ],
       },
-      // Lessons load separately, because they bring the audio engine with them.
+      // Lessons and songs load separately, because they bring the audio engine with them.
       {
         path: '/learn/:id',
         lazy: async () => ({
           Component: (await import('../features/lesson/LessonPage.tsx')).LessonPage,
         }),
+      },
+      {
+        path: '/songs/:id',
+        lazy: async () => ({ Component: (await import('../features/songs/SongPage.tsx')).SongPage }),
       },
     ],
   },
