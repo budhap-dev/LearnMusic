@@ -48,7 +48,8 @@ content/
   paths/          guitar.json, piano.json
   lessons/        one Markdown file per lesson
   chords/         guitar shapes and piano voicings
-scripts/          content validation
+  schema.ts       the Zod schema for all of the above
+scripts/          checks content, then writes it to src/generated/
 src/
   app/            router, layout, themes
   music/          notes, chords, transposing, capo (pure functions)
@@ -86,6 +87,8 @@ interface TransportState {
 
 The song format is in [SONG_CONTENT.md](SONG_CONTENT.md).
 
+`npm run content` checks `content/` and writes `src/generated/content.ts`. It runs before development, tests and builds. Besides the schema, it checks that every chord shape sounds the right notes. The app imports only types from the schema, so Zod is not downloaded by students.
+
 ```ts
 type Instrument = 'guitar' | 'piano';
 
@@ -103,6 +106,7 @@ interface PianoVoicing {
   notes: string[];                // ["C4", "E4", "G4"]
   fingers: (1 | 2 | 3 | 4 | 5)[];
   inversion: 0 | 1 | 2;
+  level: 1 | 2 | 3 | 4 | 5;
 }
 
 interface Lesson {

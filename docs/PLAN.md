@@ -12,7 +12,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 2. Design system and app shell** (`feat/app-shell`)
   Colours, fonts, light and dark themes, navigation, the instrument switch and motion tokens from [DESIGN.md](DESIGN.md).
   *Done when:* the shell works on phone and desktop, by keyboard and with reduced motion.
-- [ ] **PR 3. Music core** (`feat/music-core`)
+- [x] **PR 3. Music core** (`feat/music-core`)
   Pure functions for notes, chords, inversions, transposing and capo. Chord shape data for the stage 1 to 3 chords.
   *Done when:* tests cover sharps, flats, slash chords and the capo examples in [SONG_CONTENT.md](SONG_CONTENT.md).
 
