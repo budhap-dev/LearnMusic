@@ -159,7 +159,17 @@ export function ChartPlayer({ song, instrument }: Props) {
 
   return (
     <div className="space-y-5">
-      <PlayerLayout>
+      <PlayerLayout
+        count={
+          <StrumPattern
+            steps={steps}
+            beatsPerBar={beatsPerBar}
+            active={step}
+            name={guitar ? 'Strumming pattern' : 'Rhythm'}
+            className="mx-auto h-20 w-full max-w-sm short:h-14"
+          />
+        }
+      >
         <p className="flex flex-wrap items-baseline justify-between gap-x-4 font-bold">
           <span className="text-xl">{section.label}</span>
           <span>
@@ -174,7 +184,7 @@ export function ChartPlayer({ song, instrument }: Props) {
           started={beat !== null}
           loop
           description={`Chords in order: ${bars.join(', ')}`}
-          className="w-full"
+          className="w-full short:mx-auto short:max-w-84"
         />
         <NowChord
           chord={chord}
@@ -202,13 +212,6 @@ export function ChartPlayer({ song, instrument }: Props) {
                   bass: bass ? pitchClass(leftHand(chord)) : undefined,
                 }
           }
-        />
-        <StrumPattern
-          steps={steps}
-          beatsPerBar={beatsPerBar}
-          active={step}
-          name={guitar ? 'Strumming pattern' : 'Rhythm'}
-          className="mx-auto h-20 w-full max-w-sm"
         />
       </PlayerLayout>
 

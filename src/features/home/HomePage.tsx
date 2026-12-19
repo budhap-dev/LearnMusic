@@ -17,7 +17,7 @@ export function HomePage() {
     <Page title={`Learn ${instrument}`} hideTitle
       className="max-w-2xl space-y-6 xl:grid xl:max-w-6xl xl:grid-cols-[3fr_2fr] xl:items-start xl:gap-10 xl:space-y-0"
     >
-      <section className="-mx-4 -mt-6 overflow-hidden bg-accent text-on-accent md:mx-0 md:mt-0 md:rounded-3xl">
+      <section className="-mx-4 -mt-6 overflow-hidden bg-accent text-on-accent sm:mx-0 sm:mt-0 sm:rounded-3xl">
         <div className="space-y-4 px-5 pt-8 pb-6 md:px-8">
           <h1 className="text-5xl leading-none md:text-6xl">Learn {instrument}</h1>
           <p className="max-w-sm text-xl">Short lessons. Clear pictures. See what to play, hear it, then play along.</p>

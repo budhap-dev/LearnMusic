@@ -104,6 +104,15 @@
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
 
+/* A phone held sideways. Wide enough for two columns, too short for one. */
+@custom-variant short (@media (orientation: landscape) and (min-width: 33rem) and (max-height: 30rem));
+
+/* Side padding that also clears the camera notch when a phone is held sideways. */
+@utility px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
 @layer base {
   body {
     background: var(--bg);

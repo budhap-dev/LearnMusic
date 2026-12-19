@@ -8,6 +8,7 @@
   },
   "scripts": {
     "content": "node scripts/build-content.ts",
+    "icons": "node scripts/build-icons.ts",
     "prepare": "npm run content",
     "predev": "npm run content",
     "dev": "vite",

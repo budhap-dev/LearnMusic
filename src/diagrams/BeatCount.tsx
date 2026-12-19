@@ -7,7 +7,7 @@ interface Props {
 /** 1 2 3 4, with the beat being heard filled in and larger. */
 export function BeatCount({ beatsPerBar, active }: Props) {
   return (
-    <ol aria-label="Count" className="flex justify-center gap-3">
+    <ol aria-label="Count" className="flex justify-center gap-3 short:gap-1">
       {Array.from({ length: beatsPerBar }, (_, beat) => (
         <li
           key={beat}

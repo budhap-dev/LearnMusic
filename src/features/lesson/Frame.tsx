@@ -25,9 +25,9 @@ export function Frame({
 }: Props) {
   return (
     <div
-      className={`stage-${stage} flex min-h-dvh flex-col ${footer ? '[--footer:4.5rem]' : '[--footer:0rem]'}`}
+      className={`stage-${stage} flex min-h-dvh flex-col ${footer ? '[--footer:4.5rem] short:[--footer:0rem]' : '[--footer:0rem]'}`}
     >
-      <header className="bg-accent px-4 pt-2 pb-3 text-on-accent">
+      <header className="bg-accent px-safe pt-2 pb-3 text-on-accent">
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <Link
             to={closeTo}
@@ -60,9 +60,9 @@ export function Frame({
           </div>
         )}
       </header>
-      <main className="mx-auto w-full max-w-2xl grow px-4 pt-5 pb-6">{children}</main>
+      <main className="mx-auto w-full max-w-2xl grow px-safe pt-5 pb-6 short:max-w-4xl">{children}</main>
       {footer && (
-        <footer className="sticky bottom-0 border-t border-muted/40 bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <footer className="sticky bottom-0 border-t border-muted/40 bg-surface px-safe pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] short:static">
           <div className="mx-auto flex max-w-2xl gap-3">{footer}</div>
         </footer>
       )}

@@ -54,7 +54,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
 - [x] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
 - [ ] **PR 15. Stage 3 for both** (`content/stage-3`)
-- [ ] **PR 22. Logo and phone landscape** (`feat/logo-and-landscape`)
+- [x] **PR 22. Logo and phone landscape** (`feat/logo-and-landscape`)
   A logo for the header, the browser tab and the phone's home screen. A landscape layout for the song and lesson players.
   *Done when:* on a phone held sideways, the timeline, the main diagram and the controls are all visible while music plays, and the app can be added to the home screen.
 - [ ] **PR 23. Colour themes** (`feat/colour-themes`)
