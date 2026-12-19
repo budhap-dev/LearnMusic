@@ -76,7 +76,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time.
 - [ ] **PR 20. Import your own files** (`feat/import`)
   MusicXML and ChordPro, stored only on the user's device.
-- [ ] **PR 21. Guitar tuner** (`feat/tuner`)
+- [x] **PR 21. Guitar tuner** (`feat/tuner`)
   Shows the note, and whether to tighten or loosen the string. Microphone pitch detection, processed on the device.
 - [ ] **PR 24. Listen to the student** (`feat/listen`)
   Uses the tuner's pitch detection to check what the student plays, as described in [PRODUCT.md](PRODUCT.md#listening-to-the-student). Start with a trial: record how often it is right for single notes and for chords, on a real guitar and a real piano. Then build only the parts that are reliable.
@@ -84,7 +84,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Later
 
-Ideas go here, not into a current pull request: teacher view with several students, MIDI keyboard input, ukulele and bass.
+Ideas go here, not into a current pull request: a metronome and a chord finder on the Tools page, teacher view with several students, MIDI keyboard input, ukulele and bass.
 
 More full scores, after the first five. Check each one's rights as described in [SONG_CONTENT.md](SONG_CONTENT.md) before adding it.
 

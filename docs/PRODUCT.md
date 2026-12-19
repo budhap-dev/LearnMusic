@@ -21,7 +21,7 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | Stage check | Ticks off "ready to move on" statements after trying them |
 | Songs | Searches and filters. Sees which songs are ready to play |
 | Song | Plays along with a chord chart or full score |
-| Tools | Metronome, chord finder and, later, a tuner |
+| Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
 | Settings | Light or dark, colour theme, left-handed mode, note names, reduced motion, export of progress |
 
 ## Learning paths

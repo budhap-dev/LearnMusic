@@ -75,6 +75,7 @@ This is the part most likely to go wrong, so it has firm rules.
 - Changing tempo, looping or returning to a background tab must need no special handling in a diagram.
 - Audio starts only after a tap or key press, as browsers require.
 - Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
+- The tuner reads the microphone in `src/audio/microphone.ts` and finds the note with the McLeod pitch method in `src/music/pitch.ts`. Tests check that it is within 4 cents on all six strings, using generated sound. It is for one note at a time and cannot read chords. Browsers allow the microphone only on HTTPS pages and on `localhost`.
 - Instrument sounds are generated in `src/audio/tones.ts`, so there are no recordings to download or license. Their tuning is tested, because students tune to them.
 - `/lab` shows every moving diagram and measures the gap between sound and picture. A browser test keeps it under 25 ms.
 
@@ -170,7 +171,7 @@ Song unlocks are worked out by comparing a song's `requires` with the `teaches` 
 
 ## Privacy and safety
 
-No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
+No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
 
 ## Tests
 

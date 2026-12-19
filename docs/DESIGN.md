@@ -74,6 +74,7 @@ Both are open source and served from the app. Body text is at least 16 px. The c
 | Timeline | Song progress | Current chord large, next chord visible before it is needed |
 | Path map | Five stages, each with a staff that gains a filled note for every finished lesson | Completed, current and upcoming differ by shape as well as colour |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
+| Tuner meter | How far a string is from its note | "In tune" is in the middle, too low on the left. Always paired with words that say which way to turn the peg |
 | Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
 
 Each finger keeps its own colour in every diagram, always with its number.

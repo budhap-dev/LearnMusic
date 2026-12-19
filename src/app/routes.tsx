@@ -4,7 +4,6 @@ import { PathPage } from '../features/path/PathPage.tsx';
 import { Layout } from './Layout.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
-import { ToolsPage } from './pages/ToolsPage.tsx';
 import { Root } from './Root.tsx';
 
 export const routes: RouteObject[] = [
@@ -24,7 +23,12 @@ export const routes: RouteObject[] = [
               Component: (await import('../features/songs/SongsPage.tsx')).SongsPage,
             }),
           },
-          { path: '/tools', element: <ToolsPage /> },
+          {
+            path: '/tools',
+            lazy: async () => ({
+              Component: (await import('../features/tools/ToolsPage.tsx')).ToolsPage,
+            }),
+          },
           { path: '/settings', element: <SettingsPage /> },
           // For checking every diagram in one place. Not in the navigation.
           {

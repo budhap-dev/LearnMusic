@@ -231,6 +231,10 @@
   transition-duration: var(--duration-key-press);
 }
 
+.tuner-needle {
+  transition: transform 120ms ease-out;
+}
+
 .press-area {
   fill: transparent;
   cursor: pointer;
