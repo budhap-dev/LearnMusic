@@ -27,11 +27,11 @@
     },
     {
       "phase": "slow",
-      "title": "Check them again",
-      "text": "Tuning one string can shift the others, so go through all six once more.",
-      "tip": "Tune every time you play. Even great players do.",
+      "title": "Check with the tuner",
+      "text": "Start the tuner and pluck one string at a time. Turn the peg until the app says \"In tune\".",
+      "tip": "Tuning one string can shift the others, so go round all six twice. Tune every time you play.",
       "show": {
-        "type": "strings"
+        "type": "tuner"
       }
     }
   ]

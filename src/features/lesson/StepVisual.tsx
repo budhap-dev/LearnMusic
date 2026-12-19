@@ -19,6 +19,7 @@ import { ChordPlayer } from '../player/ChordPlayer.tsx';
 import { TunePlayer } from '../player/TunePlayer.tsx';
 import { ChartPlayer } from '../songs/ChartPlayer.tsx';
 import { SongMap } from '../songs/SongMap.tsx';
+import { Tuner } from '../tools/Tuner.tsx';
 import { FindFrets, FindKeys } from './FindGame.tsx';
 import { StringButtons } from './StringButtons.tsx';
 
@@ -182,6 +183,8 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
     }
     case 'strings':
       return <StringButtons />;
+    case 'tuner':
+      return <Tuner />;
     case 'fretboard':
       return <FretNotes {...show} />;
     case 'tab':

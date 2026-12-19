@@ -81,6 +81,8 @@ export const visual = z.discriminatedUnion('type', [
   }),
   /** One button for each guitar string. */
   z.strictObject({ type: z.literal('strings') }),
+  /** Listens through the microphone and shows how far each string is from its note. */
+  z.strictObject({ type: z.literal('tuner') }),
   z.strictObject({ type: z.literal('fretboard'), notes: z.array(fretPlace).min(1) }),
   z.strictObject({ type: z.literal('tab'), notes: z.array(fretPlace).min(1) }),
   z.strictObject({
