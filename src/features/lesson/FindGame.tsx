@@ -75,7 +75,7 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
   const game = useGame(notes);
   const [last, setLast] = useState<{ note: string; ok: boolean }>();
   const { target } = game;
-  const prompt = target && (ask === 'staff' ? 'Press the key for this note' : `Find ${pitchClass(target)}`);
+  const prompt = target && (ask === 'staff' ? 'Which key is this?' : `Find ${pitchClass(target)}`);
 
   return (
     <Frame prompt={prompt} index={game.index} total={notes.length} answer={game.answer} onRestart={game.restart}>
@@ -83,7 +83,7 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
         <Staff
           notes={[target ?? notes.at(-1)!]}
           description={`A note on the staff: ${pitchClass(target ?? notes.at(-1)!)}`}
-          className="mx-auto w-64"
+          className="mx-auto w-56"
         />
       )}
       <Keyboard
@@ -101,7 +101,7 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
           setLast({ note, ok: right });
           if (target) game.guess(right, pitchClass(note).replace('#', ' sharp'));
         }}
-        className="w-full"
+        className={`mx-auto w-full ${ask === 'staff' ? 'max-w-56' : 'max-w-lg'}`}
       />
     </Frame>
   );

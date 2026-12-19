@@ -20,7 +20,7 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="fixed top-2 left-2 z-20 -translate-y-20 rounded-lg bg-text px-4 py-3 font-semibold text-bg focus:translate-y-0"
+        className="fixed top-2 left-2 z-30 -translate-y-20 rounded-lg bg-text px-4 py-3 font-semibold text-bg focus:translate-y-0"
       >
         Skip to content
       </a>

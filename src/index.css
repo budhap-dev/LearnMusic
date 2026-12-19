@@ -118,6 +118,11 @@
     text-wrap: balance;
   }
 
+  /* Some browsers outline a drawn button after a tap. Only the keyboard needs it. */
+  svg [role='button']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   :focus-visible {
     outline: 3px solid var(--text);
     outline-offset: 2px;
