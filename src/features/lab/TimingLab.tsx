@@ -3,7 +3,7 @@ import { useBeat, useTrack, useTransport } from '../../audio/hooks.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { beatNow, getState, heardNow, onBeatScheduled } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
 import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
 import { Timeline } from '../../diagrams/Timeline.tsx';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
@@ -108,7 +108,7 @@ export function TimingLab() {
           leftHanded={guitarHand === 'left'}
           className="mx-auto w-48"
         />
-        <Keyboard
+        <Keys
           from="C4"
           to="E5"
           description="The chord playing now"

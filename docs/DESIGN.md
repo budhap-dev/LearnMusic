@@ -43,7 +43,7 @@ These are the same in every theme, in `src/index.css`:
 | `key-white`, `key-black` | Piano keys |
 | `ok` | "Right" and "in tune", only on `wood` or `lane` |
 
-- **Diagrams always sit on a dark ground.** Give a diagram the `ground` class, which paints `lane` and swaps the text colours inside it.
+- **Diagrams always sit on a dark ground.** The neck is `wood` and the keys have their own ground. Give any other diagram the `ground` class, which paints `lane` and swaps the text colours inside it.
 - On a page, show "done" with a tick and the normal text colour, because `ok` is too faint there.
 - Never use `now` or a finger colour for decoration.
 - Never put `tint` on top of `surface`. In the dark, text on both together is too faint. So a form field inside a panel has an outline and no fill.
@@ -70,7 +70,7 @@ Each theme is a kind of music and the place it is played. The student picks one 
 | Campfire | `folk` | Spring green | Bog oak | Leaf | Acoustic guitar, campfire, pines, quavers |
 | Record shop | `vinyl` | Cool grey | Ebony | Ring | Record, headphones, turntable, cassette |
 
-Names, drawings, tilts and inlays are in `src/app/themes.ts`. Themes do not use band names, logos or album art.
+Names, drawings, tilts and inlays are in `src/app/themes.ts`. `Neck` gets the inlay from the `InlayShape` context, which `Root` sets. Below the theme tiles, Settings shows a piece of the neck or keys in the theme in use. Themes do not use band names, logos or album art.
 
 ### Background drawings
 
@@ -102,9 +102,10 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 
 | Diagram | Shows | Rules |
 |---|---|---|
-| Chord diagram | One guitar chord | Low E on the left, numbered fingers, `x` for muted, `o` for open |
-| Fretboard | Notes and scales | Same finger numbers and colours as the chord diagram |
-| Keyboard | Notes and chords | Finger numbers on keys, labels `L` and `R` for hands |
+| Neck | A piece of guitar neck, upright or sideways | Wood, bone edges or nut, frets, strings and inlays. Strings to play now are `now`. Strings that must not sound are faint. Everything that lies on a neck uses it |
+| Chord diagram | One guitar chord, on a neck | Upright, low E is on the left. Numbered fingers, `x` for muted, `o` for open |
+| Fretboard | Notes and scales, on a neck | Sideways, with string 1 at the top. Same finger numbers and colours as the chord diagram |
+| Keys | Notes and chords | White keys with a front edge, black keys and the `felt` strip behind them. Finger numbers on keys, and `L` and `R` for hands on the felt. Can stand upright, with the low keys at the top |
 | Hand | Finger numbering | Guitar: 1 to 4 from the index finger, and p, i, m, a for the plucking hand. Piano: 1 to 5 from the thumb |
 | Strum pattern | One bar | Arrows for down and up, with the count written below. Loud strums have a larger arrow, soft ones a smaller arrow, and muted ones a cross |
 | Pick pattern | One bar | String 1 at the top. Letters p, i, m and a show the finger, on the string it plucks, with the count below |
@@ -113,6 +114,8 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
 | Tuner meter | How far a string is from its note | "In tune" is in the middle, too low on the left. Always paired with words that say which way to turn the peg |
 | Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
+
+The neck and the keys have square corners. Frets get narrower along the neck, as on a real guitar, and a finger sits just behind its fret wire. The wood and the dark paint are close in lightness, so always draw the nut or the bone edges.
 
 Each finger keeps its own colour in every diagram, always with its number.
 
@@ -129,6 +132,7 @@ Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip
 | Beat highlight | Appears on the beat and fades across it. Driven by the transport |
 | Chord change | Fingers slide from the old shape to the new one, starting one beat early. Fingers that stay put do not move |
 | Strum | The arrow lights up and strings ripple in the order they are played |
+| String | Shakes from side to side when it rings, and dies away in 600 ms |
 | Piano key | Presses down in 80 ms and releases in 120 ms |
 | Timeline | Moves steadily with the music, with no jumps |
 | Page and panel changes | 200 ms fade with a small movement |

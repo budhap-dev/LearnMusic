@@ -7,7 +7,7 @@ import { ChordName } from '../../diagrams/ChordName.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
 import { Capo, GuitarParts, GuitarPosture, PianoPosture, PressNearFret } from '../../diagrams/pictures.tsx';
 import { Staff } from '../../diagrams/Staff.tsx';
 import { Tab } from '../../diagrams/Tab.tsx';
@@ -89,7 +89,7 @@ function PianoChord({ chord, hand }: Of<'chord'>) {
       <p>
         <ChordName className="text-6xl">{chord}</ChordName>
       </p>
-      <Keyboard
+      <Keys
         from={hand === 'left' ? 'C3' : 'C4'}
         to={hand === 'left' ? 'B3' : 'E5'}
         description={describeVoicing(voicing)}
@@ -139,12 +139,12 @@ function FretNotes({ notes }: Of<'fretboard'>) {
   );
 }
 
-function Keys({ from, to, marks, names }: Of<'keyboard'>) {
+function KeysToPress({ from, to, marks, names }: Of<'keyboard'>) {
   const [active, flash] = useFlash<string>();
   const marked = marks.map((mark) => ({ ...mark, active: mark.note === active }));
   const extra = active && !marks.some(({ note }) => note === active) ? [{ note: active, active: true }] : [];
   return (
-    <Keyboard
+    <Keys
       from={from}
       to={to}
       names={names}
@@ -194,7 +194,7 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
     case 'tab':
       return <Tab notes={show.notes} className={picture} />;
     case 'keyboard':
-      return <Keys {...show} />;
+      return <KeysToPress {...show} />;
     case 'staff':
       return (
         <Staff

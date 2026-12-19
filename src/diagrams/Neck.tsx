@@ -1,0 +1,174 @@
+import { createContext, useContext, type ReactNode } from 'react';
+import { fretWires } from './spacing.ts';
+
+/** The shape of the marks on the neck, in a box of 24 by 24. The theme sets it. */
+export const InlayShape = createContext('M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z');
+
+export interface NeckView {
+  /** Where a finger goes: just behind the fret wire. Fret 0 is the space before the nut. */
+  at: (string: number, fret: number) => { x: number; y: number };
+  /** The middle of a fret, between the two middle strings. */
+  middle: (fret: number) => { x: number; y: number };
+  /** The distance from one string to the next. */
+  gap: number;
+  /** A rectangle over one string and one fret, for touching. */
+  cell: (string: number, fret: number) => { x: number; y: number; width: number; height: number };
+}
+
+interface Props {
+  /** The size of the picture along the strings and across them. */
+  length: number;
+  breadth: number;
+  /** The nut on the left and string 1 at the top. Otherwise the nut is at the top. */
+  sideways?: boolean;
+  leftHanded?: boolean;
+  /** Space before the nut, for marks and open strings. */
+  head?: number;
+  frets?: number;
+  /** The first fret shown. Above 1 there is no nut. */
+  firstFret?: number;
+  /** How far each fret wire is from the nut. Without it, the wires are spaced as on a guitar. */
+  wires?: readonly number[];
+  /** Marks on a fret: none, one, or two as on fret 12. */
+  inlays?: (fret: number) => number;
+  /** Bone edges along the neck, where it does not reach the edge of the screen. */
+  edges?: boolean;
+  /** Strings to play now. */
+  lit?: readonly number[];
+  /** Strings that must not sound. */
+  faint?: readonly number[];
+  /** A number for each string that rings. A new number makes it ring again. */
+  ringing?: Readonly<Partial<Record<number, number>>>;
+  /** Describes the picture. Without it, the picture is hidden from screen readers. */
+  description?: string;
+  /** Set when the neck holds buttons. */
+  interactive?: boolean;
+  className?: string;
+  children?: (view: NeckView) => ReactNode;
+}
+
+const strings = [1, 2, 3, 4, 5, 6];
+const NUT = 10;
+const usualInlays = (fret: number) => (fret % 12 === 0 ? 2 : [3, 5, 7, 9].includes(fret % 12) ? 1 : 0);
+
+/** A piece of guitar neck. What lies on it is drawn by `children`. */
+export function Neck({
+  length,
+  breadth,
+  sideways = false,
+  leftHanded = false,
+  head = 0,
+  frets = 4,
+  firstFret = 1,
+  wires = fretWires(frets, length - head - NUT),
+  inlays = usualInlays,
+  edges = false,
+  lit = [],
+  faint = [],
+  ringing = {},
+  description,
+  interactive = false,
+  className,
+  children,
+}: Props) {
+  const inlay = useContext(InlayShape);
+  const gap = (breadth * 0.84) / 5;
+  const start = head + NUT;
+
+  // Along the strings, and across them, to a place on the screen.
+  const place = (along: number, across: number) =>
+    sideways ? { x: leftHanded ? length - along : along, y: across } : { x: across, y: along };
+  const box = (along: number, across: number, size: number, wide: number) => {
+    const { x, y } = place(along, across);
+    return sideways
+      ? { x: leftHanded ? x - size : x, y, width: size, height: wide }
+      : { x, y, width: wide, height: size };
+  };
+  const lowFirst = sideways ? false : !leftHanded;
+  const across = (string: number) => breadth * 0.08 + (lowFirst ? 6 - string : string - 1) * gap;
+  const wire = (index: number) => start + (index < 0 ? 0 : (wires[index] ?? length - start));
+
+  const view: NeckView = {
+    gap,
+    at: (string, fret) => {
+      const index = fret - firstFret;
+      if (fret === 0) return place(head / 2, across(string));
+      const size = wire(index) - wire(index - 1);
+      return place(wire(index) - Math.max(size * 0.4, Math.min(size / 2, gap * 0.62)), across(string));
+    },
+    middle: (fret) => place((wire(fret - firstFret) + wire(fret - firstFret - 1)) / 2, breadth / 2),
+    cell: (string, fret) => {
+      const index = fret - firstFret;
+      const from = fret === 0 ? 0 : wire(index - 1);
+      return box(from, across(string) - gap / 2, (fret === 0 ? head : wire(index)) - from, gap);
+    },
+  };
+
+  const line = (along: number, size: number) => box(along - size / 2, 0, size, breadth);
+  const size = gap * 0.5;
+
+  return (
+    <svg
+      role={description ? (interactive ? 'group' : 'img') : undefined}
+      aria-label={description}
+      aria-hidden={description ? undefined : true}
+      viewBox={sideways ? `0 0 ${length} ${breadth}` : `0 0 ${breadth} ${length}`}
+      className={`neck ${className ?? ''}`}
+      fontWeight="700"
+      textAnchor="middle"
+    >
+      <rect width={sideways ? length : breadth} height={sideways ? breadth : length} className="fill-wood" />
+
+      {wires.map((_, i) => {
+        const fret = firstFret + i;
+        const count = inlays(fret);
+        const { x, y } = view.middle(fret);
+        const apart = count === 2 ? gap : 0;
+        return Array.from({ length: count }, (_, side) => {
+          const move = side === 0 ? -apart : apart;
+          return (
+            <path
+              key={`${fret} ${side}`}
+              d={inlay}
+              fillRule="evenodd"
+              className="fill-inlay"
+              transform={`translate(${x - size / 2 + (sideways ? 0 : move)} ${y - size / 2 + (sideways ? move : 0)}) scale(${size / 24})`}
+            />
+          );
+        });
+      })}
+
+      {wires.map((at, i) => (
+        <g key={i}>
+          <rect {...line(start + at, 4)} className="fill-fret" />
+          <rect {...line(start + at - 1, 1)} className="fill-bone" />
+        </g>
+      ))}
+
+      {strings.map((string) => {
+        const now = lit.includes(string);
+        const wide = 1 + string * 0.45 + (now ? 2 : 0);
+        const ring = ringing[string];
+        return (
+          <rect
+            key={`${string} ${ring ?? ''}`}
+            data-string={string}
+            data-lit={now || undefined}
+            {...box(head, across(string) - wide / 2, length - head, wide)}
+            opacity={faint.includes(string) ? 0.4 : undefined}
+            className={`${now ? 'fill-now' : 'fill-string'} ${ring === undefined ? '' : `decor ${sideways ? 'animate-ring-down' : 'animate-ring-across'}`}`}
+          />
+        );
+      })}
+
+      {firstFret === 1 && <rect {...box(head, 0, NUT, breadth)} className="fill-bone" />}
+      {edges && (
+        <>
+          <rect {...box(head, 0, length - head, 3)} className="fill-bone" />
+          <rect {...box(head, breadth - 3, length - head, 3)} className="fill-bone" />
+        </>
+      )}
+      {children?.(view)}
+    </svg>
+  );
+}

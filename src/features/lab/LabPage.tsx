@@ -3,12 +3,15 @@ import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
+import { InlayShape, Neck } from '../../diagrams/Neck.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { noteAt } from '../../music/guitar.ts';
-import { usePreferences } from '../../storage/preferences.ts';
+import { usePreferences, type Palette } from '../../storage/preferences.ts';
+import { themes } from '../../app/themes.ts';
 import { Page } from '../../app/components/Page.tsx';
+import { shapeOf, voicingOf } from '../chords.ts';
 import { TimingLab } from './TimingLab.tsx';
 
 /** Every diagram in one place, for checking them by eye. */
@@ -21,6 +24,33 @@ export function LabPage() {
   return (
     <Page title="Lab">
       <TimingLab />
+
+      <h2>The neck and the keys in every theme</h2>
+      <ul className="grid gap-6 md:grid-cols-2">
+        {(Object.keys(themes) as Palette[]).map((id) => (
+          <li key={id} data-palette={id} className="space-y-3 rounded-xl bg-linear-160 from-bg to-bg-2 py-3 text-text">
+            <p className="px-3 font-semibold">{themes[id].label}</p>
+            <InlayShape value={themes[id].inlay}>
+              <ChordDiagram
+                shape={shapeOf('G')}
+                activeStrings={[5, 4]}
+                leftHanded={leftHanded}
+                sideways
+                length={390}
+                breadth={150}
+                frets={5}
+                className="w-full"
+              />
+              <div className="flex items-start justify-between px-3">
+                <Neck length={300} breadth={132} head={0} frets={12} leftHanded={leftHanded} edges className="w-1/4" />
+                <ChordDiagram shape={shapeOf('Bm')} leftHanded={leftHanded} className="w-1/3" />
+                <Keys upright to="E4" depth={150} names="all" marks={[{ note: 'C4', done: true }, { note: 'E4', active: true }]} className="w-1/3" />
+              </div>
+            </InlayShape>
+            <Keys from="C4" to="E5" marks={voicingOf('G', 'right').notes.map((note, i) => ({ note, finger: voicingOf('G', 'right').fingers[i] }))} className="w-full" />
+          </li>
+        ))}
+      </ul>
 
       <h2>Chord diagrams</h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -41,8 +71,8 @@ export function LabPage() {
         onPress={(string, fret) => setPressed({ string, fret })}
       />
 
-      <h2>Keyboard</h2>
-      <Keyboard
+      <h2>Keys</h2>
+      <Keys
         className="w-full"
         from="C4"
         to="C5"
@@ -55,7 +85,7 @@ export function LabPage() {
         {pianoVoicings.filter(({ hand }) => hand === 'right').map((voicing) => (
           <li key={voicing.chord} className="space-y-2 text-center">
             <ChordName className="text-3xl">{voicing.chord}</ChordName>
-            <Keyboard
+            <Keys
               className="w-full"
               from="C4"
               to="E5"
