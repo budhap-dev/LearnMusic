@@ -20,15 +20,15 @@ describe('offlineFiles', () => {
         '/assets/index-abc.js',
         '/assets/engrave-abc.js',
         '/assets/Bravura-abc.woff2',
-        '/assets/bricolage-grotesque-latin-wght-normal-abc.woff2',
-        '/assets/bricolage-grotesque-latin-ext-wght-normal-abc.woff2',
+        '/assets/anybody-latin-wdth-normal-abc.woff2',
+        '/assets/anybody-latin-ext-wdth-normal-abc.woff2',
         '/licenses/bravura.txt',
         '/robots.txt',
         '/sw.js',
       ]),
     ).toEqual([
       '/',
-      '/assets/bricolage-grotesque-latin-wght-normal-abc.woff2',
+      '/assets/anybody-latin-wdth-normal-abc.woff2',
       '/assets/index-abc.js',
       '/licenses/bravura.txt',
     ]);

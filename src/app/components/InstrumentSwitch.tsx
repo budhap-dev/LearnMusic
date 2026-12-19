@@ -1,10 +1,9 @@
 import { setPreferences, usePreferences } from '../../storage/preferences.ts';
-import { Icon } from './icons.tsx';
 import { RadioGroup } from './RadioGroup.tsx';
 
 const instruments = [
-  { value: 'guitar', label: 'Guitar', icon: <Icon name="guitar" /> },
-  { value: 'piano', label: 'Piano', icon: <Icon name="piano" /> },
+  { value: 'guitar', label: 'Guitar' },
+  { value: 'piano', label: 'Piano' },
 ] as const;
 
 export function InstrumentSwitch() {
@@ -13,6 +12,7 @@ export function InstrumentSwitch() {
     <RadioGroup
       legend="Instrument"
       hideLegend
+      onLane
       options={instruments}
       value={instrument}
       onChange={(value) => setPreferences({ instrument: value })}

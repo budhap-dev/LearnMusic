@@ -1,38 +1,41 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/atkinson-hyperlegible-next';
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/anybody/wdth.css';
 @import './themes.css';
 
 /* Design tokens that are the same in every theme. Values and rules are in docs/DESIGN.md. */
 :root {
   color-scheme: light dark;
 
-  --ok: light-dark(#1b7a4b, #5fcb94);
-
-  /* "Play this now" and nothing else. Always add an outline or a shape change. */
+  /* "Play this now" and nothing else. Only ever on a dark ground. */
   --now: #ffc53d;
   --on-now: #14213a;
 
-  /* Solid colours for fingers 1 to 5. Always shown with a number. */
-  --pop-1: light-dark(#c42e3f, #ff8a8f);
-  --pop-2: light-dark(#0a7a70, #46d1bf);
-  --pop-3: light-dark(#6a3fd0, #b9a0ff);
-  --pop-4: light-dark(#1d5ab8, #7fb0ff);
-  --pop-5: light-dark(#ad2a7c, #ff8ccb);
+  /* Solid colours for fingers 1 to 5. Always shown with a number, on a dark ground. */
+  --pop-1: #ff8a8f;
+  --pop-2: #46d1bf;
+  --pop-3: #b9a0ff;
+  --pop-4: #7fb0ff;
+  --pop-5: #ff8ccb;
+  --on-finger: #14110f;
 
-  /* The guitar neck. */
-  --board: light-dark(#e9d3bd, #46342c);
-  --board-mark: light-dark(#b79372, #7d6252);
-  --string: light-dark(#3d4a61, #d5deeb);
+  /* The neck and the keys. */
+  --pearl: #f3f8f5;
+  --inlay: #b5c7be;
+  --string: #cfc6b4;
+  --fret: #bdb8ac;
+  --bone: #efe6d2;
+  --key-white: #fffdf8;
+  --key-black: #17120f;
 
-  --key-white: light-dark(#ffffff, #e3eaf4);
-  --key-black: #14213a;
+  /* "Right" and "in tune". Too faint for the page, so only on a dark ground. */
+  --ok: #5fcb94;
 
   --ease-settle: cubic-bezier(0.2, 0, 0, 1);
   --duration-page: 200ms;
   --duration-key-press: 80ms;
   --duration-key-release: 120ms;
-  --duration-stage: 1400ms;
+  --duration-press: 100ms;
 }
 
 :root[data-theme='light'] {
@@ -43,55 +46,39 @@
   color-scheme: dark;
 }
 
-:root[data-instrument='piano'] {
-  --accent: var(--piano);
-}
-
-/* Each stage has its own colour in every theme, always shown with its number. */
-.stage-1 {
-  --accent: var(--stage-1);
-}
-.stage-2 {
-  --accent: var(--stage-2);
-}
-.stage-3 {
-  --accent: var(--stage-3);
-}
-.stage-4 {
-  --accent: var(--stage-4);
-}
-.stage-5 {
-  --accent: var(--stage-5);
-}
-
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
   --color-text: var(--text);
   --color-muted: var(--muted);
-  --color-guitar: var(--guitar);
-  --color-piano: var(--piano);
   --color-ok: var(--ok);
   --color-now: var(--now);
   --color-on-now: var(--on-now);
   --color-accent: var(--accent);
-  --color-blend: var(--blend);
   --color-on-accent: var(--on-accent);
   --color-pop-1: var(--pop-1);
   --color-pop-2: var(--pop-2);
   --color-pop-3: var(--pop-3);
   --color-pop-4: var(--pop-4);
   --color-pop-5: var(--pop-5);
-  --color-board: var(--board);
-  --color-board-mark: var(--board-mark);
   --color-string: var(--string);
   --color-key-white: var(--key-white);
   --color-key-black: var(--key-black);
-  --color-hand: var(--hand);
   --color-lane: var(--lane);
+  --color-lane-block: var(--lane-block);
+  --color-wood: var(--wood);
+  --color-felt: var(--felt);
+  --color-tint: var(--tint);
+  --color-on-text: var(--on-text);
+  --color-on-finger: var(--on-finger);
+  --color-pearl: var(--pearl);
+  --color-inlay: var(--inlay);
+  --color-fret: var(--fret);
+  --color-bone: var(--bone);
 
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
-  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-heading: 'Anybody Variable', system-ui, sans-serif;
 }
 
 /* A phone held sideways. Wide enough for two columns, too short for one. */
@@ -109,12 +96,38 @@
     color: var(--text);
   }
 
+  /* The page's paint. It fills the screen and stays still while the page scrolls. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100lvh;
+    background: linear-gradient(160deg, var(--bg), var(--bg-2));
+  }
+
   h1,
   h2,
   h3 {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 850;
+    font-stretch: 118%;
+    line-height: 1.15;
     text-wrap: balance;
+  }
+  h1 {
+    font-size: 1.9375rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  @media (min-width: 48rem) {
+    h1 {
+      font-size: 2.5rem;
+    }
   }
 
   /* Some browsers outline a drawn button after a tap. Only the keyboard needs it. */
@@ -183,7 +196,7 @@
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: var(--enter);
+    transform: translateY(0.75rem);
   }
 }
 
@@ -213,7 +226,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: var(--rise);
+    transform: translateY(1.5rem);
   }
 }
 
@@ -310,8 +323,7 @@
     --duration-page: 0s;
     --duration-key-press: 0s;
     --duration-key-release: 0s;
-    --duration-stage: 0s;
-    --duration-hover: 0s;
+    --duration-press: 0s;
   }
 }
 
@@ -319,6 +331,5 @@
   --duration-page: 0s;
   --duration-key-press: 0s;
   --duration-key-release: 0s;
-  --duration-stage: 0s;
-  --duration-hover: 0s;
+  --duration-press: 0s;
 }
