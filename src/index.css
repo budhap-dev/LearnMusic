@@ -1,1 +1,109 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/* Design tokens. Values and rules are in docs/DESIGN.md. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f5f8fb, #0f1828);
+  --surface: light-dark(#ffffff, #1a2639);
+  --text: light-dark(#14213a, #eaf0f8);
+  --muted: light-dark(#51607a, #9dacc4);
+  --guitar: light-dark(#a8480f, #f09a5e);
+  --piano: light-dark(#1d5ab8, #7fb0ff);
+  --ok: light-dark(#1b7a4b, #5fcb94);
+  --on-accent: light-dark(#ffffff, #0f1828);
+
+  /* "Play this now" and nothing else. Always add an outline or a shape change. */
+  --now: #ffc53d;
+  --on-now: #14213a;
+
+  --accent: var(--guitar);
+
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --duration-page: 200ms;
+  --duration-key-press: 80ms;
+  --duration-key-release: 120ms;
+  --duration-stage: 1400ms;
+  --slide: 0.5rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-instrument='piano'] {
+  --accent: var(--piano);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-guitar: var(--guitar);
+  --color-piano: var(--piano);
+  --color-ok: var(--ok);
+  --color-now: var(--now);
+  --color-on-now: var(--on-now);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--slide));
+  }
+}
+
+@utility animate-page-enter {
+  animation: page-enter var(--duration-page) var(--ease-settle);
+}
+
+/* Reduced motion, from the device or from Settings: nothing slides or fades. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-page: 0s;
+    --duration-key-press: 0s;
+    --duration-key-release: 0s;
+    --duration-stage: 0s;
+    --slide: 0rem;
+  }
+}
+
+:root[data-motion='reduced'] {
+  --duration-page: 0s;
+  --duration-key-press: 0s;
+  --duration-key-release: 0s;
+  --duration-stage: 0s;
+  --slide: 0rem;
+}
