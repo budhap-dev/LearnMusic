@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import type { LearningPath } from '../../../content/schema.ts';
 import { setPageTitle } from '../../app/name.ts';
+import { Backdrop } from '../../app/components/Backdrop.tsx';
 import { completeSoon } from '../../storage/progress.ts';
 import { stepAfter, type Stage } from '../path/steps.ts';
 import { Done } from './Done.tsx';
@@ -26,7 +27,6 @@ export function StageCheck({ id, path, stage }: Props) {
   if (finished) {
     return (
       <Done
-        stage={stage.stage}
         title={`Stage ${stage.stage} done!`}
         text={
           next
@@ -42,7 +42,6 @@ export function StageCheck({ id, path, stage }: Props) {
 
   return (
     <Frame
-      stage={stage.stage}
       title={`Stage ${stage.stage} check`}
       footer={
         <>
@@ -62,6 +61,7 @@ export function StageCheck({ id, path, stage }: Props) {
         </>
       }
     >
+      <Backdrop />
       <div className="animate-page-enter space-y-5">
         <h1 className="text-3xl">Ready to move on?</h1>
         <p className="text-lg">Try each of these on your {path.instrument}. Tick it when you can do it.</p>
@@ -79,7 +79,7 @@ export function StageCheck({ id, path, stage }: Props) {
                         : ticked.filter((item) => item !== statement),
                     )
                   }
-                  className="size-7 shrink-0 accent-(--accent)"
+                  className="size-7 shrink-0 accent-(--text)"
                 />
                 {statement}
               </label>

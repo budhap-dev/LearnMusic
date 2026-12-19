@@ -1,5 +1,6 @@
 import type { ChordChart } from '../../../content/schema.ts';
 import { shapesWithCapo, transposeChords } from '../../music/chords.ts';
+import { ChordName } from '../../diagrams/ChordName.tsx';
 import type { Instrument } from '../../storage/preferences.ts';
 import { sectionsOf } from './arrange.ts';
 
@@ -27,9 +28,9 @@ export function SongMap({ song, instrument }: Props) {
             {written(chords).map((chord, bar) => (
               <li
                 key={bar}
-                className="grid min-h-10 place-items-center rounded-(--r-field) border-2 border-accent text-lg font-bold"
+                className="grid min-h-10 place-items-center rounded-lg border-2 border-text text-lg"
               >
-                {chord}
+                <ChordName>{chord}</ChordName>
               </li>
             ))}
           </ol>

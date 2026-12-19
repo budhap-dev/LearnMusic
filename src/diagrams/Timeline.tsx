@@ -48,7 +48,7 @@ export function Timeline({
       role="img"
       aria-label={description}
       viewBox={`0 0 ${VIEW} 96`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
@@ -87,14 +87,14 @@ export function Timeline({
                     width={item.length * BEAT - 4}
                     height={active ? HEIGHT - 4 : HEIGHT - 16}
                     rx="8"
-                    className={active ? 'fill-now stroke-on-now' : 'fill-accent'}
+                    className={active ? 'fill-now stroke-on-now' : 'fill-lane-block'}
                     strokeWidth={active ? 3 : 0}
                   />
                   <text
                     x={spot * BEAT}
                     y={TOP + HEIGHT / 2 + 7}
                     fontSize="20"
-                    className={active ? 'fill-on-now' : 'fill-on-accent'}
+                    className={active ? 'fill-on-now' : 'fill-text'}
                   >
                     {item.label}
                   </text>

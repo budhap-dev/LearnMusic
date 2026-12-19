@@ -14,7 +14,7 @@ const SCALE = 3;
 export function TunerMeter({ cents, inTune, className }: Props) {
   const shown = Math.max(-RANGE, Math.min(RANGE, cents ?? 0));
   return (
-    <svg aria-hidden="true" viewBox="0 0 360 104" className={className} fontWeight="700" textAnchor="middle">
+    <svg aria-hidden="true" viewBox="0 0 360 104" className={`ground ${className ?? ''}`} fontWeight="700" textAnchor="middle">
       <rect x={MIDDLE - RANGE * SCALE - 16} y="34" width={RANGE * SCALE * 2 + 32} height="28" rx="14" className="fill-lane" />
       {/* As wide as "in tune" is. */}
       <rect x={MIDDLE - 5 * SCALE - 11} y="26" width={10 * SCALE + 22} height="44" rx="12" className={inTune ? 'fill-ok' : 'fill-muted'} />
@@ -27,7 +27,7 @@ export function TunerMeter({ cents, inTune, className }: Props) {
       {cents !== null && (
         <g className="tuner-needle" style={{ transform: `translateX(${MIDDLE + shown * SCALE}px)` }}>
           <path d="M-11 2h22L0 22z" className="fill-text" />
-          <rect x="-3" y="20" width="6" height="56" rx="3" className="fill-text stroke-bg" strokeWidth="2" />
+          <rect x="-3" y="20" width="6" height="56" rx="3" className="fill-text stroke-lane" strokeWidth="2" />
         </g>
       )}
     </svg>

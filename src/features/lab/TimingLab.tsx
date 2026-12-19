@@ -88,7 +88,7 @@ export function TimingLab() {
 
   return (
     <section aria-label="Timing" className="space-y-4">
-      <h2 className="text-xl">Everything on one clock</h2>
+      <h2>Everything on one clock</h2>
       <Timeline
         items={items}
         length={length}

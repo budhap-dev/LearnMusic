@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
+import { ChordName } from '../../diagrams/ChordName.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
 import { Keyboard } from '../../diagrams/Keyboard.tsx';
@@ -21,17 +22,17 @@ export function LabPage() {
     <Page title="Lab">
       <TimingLab />
 
-      <h2 className="text-xl">Chord diagrams</h2>
+      <h2>Chord diagrams</h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {guitarShapes.map((shape) => (
-          <li key={shape.chord} className="card p-2 text-center">
-            <span className="text-2xl font-bold">{shape.chord}</span>
+          <li key={shape.chord} className="space-y-2 text-center">
+            <ChordName className="text-3xl">{shape.chord}</ChordName>
             <ChordDiagram shape={shape} leftHanded={leftHanded} className="w-full" />
           </li>
         ))}
       </ul>
 
-      <h2 className="text-xl">Fretboard</h2>
+      <h2>Fretboard</h2>
       <Fretboard
         className="w-full"
         leftHanded={leftHanded}
@@ -40,7 +41,7 @@ export function LabPage() {
         onPress={(string, fret) => setPressed({ string, fret })}
       />
 
-      <h2 className="text-xl">Keyboard</h2>
+      <h2>Keyboard</h2>
       <Keyboard
         className="w-full"
         from="C4"
@@ -52,8 +53,8 @@ export function LabPage() {
       />
       <ul className="grid gap-4 sm:grid-cols-2">
         {pianoVoicings.filter(({ hand }) => hand === 'right').map((voicing) => (
-          <li key={voicing.chord} className="card p-3 text-center">
-            <span className="text-2xl font-bold">{voicing.chord}</span>
+          <li key={voicing.chord} className="space-y-2 text-center">
+            <ChordName className="text-3xl">{voicing.chord}</ChordName>
             <Keyboard
               className="w-full"
               from="C4"
@@ -69,7 +70,7 @@ export function LabPage() {
         ))}
       </ul>
 
-      <h2 className="text-xl">Hands</h2>
+      <h2>Hands</h2>
       <div className="grid grid-cols-2 gap-4">
         <Hand className="w-full" hand="left" instrument="piano" />
         <Hand className="w-full" hand="right" instrument="piano" active={[1]} />

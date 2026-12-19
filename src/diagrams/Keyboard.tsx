@@ -104,7 +104,7 @@ export function Keyboard({
                   className="stroke-key-black"
                   strokeWidth="2"
                 />
-                <text x={centre} y={TOP + dotY + 6} fontSize="18" className="fill-on-accent">
+                <text x={centre} y={TOP + dotY + 6} fontSize="18" className="fill-on-finger">
                   {mark.finger}
                 </text>
               </g>
@@ -125,7 +125,7 @@ export function Keyboard({
       role={onPress ? 'group' : 'img'}
       aria-label={description}
       viewBox={`-2 0 ${white.length * KEY + 4} ${TOP + WHITE_HEIGHT + 8}`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >

@@ -219,7 +219,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
       )}
 
       <section aria-label="How to play it" className="card space-y-4 p-4">
-        <h2 className="text-xl">Make it yours</h2>
+        <h2>Make it yours</h2>
         <div className="flex flex-wrap gap-4">
           {sections.length > 1 && (
             <Select label="Practise" value={only} onChange={(value) => setOnly(Number(value))}>
@@ -274,7 +274,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
               type="checkbox"
               checked={guitar ? easy : bass}
               onChange={(e) => (guitar ? changeEasy(e.target.checked) : setBass(e.target.checked))}
-              className="size-6 accent-(--accent)"
+              className="size-6 accent-(--text)"
             />
             {guitar ? 'Use easier chord shapes' : 'Add left-hand bass notes'}
           </label>

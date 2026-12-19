@@ -60,7 +60,7 @@ export function ChordDiagram({
       role="img"
       aria-label={describeShape(shape)}
       viewBox="0 0 200 232"
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
@@ -123,7 +123,7 @@ export function ChordDiagram({
             rx="13"
             fill="var(--finger)"
           />
-          <text x={stringX(marks.barre.from)} y={fretY(marks.barre.fret) + 6} fontSize="17" className="fill-on-accent">
+          <text x={stringX(marks.barre.from)} y={fretY(marks.barre.fret) + 6} fontSize="17" className="fill-on-finger">
             1
           </text>
         </g>
@@ -145,7 +145,7 @@ export function ChordDiagram({
             style={{ transform: `translate(${x}px, ${y}px)`, opacity }}
           >
             <circle r="13.5" fill="var(--finger)" />
-            <text y="6" fontSize="17" className="fill-on-accent">
+            <text y="6" fontSize="17" className="fill-on-finger">
               {finger}
             </text>
           </g>

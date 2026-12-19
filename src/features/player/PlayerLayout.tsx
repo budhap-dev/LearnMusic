@@ -31,7 +31,7 @@ export function PlayerLayout({ count, children }: Props) {
     >
       <div className="space-y-3 short:row-span-2 short:space-y-2">{children}</div>
       {count}
-      <div className="sticky bottom-[calc(var(--footer)+env(safe-area-inset-bottom))] -mx-4 bg-bg px-4 pt-2 short:static short:mx-0 short:p-0">
+      <div className="sticky bottom-[calc(var(--footer)+env(safe-area-inset-bottom))] paint -mx-4 px-4 pt-2 short:static short:mx-0 short:bg-none short:p-0">
         <PlayerControls />
       </div>
     </div>

@@ -35,7 +35,7 @@ export function PickPattern({ steps, beatsPerBar, active, className }: Props) {
       role="img"
       aria-label={`Picking pattern: ${description}`}
       viewBox={`0 0 ${width} 150`}
-      className={className}
+      className={`ground ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
