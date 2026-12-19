@@ -22,7 +22,7 @@ interface Props {
   className?: string;
 }
 
-const NUT = 56;
+const NUT = 68;
 const FRET_GAP = 76;
 const TOP = 24;
 const STRING_GAP = 34;
@@ -40,7 +40,7 @@ export function Fretboard({
   const width = NUT + frets * FRET_GAP + 14;
   const bottom = TOP + 5 * STRING_GAP;
   const flip = (x: number) => (leftHanded ? width - x : x);
-  const placeX = (fret: number) => flip(fret === 0 ? NUT - 26 : NUT + (fret - 0.5) * FRET_GAP);
+  const placeX = (fret: number) => flip(fret === 0 ? NUT - 25 : NUT + (fret - 0.5) * FRET_GAP);
   const stringY = (string: number) => TOP + (string - 1) * STRING_GAP;
   const boardLeft = Math.min(flip(NUT), flip(NUT + frets * FRET_GAP));
 
@@ -80,16 +80,16 @@ export function Fretboard({
         const y = stringY(string);
         return (
           <g key={string}>
-            {active && <line x1={flip(44)} x2={flip(width)} y1={y} y2={y} className="stroke-on-now" strokeWidth="9" />}
+            {active && <line x1={flip(NUT - 12)} x2={flip(width)} y1={y} y2={y} className="stroke-on-now" strokeWidth="9" />}
             <line
-              x1={flip(44)}
+              x1={flip(NUT - 12)}
               x2={flip(width)}
               y1={y}
               y2={y}
               className={active ? 'stroke-now' : 'stroke-string'}
               strokeWidth={active ? 5 : 1.2 + string * 0.45}
             />
-            <text x={flip(10)} y={y + 6} fontSize="16" className="fill-muted">
+            <text x={flip(9)} y={y + 6} fontSize="16" className="fill-muted">
               {string}
             </text>
           </g>
@@ -103,9 +103,9 @@ export function Fretboard({
               key={`${string}-${fret}`}
               {...pressProps(() => onPress(string, fret))}
               aria-label={fret === 0 ? `String ${string}, open` : `String ${string}, fret ${fret}`}
-              x={fret === 0 ? Math.min(flip(20), flip(NUT - 5)) : placeX(fret) - FRET_GAP / 2 + 2}
+              x={fret === 0 ? Math.min(flip(22), flip(NUT - 5)) : placeX(fret) - FRET_GAP / 2 + 2}
               y={stringY(string) - STRING_GAP / 2}
-              width={fret === 0 ? NUT - 25 : FRET_GAP - 4}
+              width={fret === 0 ? NUT - 27 : FRET_GAP - 4}
               height={STRING_GAP}
               rx="6"
               className="press-area"
