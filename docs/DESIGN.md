@@ -6,7 +6,7 @@ One colour, marigold, always means **play this now**. It moves across the chord 
 
 **Bold outside, calm inside.** Home, the path and the finish screens use large blocks of solid colour, big type and short animations. Inside a lesson there is one main diagram, few words and plenty of space.
 
-Use solid colours, not gradients. Colour themes follow the music: copper for guitar, blue for piano, and one colour for each stage.
+Use solid colours, not gradients. Guitar, piano and each stage have their own colour.
 
 ## Logo
 
@@ -39,11 +39,19 @@ These are CSS variables in `src/index.css`. The text, accent and `ok` colours re
 
 ### Colour themes
 
-Planned for PR 23. The student picks a theme in Settings, separately from light or dark. Today's colours stay as the default.
+The student picks a theme in Settings, separately from light or dark. The table above shows the default.
 
-- A theme may change `bg`, `surface`, `text`, `muted`, `guitar`, `piano`, `on-accent` and the guitar neck.
+| Theme | `data-palette` | Idea |
+|---|---|---|
+| Copper and ivory (default) | `classic` | Guitar strings and piano keys. |
+| Vinyl | `vinyl` | A black record with a red label, and its petrol-blue sleeve. |
+| Concert hall | `concert` | Velvet seats, the curtain and the dark above the stage. |
+| Jazz club | `jazz` | Late, low light: deep teal walls and a plum spotlight. |
+| Festival | `festival` | Posters and stage lights on a summer evening. |
+
+- A theme may change only `bg`, `surface`, `text`, `muted`, `guitar`, `piano` and `on-accent`. The neutral colours in the timeline and the hand are mixed from `text` and `bg`.
 - A theme never changes `now`, `ok`, the finger colours or the stage colours, because those carry meaning.
-- Every theme has a light and a dark version, uses solid colours, and passes the same contrast checks.
+- Every theme has a light and a dark version, uses solid colours, and passes the same contrast checks. `scripts/colours.test.ts` runs them on `src/index.css`.
 - Themes take their colours from music, such as an instrument, a stage or a style. They do not use band names, logos or album art.
 
 ## Type

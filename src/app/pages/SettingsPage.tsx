@@ -1,4 +1,4 @@
-import { setPreferences, usePreferences } from '../../storage/preferences.ts';
+import { setPreferences, usePreferences, type Palette } from '../../storage/preferences.ts';
 import { ProgressFile } from '../../features/settings/ProgressFile.tsx';
 import { Page } from '../components/Page.tsx';
 import { RadioGroup } from '../components/RadioGroup.tsx';
@@ -8,6 +8,24 @@ const themes = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ] as const;
+
+/** The theme's guitar and piano colours. */
+const Swatch = ({ palette }: { palette: Palette }) => (
+  <span aria-hidden="true" data-palette={palette} className="flex rounded-full border-2 border-surface">
+    <span className="h-6 w-3 rounded-l-full bg-guitar" />
+    <span className="h-6 w-3 rounded-r-full bg-piano" />
+  </span>
+);
+
+const palettes = (
+  [
+    ['classic', 'Copper and ivory'],
+    ['vinyl', 'Vinyl'],
+    ['concert', 'Concert hall'],
+    ['jazz', 'Jazz club'],
+    ['festival', 'Festival'],
+  ] as const
+).map(([value, label]) => ({ value, label, icon: <Swatch palette={value} /> }));
 
 const motions = [
   { value: 'system', label: 'Same as device' },
@@ -20,14 +38,20 @@ const hands = [
 ] as const;
 
 export function SettingsPage() {
-  const { theme, motion, guitarHand } = usePreferences();
+  const { theme, palette, motion, guitarHand } = usePreferences();
   return (
     <Page title="Settings">
       <RadioGroup
-        legend="Theme"
+        legend="Light or dark"
         options={themes}
         value={theme}
         onChange={(value) => setPreferences({ theme: value })}
+      />
+      <RadioGroup
+        legend="Colour theme"
+        options={palettes}
+        value={palette}
+        onChange={(value) => setPreferences({ palette: value })}
       />
       <RadioGroup
         legend="Movement"

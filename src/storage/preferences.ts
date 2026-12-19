@@ -5,18 +5,22 @@ import { useSyncExternalStore } from 'react';
 
 const options = {
   theme: ['system', 'light', 'dark'],
+  palette: ['classic', 'vinyl', 'concert', 'jazz', 'festival'],
   motion: ['system', 'reduced'],
   instrument: ['guitar', 'piano'],
   guitarHand: ['right', 'left'],
 } as const;
 
 export type Theme = (typeof options.theme)[number];
+export type Palette = (typeof options.palette)[number];
 export type Motion = (typeof options.motion)[number];
 export type Instrument = (typeof options.instrument)[number];
 export type GuitarHand = (typeof options.guitarHand)[number];
 
 export interface Preferences {
   theme: Theme;
+  /** The colour theme. Works with light and dark. */
+  palette: Palette;
   motion: Motion;
   instrument: Instrument;
   /** Left turns the guitar diagrams around. */
@@ -41,6 +45,7 @@ export function parsePreferences(json: string | null): Preferences {
   }
   return {
     theme: pick(options.theme, stored.theme),
+    palette: pick(options.palette, stored.palette),
     motion: pick(options.motion, stored.motion),
     instrument: pick(options.instrument, stored.instrument),
     guitarHand: pick(options.guitarHand, stored.guitarHand),

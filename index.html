@@ -16,7 +16,7 @@
       // flashes. src/storage/preferences.ts owns this data and checks it properly.
       try {
         const saved = JSON.parse(localStorage.getItem('learnmusic:preferences')) ?? {};
-        for (const name of ['theme', 'motion', 'instrument']) {
+        for (const name of ['theme', 'palette', 'motion', 'instrument']) {
           if (saved[name]) document.documentElement.dataset[name] = saved[name];
         }
       } catch {

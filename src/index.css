@@ -2,18 +2,74 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import '@fontsource-variable/bricolage-grotesque';
 
-/* Design tokens. Values and rules are in docs/DESIGN.md. */
-:root {
-  color-scheme: light dark;
-
+/*
+ * Design tokens. Values and rules are in docs/DESIGN.md.
+ *
+ * Colour themes. A theme changes only these colours. scripts/colours.test.ts checks the
+ * contrast of every theme.
+ */
+:root,
+[data-palette='classic'] {
   --bg: light-dark(#f5f8fb, #0f1828);
   --surface: light-dark(#ffffff, #1a2639);
   --text: light-dark(#14213a, #eaf0f8);
   --muted: light-dark(#51607a, #9dacc4);
   --guitar: light-dark(#a8480f, #f09a5e);
   --piano: light-dark(#1d5ab8, #7fb0ff);
-  --ok: light-dark(#1b7a4b, #5fcb94);
   --on-accent: light-dark(#ffffff, #0f1828);
+  --lane: light-dark(#dde6f1, #22314a);
+  --hand: light-dark(#c6d3e6, #3d4f6d);
+}
+
+[data-palette='vinyl'] {
+  --bg: light-dark(#f6f5f3, #141213);
+  --surface: light-dark(#ffffff, #252122);
+  --text: light-dark(#1f1a1b, #f3efee);
+  --muted: light-dark(#625858, #b5a9a9);
+  --guitar: light-dark(#b3242b, #ff7f62);
+  --piano: light-dark(#155e75, #6cc5dc);
+  --on-accent: light-dark(#ffffff, #141213);
+}
+
+[data-palette='concert'] {
+  --bg: light-dark(#fbf5f7, #1c0f18);
+  --surface: light-dark(#ffffff, #2e1b28);
+  --text: light-dark(#2e1420, #f8ecf1);
+  --muted: light-dark(#6e5261, #c4a6b5);
+  --guitar: light-dark(#8c1d40, #dfa3b3);
+  --piano: light-dark(#3f3d9e, #afb0ff);
+  --on-accent: light-dark(#ffffff, #1c0f18);
+}
+
+[data-palette='jazz'] {
+  --bg: light-dark(#f1f8f7, #081b1e);
+  --surface: light-dark(#ffffff, #122b2f);
+  --text: light-dark(#0c2a2e, #e4f3f2);
+  --muted: light-dark(#476266, #97b5b7);
+  --guitar: light-dark(#0b6470, #5fd0d6);
+  --piano: light-dark(#7b2f7f, #e7a0e6);
+  --on-accent: light-dark(#ffffff, #081b1e);
+}
+
+[data-palette='festival'] {
+  --bg: light-dark(#f9f6fe, #170f2b);
+  --surface: light-dark(#ffffff, #261b42);
+  --text: light-dark(#22143f, #f1ecfc);
+  --muted: light-dark(#62557e, #b3a6d3);
+  --guitar: light-dark(#c01860, #ff78c8);
+  --piano: light-dark(#5b32c9, #bba2ff);
+  --on-accent: light-dark(#ffffff, #170f2b);
+}
+
+[data-palette]:not([data-palette='classic']) {
+  --lane: color-mix(in srgb, var(--text) 12%, var(--bg));
+  --hand: color-mix(in srgb, var(--text) 26%, var(--bg));
+}
+
+:root {
+  color-scheme: light dark;
+
+  --ok: light-dark(#1b7a4b, #5fcb94);
 
   /* "Play this now" and nothing else. Always add an outline or a shape change. */
   --now: #ffc53d;
@@ -35,8 +91,6 @@
 
   --key-white: light-dark(#ffffff, #e3eaf4);
   --key-black: #14213a;
-  --lane: light-dark(#dde6f1, #22314a);
-  --hand: light-dark(#c6d3e6, #3d4f6d);
 
   --ease-settle: cubic-bezier(0.2, 0, 0, 1);
   --duration-page: 200ms;
