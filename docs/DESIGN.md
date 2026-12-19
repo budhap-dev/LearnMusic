@@ -18,7 +18,12 @@ Everything around it stays calm: one main diagram per screen, few words and plen
 | `piano` | `#1D5AB8` | `#7FB0FF` | Piano accents |
 | `now` | `#FFC53D` | `#FFC53D` | Play this now. Text on it is always `#14213A` |
 | `ok` | `#1B7A4B` | `#5FCB94` | Completed |
-| `on-accent` | `#FFFFFF` | `#0F1828` | Text on a guitar or piano accent |
+| `on-accent` | `#FFFFFF` | `#0F1828` | Text on any solid colour except `now` |
+| `pop-1` | `#C42E3F` | `#FF8A8F` | Finger 1, red |
+| `pop-2` | `#0A7A70` | `#46D1BF` | Finger 2, teal |
+| `pop-3` | `#6A3FD0` | `#B9A0FF` | Finger 3, violet |
+| `pop-4` | `#1D5AB8` | `#7FB0FF` | Finger 4, blue |
+| `pop-5` | `#AD2A7C` | `#FF8CCB` | Finger 5, pink |
 
 These are CSS variables in `src/index.css`. The text, accent and `ok` colours reach at least 4.5:1 against both `bg` and `surface`. Check any new pair.
 
@@ -42,6 +47,8 @@ Both are open source and served from the app. Body text is at least 16 px. The c
 | Strum pattern | One bar | Arrows for down and up, with the count written below |
 | Timeline | Song progress | Current chord large, next chord visible before it is needed |
 | Path map | Five stages | Completed, current and upcoming differ by shape as well as colour |
+
+Each finger keeps its own colour in every diagram, always with its number.
 
 Every diagram is SVG, has a text description such as "G major: middle finger on string 6, fret 3…", and has a left-handed version where it applies.
 

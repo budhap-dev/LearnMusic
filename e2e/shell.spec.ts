@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const paths = ['/', '/path', '/songs', '/tools', '/settings', '/no-such-page'];
+const paths = ['/', '/path', '/songs', '/tools', '/settings', '/lab', '/no-such-page'];
 const LIGHT_PAGE = 'rgb(245, 248, 251)';
 const DARK_PAGE = 'rgb(15, 24, 40)';
 
@@ -44,7 +44,7 @@ test('touch targets are at least 44 px', async ({ page }) => {
   const smallest = 44 - 0.01; // Browsers report sizes with tiny rounding errors.
   await page.goto('/settings');
   const targets = await page.locator('nav a, label').all();
-  expect(targets).toHaveLength(12);
+  expect(targets).toHaveLength(14);
   for (const target of targets) {
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(smallest);

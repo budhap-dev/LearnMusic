@@ -16,6 +16,11 @@ export const routes: RouteObject[] = [
       { path: '/songs', element: <SongsPage /> },
       { path: '/tools', element: <ToolsPage /> },
       { path: '/settings', element: <SettingsPage /> },
+      // For checking every diagram in one place. Not in the navigation.
+      {
+        path: '/lab',
+        lazy: async () => ({ Component: (await import('./pages/LabPage.tsx')).LabPage }),
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -7,16 +7,20 @@ const options = {
   theme: ['system', 'light', 'dark'],
   motion: ['system', 'reduced'],
   instrument: ['guitar', 'piano'],
+  guitarHand: ['right', 'left'],
 } as const;
 
 export type Theme = (typeof options.theme)[number];
 export type Motion = (typeof options.motion)[number];
 export type Instrument = (typeof options.instrument)[number];
+export type GuitarHand = (typeof options.guitarHand)[number];
 
 export interface Preferences {
   theme: Theme;
   motion: Motion;
   instrument: Instrument;
+  /** Left turns the guitar diagrams around. */
+  guitarHand: GuitarHand;
 }
 
 // index.html uses the same key.
@@ -39,6 +43,7 @@ export function parsePreferences(json: string | null): Preferences {
     theme: pick(options.theme, stored.theme),
     motion: pick(options.motion, stored.motion),
     instrument: pick(options.instrument, stored.instrument),
+    guitarHand: pick(options.guitarHand, stored.guitarHand),
   };
 }
 
