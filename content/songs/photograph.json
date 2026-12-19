@@ -1,0 +1,28 @@
+{
+  "id": "photograph",
+  "title": "Photograph",
+  "artist": "Ed Sheeran",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["the key and the four chords", "the order of the chords", "the time signature and speed", "the sections and how many bars each one has", "whether other sections use more chords"],
+  "key": "E major",
+  "timeSignature": "4/4",
+  "bpm": null,
+  "guitar": {
+    "stage": 4,
+    "capo": 2,
+    "shapesKey": "D major",
+    "requires": ["chord:D", "chord:Bm", "chord:A", "chord:G", "technique:capo"],
+    "easier": { "Bm": "Bm7" }
+  },
+  "piano": {
+    "stage": 3,
+    "easyKey": "C major",
+    "keyboardTranspose": 4,
+    "requires": ["chord:C", "chord:Am", "chord:G", "chord:F"]
+  },
+  "progressions": { "main": ["E", "C#m", "B", "A"] },
+  "sections": [],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "chords-and-structure-only" }
+}

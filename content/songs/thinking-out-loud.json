@@ -1,0 +1,28 @@
+{
+  "id": "thinking-out-loud",
+  "title": "Thinking Out Loud",
+  "artist": "Ed Sheeran",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["the key and the four chords", "the order of the chords", "how long each chord lasts", "the time signature and speed", "the sections and how many bars each one has", "whether other sections use more chords"],
+  "key": "D major",
+  "timeSignature": "4/4",
+  "bpm": null,
+  "guitar": {
+    "stage": 3,
+    "capo": 0,
+    "shapesKey": "D major",
+    "requires": ["chord:D", "chord:G", "chord:A"],
+    "easier": { "D/F#": "D" }
+  },
+  "piano": {
+    "stage": 3,
+    "easyKey": "C major",
+    "keyboardTranspose": 2,
+    "requires": ["chord:C", "chord:C/E", "chord:F", "chord:G"]
+  },
+  "progressions": { "main": ["D", "D/F#", "G", "A"] },
+  "sections": [],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "chords-and-structure-only" }
+}

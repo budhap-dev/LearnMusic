@@ -2,7 +2,7 @@
 
 Learn guitar and piano step by step, with animated diagrams that show you exactly what to play and when.
 
-> **Status: early development.** Stages 1 and 2 of the guitar and piano paths are ready to try: 28 short lessons, from holding the instrument to changing chords in time. Songs come next. [The plan](docs/PLAN.md) shows what is done.
+> **Status: early development.** Stages 1 and 2 of the guitar and piano paths are ready to try: 28 short lessons, from holding the instrument to changing chords in time. The songs library has one melody and three chord loops to practise, all still to be checked by a person. [The plan](docs/PLAN.md) shows what is done.
 
 ## What it will do
 

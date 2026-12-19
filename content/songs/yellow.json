@@ -1,0 +1,27 @@
+{
+  "id": "yellow",
+  "title": "Yellow",
+  "artist": "Coldplay",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["the key and the three chords", "the order of the chords", "the time signature and speed", "the sections and how many bars each one has", "whether other sections use more chords"],
+  "key": "B major",
+  "timeSignature": "4/4",
+  "bpm": null,
+  "guitar": {
+    "stage": 3,
+    "capo": 4,
+    "shapesKey": "G major",
+    "requires": ["chord:G", "chord:D", "chord:C", "technique:capo"]
+  },
+  "piano": {
+    "stage": 3,
+    "easyKey": "C major",
+    "keyboardTranspose": -1,
+    "requires": ["chord:C", "chord:G", "chord:F"]
+  },
+  "progressions": { "main": ["B", "F#", "E"] },
+  "sections": [],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "chords-and-structure-only" }
+}
