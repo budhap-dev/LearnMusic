@@ -1,6 +1,6 @@
 <img src="public/favicon.svg" alt="" width="72" height="72">
 
-# LearnMusic
+# Pick & Keys
 
 Learn guitar and piano step by step, with animated diagrams that show you exactly what to play and when.
 

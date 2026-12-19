@@ -72,7 +72,7 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 
 async function saveApp(page: Page, host: Host) {
   await page.goto(host.url('/settings'));
-  await expect(page.getByText('LearnMusic is saved on this device')).toBeVisible();
+  await expect(page.getByText('Pick & Keys is saved on this device')).toBeVisible();
 }
 
 test('after one visit, the whole app opens without a connection', async ({ page, host }) => {
@@ -110,7 +110,7 @@ test('a full score is kept once it has been opened, and has a simple timeline un
 });
 
 test('a new version waits for the student, and never interrupts a lesson', async ({ page, host }) => {
-  const notice = page.getByText('A new version of LearnMusic is ready.');
+  const notice = page.getByText('A new version of Pick & Keys is ready.');
   await saveApp(page, host);
   await expect(notice).toBeHidden();
 

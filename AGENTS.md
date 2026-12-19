@@ -1,6 +1,6 @@
 # AGENTS.md: rules for AI assistants in this repo
 
-**What this is:** LearnMusic, a web app that teaches guitar and piano through a guided path, animated diagrams and a songs library.
+**What this is:** Pick & Keys, a web app that teaches guitar and piano through a guided path, animated diagrams and a songs library.
 
 **Where things stand:** the tick boxes in `docs/PLAN.md` show which pull requests are done. Check them before starting anything.
 

@@ -1,5 +1,6 @@
 import { setPreferences, usePreferences } from '../../storage/preferences.ts';
 import { ProgressFile } from '../../features/settings/ProgressFile.tsx';
+import { APP_NAME } from '../name.ts';
 import { useOffline } from '../offline.ts';
 import { Page } from '../components/Page.tsx';
 import { RadioGroup } from '../components/RadioGroup.tsx';
@@ -51,8 +52,8 @@ export function SettingsPage() {
         <h2 className="font-sans text-base font-semibold">Without a connection</h2>
         <p className="text-muted">
           {ready
-            ? 'LearnMusic is saved on this device and opens without a connection. Written music is saved the first time you open a full score.'
-            : 'LearnMusic is not saved on this device yet. It saves itself after the first visit, if the browser allows it.'}
+            ? `${APP_NAME} is saved on this device and opens without a connection. Written music is saved the first time you open a full score.`
+            : `${APP_NAME} is not saved on this device yet. It saves itself after the first visit, if the browser allows it.`}
         </p>
       </section>
       <p className="text-sm text-muted">

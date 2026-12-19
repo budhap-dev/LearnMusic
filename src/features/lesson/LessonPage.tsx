@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import type { Lesson, LessonStep } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
+import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { lessons } from '../../generated/lessons.ts';
 import { completeSoon, loadProgress } from '../../storage/progress.ts';
@@ -24,7 +25,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
   const moved = useRef(false);
 
   useEffect(() => {
-    document.title = `${lesson.title} | LearnMusic`;
+    setPageTitle(lesson.title);
     void loadProgress(); // So that saving at the end is quick.
   }, [lesson]);
 

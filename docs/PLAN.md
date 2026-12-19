@@ -108,7 +108,7 @@ More full scores, after the first five. Check each one's rights as described in 
 
 | Decision | Choice | Can it change? |
 |---|---|---|
-| Name | LearnMusic | Yes. GitHub redirects old links after a rename |
+| Name | Pick & Keys, after the logo. Chosen by the owner on 19 December 2026. The repo and the storage on the device keep the first name, `LearnMusic` | Yes, but a new web address loses saved progress |
 | Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
 | Hosting | Vercel, as the app is fully static. Chosen by the owner on 19 December 2026 | Yes. Progress does not follow to a new address |
 | Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). | No |

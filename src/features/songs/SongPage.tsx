@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import type { Song } from '../../../content/schema.ts';
+import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { tunes } from '../../generated/lessons.ts';
 import { songs, teaches } from '../../generated/songs.ts';
@@ -64,7 +65,7 @@ function SongView({ song }: { song: Song }) {
   const part = song[instrument];
 
   useEffect(() => {
-    document.title = `${song.title} | LearnMusic`;
+    setPageTitle(song.title);
   }, [song]);
 
   return (

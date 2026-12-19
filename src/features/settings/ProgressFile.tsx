@@ -12,7 +12,7 @@ export function ProgressFile() {
     const url = URL.createObjectURL(new Blob([exportProgress()], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'learnmusic-progress.json';
+    link.download = 'pick-and-keys-progress.json';
     link.click();
     URL.revokeObjectURL(url);
     setMessage('Saved to your downloads.');

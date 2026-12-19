@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
+import { setPageTitle } from '../name.ts';
 import { Icon } from '../components/icons.tsx';
 
 /** Shown when a page cannot be loaded or drawn, in place of a blank screen. */
 export function ErrorPage() {
   useEffect(() => {
-    document.title = 'Something went wrong | LearnMusic';
+    setPageTitle('Something went wrong');
   }, []);
   return (
     <main className="mx-auto max-w-2xl space-y-4 px-safe py-10">

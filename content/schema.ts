@@ -268,7 +268,7 @@ export const chordChart = z.strictObject({
   sections: z.array(
     z.strictObject({ label: sectionLabel, progression: z.string(), bars: z.int().min(1).max(64) }),
   ),
-  /** `original` is a song written for LearnMusic. */
+  /** `original` is a song written for this app. */
   rights: z.strictObject({ basis: z.literal(['chords-and-structure-only', 'original']) }),
 });
 
