@@ -33,6 +33,10 @@
   --board-mark: light-dark(#b79372, #7d6252);
   --string: light-dark(#3d4a61, #d5deeb);
 
+  --key-white: light-dark(#ffffff, #e3eaf4);
+  --key-black: #14213a;
+  --hand: light-dark(#c6d3e6, #3d4f6d);
+
   --ease-settle: cubic-bezier(0.2, 0, 0, 1);
   --duration-page: 200ms;
   --duration-key-press: 80ms;
@@ -73,6 +77,9 @@
   --color-board: var(--board);
   --color-board-mark: var(--board-mark);
   --color-string: var(--string);
+  --color-key-white: var(--key-white);
+  --color-key-black: var(--key-black);
+  --color-hand: var(--hand);
 
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -113,6 +120,14 @@
 }
 .finger-5 {
   --finger: var(--pop-5);
+}
+
+.piano-key {
+  transition: transform var(--duration-key-release) ease-out;
+}
+.piano-key-down {
+  transform: translateY(4px);
+  transition-duration: var(--duration-key-press);
 }
 
 .press-area {
