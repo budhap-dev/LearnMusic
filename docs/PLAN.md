@@ -71,7 +71,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   *Done when:* the drums stay on the beat, and can change while the music plays.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
-  Offline support, the security policy and the checks are done. Still to do by the owner: connect Vercel, then the phone check. Both are in [RELEASE.md](RELEASE.md).
+  Offline support, the security policy and the checks are done. The app is live at https://pickandkeys.vercel.app. Still to do by the owner: the phone check in [RELEASE.md](RELEASE.md).
   *Done when:* the app is live and every line of the phone check is ticked.
 
 ## Phase 4: After the first release

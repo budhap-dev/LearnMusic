@@ -2,12 +2,15 @@
 
 The app is fully static, and Vercel hosts it. `vercel.json` holds the settings, so there is nothing to set by hand.
 
-## First time
+The app is live at **https://pickandkeys.vercel.app**. It is the project `pickandkeys` on Vercel, connected to this repository.
+
+## Setting it up again
+
+Only needed if the project on Vercel is ever deleted.
 
 1. Sign in to [vercel.com](https://vercel.com) with GitHub and choose **Add New → Project**.
-2. Import `LearnMusic`. Keep the settings Vercel suggests, and add no environment variables.
+2. Import `LearnMusic` and name the project `pickandkeys`. Add no environment variables. If `LearnMusic` is not listed, add it on GitHub under **Settings → Applications → Vercel → Configure → Repository access**.
 3. Press **Deploy**, then open the address it gives you.
-4. Work through [the phone check](#phone-check) at that address.
 
 Leave Vercel's Web Analytics and Speed Insights off. The app promises no tracking, and its security policy blocks them.
 
@@ -15,7 +18,7 @@ Vercel's free Hobby plan is for personal, non-commercial use. Check its terms be
 
 ## After that
 
-Every merge to `main` goes live by itself. Every pull request gets a preview address of its own, which is a good place to try it on a phone.
+Every merge to `main` goes live by itself. Every pull request gets a preview address of its own, which is a good place to try it on a phone. Previews ask for your Vercel sign-in; the live address does not.
 
 A student who has the app open sees "A new version of Pick & Keys is ready" on the main pages. Lessons and songs are never interrupted. Without pressing the button, they get the new version after closing every tab.
 
