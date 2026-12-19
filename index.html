@@ -2,13 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Learn guitar and piano step by step, with animated diagrams that show you what to play and when."
     />
     <link rel="icon" href="data:," />
     <title>LearnMusic</title>
+    <script>
+      // Applies saved settings before the first paint, so the wrong theme never
+      // flashes. src/storage/preferences.ts owns this data and checks it properly.
+      try {
+        const saved = JSON.parse(localStorage.getItem('learnmusic:preferences')) ?? {};
+        for (const name of ['theme', 'motion', 'instrument']) {
+          if (saved[name]) document.documentElement.dataset[name] = saved[name];
+        }
+      } catch {
+        // Nothing saved, or storage is blocked. The defaults apply.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
