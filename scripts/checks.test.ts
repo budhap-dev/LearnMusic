@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { GuitarShape, PianoVoicing } from '../content/schema.ts';
-import { checkGuitarShape, checkPianoVoicing, checkUnique } from './checks.ts';
+import type { GuitarShape, LearningPath, Lesson, PianoVoicing, Tune } from '../content/schema.ts';
+import { checkGuitarShape, checkLessons, checkPianoVoicing, checkTune, checkUnique } from './checks.ts';
 
 const c: GuitarShape = {
   chord: 'C',
@@ -59,4 +59,67 @@ describe('checkPianoVoicing', () => {
 
 it('finds repeated names', () => {
   expect(checkUnique(['G', 'C', 'G'], 'Chord')).toEqual(['Chord "G" appears twice']);
+});
+
+const tune: Tune = {
+  id: 'test',
+  title: 'Test',
+  rights: { basis: 'original-exercise', source: 'Test' },
+  beatsPerBar: 4,
+  notes: [
+    { note: 'E4', length: 2, guitar: { string: 1, fret: 0 } },
+    { note: 'F4', length: 2, guitar: { string: 1, fret: 1, finger: 1 } },
+  ],
+};
+
+describe('checkTune', () => {
+  it('accepts full bars and correct places', () => expect(checkTune(tune)).toEqual([]));
+
+  it('finds a wrong fret, an unfinished bar and a note across a bar line', () => {
+    const [e, f] = tune.notes as [Tune['notes'][number], Tune['notes'][number]];
+    expect(checkTune({ ...tune, notes: [e, { ...f, guitar: { string: 1, fret: 2 } }] })[0]).toContain('sounds F#4');
+    expect(checkTune({ ...tune, notes: [e] })[0]).toContain('not full');
+    expect(checkTune({ ...tune, notes: [e, { ...f, length: 6 }] })[0]).toContain('bar line');
+  });
+});
+
+describe('checkLessons', () => {
+  const step = (show: Lesson['steps'][number]['show']) => ({
+    phase: 'see' as const,
+    title: 'Step',
+    text: 'Text',
+    show,
+  });
+  const lesson: Lesson = {
+    id: 'guitar-1-01',
+    instrument: 'guitar',
+    stage: 1,
+    title: 'Lesson',
+    teaches: ['chord:C'],
+    steps: [step({ type: 'chord', chord: 'C', hand: 'right' })],
+  };
+  const path: LearningPath = {
+    instrument: 'guitar',
+    stages: ([1, 2, 3, 4, 5] as const).map((stage) => ({
+      stage,
+      title: 'Stage',
+      lessons: stage === 1 ? ['guitar-1-01'] : [],
+      check: ['Check'],
+    })),
+  };
+  const library = { lessons: [lesson], paths: [path], tunes: [tune], guitarShapes: [c], pianoVoicings: [pianoC] };
+  const withStep = (show: Lesson['steps'][number]['show']) =>
+    checkLessons({ ...library, lessons: [{ ...lesson, steps: [step(show)] }] });
+
+  it('accepts lessons that refer to real things', () => expect(checkLessons(library)).toEqual([]));
+
+  it('finds missing lessons, chords, tunes, bars, fingerings and keys', () => {
+    expect(checkLessons({ ...library, lessons: [] })).toHaveLength(1);
+    expect(withStep({ type: 'chord', chord: 'B7', hand: 'right' })).toHaveLength(1);
+    expect(withStep({ type: 'play-tune', tune: 'missing', bpm: 60 })).toHaveLength(1);
+    expect(withStep({ type: 'play-tune', tune: 'test', bars: [1, 2], bpm: 60 })).toHaveLength(1);
+    expect(
+      withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),
+    ).toHaveLength(1);
+  });
 });

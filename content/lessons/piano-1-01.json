@@ -1,0 +1,29 @@
+{
+  "id": "piano-1-01",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Sit and shape your hands",
+  "teaches": ["technique:piano-posture"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Sit tall, near the front",
+      "text": "Put your feet flat on the floor. Your elbows should be about level with the keys.",
+      "tip": "Too low? Add a cushion. Too far away? Move the seat closer.",
+      "show": { "type": "picture", "name": "piano-posture" }
+    },
+    {
+      "phase": "see",
+      "title": "Curve your fingers",
+      "text": "Let your hand hang loose, then rest it on the keys as if you were holding a small ball.",
+      "tip": "Press with your fingertips, not with flat fingers.",
+      "show": { "type": "hand", "hand": "right" }
+    },
+    {
+      "phase": "hear",
+      "title": "Press a key",
+      "text": "Press each key here, then try the same keys on your piano. Keys to the right sound higher.",
+      "show": { "type": "keyboard", "from": "C4", "to": "C5", "marks": [], "names": "none" }
+    }
+  ]
+}

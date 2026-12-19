@@ -1,0 +1,35 @@
+{
+  "id": "guitar-1-01",
+  "instrument": "guitar",
+  "stage": 1,
+  "title": "Meet your guitar",
+  "teaches": ["technique:guitar-parts"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "The body makes it loud",
+      "text": "The strings shake, and the hollow body turns that into a sound you can hear.",
+      "tip": "Electric guitar? Yours has a solid body, and the amplifier does this job.",
+      "show": { "type": "picture", "name": "guitar-parts", "highlight": "body" }
+    },
+    {
+      "phase": "see",
+      "title": "The neck is where you press",
+      "text": "Thin metal bars called frets cross the neck. Pressing a string behind a fret changes its note.",
+      "show": { "type": "picture", "name": "guitar-parts", "highlight": "neck" }
+    },
+    {
+      "phase": "see",
+      "title": "The head keeps it in tune",
+      "text": "Each peg tightens or loosens one string. Tighter sounds higher.",
+      "show": { "type": "picture", "name": "guitar-parts", "highlight": "head" }
+    },
+    {
+      "phase": "hear",
+      "title": "Hear the six strings",
+      "text": "String 6 is the thickest and lowest. String 1 is the thinnest and highest. Tap each one to hear it.",
+      "tip": "Now pluck the same string on your own guitar.",
+      "show": { "type": "strings" }
+    }
+  ]
+}
