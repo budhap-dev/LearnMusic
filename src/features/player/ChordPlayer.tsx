@@ -4,14 +4,15 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { BeatCount } from '../../diagrams/BeatCount.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Timeline } from '../../diagrams/Timeline.tsx';
-import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
 import { shapeNotes } from '../../music/guitar.ts';
+import { isPicking, pluckedAt } from '../../music/picking.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
+import { BarPattern } from './BarPattern.tsx';
 import { NowChord } from './NowChord.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
-import { eventsFor, rhythm, withCapo, type RhythmId } from './rhythm.ts';
+import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars, type RhythmId } from './rhythm.ts';
 
 interface Props {
   chords: string[];
@@ -21,20 +22,34 @@ interface Props {
   rhythm: RhythmId;
   beatsPerBar: number;
   capo: number;
+  /** Bars with no sound, counted from 1. */
+  quietBars: number[];
 }
 
 /** One chord a bar, to play in a rhythm while counting. */
-export function ChordPlayer({ chords, hand, bpm, instrument, rhythm: rhythmId, beatsPerBar, capo }: Props) {
+export function ChordPlayer({
+  chords,
+  hand,
+  bpm,
+  instrument,
+  rhythm: rhythmId,
+  beatsPerBar,
+  capo,
+  quietBars,
+}: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
   const guitar = instrument === 'guitar';
-  const steps = useMemo(() => rhythm(rhythmId, beatsPerBar), [rhythmId, beatsPerBar]);
+  const picking = guitar && isPicking(rhythmId) ? rhythmId : null;
   const track = useMemo<Track>(() => {
     const bars = chords.map((chord) => ({
       notes: guitar ? withCapo(shapeNotes(shapeOf(chord).frets), capo) : voicingOf(chord, hand).notes,
     }));
-    return { instrument, beatsPerBar, events: eventsFor(bars, steps, beatsPerBar, guitar) };
-  }, [instrument, guitar, chords, hand, steps, beatsPerBar, capo]);
+    const events = picking
+      ? pickingEvents(chords.map(shapeOf), picking, beatsPerBar, capo)
+      : eventsFor(bars, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar);
+    return { instrument, beatsPerBar, events: withQuietBars(events, quietBars, beatsPerBar), quietBars };
+  }, [instrument, guitar, chords, hand, rhythmId, picking, beatsPerBar, capo, quietBars]);
   useTrack(track, bpm);
 
   const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
@@ -46,7 +61,9 @@ export function ChordPlayer({ chords, hand, bpm, instrument, rhythm: rhythmId, b
   const inBar = beat === null ? null : ((beat % beatsPerBar) + beatsPerBar) % beatsPerBar;
   // Strings light up for a moment at each strum. Piano keys stay lit while they are held.
   const event = playing ? track.events[eventAt(track.events, at)] : undefined;
-  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || at - event.beat < (rhythmId === 'hold' ? 1 : 0.5));
+  const lit = !guitar || picking || (event && at - event.beat < (rhythmId === 'hold' ? 1 : 0.5));
+  const sounding = Boolean(event?.notes.length && event.touch !== 'mute' && lit);
+  const quiet = playing && quietBars.includes(bar + 1);
 
   return (
     <PlayerLayout
@@ -54,17 +71,19 @@ export function ChordPlayer({ chords, hand, bpm, instrument, rhythm: rhythmId, b
         rhythmId === 'hold' ? (
           <BeatCount beatsPerBar={beatsPerBar} active={inBar === null ? null : Math.floor(inBar)} />
         ) : (
-          <StrumPattern
-            steps={steps}
+          <BarPattern
+            id={rhythmId}
             beatsPerBar={beatsPerBar}
-            active={playing ? Math.floor((inBar! / beatsPerBar) * steps.length) : null}
-            name={guitar ? 'Strumming pattern' : 'Rhythm'}
-            className="mx-auto h-20 w-full max-w-sm short:h-14"
+            inBar={playing ? inBar : null}
+            shape={guitar ? shapeOf(chord) : undefined}
           />
         )
       }
     >
       {capo > 0 && <p className="text-right font-bold">Capo on fret {capo}</p>}
+      {quietBars.length > 0 && (
+        <p className="text-center text-lg font-bold">{quiet ? 'Quiet bar: keep playing!' : 'Play with the sound'}</p>
+      )}
       <Timeline
         items={chords.map((label, i) => ({ beat: i * beatsPerBar, length: beatsPerBar, label }))}
         length={trackLength(track)}
@@ -87,6 +106,7 @@ export function ChordPlayer({ chords, hand, bpm, instrument, rhythm: rhythmId, b
                 nextShape: shapeOf(next),
                 progress: reduced ? 0 : Math.max(0, (at % beatsPerBar) - (beatsPerBar - 1)),
                 leftHanded,
+                strings: picking ? pluckedAt(picking, beatsPerBar, inBar ?? 0, shapeOf(chord).frets) : undefined,
               }
             : undefined
         }

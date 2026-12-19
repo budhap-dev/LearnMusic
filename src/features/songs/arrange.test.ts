@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ChordChart } from '../../../content/schema.ts';
 import { guitarShapes } from '../../generated/content.ts';
-import { eventsFor, rhythm, withCapo } from '../player/rhythm.ts';
+import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars } from '../player/rhythm.ts';
 import { capoChoices, guitarShapesFor, sectionsOf } from './arrange.ts';
 
 // An invented chart.
@@ -98,6 +98,21 @@ describe('rhythm', () => {
         events.slice(1).forEach((event, i) => expect(event.beat).toBe(events[i]!.beat + events[i]!.length));
       }
     }
+  });
+
+  it('lets picked notes ring until the chord changes', () => {
+    const c = { frets: ['x', 3, 2, 0, 1, 0] as (number | 'x')[] };
+    const events = pickingEvents([c, c], 'pick', 4, 0);
+    expect(events.map(({ notes }) => notes.join()).slice(0, 4)).toEqual(['C3', 'G3', 'C4', 'E4']);
+    expect(events.map(({ ring }) => ring)).toEqual([false, true, true, true, false, true, true, true]);
+    expect(pickingEvents([c], 'pick', 4, 2)[0]!.notes).toEqual(['D3']);
+  });
+
+  it('takes the sound out of quiet bars', () => {
+    const bars = [{ notes: ['C4'] }, { notes: ['G4'] }, { notes: ['C4'] }];
+    const events = withQuietBars(eventsFor(bars, rhythm('beats', 4), 4, true), [2], 4);
+    expect(events.filter(({ beat }) => beat >= 4 && beat < 8)).toEqual([{ beat: 4, length: 4, notes: [] }]);
+    expect(events).toHaveLength(9);
   });
 
   it('adds the bass note below the chord', () => {

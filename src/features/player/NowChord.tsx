@@ -14,6 +14,8 @@ interface Props {
     /** How far the fingers have moved to the next shape, from 0 to 1. */
     progress: number;
     leftHanded: boolean;
+    /** The strings plucked now. Without it, the whole chord sounds. */
+    strings?: number[];
   };
   piano?: {
     notes: string[];
@@ -32,7 +34,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
   const size = chord.length > 6 ? 'text-4xl' : chord.length > 4 ? 'text-5xl' : 'text-6xl';
 
   if (guitar) {
-    const { shape, nextShape, progress, leftHanded } = guitar;
+    const { shape, nextShape, progress, leftHanded, strings = [6, 5, 4, 3, 2, 1] } = guitar;
     return (
       <div className="flex items-center justify-center gap-6">
         <p className="w-28 text-center">
@@ -44,7 +46,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
           next={nextShape}
           progress={progress}
           activeStrings={
-            sounding ? [6, 5, 4, 3, 2, 1].filter((string) => shape.frets[6 - string] !== 'x') : []
+            sounding ? strings.filter((string) => shape.frets[6 - string] !== 'x') : []
           }
           leftHanded={leftHanded}
           className="w-44 short:w-36"

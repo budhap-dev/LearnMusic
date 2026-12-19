@@ -178,7 +178,7 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
       // A left-handed guitarist presses the strings with the right hand.
       const other = show.hand === 'left' ? 'right' : 'left';
       const hand = instrument === 'guitar' && leftHanded ? other : show.hand;
-      return <Hand hand={hand} instrument={instrument} active={show.active} className="mx-auto w-64" />;
+      return <Hand hand={hand} instrument={instrument} active={show.active} letters={show.letters} className="mx-auto w-64" />;
     }
     case 'strings':
       return <StringButtons />;
@@ -222,11 +222,12 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
           rhythm={show.rhythm}
           beatsPerBar={show.beatsPerBar}
           capo={show.capo}
+          quietBars={show.quietBars}
         />
       );
     case 'song-map':
       return <SongMap song={chartOf(show.song)} instrument={instrument} />;
     case 'play-song':
-      return <ChartPlayer song={chartOf(show.song)} instrument={instrument} />;
+      return <ChartPlayer key={show.song} song={chartOf(show.song)} instrument={instrument} startRhythm={show.rhythm} />;
   }
 }

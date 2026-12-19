@@ -51,6 +51,34 @@ test('a stage check needs every box ticked', async ({ page }) => {
   await expect(heading(page)).toHaveText('Stage 1 done!');
 });
 
+test('the last stage check ends the path and leads to songs', async ({ page }) => {
+  await page.goto('/learn/guitar-5-check');
+  await expect(page.getByRole('button', { name: 'I am ready' })).toBeDisabled();
+  for (const box of await page.getByRole('checkbox').all()) await box.check();
+  await page.getByRole('button', { name: 'I am ready' }).click();
+  await expect(page.getByText('You have finished the whole path.')).toBeVisible();
+  await page.getByRole('link', { name: 'Choose a song' }).click();
+  await expect(heading(page)).toHaveText('Songs');
+});
+
+test('a picking pattern shows which string each finger plucks, and follows the chord', async ({ page }) => {
+  await page.goto('/songs/quiet-river');
+  await page.getByRole('combobox', { name: 'Rhythm' }).selectOption({ label: 'Pick one string a beat' });
+  const pattern = page.getByRole('img', { name: /^Picking pattern/ });
+  await expect(pattern).toHaveAccessibleName(
+    'Picking pattern: 1 thumb on string 5, 2 index on string 3, 3 middle on string 2, 4 ring on string 1',
+  );
+  await page.getByRole('combobox', { name: 'Practise' }).selectOption({ label: 'Outro' });
+  await expect(pattern).toHaveAccessibleName(/1 thumb on string 4/);
+});
+
+test('quiet bars tell the student to keep playing', async ({ page }) => {
+  await page.goto('/learn/guitar-5-04');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(page.getByText('Quiet bar: keep playing!')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Play with the sound')).toBeVisible({ timeout: 15_000 });
+});
+
 test('progress can be saved to a file and opened on another device', async ({ page, browser }) => {
   await page.goto('/learn/guitar-1-01');
   await finishLesson(page);

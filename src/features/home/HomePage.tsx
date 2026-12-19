@@ -33,7 +33,9 @@ export function HomePage() {
                 </Link>
               ) : (
                 <p className="text-lg font-semibold">
-                  You have finished every lesson we have written so far. Well played!
+                  {path.stages.every((stage) => stage.lessons.length > 0)
+                    ? 'You have finished the whole path. Well played! Now choose a song to add to your set.'
+                    : 'You have finished every lesson we have written so far. Well played!'}
                 </p>
               ))}
           </div>

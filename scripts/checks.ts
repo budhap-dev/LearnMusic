@@ -16,6 +16,7 @@ import {
 import { writtenLength } from '../src/features/score/tex.ts';
 import { noteAt, shapeName, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
+import { isPicking } from '../src/music/picking.ts';
 
 // Checks that a schema cannot make: does the data agree with music theory?
 // Each returns a list of problems in plain words.
@@ -144,6 +145,12 @@ export function checkLessons({
         for (const chord of show.chords) {
           if (!hasChord(chord, show.hand)) problems.push(`${where}: no shape for ${chord}`);
         }
+      }
+      if ((show.type === 'play-chords' || show.type === 'play-song') && instrument === 'piano' && isPicking(show.rhythm)) {
+        problems.push(`${where}: picking patterns are for guitar`);
+      }
+      if (show.type === 'play-chords' && show.quietBars.some((bar) => bar > show.chords.length)) {
+        problems.push(`${where}: a quiet bar is past the end`);
       }
       if (show.type === 'song-map' || show.type === 'play-song') {
         const song = songs.find((item) => item.id === show.song);

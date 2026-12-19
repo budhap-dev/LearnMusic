@@ -52,6 +52,18 @@ const keyPlace = z.strictObject({
   hand: z.literal(['left', 'right']).optional(),
 });
 
+const rhythmId = z.literal([
+  'hold',
+  'beats',
+  'eighths',
+  'down-up',
+  'muted',
+  'accents',
+  'pick',
+  'pick-flow',
+  'pick-pinch',
+]);
+
 /** The one main picture of a lesson step. */
 export const visual = z.discriminatedUnion('type', [
   z.strictObject({
@@ -64,6 +76,8 @@ export const visual = z.discriminatedUnion('type', [
     type: z.literal('hand'),
     hand: z.literal(['left', 'right']),
     active: z.array(z.int()).optional(),
+    /** For the plucking hand on guitar: p, i, m and a in place of numbers. */
+    letters: z.boolean().default(false),
   }),
   /** One button for each guitar string. */
   z.strictObject({ type: z.literal('strings') }),
@@ -104,7 +118,9 @@ export const visual = z.discriminatedUnion('type', [
     type: z.literal('play-chords'),
     chords: z.array(z.string()).min(1),
     hand: z.literal(['left', 'right']).default('right'),
-    rhythm: z.literal(['hold', 'beats', 'eighths', 'down-up', 'muted', 'accents']).default('hold'),
+    rhythm: rhythmId.default('hold'),
+    /** Bars with no sound and no click, counted from 1, to test the student's own timing. */
+    quietBars: z.array(z.int().min(1)).default([]),
     beatsPerBar: z.literal([3, 4]).default(4),
     /** Guitar only. The same shapes sound this many semitones higher. */
     capo: z.int().min(0).max(7).default(0),
@@ -113,7 +129,11 @@ export const visual = z.discriminatedUnion('type', [
   /** The sections of a chord chart from content/songs, as a map. */
   z.strictObject({ type: z.literal('song-map'), song: z.string() }),
   /** Play a whole chord chart, with its choices. */
-  z.strictObject({ type: z.literal('play-song'), song: z.string() }),
+  z.strictObject({
+    type: z.literal('play-song'),
+    song: z.string(),
+    rhythm: rhythmId.default('hold'),
+  }),
 ]);
 
 export const lesson = z.strictObject({

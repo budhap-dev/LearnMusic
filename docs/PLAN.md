@@ -69,7 +69,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 ## Phase 4: After the first release
 
 - [x] **PR 17. Guitar stage 4** (`content/guitar-stage-4`)
-- [ ] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
+- [x] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
 - [ ] **PR 25. Piano stages 3 to 5** (`content/piano-stages-3-5`)
   Waits until the owner is ready to go back to piano. Includes the left hand in full scores, and piano parts for the four scores that have none.
 - [ ] **PR 19. Play along with a recording** (`feat/play-along`)

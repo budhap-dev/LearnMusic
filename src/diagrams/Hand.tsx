@@ -6,6 +6,8 @@ interface Props {
   instrument: Instrument;
   /** Fingers in use now. */
   active?: readonly number[];
+  /** Shows p, i, m and a, the letters for the plucking hand on guitar. */
+  letters?: boolean;
   className?: string;
 }
 
@@ -19,14 +21,16 @@ const digits = [
 ];
 const WIDTH = 27;
 
-export function Hand({ hand, instrument, active = [], className }: Props) {
+export function Hand({ hand, instrument, active = [], letters = false, className }: Props) {
   const mirror = hand === 'left';
-  const range = instrument === 'piano' ? '1 to 5 from the thumb' : '1 to 4 from the index finger';
+  const names = letters
+    ? 'Thumb p, index finger i, middle finger m, ring finger a.'
+    : `Fingers are numbered ${instrument === 'piano' ? '1 to 5 from the thumb' : '1 to 4 from the index finger'}.`;
 
   return (
     <svg
       role="img"
-      aria-label={`Back of the ${hand} hand. Fingers are numbered ${range}.`}
+      aria-label={`Back of the ${hand} hand. ${names}`}
       viewBox="-20 0 230 232"
       className={className}
       fontWeight="700"
@@ -36,6 +40,7 @@ export function Hand({ hand, instrument, active = [], className }: Props) {
         <rect x="80" y="176" width="66" height="70" rx="10" className="fill-hand" />
         {digits.map(({ x, y, length, angle }, index) => {
           const number = instrument === 'piano' ? index + 1 : index;
+          const label = letters ? 'pima'[index] : number || undefined;
           const isActive = active.includes(number);
           return (
             <g key={index} transform={`rotate(${angle} ${x} ${y})`}>
@@ -48,18 +53,18 @@ export function Hand({ hand, instrument, active = [], className }: Props) {
                 className="fill-hand stroke-bg"
                 strokeWidth="2.5"
               />
-              {number > 0 && (
+              {label && (
                 <g
                   transform={`translate(${x} ${y - length + 16}) rotate(${-angle}) scale(${mirror ? -1 : 1} 1)`}
                   className={`finger-${number}`}
                 >
                   <circle
                     r={isActive ? 17 : 14}
-                    className={isActive ? 'fill-now stroke-on-now' : 'fill-(--finger)'}
+                    className={isActive ? 'fill-now stroke-on-now' : letters ? 'fill-accent' : 'fill-(--finger)'}
                     strokeWidth="3"
                   />
                   <text y="6" fontSize="17" className={isActive ? 'fill-on-now' : 'fill-on-accent'}>
-                    {number}
+                    {label}
                   </text>
                 </g>
               )}

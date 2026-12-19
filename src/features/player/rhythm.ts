@@ -1,6 +1,9 @@
 import type { TrackEvent } from '../../audio/track.ts';
 import type { Strum } from '../../diagrams/StrumPattern.tsx';
+import type { GuitarShape } from '../../../content/schema.ts';
+import { noteAt } from '../../music/guitar.ts';
 import { midi, noteFromMidi } from '../../music/notes.ts';
+import { pickedString, pickingSteps, type PickingId } from '../../music/picking.ts';
 
 /** Raises notes by a capo. */
 export const withCapo = (notes: string[], capo: number) =>
@@ -10,7 +13,7 @@ export const withCapo = (notes: string[], capo: number) =>
  * One strum a bar, one on every beat, one on every half beat, or a mix with gaps.
  * `muted` stops the strings on some beats, and `accents` makes some beats louder.
  */
-export type RhythmId = 'hold' | 'beats' | 'eighths' | 'down-up' | 'muted' | 'accents';
+export type RhythmId = 'hold' | 'beats' | 'eighths' | 'down-up' | 'muted' | 'accents' | PickingId;
 
 /** Our own patterns, not copied from any recording. */
 export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
@@ -28,6 +31,36 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
   return beatsPerBar === 4
     ? ['down', null, 'down', 'up', null, 'up', 'down', 'up']
     : Array.from({ length: beatsPerBar * 2 }, (_, i) => (i === 1 ? null : i % 2 ? 'up' : 'down'));
+}
+
+/** Turns bars of chord shapes and a picking pattern into things to sound. Each chord rings until the next. */
+export function pickingEvents(
+  shapes: Pick<GuitarShape, 'frets'>[],
+  id: PickingId,
+  beatsPerBar: number,
+  capo: number,
+): TrackEvent[] {
+  const steps = pickingSteps(id, beatsPerBar);
+  const length = beatsPerBar / steps.length;
+  return shapes.flatMap(({ frets }, bar) =>
+    steps.map((fingers, step) => {
+      const notes = fingers.map((finger) => {
+        const string = pickedString(finger, frets);
+        return noteAt(string, frets[6 - string] as number);
+      });
+      return { beat: bar * beatsPerBar + step * length, length, notes: withCapo(notes, capo), ring: step > 0 };
+    }),
+  );
+}
+
+/** Takes the sound out of some bars, counted from 1. */
+export function withQuietBars(events: TrackEvent[], quietBars: readonly number[], beatsPerBar: number): TrackEvent[] {
+  const barOf = ({ beat }: TrackEvent) => Math.floor(beat / beatsPerBar) + 1;
+  return [
+    ...events.filter((event) => !quietBars.includes(barOf(event))),
+    // An event with no notes stops whatever was ringing.
+    ...quietBars.map((bar) => ({ beat: (bar - 1) * beatsPerBar, length: beatsPerBar, notes: [] })),
+  ].sort((a, b) => a.beat - b.beat);
 }
 
 /** Turns bars of notes and a rhythm into things to sound. */

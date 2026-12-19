@@ -4,18 +4,19 @@ import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { setBpm } from '../../audio/transport.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { describeVoicing } from '../../diagrams/describe.ts';
-import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
 import { Timeline } from '../../diagrams/Timeline.tsx';
 import { transposeChords } from '../../music/chords.ts';
 import { shapeNotes } from '../../music/guitar.ts';
+import { isPicking, pluckedAt } from '../../music/picking.ts';
 import { midi, noteFromMidi, isBlackKey, pitchClass } from '../../music/notes.ts';
 import { leftHand, rightHand } from '../../music/piano.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { hasShape, shapeOf } from '../chords.ts';
+import { BarPattern } from '../player/BarPattern.tsx';
 import { NowChord } from '../player/NowChord.tsx';
 import { PlayerLayout } from '../player/PlayerLayout.tsx';
-import { eventsFor, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
+import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
 import { capoChoices, firstBars, guitarShapesFor, keyChoices, sectionsOf } from './arrange.ts';
 
 /** A comfortable speed for practice when the song's own is not confirmed. */
@@ -28,6 +29,9 @@ const rhythmNames: Record<Instrument, [RhythmId, string][]> = {
     ['down-up', 'Down and up'],
     ['muted', 'Strum and mute'],
     ['accents', 'Soft and loud'],
+    ['pick', 'Pick one string a beat'],
+    ['pick-flow', 'Pick two strings a beat'],
+    ['pick-pinch', 'Pick with a pinch'],
   ],
   piano: [
     ['hold', 'Hold each chord'],
@@ -58,10 +62,12 @@ const Select = ({ label, value, onChange, children }: SelectProps) => (
 interface Props {
   song: ChordChart;
   instrument: Instrument;
+  /** The rhythm to start with. */
+  startRhythm?: RhythmId;
 }
 
 /** A chord chart to play along with. Choices below the player change how it is played. */
-export function ChartPlayer({ song, instrument }: Props) {
+export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
   const guitar = instrument === 'guitar';
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
@@ -73,12 +79,12 @@ export function ChartPlayer({ song, instrument }: Props) {
   const [capo, setCapo] = useState(song.guitar.capo);
   const [easy, setEasy] = useState(true);
   const [bass, setBass] = useState(true);
-  const [rhythmId, setRhythmId] = useState<RhythmId>('hold');
+  const [rhythmId, setRhythmId] = useState<RhythmId>(startRhythm);
   /** Which section goes round, or -1 for the whole song. */
   const [only, setOnly] = useState(-1);
 
   const sections = useMemo(() => sectionsOf(song), [song]);
-  const steps = useMemo(() => rhythm(rhythmId, beatsPerBar), [rhythmId, beatsPerBar]);
+  const picking = guitar && isPicking(rhythmId) ? rhythmId : null;
 
   const { track, bars, starts } = useMemo(() => {
     const chosen = only < 0 ? sections : [sections[only]!];
@@ -97,10 +103,12 @@ export function ChartPlayer({ song, instrument }: Props) {
       track: {
         instrument,
         beatsPerBar,
-        events: eventsFor(played, steps, beatsPerBar, guitar),
+        events: picking
+          ? pickingEvents(shown.map(shapeOf), picking, beatsPerBar, capo)
+          : eventsFor(played, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar),
       } satisfies Track,
     };
-  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, steps, beatsPerBar]);
+  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, rhythmId, picking, beatsPerBar]);
   useTrack(track, bpm);
 
   const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
@@ -109,12 +117,12 @@ export function ChartPlayer({ song, instrument }: Props) {
   const chord = bars[bar]!;
   const next = bars[(bar + 1) % bars.length]!;
   const playing = beat !== null && beat >= 0;
-  const step = playing ? Math.floor(((at % beatsPerBar) / beatsPerBar) * steps.length) : null;
+  const inBar = playing ? at % beatsPerBar : null;
   const section = starts.findLast(({ first }) => first <= bar)!;
 
   // Strings light up for a moment at each strum. Piano keys stay lit while they are held.
   const event = playing ? track.events[eventAt(track.events, at)] : undefined;
-  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || at - event.beat < 0.5);
+  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || picking !== null || at - event.beat < 0.5);
 
   // Left and right arrows choose a section, unless a control is using them.
   useEffect(() => {
@@ -154,12 +162,11 @@ export function ChartPlayer({ song, instrument }: Props) {
     <div className="space-y-5">
       <PlayerLayout
         count={
-          <StrumPattern
-            steps={steps}
+          <BarPattern
+            id={rhythmId}
             beatsPerBar={beatsPerBar}
-            active={step}
-            name={guitar ? 'Strumming pattern' : 'Rhythm'}
-            className="mx-auto h-20 w-full max-w-sm short:h-14"
+            inBar={inBar}
+            shape={guitar ? shapeOf(chord) : undefined}
           />
         }
       >
@@ -191,6 +198,7 @@ export function ChartPlayer({ song, instrument }: Props) {
                   nextShape: shapeOf(next),
                   progress: reduced ? 0 : Math.max(0, (at % beatsPerBar) - (beatsPerBar - 1)),
                   leftHanded,
+                  strings: picking ? pluckedAt(picking, beatsPerBar, inBar ?? 0, shapeOf(chord).frets) : undefined,
                 }
               : undefined
           }
