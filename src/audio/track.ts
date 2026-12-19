@@ -1,0 +1,32 @@
+import type { Instrument } from '../storage/preferences.ts';
+
+/** Something to sound at a moment in a track. */
+export interface TrackEvent {
+  /** From 0, counted in beats. */
+  beat: number;
+  /** How long it lasts, in beats. */
+  length: number;
+  /** Lowest first. */
+  notes: readonly string[];
+  /** Plays the notes one after another, quickly, as a guitarist does. */
+  strum?: 'down' | 'up';
+}
+
+export interface Track {
+  instrument: Instrument;
+  beatsPerBar: number;
+  events: readonly TrackEvent[];
+}
+
+/** The number of beats, rounded up to whole bars. */
+export function trackLength({ events, beatsPerBar }: Track): number {
+  const end = Math.max(0, ...events.map((event) => event.beat + event.length));
+  return Math.ceil(end / beatsPerBar) * beatsPerBar;
+}
+
+/** The index of the event sounding at a beat, or -1. */
+export function eventAt(events: readonly { beat: number; length: number }[], beat: number): number {
+  // Beats come from dividing clock ticks, so allow for rounding at the edges.
+  const at = beat + 1e-6;
+  return events.findIndex((event) => at >= event.beat && at < event.beat + event.length);
+}

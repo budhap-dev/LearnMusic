@@ -35,6 +35,7 @@
 
   --key-white: light-dark(#ffffff, #e3eaf4);
   --key-black: #14213a;
+  --lane: light-dark(#dde6f1, #22314a);
   --hand: light-dark(#c6d3e6, #3d4f6d);
 
   --ease-settle: cubic-bezier(0.2, 0, 0, 1);
@@ -80,6 +81,7 @@
   --color-key-white: var(--key-white);
   --color-key-black: var(--key-black);
   --color-hand: var(--hand);
+  --color-lane: var(--lane);
 
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;

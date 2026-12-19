@@ -55,7 +55,7 @@ src/
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
   diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, Timeline
-  features/       path, lesson, songs, player, tools, settings
+  features/       path, lesson, songs, player, tools, settings, lab
   storage/        settings, progress and imported files
 e2e/              browser and accessibility tests
 ```
@@ -72,15 +72,19 @@ This is the part most likely to go wrong, so it has firm rules.
 - Allow for the delay between scheduling a sound and hearing it, so the picture matches what the student hears.
 - Changing tempo, looping or returning to a background tab must need no special handling in a diagram.
 - Audio starts only after a tap or key press, as browsers require.
+- Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
+- Instrument sounds are generated in `src/audio/tones.ts`, so there are no recordings to download or license. Their tuning is tested, because students tune to them.
+- `/lab` shows every moving diagram and measures the gap between sound and picture. A browser test keeps it under 25 ms.
 
 ```ts
 interface TransportState {
-  status: 'stopped' | 'counting-in' | 'playing' | 'paused';
-  bpm: number;          // after slow-down
-  bar: number;          // from 0
-  beat: number;         // from 0, with fractions
-  chordIndex: number;
+  status: 'stopped' | 'playing' | 'paused';
+  bpm: number;
+  metronome: boolean;
+  loop: boolean;
 }
+
+beatNow(): number | null   // from 0, with fractions; negative in the count-in; null when stopped
 ```
 
 ## Data
