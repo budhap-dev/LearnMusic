@@ -1,0 +1,55 @@
+{
+  "id": "guitar-5-02",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "A flowing pattern",
+  "teaches": ["technique:picking-pattern"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Two strings a beat",
+      "text": "Now the index finger comes back between the others: p i m i a i m i.",
+      "tip": "Say the letters out loud while you play.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "rhythm": "pick-flow",
+        "bpm": 35
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Two chords",
+      "text": "Keep every note equally loud. The thumb can be a little stronger.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am"],
+        "rhythm": "pick-flow",
+        "bpm": 40
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "In three",
+      "text": "With three beats the pattern goes up and comes back: p i m a m i.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "Em"],
+        "beatsPerBar": 3,
+        "rhythm": "pick-flow",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Four chords",
+      "text": "Speed comes later. Even notes come first.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Em", "C", "D"],
+        "rhythm": "pick-flow",
+        "bpm": 55
+      }
+    }
+  ]
+}

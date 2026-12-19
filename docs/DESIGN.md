@@ -68,8 +68,9 @@ Both are open source and served from the app. Body text is at least 16 px. The c
 | Chord diagram | One guitar chord | Low E on the left, numbered fingers, `x` for muted, `o` for open |
 | Fretboard | Notes and scales | Same finger numbers and colours as the chord diagram |
 | Keyboard | Notes and chords | Finger numbers on keys, labels `L` and `R` for hands |
-| Hand | Finger numbering | Guitar: 1 to 4 from the index finger. Piano: 1 to 5 from the thumb |
+| Hand | Finger numbering | Guitar: 1 to 4 from the index finger, and p, i, m, a for the plucking hand. Piano: 1 to 5 from the thumb |
 | Strum pattern | One bar | Arrows for down and up, with the count written below. Loud strums have a larger arrow, soft ones a smaller arrow, and muted ones a cross |
+| Pick pattern | One bar | String 1 at the top. Letters p, i, m and a show the finger, on the string it plucks, with the count below |
 | Timeline | Song progress | Current chord large, next chord visible before it is needed |
 | Path map | Five stages, each with a staff that gains a filled note for every finished lesson | Completed, current and upcoming differ by shape as well as colour |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |

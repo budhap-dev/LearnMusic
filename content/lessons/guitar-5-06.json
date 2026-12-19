@@ -1,0 +1,52 @@
+{
+  "id": "guitar-5-06",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "Play along with others",
+  "teaches": ["technique:playing-along"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Find the beat first",
+      "text": "Press Play and do not touch your guitar. Tap your foot, then count 1, 2, 3, 4 out loud.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C"],
+        "rhythm": "accents",
+        "bpm": 80
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Start with one strum a bar",
+      "text": "Come in on beat 1 and let the chord ring. Add more only when this feels easy.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C"],
+        "bpm": 80
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Listen while you play",
+      "text": "Play a little quieter than the sound you follow. If you cannot hear it, you are too loud.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C"],
+        "rhythm": "down-up",
+        "bpm": 80
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Leave the click behind",
+      "text": "Untick \"Click on each beat\" and follow the guitar alone, as you would with another player.",
+      "tip": "Try the same steps with a recording you love: tap, count, one strum a bar, then more.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "down-up"
+      }
+    }
+  ]
+}

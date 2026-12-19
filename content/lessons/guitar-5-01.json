@@ -1,0 +1,54 @@
+{
+  "id": "guitar-5-01",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "Pluck with your fingers",
+  "teaches": ["technique:fingerpicking"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Four fingers, four letters",
+      "text": "Your plucking hand uses letters: p for thumb, i for index, m for middle and a for ring.",
+      "tip": "They are short for the Spanish names: pulgar, índice, medio and anular.",
+      "show": {
+        "type": "hand",
+        "hand": "right",
+        "letters": true
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "One finger for each string",
+      "text": "The thumb plays the lowest string of the chord. Index plays string 3, middle string 2 and ring string 1.",
+      "tip": "The thumb pushes down towards the floor. The fingers pull up towards your palm.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "rhythm": "pick",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Change the chord",
+      "text": "Only the thumb moves to a new string. Your fingers stay over strings 3, 2 and 1.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "Em"],
+        "rhythm": "pick",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Let it ring",
+      "text": "Hold each shape until the bar ends, so that the notes ring together.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "Em"],
+        "rhythm": "pick",
+        "bpm": 70
+      }
+    }
+  ]
+}

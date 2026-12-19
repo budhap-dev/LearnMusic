@@ -1,0 +1,53 @@
+{
+  "id": "guitar-5-05",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "When something goes wrong",
+  "teaches": ["technique:recovering"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Miss a bar on purpose",
+      "text": "Everyone makes mistakes. Leave out the second chord, then come back in on beat 1 of the third.",
+      "tip": "Keep counting while you wait. The count tells you where to come back in.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Em", "C", "D"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Keep your hand moving",
+      "text": "If a chord is late, strum the open strings or a muted strum. The beat matters more than the chord.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "Em"],
+        "rhythm": "muted",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Fix the hard change on its own",
+      "text": "Take only the two chords that went wrong. Go round slowly ten times, then go back to the song.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Bm"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "No stopping",
+      "text": "Play to the end of the song without going back, whatever happens.",
+      "tip": "Listeners forget a wrong chord quickly. They notice when the music stops.",
+      "show": {
+        "type": "play-song",
+        "song": "evening-train",
+        "rhythm": "beats"
+      }
+    }
+  ]
+}

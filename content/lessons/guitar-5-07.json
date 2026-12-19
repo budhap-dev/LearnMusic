@@ -1,0 +1,40 @@
+{
+  "id": "guitar-5-07",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "A whole song with your fingers",
+  "teaches": ["technique:picked-song"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Quiet River",
+      "text": "We wrote this one for fingerpicking. Listen to the lowest notes walk down in the verse: C, B, A.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river",
+        "rhythm": "pick"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The verse",
+      "text": "Under \"Practise\", choose Verse 1 and press 75%. Move the thumb first when the chord changes.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river",
+        "rhythm": "pick"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "The whole song",
+      "text": "Play from start to finish. The chorus can be a little louder than the verse.",
+      "tip": "For a bigger chorus, try the pattern with two strings a beat.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river",
+        "rhythm": "pick"
+      }
+    }
+  ]
+}

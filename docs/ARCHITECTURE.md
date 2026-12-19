@@ -56,7 +56,7 @@ src/
   app/            router, layout, themes
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
-  diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, Timeline
+  diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, PickPattern, Timeline
   features/       path, lesson, songs, score, player, tools, settings, lab
   storage/        settings, progress and imported files
 e2e/              browser and accessibility tests

@@ -1,0 +1,58 @@
+{
+  "id": "guitar-5-04",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "Keep steady time",
+  "teaches": ["technique:steady-time"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "When the sound stops",
+      "text": "In the second bar the app goes quiet. Keep strumming, and see if you are still together when the sound comes back.",
+      "tip": "The click stops too, so only your own counting can help you.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "rhythm": "beats",
+        "quietBars": [2],
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Through a chord change",
+      "text": "Tap your foot during the quiet bars. Your foot is your own clock.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "G", "D"],
+        "rhythm": "beats",
+        "quietBars": [2, 4],
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Two quiet bars",
+      "text": "Look away from the screen this time. Were you early or late? Most people speed up.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C"],
+        "rhythm": "beats",
+        "quietBars": [3, 4],
+        "bpm": 65
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Down and up",
+      "text": "Keep your hand swinging through the silence.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "D", "Em", "C", "G", "D", "Em", "C"],
+        "rhythm": "down-up",
+        "quietBars": [3, 4, 7, 8],
+        "bpm": 75
+      }
+    }
+  ]
+}

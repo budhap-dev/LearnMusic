@@ -1,0 +1,43 @@
+{
+  "id": "guitar-5-03",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "Thumb and finger together",
+  "teaches": ["technique:pinch"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "The pinch",
+      "text": "On beat 1 the thumb and the ring finger pluck at the same moment. Then i, m and i follow.",
+      "tip": "Move them towards each other, as if you were picking up a pinch of salt.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "rhythm": "pick-pinch",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Walk the thumb down",
+      "text": "The thumb plays C, B, A and G while your fingers repeat the same pattern.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G/B", "Am", "G"],
+        "rhythm": "pick-pinch",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Add small F",
+      "text": "In small F the thumb plays string 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "Small F", "G"],
+        "rhythm": "pick-pinch",
+        "bpm": 65
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "quiet-river",
+  "title": "Quiet River",
+  "artist": "LearnMusic",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
+  "key": "C major",
+  "timeSignature": "4/4",
+  "bpm": 76,
+  "guitar": {
+    "stage": 5,
+    "capo": 0,
+    "shapesKey": "C major",
+    "requires": ["chord:C", "chord:G/B", "chord:Am", "chord:F", "chord:G", "technique:fingerpicking", "technique:song-map"],
+    "easier": { "F": "Small F" }
+  },
+  "piano": {
+    "stage": 4,
+    "easyKey": "C major",
+    "keyboardTranspose": 0,
+    "requires": ["chord:C", "chord:G/B", "chord:Am", "chord:F", "chord:G"]
+  },
+  "progressions": {
+    "verse": ["C", "G/B", "Am", "F"],
+    "chorus": ["F", "G", "C", "Am"],
+    "ending": ["F", "G", "C", "C"]
+  },
+  "sections": [
+    { "label": "Verse 1", "progression": "verse", "bars": 8 },
+    { "label": "Chorus", "progression": "chorus", "bars": 8 },
+    { "label": "Verse 2", "progression": "verse", "bars": 8 },
+    { "label": "Chorus", "progression": "chorus", "bars": 8 },
+    { "label": "Outro", "progression": "ending", "bars": 4 }
+  ],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "original" }
+}

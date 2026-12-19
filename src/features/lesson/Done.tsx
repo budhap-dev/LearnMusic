@@ -30,14 +30,12 @@ export function Done({ stage, title, text, next }: Props) {
           {title}
         </h1>
         <p className="text-xl">{text}</p>
-        {next && (
-          <Link
-            to={linkTo(next)}
-            className="mt-2 flex min-h-14 items-center justify-center rounded-full bg-on-accent px-6 py-2 text-center text-lg font-bold text-accent focus-visible:outline-on-accent"
-          >
-            Next: {nextTitle}
-          </Link>
-        )}
+        <Link
+          to={next ? linkTo(next) : '/songs'}
+          className="mt-2 flex min-h-14 items-center justify-center rounded-full bg-on-accent px-6 py-2 text-center text-lg font-bold text-accent focus-visible:outline-on-accent"
+        >
+          {next ? `Next: ${nextTitle}` : 'Choose a song'}
+        </Link>
         <Link
           to="/path"
           className="flex min-h-12 items-center justify-center text-lg font-bold underline focus-visible:outline-on-accent"

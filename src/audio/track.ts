@@ -12,12 +12,16 @@ export interface TrackEvent {
   strum?: 'down' | 'up';
   /** A muted strum is a short scratch with no ringing. */
   touch?: 'mute' | 'loud' | 'soft';
+  /** Lets the notes before it keep ringing, as in fingerpicking. */
+  ring?: boolean;
 }
 
 export interface Track {
   instrument: Instrument;
   beatsPerBar: number;
   events: readonly TrackEvent[];
+  /** Bars without a click, counted from 1. */
+  quietBars?: readonly number[];
 }
 
 /** The number of beats, rounded up to whole bars. */

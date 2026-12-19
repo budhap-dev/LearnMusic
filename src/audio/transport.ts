@@ -144,7 +144,8 @@ function schedule(next: Track) {
   for (let beat = -countIn; beat < length; beat++) {
     const strong = (beat + countIn) % next.beatsPerBar === 0;
     transport.schedule((time) => {
-      if (bus && (beat < 0 || state.metronome)) {
+      const quiet = next.quietBars?.includes(Math.floor(beat / next.beatsPerBar) + 1);
+      if (bus && (beat < 0 || (state.metronome && !quiet))) {
         play(
           buffer(strong ? 'strong click' : 'click', (rate) => click(rate, strong)),
           time,
@@ -159,8 +160,11 @@ function schedule(next: Track) {
   for (const event of next.events) {
     transport.schedule((time) => {
       if (!bus) return;
-      ringing.forEach((gain) => fade(gain, time));
-      ringing = playNotes(next.instrument, event, time, bus);
+      if (!event.ring) {
+        ringing.forEach((gain) => fade(gain, time));
+        ringing = [];
+      }
+      ringing.push(...playNotes(next.instrument, event, time, bus));
     }, ticks(event.beat + countIn));
   }
 

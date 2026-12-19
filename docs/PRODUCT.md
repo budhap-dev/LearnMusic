@@ -36,7 +36,7 @@ Each lesson takes 5 to 10 minutes.
 | **2. First chords** | Em; G; C; D; clean notes; changing in pairs; counting four beats | Change between G, C and D every four beats at 60 bpm |
 | **3. First songs** | Down strums; Am, E, A, Dm; down-up strums; counting three beats; notes on strings 3 and 4; using a capo; reading a song map; first full song | Play one whole song at 75% speed |
 | **4. Fuller playing** | Bm7 then Bm; small F then full F; slash chords; muting; dynamics; sharps on strings 3 and 4; a whole song with a barre chord | Play a song with a barre chord at 75% speed |
-| **5. Confident player** | Fingerpicking; steady tempo; recovering from mistakes; playing along; building a set of three songs | Play three songs at full speed |
+| **5. Confident player** | Fingerpicking in three patterns; steady tempo, with bars that go quiet; recovering from mistakes; playing along; a whole song with the fingers; building a set of three songs | Play three songs at full speed |
 
 ### Piano
 

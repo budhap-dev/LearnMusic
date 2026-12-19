@@ -30,7 +30,9 @@ export function StageCheck({ id, path, stage }: Props) {
         text={
           next
             ? `“${stage.title}” is finished. The next stage is ready for you.`
-            : `“${stage.title}” is finished. We are still writing the next stage, so keep these lessons fresh.`
+            : stage.stage === 5
+              ? 'You have finished the whole path. Choose a song you love, learn it well, and add it to your set.'
+              : `“${stage.title}” is finished. We are still writing the next stage, so keep these lessons fresh.`
         }
         next={next}
       />

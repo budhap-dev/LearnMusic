@@ -125,7 +125,7 @@ describe('checkLessons', () => {
     expect(checkLessons({ ...library, lessons: [] })).toHaveLength(1);
     expect(withStep({ type: 'chord', chord: 'B7', hand: 'right' })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'missing', bpm: 60 })).toHaveLength(1);
-    expect(withStep({ type: 'play-song', song: 'missing' })).toHaveLength(1);
+    expect(withStep({ type: 'play-song', rhythm: 'hold', song: 'missing' })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'test', bars: [1, 2], bpm: 60 })).toHaveLength(1);
     expect(
       withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),

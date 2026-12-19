@@ -1,0 +1,60 @@
+{
+  "id": "guitar-5-08",
+  "instrument": "guitar",
+  "stage": 5,
+  "title": "Build a set of three songs",
+  "teaches": ["technique:set-of-three"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Choose three that differ",
+      "text": "A good set has a steady song, a stronger one and a calm one. Ours has three. Swap in any song you like.",
+      "tip": "Open Songs and choose \"Ready to play\" to see what you can already manage.",
+      "show": {
+        "type": "song-map",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 1: start with an easy one",
+      "text": "Begin with the song you know best. It settles your hands.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "down-up"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 2: your strongest one",
+      "text": "Breathe, find the first chord, and count one bar in your head before you start.",
+      "show": {
+        "type": "play-song",
+        "song": "evening-train",
+        "rhythm": "down-up"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 3: finish calmly",
+      "text": "End on the last chord and let it ring until it is gone.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river",
+        "rhythm": "pick"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Now play them for someone",
+      "text": "Play all three without stopping in between. One listener is enough, even a friend on the phone.",
+      "tip": "Record yourself once a month. You will hear how far you have come.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "down-up"
+      }
+    }
+  ]
+}

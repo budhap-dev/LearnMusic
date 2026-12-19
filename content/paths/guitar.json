@@ -79,8 +79,18 @@
     {
       "stage": 5,
       "title": "Confident player",
-      "lessons": [],
+      "lessons": [
+        "guitar-5-01",
+        "guitar-5-02",
+        "guitar-5-03",
+        "guitar-5-04",
+        "guitar-5-05",
+        "guitar-5-06",
+        "guitar-5-07",
+        "guitar-5-08"
+      ],
       "check": [
+        "I can pick a chord pattern with my fingers without looking at them.",
         "I can play three songs at full speed."
       ]
     }
