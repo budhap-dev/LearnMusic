@@ -185,3 +185,39 @@ export function PressNearFret({ leftHanded = false, className }: PictureProps) {
     </svg>
   );
 }
+
+export function Capo({ leftHanded = false, className }: PictureProps) {
+  const flip = (x: number) => (leftHanded ? 320 - x : x);
+  return (
+    <svg
+      role="img"
+      aria-label="A capo clamped across all six strings, just behind fret 2. Count frets from the capo, as if it were the end of the neck."
+      viewBox="0 0 320 176"
+      className={className}
+      fontSize="17"
+      fontWeight="700"
+      textAnchor="middle"
+    >
+      <g transform={leftHanded ? 'translate(320 0) scale(-1 1)' : undefined}>
+        <rect x="20" y="28" width="292" height="100" className="fill-board" />
+        <path d="M84 28v100M148 28v100M212 28v100M276 28v100" className="stroke-board-mark" strokeWidth="6" />
+        <path d="M20 22v112" className="stroke-text" strokeWidth="9" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path key={i} d={`M20 ${38 + i * 16}h292`} className="stroke-string" strokeWidth={1.5 + i * 0.5} />
+        ))}
+        <rect x="112" y="14" width="24" height="128" rx="10" className="fill-accent" />
+      </g>
+      <g className="fill-text">
+        <text x={flip(124)} y="166">
+          Capo
+        </text>
+        <text x={flip(180)} y="166">
+          1
+        </text>
+        <text x={flip(244)} y="166">
+          2
+        </text>
+      </g>
+    </svg>
+  );
+}

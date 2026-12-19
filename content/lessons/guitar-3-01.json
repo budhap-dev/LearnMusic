@@ -1,0 +1,55 @@
+{
+  "id": "guitar-3-01",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Down strums",
+  "teaches": ["technique:down-strums"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One strum on every beat",
+      "text": "So far you have strummed once a bar. Now strum down on 1, 2, 3 and 4. The arrows show each strum.",
+      "tip": "Move from your wrist, as if you were shaking water off your hand.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "Em"],
+        "rhythm": "beats",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Em to G",
+      "text": "Keep the strums even while you change. If a chord is late, strum anyway and keep counting.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "G"],
+        "rhythm": "beats",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "G, C and D",
+      "text": "Three chords you know, with four strums each.",
+      "tip": "A steady hand matters more than a perfect chord.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "rhythm": "beats",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "At speed 70",
+      "text": "The same chords, a little faster. Tap your foot with the strums.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "rhythm": "beats",
+        "bpm": 70
+      }
+    }
+  ]
+}

@@ -115,7 +115,7 @@ describe('checkLessons', () => {
       check: ['Check'],
     })),
   };
-  const library = { lessons: [lesson], paths: [path], tunes: [tune], guitarShapes: [c], pianoVoicings: [pianoC] };
+  const library = { lessons: [lesson], paths: [path], tunes: [tune], songs: [], guitarShapes: [c], pianoVoicings: [pianoC] };
   const withStep = (show: Lesson['steps'][number]['show']) =>
     checkLessons({ ...library, lessons: [{ ...lesson, steps: [step(show)] }] });
 
@@ -125,6 +125,7 @@ describe('checkLessons', () => {
     expect(checkLessons({ ...library, lessons: [] })).toHaveLength(1);
     expect(withStep({ type: 'chord', chord: 'B7', hand: 'right' })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'missing', bpm: 60 })).toHaveLength(1);
+    expect(withStep({ type: 'play-song', song: 'missing' })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'test', bars: [1, 2], bpm: 60 })).toHaveLength(1);
     expect(
       withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),

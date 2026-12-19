@@ -1,0 +1,49 @@
+{
+  "id": "guitar-3-05",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "The Dm chord",
+  "teaches": ["chord:Dm"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "D minor",
+      "text": "Like D, it uses only the four thinnest strings. Finger 1 moves to fret 1.",
+      "show": {
+        "type": "chord",
+        "chord": "Dm"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place finger 2, then finger 3, then finger 1. Strum from string 4 down.",
+      "tip": "Play D, then Dm. One note makes the difference between bright and sad.",
+      "show": {
+        "type": "chord",
+        "chord": "Dm"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Am to Dm",
+      "text": "Let finger 1 lead: it moves from string 2 to string 1.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "Dm"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A sad little loop",
+      "text": "Four strums on each chord.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "Dm", "E", "Am"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

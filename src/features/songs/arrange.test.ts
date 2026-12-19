@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { ChordChart } from '../../../content/schema.ts';
 import { guitarShapes } from '../../generated/content.ts';
-import { capoChoices, eventsFor, guitarShapesFor, rhythm, sectionsOf, withCapo } from './arrange.ts';
+import { eventsFor, rhythm, withCapo } from '../player/rhythm.ts';
+import { capoChoices, guitarShapesFor, sectionsOf } from './arrange.ts';
 
 // An invented chart.
 const song: ChordChart = {
@@ -67,6 +68,12 @@ describe('guitar shapes', () => {
 });
 
 describe('rhythm', () => {
+  it('fits three beats as well as four', () => {
+    expect(rhythm('hold', 3)).toEqual(['down', null, null]);
+    expect(rhythm('beats', 3)).toHaveLength(3);
+    expect(rhythm('eighths', 3)).toEqual(['down', 'up', 'down', 'up', 'down', 'up']);
+  });
+
   it('fills a bar in any metre', () => {
     for (const beats of [3, 4, 6]) {
       for (const id of ['hold', 'beats', 'down-up'] as const) {

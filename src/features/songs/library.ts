@@ -51,6 +51,7 @@ const names: Record<string, string> = {
   'notes:guitar-strings-1-2': 'Notes on strings 1 and 2',
   'notes:guitar-strings-3-4': 'Notes on strings 3 and 4',
   'notes:guitar-sharps': 'Sharps on strings 3 and 4',
+  'technique:song-map': 'Reading a song map',
   'technique:three-beats': 'Counting three beats',
 };
 

@@ -1,0 +1,37 @@
+{
+  "id": "morning-road",
+  "title": "Morning Road",
+  "artist": "LearnMusic",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
+  "key": "G major",
+  "timeSignature": "4/4",
+  "bpm": 80,
+  "guitar": {
+    "stage": 3,
+    "capo": 0,
+    "shapesKey": "G major",
+    "requires": ["chord:G", "chord:D", "chord:Em", "chord:C", "technique:down-strums", "technique:song-map"]
+  },
+  "piano": {
+    "stage": 3,
+    "easyKey": "C major",
+    "keyboardTranspose": -5,
+    "requires": ["chord:C", "chord:G", "chord:Am", "chord:F"]
+  },
+  "progressions": {
+    "verse": ["G", "D", "Em", "C"],
+    "chorus": ["C", "G", "D", "G"],
+    "ending": ["C", "D", "G", "G"]
+  },
+  "sections": [
+    { "label": "Verse 1", "progression": "verse", "bars": 8 },
+    { "label": "Chorus", "progression": "chorus", "bars": 8 },
+    { "label": "Verse 2", "progression": "verse", "bars": 8 },
+    { "label": "Chorus", "progression": "chorus", "bars": 8 },
+    { "label": "Outro", "progression": "ending", "bars": 4 }
+  ],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "original" }
+}

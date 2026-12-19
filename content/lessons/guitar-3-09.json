@@ -1,0 +1,53 @@
+{
+  "id": "guitar-3-09",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "Use a capo",
+  "teaches": ["technique:capo"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A clamp for your neck",
+      "text": "A capo presses all six strings for you. Clamp it just behind the fret, not on top of it.",
+      "tip": "Pluck each string after you put it on. If one buzzes, move the capo closer to the fret.",
+      "show": {
+        "type": "picture",
+        "name": "capo"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Without a capo",
+      "text": "Play this first, and remember how high it sounds.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Capo on fret 2",
+      "text": "The same shapes, now counted from the capo. Everything sounds higher.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C"],
+        "capo": 2,
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Play along",
+      "text": "Put your capo on fret 2 and strum along. Without one, just listen for the difference.",
+      "tip": "A capo lets you keep easy shapes and still match a singer or a recording.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "C", "D", "G"],
+        "rhythm": "beats",
+        "capo": 2,
+        "bpm": 60
+      }
+    }
+  ]
+}

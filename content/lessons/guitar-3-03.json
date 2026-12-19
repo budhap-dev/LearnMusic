@@ -1,0 +1,49 @@
+{
+  "id": "guitar-3-03",
+  "instrument": "guitar",
+  "stage": 3,
+  "title": "The E chord",
+  "teaches": ["chord:E"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "E major",
+      "text": "This is the same shape as Am, moved one string towards the thickest string.",
+      "show": {
+        "type": "chord",
+        "chord": "E"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Build it",
+      "text": "Place all three fingers, then strum all six strings.",
+      "tip": "Compare it with Em: lift finger 1 and you hear the sad version.",
+      "show": {
+        "type": "chord",
+        "chord": "E"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Am to E",
+      "text": "Move the whole shape together, like one block.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "E"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Keep it steady",
+      "text": "Four strums on each chord.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "E", "Am", "C"],
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    }
+  ]
+}

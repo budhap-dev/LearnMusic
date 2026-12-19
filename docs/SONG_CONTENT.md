@@ -16,6 +16,8 @@ This repo is public, so everything in it is published. These are project rules, 
 
 Never copy from tab, chord or lyrics sites. Sections in a chord chart are labelled "Verse 1" or "Chorus", never with words from the song.
 
+A chord chart can also be a song of our own, with `"rights": { "basis": "original" }`. Lessons use only these, because their structure is known. A modern song's structure has to be checked by ear first.
+
 ### Before adding a full score
 
 Check the tune, the words **and** the arrangement separately. An old tune can have a modern arrangement that is still protected. In the UK, copyright generally lasts for 70 years after the author's death. Record the composer, lyricist, dates and source edition in `rights`. Write our own simple arrangement instead of copying a modern one.
@@ -90,6 +92,8 @@ These are starting points and all need checking by ear.
 | Photograph (Ed Sheeran) | E, C#m, B, A | Capo 2: D, Bm, A, G | C, Am, G, F with keyboard transpose +4 |
 
 These are the main chords only. Other sections may use more.
+
+We also wrote **Morning Road** (G, D, Em, C) for the last lessons of guitar stage 3.
 
 ### Full scores
 

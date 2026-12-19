@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Visual } from '../../../content/schema.ts';
+import type { ChordChart, Visual } from '../../../content/schema.ts';
 import { playNow } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
 import { Keyboard } from '../../diagrams/Keyboard.tsx';
-import { GuitarParts, GuitarPosture, PianoPosture, PressNearFret } from '../../diagrams/pictures.tsx';
+import { Capo, GuitarParts, GuitarPosture, PianoPosture, PressNearFret } from '../../diagrams/pictures.tsx';
 import { Staff } from '../../diagrams/Staff.tsx';
 import { Tab } from '../../diagrams/Tab.tsx';
 import { tunes } from '../../generated/lessons.ts';
+import { songs } from '../../generated/songs.ts';
 import { noteAt, shapeNotes } from '../../music/guitar.ts';
 import { pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { ChordPlayer } from '../player/ChordPlayer.tsx';
 import { TunePlayer } from '../player/TunePlayer.tsx';
+import { ChartPlayer } from '../songs/ChartPlayer.tsx';
+import { SongMap } from '../songs/SongMap.tsx';
 import { FindFrets, FindKeys } from './FindGame.tsx';
 import { StringButtons } from './StringButtons.tsx';
 
@@ -48,6 +51,9 @@ function useFlash<T>() {
     },
   ] as const;
 }
+
+/** The content checks make sure that the song exists and is a chord chart. */
+const chartOf = (id: string) => songs.find((song) => song.id === id) as ChordChart;
 
 type Of<T extends Visual['type']> = Extract<Visual, { type: T }>;
 
@@ -164,6 +170,8 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
           return <PianoPosture className={picture} />;
         case 'press-near-fret':
           return <PressNearFret leftHanded={leftHanded} className={picture} />;
+        case 'capo':
+          return <Capo leftHanded={leftHanded} className={picture} />;
       }
       break;
     case 'hand': {
@@ -205,6 +213,20 @@ export function StepVisual({ show, instrument }: { show: Visual; instrument: Ins
         />
       );
     case 'play-chords':
-      return <ChordPlayer chords={show.chords} hand={show.hand} bpm={show.bpm} instrument={instrument} />;
+      return (
+        <ChordPlayer
+          chords={show.chords}
+          hand={show.hand}
+          bpm={show.bpm}
+          instrument={instrument}
+          rhythm={show.rhythm}
+          beatsPerBar={show.beatsPerBar}
+          capo={show.capo}
+        />
+      );
+    case 'song-map':
+      return <SongMap song={chartOf(show.song)} instrument={instrument} />;
+    case 'play-song':
+      return <ChartPlayer song={chartOf(show.song)} instrument={instrument} />;
   }
 }

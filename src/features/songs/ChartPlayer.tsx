@@ -16,17 +16,8 @@ import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { shapeOf } from '../chords.ts';
 import { NowChord } from '../player/NowChord.tsx';
 import { PlayerLayout } from '../player/PlayerLayout.tsx';
-import {
-  capoChoices,
-  eventsFor,
-  firstBars,
-  guitarShapesFor,
-  keyChoices,
-  rhythm,
-  sectionsOf,
-  withCapo,
-  type RhythmId,
-} from './arrange.ts';
+import { eventsFor, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
+import { capoChoices, firstBars, guitarShapesFor, keyChoices, sectionsOf } from './arrange.ts';
 
 /** A comfortable speed for practice when the song's own is not confirmed. */
 const PRACTICE_BPM = 70;
