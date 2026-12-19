@@ -54,6 +54,8 @@ const names: Record<string, string> = {
   'technique:slash-chords': 'Slash chords',
   'technique:song-map': 'Reading a song map',
   'technique:three-beats': 'Counting three beats',
+  'technique:down-strums': 'Down strums',
+  'technique:up-strums': 'Up strums',
 };
 
 /** "chord:Am" to "Am chord". */

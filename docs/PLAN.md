@@ -66,6 +66,9 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 26. New themes** (`feat/new-themes`)
   Five new themes in place of the first five. Each changes the colours, shapes, icons, pictures and movement of every page, as described in [DESIGN.md](DESIGN.md#themes).
   *Done when:* every theme passes the contrast and accessibility checks in light and dark, and fits a screen 360 px wide.
+- [x] **PR 27. Rhythms for songs** (`feat/song-rhythms`)
+  Drum beats for every song, more strumming and piano rhythms, and a rhythm to start with for our own songs.
+  *Done when:* the drums stay on the beat, and can change while the music plays.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
 

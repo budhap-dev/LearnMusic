@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ChordChart } from '../../../content/schema.ts';
+import { Select } from '../../app/components/Select.tsx';
 import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { setBpm } from '../../audio/transport.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Timeline } from '../../diagrams/Timeline.tsx';
+import type { DrumId } from '../../music/drums.ts';
 import { transposeChords } from '../../music/chords.ts';
 import { shapeNotes } from '../../music/guitar.ts';
 import { isPicking, pluckedAt } from '../../music/picking.ts';
@@ -14,6 +16,7 @@ import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { hasShape, shapeOf } from '../chords.ts';
 import { BarPattern } from '../player/BarPattern.tsx';
+import { DrumSelect } from '../player/DrumSelect.tsx';
 import { NowChord } from '../player/NowChord.tsx';
 import { PlayerLayout } from '../player/PlayerLayout.tsx';
 import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
@@ -26,7 +29,10 @@ const rhythmNames: Record<Instrument, [RhythmId, string][]> = {
   guitar: [
     ['hold', 'One strum a bar'],
     ['beats', 'Down on every beat'],
+    ['folk', 'Folk strum'],
     ['down-up', 'Down and up'],
+    ['eighths', 'Down and up, no gaps'],
+    ['offbeat', 'Between the beats'],
     ['muted', 'Strum and mute'],
     ['accents', 'Soft and loud'],
     ['pick', 'Pick one string a beat'],
@@ -36,38 +42,21 @@ const rhythmNames: Record<Instrument, [RhythmId, string][]> = {
   piano: [
     ['hold', 'Hold each chord'],
     ['beats', 'Play on every beat'],
+    ['long-short', 'Long, short, short'],
+    ['eighths', 'Twice on every beat'],
   ],
 };
-
-interface SelectProps {
-  label: string;
-  value: string | number;
-  onChange: (value: string) => void;
-  children: ReactNode;
-}
-
-const Select = ({ label, value, onChange, children }: SelectProps) => (
-  <label className="block grow basis-36 font-semibold">
-    <span className="mb-1 block">{label}</span>
-    <select
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className="field w-full"
-    >
-      {children}
-    </select>
-  </label>
-);
 
 interface Props {
   song: ChordChart;
   instrument: Instrument;
   /** The rhythm to start with. */
   startRhythm?: RhythmId;
+  startDrums?: DrumId;
 }
 
 /** A chord chart to play along with. Choices below the player change how it is played. */
-export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
+export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums }: Props) {
   const guitar = instrument === 'guitar';
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
@@ -249,6 +238,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
               </option>
             ))}
           </Select>
+          <DrumSelect start={startDrums} />
           <Select
             label={guitar ? 'Key it sounds in' : 'Key to play in'}
             value={shift}
@@ -275,6 +265,9 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
             </Select>
           )}
         </div>
+        {song.rights.basis !== 'original' && (
+          <p className="text-muted">The rhythms and drums are ours, for practice. The recording may use others.</p>
+        )}
         {((guitar && hasEasier) || !guitar) && (
           <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
             <input

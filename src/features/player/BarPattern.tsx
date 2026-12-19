@@ -31,7 +31,8 @@ export function BarPattern({ id, beatsPerBar, inBar, shape }: Props) {
       />
     );
   }
-  const steps = rhythm(id, beatsPerBar);
+  // A pianist has no up strums.
+  const steps = rhythm(id, beatsPerBar).map((step) => (!shape && step === 'up' ? 'down' : step));
   return (
     <StrumPattern
       steps={steps}

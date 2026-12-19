@@ -83,7 +83,13 @@ function SongView({ song }: { song: Song }) {
                   chords at other times.
                 </p>
               )}
-              <ChartPlayer key={instrument} song={song} instrument={instrument} />
+              <ChartPlayer
+                key={instrument}
+                song={song}
+                instrument={instrument}
+                startRhythm={song[instrument].rhythm}
+                startDrums={song.drums}
+              />
             </>
           ) : (
             <ScorePlayer

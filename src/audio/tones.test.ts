@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { frequency } from '../music/notes.ts';
-import { click, mutedString, pianoNote, pluckedString } from './tones.ts';
+import { click, hat, kick, mutedString, pianoNote, pluckedString, snare } from './tones.ts';
 
 const RATE = 44100;
 
@@ -52,8 +52,19 @@ it('a muted string stops almost at once', () => {
   expect(peak(0.1)).toBeLessThan(peak(0) / 10);
 });
 
+it.each([
+  ['kick', kick],
+  ['snare', snare],
+  ['hat', hat],
+])('the %s is heard at once and has faded by the end', (_, drum) => {
+  const samples = drum(RATE);
+  const peak = (part: Float32Array) => Math.max(...part.map(Math.abs));
+  expect(peak(samples.slice(0, RATE * 0.02))).toBeGreaterThan(0.5);
+  expect(peak(samples.slice(-RATE * 0.005))).toBeLessThan(0.05);
+});
+
 it('never goes past full volume', () => {
-  for (const samples of [pluckedString(82, RATE, 1), mutedString(82, RATE), pianoNote(262, RATE, 1), click(RATE, true)]) {
+  for (const samples of [pluckedString(82, RATE, 1), mutedString(82, RATE), pianoNote(262, RATE, 1), click(RATE, true), kick(RATE), snare(RATE), hat(RATE)]) {
     expect(Math.max(...samples.map(Math.abs))).toBeLessThanOrEqual(1);
   }
 });

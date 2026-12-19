@@ -59,6 +59,8 @@ One JSON file per song in `content/songs/`.
 }
 ```
 
+A song of our own may also have a rhythm to start with: `"rhythm"` inside `guitar` and `piano`, and `"drums"` next to `bpm`. The build refuses these on anyone else's song, because we cannot confirm the rhythm of a recording. The student can still choose any of our rhythms and drum beats for it.
+
 - Chords are stored as they **sound**. The app works out guitar shapes from the capo and piano chords from the easy key.
 - A progression has one chord for each bar.
 - Each section has a `label`, a `progression` and a number of `bars`. Labels are limited to names such as "Verse 1" and "Chorus", so words from a song cannot be used.

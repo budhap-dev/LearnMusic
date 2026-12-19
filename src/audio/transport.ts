@@ -1,7 +1,8 @@
 import { Context, getContext, getTransport, setContext } from 'tone';
 import type { Instrument } from '../storage/preferences.ts';
+import { drumBar, type DrumId, type DrumSound } from '../music/drums.ts';
 import { frequency, midi } from '../music/notes.ts';
-import { click, mutedString, pianoNote, pluckedString } from './tones.ts';
+import { click, hat, kick, mutedString, pianoNote, pluckedString, snare } from './tones.ts';
 import { trackLength, type Track, type TrackEvent } from './track.ts';
 
 // The only source of musical time in the app. Sounds are scheduled here, slightly
@@ -14,13 +15,15 @@ export interface TransportState {
   bpm: number;
   /** Clicks on every beat. The count-in always clicks. */
   metronome: boolean;
+  /** A drum beat under the music, after the count-in. */
+  drums: DrumId;
   loop: boolean;
 }
 
 export const MIN_BPM = 30;
 export const MAX_BPM = 160;
 
-let state: TransportState = { status: 'stopped', bpm: 60, metronome: true, loop: true };
+let state: TransportState = { status: 'stopped', bpm: 60, metronome: true, drums: 'none', loop: true };
 const listeners = new Set<() => void>();
 const beatListeners = new Set<(beat: number, time: number) => void>();
 
@@ -88,6 +91,9 @@ const noteBuffer = (instrument: Instrument, note: string) =>
 const mutedBuffer = (note: string) =>
   buffer(`muted ${midi(note)}`, (rate) => mutedString(frequency(note), rate));
 
+const drumSounds = { kick, snare, hat };
+const drumVolume: Record<DrumSound, number> = { kick: 0.55, snare: 0.26, hat: 0.1 };
+
 const loudness = { mute: 0.8, loud: 1.3, soft: 0.4 };
 
 function play(sound: AudioBuffer, time: number, volume: number, into: AudioNode): GainNode {
@@ -152,6 +158,14 @@ function schedule(next: Track) {
           beat < 0 ? 0.5 : 0.28,
           bus,
         );
+      }
+      if (bus && beat >= 0 && !quiet) {
+        // Read now, so that the student can change the drums while the music plays.
+        for (const hit of drumBar(state.drums, next.beatsPerBar)) {
+          const wait = hit.beat - (beat % next.beatsPerBar);
+          if (wait < 0 || wait >= 1) continue;
+          play(buffer(hit.sound, drumSounds[hit.sound]), time + (wait * 60) / state.bpm, drumVolume[hit.sound], bus);
+        }
       }
       beatListeners.forEach((listener) => listener(beat, time));
     }, ticks(beat + countIn));
@@ -227,6 +241,11 @@ export function setBpm(bpm: number) {
 }
 
 export const setMetronome = (metronome: boolean) => change({ metronome });
+
+/** Drums keep the time in place of the click. The student can turn the click back on. */
+export function setDrums(drums: DrumId) {
+  if (drums !== state.drums) change({ drums, metronome: drums === 'none' });
+}
 
 export function setLoop(loop: boolean) {
   if (state.status !== 'stopped') getTransport().loop = loop;

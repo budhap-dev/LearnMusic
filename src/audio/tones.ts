@@ -92,3 +92,40 @@ export function click(sampleRate: number, strong: boolean): Float32Array {
     return 0.8 * Math.exp(-90 * t) * Math.sin(2 * Math.PI * frequency * t);
   });
 }
+
+/** A bass drum: a low tone that falls quickly. */
+export function kick(sampleRate: number): Float32Array {
+  const out = new Float32Array(Math.floor(0.3 * sampleRate));
+  let turn = 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / sampleRate;
+    turn += (2 * Math.PI * (48 + 95 * Math.exp(-32 * t))) / sampleRate;
+    out[i] = Math.exp(-14 * t) * Math.sin(turn);
+  }
+  return normalise(out);
+}
+
+/** A snare drum: a short low tone under a burst of noise. */
+export function snare(sampleRate: number): Float32Array {
+  const random = noise(7);
+  return normalise(
+    new Float32Array(Math.floor(0.2 * sampleRate)).map((_, i) => {
+      const t = i / sampleRate;
+      return 0.6 * Math.exp(-24 * t) * random() + 0.5 * Math.exp(-30 * t) * Math.sin(2 * Math.PI * 185 * t);
+    }),
+  );
+}
+
+/** A closed cymbal: a very short hiss, with the low part of the noise removed. */
+export function hat(sampleRate: number): Float32Array {
+  const random = noise(11);
+  let last = 0;
+  return normalise(
+    new Float32Array(Math.floor(0.06 * sampleRate)).map((_, i) => {
+      const sample = random();
+      const high = sample - last;
+      last = sample;
+      return high * Math.exp((-75 * i) / sampleRate);
+    }),
+  );
+}

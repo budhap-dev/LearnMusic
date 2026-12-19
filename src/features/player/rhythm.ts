@@ -13,7 +13,17 @@ export const withCapo = (notes: string[], capo: number) =>
  * One strum a bar, one on every beat, one on every half beat, or a mix with gaps.
  * `muted` stops the strings on some beats, and `accents` makes some beats louder.
  */
-export type RhythmId = 'hold' | 'beats' | 'eighths' | 'down-up' | 'muted' | 'accents' | PickingId;
+export type RhythmId =
+  | 'hold'
+  | 'beats'
+  | 'eighths'
+  | 'down-up'
+  | 'folk'
+  | 'offbeat'
+  | 'long-short'
+  | 'muted'
+  | 'accents'
+  | PickingId;
 
 /** Our own patterns, not copied from any recording. */
 export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
@@ -22,6 +32,13 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
   if (id === 'eighths') {
     return Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 ? 'up' : 'down'));
   }
+  if (id === 'folk') {
+    return beatsPerBar === 4
+      ? ['down', null, 'down', 'up', 'down', null, 'down', 'up']
+      : Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 === 0 ? 'down' : i === beatsPerBar * 2 - 1 ? 'up' : null));
+  }
+  if (id === 'offbeat') return Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 ? 'up' : null));
+  if (id === 'long-short') return Array.from({ length: beatsPerBar }, (_, i) => (i === 1 ? null : 'down'));
   if (id === 'muted') return Array.from({ length: beatsPerBar }, (_, i) => (i % 2 ? 'mute' : 'down'));
   if (id === 'accents') {
     // Loud on 2 and 4, or on 1 when there are three beats.

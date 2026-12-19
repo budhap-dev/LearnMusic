@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { FullScore, Tune } from '../../../content/schema.ts';
+import { Select } from '../../app/components/Select.tsx';
 import type { Instrument } from '../../storage/preferences.ts';
+import { DrumSelect } from '../player/DrumSelect.tsx';
 import { TunePlayer } from '../player/TunePlayer.tsx';
 import { parts } from './parts.ts';
 
@@ -24,23 +26,19 @@ export function ScorePlayer({ song, tune, instrument }: Props) {
         instrument={instrument}
         score={{ songKey: song.key, timeSignature: song.timeSignature }}
       />
-      {choices.length > 1 && (
-        <label className="card block p-4 font-semibold">
-          <span className="mb-1 block">Practise</span>
-          <select
-            value={chosen}
-            onChange={(event) => setChosen(Number(event.target.value))}
-            className="field w-full"
-          >
+      <section aria-label="How to play it" className="card flex flex-wrap gap-4 p-4">
+        {choices.length > 1 && (
+          <Select label="Practise" value={chosen} onChange={(value) => setChosen(Number(value))}>
             <option value={-1}>The whole piece</option>
             {choices.map(([first, last], i) => (
               <option key={first} value={i}>
                 Bars {first} to {last}
               </option>
             ))}
-          </select>
-        </label>
-      )}
+          </Select>
+        )}
+        <DrumSelect start={song.drums} />
+      </section>
     </div>
   );
 }
