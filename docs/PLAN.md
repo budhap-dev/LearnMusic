@@ -6,7 +6,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Phase 0: Foundations
 
-- [ ] **PR 1. Project setup** (`chore/project-setup`)
+- [x] **PR 1. Project setup** (`chore/project-setup`)
   Vite, React, TypeScript strict, Tailwind, router, lint, unit tests and a CI workflow with a job named `build`. Also add `.github/pull_request_template.md` from the checklist in [CONTRIBUTING.md](../CONTRIBUTING.md).
   *Done when:* CI passes and an empty page loads. **Owner step after merge:** make `build` a required check on `main`.
 - [ ] **PR 2. Design system and app shell** (`feat/app-shell`)

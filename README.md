@@ -2,7 +2,7 @@
 
 Learn guitar and piano step by step, with animated diagrams that show you exactly what to play and when.
 
-> **Status: planning.** This repo holds the plan and documentation only. No app code has been written yet.
+> **Status: early development.** The project is set up, but there is nothing to learn with yet. [The plan](docs/PLAN.md) shows what is done.
 
 ## What it will do
 
@@ -25,4 +25,13 @@ Learn guitar and piano step by step, with animated diagrams that show you exactl
 
 ## Starting development
 
-Open the repo in VS Code and paste [docs/prompts/start-development.md](docs/prompts/start-development.md) into your AI assistant. To add a song later, use [docs/prompts/add-song.md](docs/prompts/add-song.md).
+You need Node 24.
+
+```sh
+npm install
+npm run dev
+```
+
+The checks to run before a pull request are listed in [AGENTS.md](AGENTS.md).
+
+To build the next plan item with an AI assistant, open the repo in VS Code and paste [docs/prompts/start-development.md](docs/prompts/start-development.md) into your AI assistant. To add a song later, use [docs/prompts/add-song.md](docs/prompts/add-song.md).

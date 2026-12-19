@@ -35,4 +35,4 @@
 - Check a dependency's licence before adding it. Do not add GPL libraries. State the size cost in the pull request.
 
 ## Before opening a pull request
-Once PR 1 has added the scripts, run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. All must pass.
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. All must pass.

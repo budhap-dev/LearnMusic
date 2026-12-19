@@ -35,7 +35,7 @@ Say what changed, which plan item it covers and how to check it. Then confirm:
 - No force pushes and no deletion
 - Squash merge only, so history stays in a straight line
 - No approvals required, because a sole maintainer cannot approve their own pull request
-- The `build` check becomes required once PR 1 adds it (see [docs/PLAN.md](docs/PLAN.md))
+- The `build` check must pass
 
 ## Songs
 
