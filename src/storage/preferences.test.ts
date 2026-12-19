@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parsePreferences, STORAGE_KEY } from './preferences.ts';
 
-const defaults = { theme: 'system', motion: 'system', instrument: 'guitar' };
+const defaults = { theme: 'system', motion: 'system', instrument: 'guitar', guitarHand: 'right' };
 
 describe('parsePreferences', () => {
   it('uses the defaults when nothing is stored', () => {
@@ -9,7 +9,7 @@ describe('parsePreferences', () => {
   });
 
   it('reads stored settings', () => {
-    const stored = { theme: 'dark', motion: 'reduced', instrument: 'piano' };
+    const stored = { theme: 'dark', motion: 'reduced', instrument: 'piano', guitarHand: 'left' };
     expect(parsePreferences(JSON.stringify(stored))).toEqual(stored);
   });
 
@@ -39,6 +39,7 @@ describe('setPreferences', () => {
       theme: 'dark',
       motion: 'system',
       instrument: 'piano',
+      guitarHand: 'right',
     });
   });
 

@@ -13,8 +13,13 @@ const motions = [
   { value: 'reduced', label: 'Reduced' },
 ] as const;
 
+const hands = [
+  { value: 'right', label: 'Right-handed' },
+  { value: 'left', label: 'Left-handed' },
+] as const;
+
 export function SettingsPage() {
-  const { theme, motion } = usePreferences();
+  const { theme, motion, guitarHand } = usePreferences();
   return (
     <Page title="Settings">
       <RadioGroup
@@ -28,6 +33,12 @@ export function SettingsPage() {
         options={motions}
         value={motion}
         onChange={(value) => setPreferences({ motion: value })}
+      />
+      <RadioGroup
+        legend="Guitar diagrams"
+        options={hands}
+        value={guitarHand}
+        onChange={(value) => setPreferences({ guitarHand: value })}
       />
       <p className="text-muted">Your settings are saved on this device only.</p>
     </Page>

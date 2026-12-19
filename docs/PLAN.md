@@ -18,7 +18,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Phase 1: Diagrams and sound
 
-- [ ] **PR 4. Chord diagram and fretboard** (`feat/guitar-diagrams`)
+- [x] **PR 4. Chord diagram and fretboard** (`feat/guitar-diagrams`)
   Finger numbers, open and muted strings, barre, left-handed mode.
 - [ ] **PR 5. Piano keyboard and hands** (`feat/piano-diagrams`)
   Keys, note names, finger numbers, left and right hand.

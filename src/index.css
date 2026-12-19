@@ -21,6 +21,18 @@
 
   --accent: var(--guitar);
 
+  /* Solid colours for fingers 1 to 5. Always shown with a number. */
+  --pop-1: light-dark(#c42e3f, #ff8a8f);
+  --pop-2: light-dark(#0a7a70, #46d1bf);
+  --pop-3: light-dark(#6a3fd0, #b9a0ff);
+  --pop-4: light-dark(#1d5ab8, #7fb0ff);
+  --pop-5: light-dark(#ad2a7c, #ff8ccb);
+
+  /* The guitar neck. */
+  --board: light-dark(#e9d3bd, #46342c);
+  --board-mark: light-dark(#b79372, #7d6252);
+  --string: light-dark(#3d4a61, #d5deeb);
+
   --ease-settle: cubic-bezier(0.2, 0, 0, 1);
   --duration-page: 200ms;
   --duration-key-press: 80ms;
@@ -53,6 +65,14 @@
   --color-on-now: var(--on-now);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-pop-1: var(--pop-1);
+  --color-pop-2: var(--pop-2);
+  --color-pop-3: var(--pop-3);
+  --color-pop-4: var(--pop-4);
+  --color-pop-5: var(--pop-5);
+  --color-board: var(--board);
+  --color-board-mark: var(--board-mark);
+  --color-string: var(--string);
 
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -76,6 +96,32 @@
     outline: 3px solid var(--text);
     outline-offset: 2px;
   }
+}
+
+/* Diagrams */
+.finger-1 {
+  --finger: var(--pop-1);
+}
+.finger-2 {
+  --finger: var(--pop-2);
+}
+.finger-3 {
+  --finger: var(--pop-3);
+}
+.finger-4 {
+  --finger: var(--pop-4);
+}
+.finger-5 {
+  --finger: var(--pop-5);
+}
+
+.press-area {
+  fill: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.press-area:hover {
+  fill: color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 @keyframes page-enter {
