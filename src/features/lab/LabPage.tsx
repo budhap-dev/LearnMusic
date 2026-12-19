@@ -7,7 +7,8 @@ import { describeVoicing } from '../../diagrams/describe.ts';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { noteAt } from '../../music/guitar.ts';
 import { usePreferences } from '../../storage/preferences.ts';
-import { Page } from '../components/Page.tsx';
+import { Page } from '../../app/components/Page.tsx';
+import { TimingLab } from './TimingLab.tsx';
 
 /** Every diagram in one place, for checking them by eye. */
 export function LabPage() {
@@ -18,6 +19,8 @@ export function LabPage() {
 
   return (
     <Page title="Lab">
+      <TimingLab />
+
       <h2 className="text-xl">Chord diagrams</h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {guitarShapes.map((shape) => (

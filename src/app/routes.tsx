@@ -19,7 +19,7 @@ export const routes: RouteObject[] = [
       // For checking every diagram in one place. Not in the navigation.
       {
         path: '/lab',
-        lazy: async () => ({ Component: (await import('./pages/LabPage.tsx')).LabPage }),
+        lazy: async () => ({ Component: (await import('../features/lab/LabPage.tsx')).LabPage }),
       },
       { path: '*', element: <NotFoundPage /> },
     ],

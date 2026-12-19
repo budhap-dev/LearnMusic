@@ -22,7 +22,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   Finger numbers, open and muted strings, barre, left-handed mode.
 - [x] **PR 5. Piano keyboard and hands** (`feat/piano-diagrams`)
   Keys, note names, finger numbers, left and right hand.
-- [ ] **PR 6. Audio engine** (`feat/audio-engine`)
+- [x] **PR 6. Audio engine** (`feat/audio-engine`)
   One transport, metronome, count-in, tempo, chord playback for both instruments, strumming arrows.
   *Done when:* diagrams stay on the beat through a tempo change and after the tab has been in the background.
 
