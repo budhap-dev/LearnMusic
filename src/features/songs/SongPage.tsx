@@ -16,7 +16,7 @@ import { useReadiness } from './useSongs.ts';
 function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instrument }) {
   if (missing.length === 0) return null;
   return (
-    <section className="rounded-2xl bg-surface p-4">
+    <section className="card p-4">
       <h2 className="text-xl">Learn these first</h2>
       <p>You can still try the song now.</p>
       <ul className="mt-2 flex flex-wrap gap-2">
@@ -27,12 +27,12 @@ function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instr
               {lesson ? (
                 <Link
                   to={linkTo(lesson)}
-                  className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 font-bold text-on-accent"
+                  className="btn btn-primary min-h-11 px-4 text-base"
                 >
                   {inWords(thing)}
                 </Link>
               ) : (
-                <span className="inline-flex min-h-11 items-center rounded-full border-2 border-muted px-4 font-semibold">
+                <span className="inline-flex min-h-11 items-center rounded-(--r-btn) border-2 border-dashed border-muted px-4 font-semibold">
                   {inWords(thing)}, lesson coming later
                 </span>
               )}
@@ -47,7 +47,7 @@ function ToLearn({ missing, instrument }: { missing: string[]; instrument: Instr
 function NotChecked({ song }: { song: Song }) {
   if (song.status === 'verified') return null;
   return (
-    <details className="rounded-2xl border-2 border-muted p-4">
+    <details className="rounded-(--r-card) border-2 border-muted p-4">
       <summary className="min-h-6 cursor-pointer font-bold">Not checked yet</summary>
       <p className="mt-2">Nobody has confirmed these parts of the song:</p>
       <ul className="list-disc pl-6">

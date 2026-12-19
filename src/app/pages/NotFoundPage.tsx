@@ -4,7 +4,7 @@ import { Page } from '../components/Page.tsx';
 export function NotFoundPage() {
   return (
     <Page title="Page not found">
-      <Link to="/" className="inline-flex min-h-11 items-center font-semibold underline">
+      <Link to="/" className="btn btn-primary">
         Go to the home page
       </Link>
     </Page>

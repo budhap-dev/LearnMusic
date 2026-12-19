@@ -51,7 +51,7 @@ test('the score keeps the colours of the theme and is accessible', async ({ page
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/songs/ode-to-joy');
   await ready(page);
-  await expect(page.locator('.score svg').first()).toHaveCSS('fill', 'rgb(234, 240, 248)');
+  await expect(page.locator('.score svg').first()).toHaveCSS('fill', 'rgb(255, 238, 230)');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 

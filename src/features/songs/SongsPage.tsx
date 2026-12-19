@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Song } from '../../../content/schema.ts';
+import { Icon } from '../../app/components/icons.tsx';
 import { Page } from '../../app/components/Page.tsx';
 import { RadioGroup } from '../../app/components/RadioGroup.tsx';
 import { songs } from '../../generated/songs.ts';
@@ -14,20 +15,20 @@ const kinds = [
 ] as const;
 
 const everything: Filters = { text: '', stage: 0, kind: 'all', readyOnly: false };
-const field = 'min-h-12 rounded-xl border-2 border-muted bg-surface px-3 text-lg';
+const field = 'field text-lg';
 
 function Card({ song, stage, missing }: { song: Song; stage: number; missing: number }) {
   const ready = missing === 0;
   return (
     <Link
       to={`/songs/${song.id}`}
-      className={`stage-${stage} flex min-h-24 overflow-hidden rounded-2xl bg-surface`}
+      className={`stage-${stage} card lift flex min-h-24 overflow-hidden`}
     >
       <span className="grid w-16 shrink-0 place-content-center bg-accent text-center text-on-accent">
         <span className="text-sm font-semibold">Stage</span>
         <span className="font-heading text-4xl leading-none font-bold">{stage}</span>
       </span>
-      <span className="flex grow flex-col justify-center px-4 py-3">
+      <span className="flex min-w-0 grow flex-col justify-center px-4 py-3">
         <span className="text-xl leading-tight font-bold">{song.title}</span>
         <span className="text-muted">{song.artist}</span>
         <span className="mt-1 flex flex-wrap gap-x-3 font-semibold">
@@ -37,6 +38,10 @@ function Card({ song, stage, missing }: { song: Song; stage: number; missing: nu
           {song.status === 'draft' && <span className="text-muted">Not checked yet</span>}
         </span>
       </span>
+      <Icon
+        name={song.kind === 'full-score' ? 'songs' : 'chords'}
+        className="mr-4 size-8 self-center text-accent"
+      />
     </Link>
   );
 }
@@ -101,7 +106,7 @@ export function SongsPage() {
         <button
           type="button"
           onClick={() => setFilters(everything)}
-          className="min-h-12 rounded-full bg-accent px-6 text-lg font-bold text-on-accent"
+          className="btn btn-primary"
         >
           Show every song
         </button>

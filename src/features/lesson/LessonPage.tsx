@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import type { Lesson, LessonStep } from '../../../content/schema.ts';
+import { Icon } from '../../app/components/icons.tsx';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { lessons } from '../../generated/lessons.ts';
 import { completeSoon, loadProgress } from '../../storage/progress.ts';
@@ -66,16 +67,18 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
       footer={
         <>
           <button type="button" className={secondaryButton} disabled={index === 0} onClick={() => go(index - 1)}>
+            <Icon name="back" />
             Back
           </button>
           <button type="button" className={primaryButton} onClick={() => (last ? void finish() : go(index + 1))}>
             {last ? 'Finish' : 'Next'}
+            <Icon name={last ? 'star' : 'next'} />
           </button>
         </>
       }
     >
       <div key={index} className="animate-page-enter space-y-4">
-        <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-on-accent">
+        <p className="pill inline-block px-3 py-1 text-sm">
           {phases[step.phase]}
         </p>
         <h1 ref={heading} tabIndex={-1} className="text-3xl outline-none">
@@ -84,7 +87,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
         <p className="text-lg">{step.text}</p>
         <StepVisual show={step.show} instrument={lesson.instrument} />
         {step.tip && (
-          <p className="rounded-xl border-l-8 border-accent bg-surface p-3">
+          <p className="rounded-(--r-field) border-l-8 border-accent bg-surface p-3">
             <strong>Tip: </strong>
             {step.tip}
           </p>

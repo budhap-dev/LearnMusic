@@ -1,10 +1,10 @@
 import { setPreferences, usePreferences } from '../../storage/preferences.ts';
-import { GuitarIcon, PianoIcon } from './icons.tsx';
+import { Icon } from './icons.tsx';
 import { RadioGroup } from './RadioGroup.tsx';
 
 const instruments = [
-  { value: 'guitar', label: 'Guitar', icon: <GuitarIcon /> },
-  { value: 'piano', label: 'Piano', icon: <PianoIcon /> },
+  { value: 'guitar', label: 'Guitar', icon: <Icon name="guitar" /> },
+  { value: 'piano', label: 'Piano', icon: <Icon name="piano" /> },
 ] as const;
 
 export function InstrumentSwitch() {

@@ -52,7 +52,7 @@ const Select = ({ label, value, onChange, children }: SelectProps) => (
     <select
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="min-h-12 w-full rounded-xl border-2 border-muted bg-surface px-3"
+      className="field w-full"
     >
       {children}
     </select>
@@ -221,7 +221,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
               key={percent}
               type="button"
               onClick={() => setBpm((bpm * percent) / 100)}
-              className="min-h-11 rounded-full border-2 border-muted bg-surface px-4 font-bold"
+              className="btn btn-quiet min-h-11 px-4 text-base"
             >
               {percent === 100 ? 'Full speed' : `${percent}%`}
             </button>
@@ -229,7 +229,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold' }: Props) {
         </div>
       )}
 
-      <section aria-label="How to play it" className="space-y-4 rounded-2xl bg-surface p-4">
+      <section aria-label="How to play it" className="card space-y-4 p-4">
         <h2 className="text-xl">Make it yours</h2>
         <div className="flex flex-wrap gap-4">
           {sections.length > 1 && (

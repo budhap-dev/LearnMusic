@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChordChart, Visual } from '../../../content/schema.ts';
+import { Icon } from '../../app/components/icons.tsx';
 import { playNow } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
@@ -28,11 +29,9 @@ function HearButton({ onClick, children }: { onClick: () => void; children: stri
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 font-bold text-on-accent"
+      className="btn btn-primary px-5 text-base"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 9.5v5h3.5l5 4v-13l-5 4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
-      </svg>
+      <Icon name="sound" />
       {children}
     </button>
   );

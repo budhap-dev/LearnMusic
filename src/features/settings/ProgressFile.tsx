@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
+import { Icon } from '../../app/components/icons.tsx';
 import { exportProgress, importProgress, loadProgress } from '../../storage/progress.ts';
-
-const button = 'min-h-12 rounded-full border-2 border-muted bg-surface px-5 font-bold';
 
 /** Saves progress to a file and reads it back, to move between devices. */
 export function ProgressFile() {
@@ -37,10 +36,12 @@ export function ProgressFile() {
         save it to a file and open it there.
       </p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={button} onClick={() => void save()}>
+        <button type="button" className="btn btn-quiet px-5 text-base" onClick={() => void save()}>
+          <Icon name="save" />
           Save to a file
         </button>
-        <button type="button" className={button} onClick={() => input.current?.click()}>
+        <button type="button" className="btn btn-quiet px-5 text-base" onClick={() => input.current?.click()}>
+          <Icon name="open" />
           Open a file
         </button>
         <input

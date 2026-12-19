@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { Icon } from '../../app/components/icons.tsx';
 
 interface Props {
   stage: number;
@@ -27,16 +28,14 @@ export function Frame({
     <div
       className={`stage-${stage} flex min-h-dvh flex-col ${footer ? '[--footer:4.5rem] short:[--footer:0rem]' : '[--footer:0rem]'}`}
     >
-      <header className="bg-accent px-safe pt-2 pb-3 text-on-accent">
+      <header className="bar px-safe pt-2 pb-3">
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <Link
             to={closeTo}
             aria-label={closeLabel}
-            className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-on-accent"
+            className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-current"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <Icon name="close" className="size-7" />
           </Link>
           <p className="grow truncate font-heading text-lg font-bold">{title}</p>
           {progress && (
@@ -49,9 +48,9 @@ export function Frame({
         {progress && (
           <div aria-hidden="true" className="mx-auto mt-1 flex max-w-2xl gap-1.5">
             {Array.from({ length: progress.of }, (_, i) => (
-              <span key={i} className="h-2 grow overflow-hidden rounded-full bg-on-accent/30">
+              <span key={i} className="h-2 grow overflow-hidden rounded-full bg-current/30">
                 <span
-                  className={`block h-full origin-left rounded-full bg-on-accent transition-transform duration-(--duration-page) ${
+                  className={`block h-full origin-left rounded-full bg-current transition-transform duration-(--duration-page) ${
                     i <= progress.at ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -70,7 +69,5 @@ export function Frame({
   );
 }
 
-export const primaryButton =
-  'flex min-h-12 grow items-center justify-center rounded-full bg-accent px-6 text-lg font-bold text-on-accent';
-export const secondaryButton =
-  'flex min-h-12 items-center justify-center rounded-full border-2 border-muted px-6 text-lg font-bold disabled:opacity-40';
+export const primaryButton = 'btn btn-primary grow';
+export const secondaryButton = 'btn btn-quiet';

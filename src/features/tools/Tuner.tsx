@@ -1,11 +1,10 @@
 import { useState, type ReactNode } from 'react';
+import { Icon } from '../../app/components/icons.tsx';
 import { TunerMeter } from '../../diagrams/TunerMeter.tsx';
 import { openString } from '../../music/guitar.ts';
 import { pitchClass } from '../../music/notes.ts';
 import { advice, verdictOf } from './tuning.ts';
 import { useTuner } from './useTuner.ts';
-
-const button = 'inline-flex min-h-14 items-center justify-center rounded-full px-6 text-lg font-bold';
 
 /** Defined once, so that it runs when the tuner opens and not on every reading. */
 const bringIntoView = (box: HTMLDivElement | null) => box?.scrollIntoView({ block: 'nearest' });
@@ -24,7 +23,7 @@ export function Tuner({ whileOff }: { whileOff?: ReactNode }) {
   if (status === 'missing') {
     return (
       <div className="space-y-3">
-        <p className="rounded-xl bg-surface p-4 font-semibold">
+        <p className="card p-4 font-semibold">
           No microphone was found. Check that one is connected, and that the address of this page starts with https. You
           can still tune by ear.
         </p>
@@ -41,8 +40,9 @@ export function Tuner({ whileOff }: { whileOff?: ReactNode }) {
           type="button"
           onClick={() => void start()}
           disabled={status === 'asking'}
-          className={`${button} bg-accent text-on-accent`}
+          className="btn btn-primary min-h-14"
         >
+          <Icon name="microphone" />
           {status === 'asking' ? 'Waiting for the microphone…' : 'Start the tuner'}
         </button>
         {status === 'refused' && (
@@ -83,7 +83,7 @@ export function Tuner({ whileOff }: { whileOff?: ReactNode }) {
             return (
               <label
                 key={option}
-                className={`relative grid min-h-14 cursor-pointer place-items-center rounded-xl border-3 text-center leading-tight font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 ${
+                className={`relative grid min-h-14 cursor-pointer place-items-center rounded-(--r-field) border-3 text-center leading-tight font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 ${
                   on ? 'border-accent bg-accent text-on-accent' : 'border-transparent bg-surface'
                 }`}
               >

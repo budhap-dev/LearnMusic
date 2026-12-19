@@ -24,7 +24,7 @@ export function LabPage() {
       <h2 className="text-xl">Chord diagrams</h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {guitarShapes.map((shape) => (
-          <li key={shape.chord} className="rounded-xl bg-surface p-2 text-center">
+          <li key={shape.chord} className="card p-2 text-center">
             <span className="text-2xl font-bold">{shape.chord}</span>
             <ChordDiagram shape={shape} leftHanded={leftHanded} className="w-full" />
           </li>
@@ -52,7 +52,7 @@ export function LabPage() {
       />
       <ul className="grid gap-4 sm:grid-cols-2">
         {pianoVoicings.filter(({ hand }) => hand === 'right').map((voicing) => (
-          <li key={voicing.chord} className="rounded-xl bg-surface p-3 text-center">
+          <li key={voicing.chord} className="card p-3 text-center">
             <span className="text-2xl font-bold">{voicing.chord}</span>
             <Keyboard
               className="w-full"

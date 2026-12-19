@@ -32,7 +32,8 @@ describe('routes', () => {
   ])('shows the page for %s', async (path, title) => {
     renderAt(path);
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(title);
-    expect(document.title).toBe(`${title} | LearnMusic`);
+    // The title is set just after the page is drawn.
+    await waitFor(() => expect(document.title).toBe(`${title} | LearnMusic`));
   });
 
   it('marks the current page, and moves focus to the content after a page change', async () => {

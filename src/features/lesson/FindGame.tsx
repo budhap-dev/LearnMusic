@@ -40,7 +40,7 @@ interface FrameProps {
 function Frame({ prompt, index, total, answer, onRestart, children }: FrameProps) {
   return (
     <div className="space-y-4">
-      <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-accent px-4 py-2 text-on-accent">
+      <div className="flex min-h-14 items-center justify-between gap-3 tile px-5 py-2">
         <p className="text-xl font-bold">{prompt ?? 'You found them all!'}</p>
         {prompt ? (
           <p className="shrink-0 font-semibold">

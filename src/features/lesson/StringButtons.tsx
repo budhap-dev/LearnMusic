@@ -21,7 +21,7 @@ export function StringButtons() {
                 playNow('guitar', [openString(string)]);
                 setLast({ string, times: (last?.times ?? 0) + 1 });
               }}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-3 px-3 text-left ${
+              className={`flex min-h-12 w-full items-center gap-3 rounded-(--r-field) border-3 px-3 text-left ${
                 now ? 'border-on-now bg-now text-on-now' : 'border-transparent bg-surface'
               }`}
             >
