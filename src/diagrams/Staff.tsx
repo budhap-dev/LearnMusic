@@ -29,7 +29,7 @@ export function Staff({ notes, showNames = false, active, description, className
     <svg
       role="img"
       aria-label={description}
-      viewBox={`0 0 ${width} 160`}
+      viewBox={`0 18 ${width} ${showNames ? 142 : 122}`}
       className={className}
       fontWeight="700"
       textAnchor="middle"

@@ -4,7 +4,15 @@
     {
       "stage": 1,
       "title": "First sounds",
-      "lessons": ["piano-1-01"],
+      "lessons": [
+        "piano-1-01",
+        "piano-1-02",
+        "piano-1-03",
+        "piano-1-04",
+        "piano-1-05",
+        "piano-1-06",
+        "piano-1-07"
+      ],
       "check": [
         "I can find any C on the keyboard.",
         "I can play Ode to Joy with my right hand without stopping."
@@ -13,7 +21,15 @@
     {
       "stage": 2,
       "title": "First chords",
-      "lessons": [],
+      "lessons": [
+        "piano-2-01",
+        "piano-2-02",
+        "piano-2-03",
+        "piano-2-04",
+        "piano-2-05",
+        "piano-2-06",
+        "piano-2-07"
+      ],
       "check": [
         "I can play C, F, G and Am with my right hand.",
         "I can change between C, F and G every four beats at speed 60."

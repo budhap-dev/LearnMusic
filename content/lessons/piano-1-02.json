@@ -1,0 +1,69 @@
+{
+  "id": "piano-1-02",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Find C",
+  "teaches": ["notes:piano-c"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Look at the black keys",
+      "text": "They come in groups of two and three, over and over. Those groups are your map.",
+      "tip": "Close your eyes and feel for a group of two on your own piano.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "B5",
+        "marks": [],
+        "names": "none"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "C is left of the two",
+      "text": "Find a group of two black keys. The white key just to the left of them is C.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "B4",
+        "marks": [
+          {
+            "note": "C4"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Find three Cs",
+      "text": "Any C is right. Can you find a different one each time?",
+      "show": {
+        "type": "find-keys",
+        "from": "C4",
+        "to": "C6",
+        "notes": ["C4", "C5", "C6"]
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Low C and high C",
+      "text": "All Cs sound alike, only lower or higher. The C nearest the middle of a piano is called middle C.",
+      "tip": "Find middle C on your own piano. It will be your home.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "C5",
+        "marks": [
+          {
+            "note": "C4"
+          },
+          {
+            "note": "C5"
+          }
+        ],
+        "names": "marked"
+      }
+    }
+  ]
+}

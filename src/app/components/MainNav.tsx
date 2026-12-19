@@ -14,7 +14,7 @@ export function MainNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-muted/40 bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:border-r md:p-4"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-muted/40 bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:border-r md:p-4"
     >
       <ul className="mx-auto flex max-w-md md:sticky md:top-4 md:flex-col md:gap-1">
         {items.map((item) => (

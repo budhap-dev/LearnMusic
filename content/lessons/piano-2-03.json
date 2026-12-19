@@ -1,0 +1,47 @@
+{
+  "id": "piano-2-03",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "The G chord",
+  "teaches": ["chord:G"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "G major",
+      "text": "Move up one more key from F, with the same shape. Your thumb is on G.",
+      "show": {
+        "type": "chord",
+        "chord": "G"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press and listen",
+      "text": "Play G, B and D together.",
+      "show": {
+        "type": "chord",
+        "chord": "G"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From F to G",
+      "text": "This is the smallest move yet: every finger goes up one white key.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["F", "G"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From C to G",
+      "text": "A bigger jump. Move early, and keep your hand in the same shape.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G"],
+        "bpm": 50
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "piano-2-04",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "The Am chord",
+  "teaches": ["chord:Am"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "A minor",
+      "text": "Your thumb goes on A. The small m means minor, which often sounds sadder than major.",
+      "show": {
+        "type": "chord",
+        "chord": "Am"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Major and minor",
+      "text": "Play Am here, then play C major on your piano. They share two notes, C and E.",
+      "show": {
+        "type": "chord",
+        "chord": "Am"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From G to Am",
+      "text": "One white key up, with the same shape.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["G", "Am"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From Am to F",
+      "text": "Move down two white keys.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "F"],
+        "bpm": 50
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "piano-1-03",
+  "instrument": "piano",
+  "stage": 1,
+  "title": "Name the white keys",
+  "teaches": ["notes:piano-white-keys"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Seven letters",
+      "text": "White keys use the letters A to G. After G, they start again at A.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "C5",
+        "marks": [],
+        "names": "all"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "C, D and E",
+      "text": "These three sit around the group of two black keys. D is in the middle.",
+      "show": {
+        "type": "find-keys",
+        "from": "C4",
+        "to": "B4",
+        "notes": ["C4", "D4", "E4", "D4", "C4", "E4"]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "F, G, A and B",
+      "text": "These four sit around the group of three. F is on the left and B is on the right.",
+      "show": {
+        "type": "find-keys",
+        "from": "C4",
+        "to": "B4",
+        "notes": ["F4", "B4", "G4", "A4", "F4", "A4"]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "All seven",
+      "text": "Use the black keys to find your way. Take your time.",
+      "show": {
+        "type": "find-keys",
+        "from": "C4",
+        "to": "C5",
+        "notes": ["G4", "D4", "B4", "F4", "C4", "A4", "E4"]
+      }
+    }
+  ]
+}

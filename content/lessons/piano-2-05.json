@@ -1,0 +1,50 @@
+{
+  "id": "piano-2-05",
+  "instrument": "piano",
+  "stage": 2,
+  "title": "Change in the right hand",
+  "teaches": ["technique:chord-changes"],
+  "steps": [
+    {
+      "phase": "slow",
+      "title": "C and F",
+      "text": "Change on beat 1. Use beat 4 to move. A short gap is fine.",
+      "tip": "Look at the next keys before you move.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "F and G",
+      "text": "Slide up one key and back again.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["F", "G"],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "All four chords",
+      "text": "C, Am, F and G. Many songs are built from these four.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Pick up the speed",
+      "text": "The same four at speed 60. Press minus if it feels rushed.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "bpm": 60
+      }
+    }
+  ]
+}
