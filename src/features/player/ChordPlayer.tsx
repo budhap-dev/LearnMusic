@@ -2,13 +2,13 @@ import { useMemo } from 'react';
 import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { trackLength, type Track } from '../../audio/track.ts';
 import { BeatCount } from '../../diagrams/BeatCount.tsx';
-import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
-import { Keyboard } from '../../diagrams/Keyboard.tsx';
+import { describeVoicing } from '../../diagrams/describe.ts';
 import { Timeline } from '../../diagrams/Timeline.tsx';
 import { shapeNotes } from '../../music/guitar.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
+import { NowChord } from './NowChord.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
 
 interface Props {
@@ -45,8 +45,6 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
   const next = chords[(bar + 1) % chords.length]!;
   const playing = beat !== null && beat >= 0;
   const inBar = beat === null ? null : Math.floor(((beat % BEATS) + BEATS) % BEATS);
-  const voicing = instrument === 'piano' ? voicingOf(chord, hand) : undefined;
-  const shape = instrument === 'guitar' ? shapeOf(chord) : undefined;
 
   return (
     <PlayerLayout>
@@ -60,45 +58,32 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
         description={`Chords in order: ${chords.join(', ')}`}
         className="w-full"
       />
-      <div
-        className={
-          shape ? 'flex items-center justify-center gap-6' : 'flex flex-col items-center gap-2'
+      <NowChord
+        chord={chord}
+        next={next}
+        countingIn={beat !== null && beat < 0}
+        sounding={playing && (instrument === 'piano' || inBar === 0)}
+        guitar={
+          instrument === 'guitar'
+            ? {
+                shape: shapeOf(chord),
+                nextShape: shapeOf(next),
+                progress: reduced ? 0 : Math.max(0, (at % BEATS) - (BEATS - 1)),
+                leftHanded,
+              }
+            : undefined
         }
-      >
-        <p className={shape ? 'w-24 text-center' : 'flex items-baseline gap-4'}>
-          <span className="block text-6xl font-bold">{chord}</span>
-          <span className="text-lg text-muted">
-            {beat !== null && beat < 0 ? 'Get ready…' : next === chord ? 'Keep going' : `Next: ${next}`}
-          </span>
-        </p>
-        {shape && (
-          <ChordDiagram
-            shape={shape}
-            next={shapeOf(next)}
-            progress={reduced ? 0 : Math.max(0, (at % BEATS) - (BEATS - 1))}
-            activeStrings={
-              playing && inBar === 0
-                ? [6, 5, 4, 3, 2, 1].filter((string) => shape.frets[6 - string] !== 'x')
-                : []
-            }
-            leftHanded={leftHanded}
-            className="w-44"
-          />
-        )}
-        {voicing && (
-          <Keyboard
-            from={hand === 'left' ? 'C3' : 'C4'}
-            to={hand === 'left' ? 'B3' : 'E5'}
-            description={`${hand === 'left' ? 'Left' : 'Right'} hand keys for ${chord}`}
-            marks={voicing.notes.map((note, i) => ({
-              note,
-              finger: voicing.fingers[i],
-              active: playing,
-            }))}
-            className="w-full max-w-lg"
-          />
-        )}
-      </div>
+        piano={
+          instrument === 'piano'
+            ? {
+                ...voicingOf(chord, hand),
+                from: hand === 'left' ? 'C3' : 'C4',
+                to: hand === 'left' ? 'B3' : 'E5',
+                description: describeVoicing(voicingOf(chord, hand)),
+              }
+            : undefined
+        }
+      />
       <BeatCount beatsPerBar={BEATS} active={inBar} />
     </PlayerLayout>
   );

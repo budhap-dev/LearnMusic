@@ -6,12 +6,14 @@ interface Props {
   beatsPerBar: number;
   /** The step sounding now. */
   active?: number | null;
+  /** What to call it. Pianists do not strum. */
+  name?: string;
   className?: string;
 }
 
 const GAP = 44;
 
-export function StrumPattern({ steps, beatsPerBar, active, className }: Props) {
+export function StrumPattern({ steps, beatsPerBar, active, name = 'Strumming pattern', className }: Props) {
   const perBeat = steps.length / beatsPerBar;
   const count = (step: number) => (step % perBeat === 0 ? String(step / perBeat + 1) : '&');
   const words = steps.map((strum, i) => `${count(i)} ${strum ?? 'wait'}`).join(', ');
@@ -19,7 +21,7 @@ export function StrumPattern({ steps, beatsPerBar, active, className }: Props) {
   return (
     <svg
       role="img"
-      aria-label={`Strumming pattern: ${words}`}
+      aria-label={`${name}: ${words}`}
       viewBox={`0 0 ${steps.length * GAP} 92`}
       className={className}
       fontWeight="700"

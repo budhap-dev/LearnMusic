@@ -34,7 +34,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 - [x] **PR 7. Song format and library** (`feat/song-library`)
   Zod schema, build-time validation, search, and filters for instrument, stage and type. Song unlocks, worked out from finished lessons.
-- [ ] **PR 8. Chord chart player** (`feat/chord-chart-player`)
+- [x] **PR 8. Chord chart player** (`feat/chord-chart-player`)
   Sections, moving chord timeline, next-chord preview, loop, slow-down, transpose, capo and easy version.
 - [ ] **PR 9. First three chord charts** (`content/first-chord-charts`)
   Yellow, Thinking Out Loud, Photograph.
