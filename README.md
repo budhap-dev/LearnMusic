@@ -23,6 +23,7 @@ Learn guitar and piano step by step, with animated diagrams that show you exactl
 | [Product](docs/PRODUCT.md) | Who it is for, screens, learning paths and scope |
 | [Architecture](docs/ARCHITECTURE.md) | Stack, folder structure, data model, audio and timing |
 | [Design](docs/DESIGN.md) | Colours, type, diagrams and animation rules |
+| [Redesign](docs/REDESIGN.md) | The new design being built, with pictures |
 | [Song content](docs/SONG_CONTENT.md) | What can and cannot go in the library, and the song format |
 | [Release](docs/RELEASE.md) | Hosting, updates and the phone check |
 | [Contributing](CONTRIBUTING.md) | Branches, pull requests and checks |
@@ -41,4 +42,4 @@ To try it on a phone, run `npm run dev -- --host` and open the "Network" address
 
 The checks to run before a pull request are listed in [AGENTS.md](AGENTS.md). The browser tests need `npx playwright install chromium` once.
 
-To build the next plan item with an AI assistant, open the repo in VS Code and paste [docs/prompts/start-development.md](docs/prompts/start-development.md) into your AI assistant. To add a song later, use [docs/prompts/add-song.md](docs/prompts/add-song.md).
+To build the next plan item with an AI assistant, open the repo in VS Code and paste [docs/prompts/start-development.md](docs/prompts/start-development.md) into your AI assistant. To build the redesign, paste [docs/prompts/redesign.md](docs/prompts/redesign.md) instead. To add a song later, use [docs/prompts/add-song.md](docs/prompts/add-song.md).
