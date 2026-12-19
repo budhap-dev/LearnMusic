@@ -31,7 +31,7 @@ flowchart LR
 | Sound and timing | Tone.js | MIT |
 | Music theory | Tonal, wrapped by `src/music/` | MIT |
 | Full scores | alphaTab for drawing only. See [Full scores](#full-scores) | MPL-2.0 |
-| Storage | Dexie over IndexedDB for progress and imports. `localStorage` for settings, so the theme is right from the first paint | Apache-2.0 |
+| Storage | Dexie over IndexedDB for progress and imports. `localStorage` for settings, so the theme is right from the first paint. A script in `index.html` applies it, and must agree with `src/storage/preferences.ts` | Apache-2.0 |
 | Fonts | Fontsource packages, served from the app | OFL-1.1 |
 | Validation | Zod | MIT |
 | Tests | Vitest, Testing Library, Playwright, axe | MIT, Apache-2.0, MPL-2.0 |
@@ -53,10 +53,10 @@ content/
 public/           icons, and the manifest for adding the app to a home screen
 scripts/          checks content, then writes it to src/generated/, and finishes the build
 src/
-  app/            router, layout, themes
+  app/            router, layout, themes, background drawings
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
-  diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, PickPattern, Timeline
+  diagrams/       ChordName, ChordDiagram, Fretboard, Keyboard, StrumPattern, PickPattern, Timeline
   features/       path, lesson, songs, score, player, tools, settings, lab
   storage/        settings, progress and imported files
   worker/         keeps the app on the device
@@ -101,7 +101,7 @@ beatNow(): number | null   // from 0, with fractions; negative in the count-in; 
 |---|---|
 | Notation with guitar tab | Works |
 | Piano grand staff | Works. Set `\displaytranspose 0`, or notes are drawn an octave too high |
-| Colour themes | Works. `src/index.css` recolours the drawing, so a theme change needs no new drawing |
+| Colour themes | Works. The score sits on the dark lane, and `src/index.css` colours the drawing, so a theme change needs no new drawing |
 | Cursor on our clock | Works with alphaTab's own player switched off. It gives the beat and position of every note, and we draw the cursor from `beatNow()` |
 | Speed | Drawn in about 70 ms, or about 290 ms with the processor slowed six times |
 | Loading cost | 304 kB of code and 313 kB for the Bravura music font, compressed. Nothing on other pages |

@@ -102,10 +102,10 @@ export function GuitarPosture({ leftHanded = false, className }: PictureProps) {
       <g transform={leftHanded ? 'translate(320 0) scale(-1 1)' : undefined}>
         <rect x="104" y="188" width="112" height="14" rx="5" className="fill-fret" />
         <path d="M114 202v54M206 202v54" className="stroke-fret" strokeWidth="9" />
-        <path d="M144 180l-26 12v58M176 180l26 12v58" className="stroke-text" strokeWidth="24" />
+        <path d="M144 180l-26 12v58M176 180l26 12v58" className="stroke-fret" strokeWidth="24" />
         <rect x="126" y="88" width="68" height="104" rx="26" className="fill-inlay" />
-        <circle cx="160" cy="50" r="27" className="fill-lane-block" />
-        <path d="M133 46a27 27 0 0 1 54 0c-14-9-34-12-54 0z" className="fill-text" />
+        <circle cx="160" cy="50" r="27" className="fill-bone" />
+        <path d="M133 46a27 27 0 0 1 54 0c-14-9-34-12-54 0z" className="fill-key-black" />
         <path d="M184 104l40 48 22-28" className="stroke-inlay" strokeWidth="19" />
         <g>
           <circle cx="124" cy="160" r="33" className="fill-felt" />
@@ -114,9 +114,9 @@ export function GuitarPosture({ leftHanded = false, className }: PictureProps) {
           <path d="M264 115l22-7" className="stroke-bone" strokeWidth="18" strokeLinecap="butt" />
           <circle cx="150" cy="152" r="10" className="fill-key-black" />
         </g>
-        <circle cx="246" cy="122" r="11" className="fill-lane-block" />
+        <circle cx="246" cy="122" r="11" className="fill-bone" />
         <path d="M136 104l-46 34 44 20" className="stroke-inlay" strokeWidth="19" />
-        <circle cx="140" cy="160" r="11" className="fill-lane-block" />
+        <circle cx="140" cy="160" r="11" className="fill-bone" />
       </g>
     </svg>
   );
@@ -136,15 +136,15 @@ export function PianoPosture({ className }: PictureProps) {
       <rect x="226" y="64" width="84" height="192" rx="8" className="fill-felt" />
       <rect x="196" y="146" width="62" height="14" rx="3" className="fill-key-white stroke-key-black" strokeWidth="2" />
       <rect x="200" y="160" width="40" height="16" className="fill-felt" />
-      <path d="M206 176v80" className="stroke-piano" strokeWidth="10" strokeLinecap="butt" />
+      <path d="M206 176v80" className="stroke-felt" strokeWidth="10" strokeLinecap="butt" />
       <rect x="52" y="194" width="70" height="13" rx="5" className="fill-fret" />
       <path d="M62 207v49M112 207v49" className="stroke-fret" strokeWidth="9" />
-      <path d="M90 180h66v70h20" className="stroke-text" strokeWidth="24" />
+      <path d="M90 180h66v70h20" className="stroke-fret" strokeWidth="24" />
       <path d="M90 176V112" className="stroke-inlay" strokeWidth="48" />
-      <circle cx="94" cy="50" r="27" className="fill-lane-block" />
-      <path d="M68 58a27 27 0 0 1 48-24c-16 2-26 10-28 26z" className="fill-text" />
+      <circle cx="94" cy="50" r="27" className="fill-bone" />
+      <path d="M68 58a27 27 0 0 1 48-24c-16 2-26 10-28 26z" className="fill-key-black" />
       <path d="M92 108l14 38h62" className="stroke-inlay" strokeWidth="19" />
-      <path d="M174 146q18-12 28-2" className="stroke-hand" strokeWidth="15" />
+      <path d="M174 146q18-12 28-2" className="stroke-bone" strokeWidth="15" />
       <path d="M128 122h86" className="stroke-text" strokeWidth="3" strokeDasharray="7 8" />
     </svg>
   );
