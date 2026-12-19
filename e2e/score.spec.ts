@@ -33,6 +33,20 @@ test('a few bars can be practised on their own', async ({ page }) => {
   await expect.poll(() => lit(page), { timeout: 12_000, intervals: [50] }).toContain('0');
 });
 
+// Long scores are drawn in pieces, so the end is worth checking as well as the start.
+for (const id of ['twinkle-twinkle', 'happy-birthday', 'amazing-grace', 'greensleeves']) {
+  test(`the last bars of ${id} can be played`, async ({ page }) => {
+    await page.goto(`/songs/${id}`);
+    await ready(page);
+    const practise = page.getByRole('combobox', { name: 'Practise' });
+    await practise.selectOption({ index: (await practise.locator('option').count()) - 1 });
+    await ready(page);
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect.poll(() => lit(page), { timeout: 12_000, intervals: [50] }).toMatch(/\d/);
+    await expect(page.locator('.score .now').first()).toBeInViewport();
+  });
+}
+
 test('the score keeps the colours of the theme and is accessible', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/songs/ode-to-joy');

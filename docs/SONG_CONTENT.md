@@ -96,7 +96,7 @@ These are the main chords only. Other sections may use more.
 | Song | Origin to record in `rights` | Teaches |
 |---|---|---|
 | Ode to Joy | Beethoven, 1824 | Stage 1 notes in a five-finger position |
-| Twinkle Twinkle Little Star | French melody, 18th century; words by Jane Taylor, 1806 | Simple jumps |
-| Amazing Grace | Words by John Newton, 1779; tune "New Britain", early 19th century | 3/4 time |
+| Twinkle Twinkle Little Star | French melody, in print by 1761; words by Jane Taylor, 1806 | Simple jumps |
+| Amazing Grace | Words by John Newton, 1779; tune "New Britain", in print by 1829 | 3/4 time |
 | Greensleeves | Traditional English, 16th century | Minor key |
-| Happy Birthday | Patty and Mildred Hill. Confirm status before adding | A song everyone can use |
+| Happy Birthday | Tune by Patty Hill (died 1946) and Mildred Hill, 1893. Free in the US since a 2016 judgment, and in the EU since 1 January 2017 | A song everyone can use |
