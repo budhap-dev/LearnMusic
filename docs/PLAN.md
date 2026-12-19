@@ -57,8 +57,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 22. Logo and phone landscape** (`feat/logo-and-landscape`)
   A logo for the header, the browser tab and the phone's home screen. A landscape layout for the song and lesson players.
   *Done when:* on a phone held sideways, the timeline, the main diagram and the controls are all visible while music plays, and the app can be added to the home screen.
-- [ ] **PR 23. Colour themes** (`feat/colour-themes`)
-  A choice of music-inspired colour themes in Settings, following the rules in [DESIGN.md](DESIGN.md). Show the owner the colours before building.
+- [x] **PR 23. Colour themes** (`feat/colour-themes`)
+  A choice of music-inspired colour themes in Settings, following the rules in [DESIGN.md](DESIGN.md). The owner chose the colours on 19 December 2026.
   *Done when:* every theme passes the contrast checks in light and dark, and the choice applies from the first paint.
 - [ ] **PR 16. Release** (`chore/release`)
   Hosting, offline support, accessibility and speed checks, and a full run on a real phone.

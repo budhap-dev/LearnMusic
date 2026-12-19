@@ -48,11 +48,35 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+test('every colour theme is accessible, survives a reload and applies before the app loads', async ({ page }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const palettes = { Vinyl: 'vinyl', 'Concert hall': 'concert', 'Jazz club': 'jazz', Festival: 'festival' };
+  for (const [name, id] of Object.entries(palettes)) {
+    await page.goto('/settings');
+    await page.getByRole('radio', { name }).check();
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      for (const path of ['/settings', '/', '/songs/yellow']) {
+        await page.goto(path);
+        await expect(heading(page)).toBeVisible();
+        await expect(page.locator('html')).toHaveAttribute('data-palette', id);
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      }
+    }
+  }
+
+  // Without the app's own code, only the script in index.html can set the colours.
+  await page.route('**/assets/*.js', (route) => route.abort());
+  await page.reload();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(23, 15, 43)');
+});
+
 test('touch targets are at least 44 px', async ({ page }) => {
   const smallest = 44 - 0.01; // Browsers report sizes with tiny rounding errors.
   await page.goto('/settings');
   const targets = await page.locator('nav a, label').all();
-  expect(targets).toHaveLength(14);
+  expect(targets).toHaveLength(19);
   for (const target of targets) {
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(smallest);

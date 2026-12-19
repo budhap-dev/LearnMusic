@@ -4,11 +4,11 @@ import { usePreferences } from '../storage/preferences.ts';
 
 /** Around every page: applies the settings that index.css reads. */
 export function Root() {
-  const { theme, motion, instrument } = usePreferences();
+  const { theme, palette, motion, instrument } = usePreferences();
 
   useLayoutEffect(() => {
-    Object.assign(document.documentElement.dataset, { theme, motion, instrument });
-  }, [theme, motion, instrument]);
+    Object.assign(document.documentElement.dataset, { theme, palette, motion, instrument });
+  }, [theme, palette, motion, instrument]);
 
   return (
     <>
