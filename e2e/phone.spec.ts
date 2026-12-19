@@ -15,8 +15,8 @@ const insideScreen = async (page: Page, name: string, element: ReturnType<Page['
 const cases = [
   { name: 'guitar chords', path: '/songs/photograph', instrument: 'guitar', diagram: /^D major/ },
   { name: 'piano chords', path: '/songs/photograph', instrument: 'piano', diagram: /^Right hand/ },
-  { name: 'a guitar melody', path: '/songs/ode-to-joy', instrument: 'guitar', diagram: /^Where to put/ },
-  { name: 'a piano melody', path: '/songs/ode-to-joy', instrument: 'piano', diagram: /^Which key/ },
+  { name: 'a guitar melody', path: '/songs/ode-to-joy', instrument: 'guitar', diagram: /^Notes in order/ },
+  { name: 'a piano melody', path: '/songs/ode-to-joy', instrument: 'piano', diagram: /^Notes in order/ },
 ];
 
 // The smallest iPhone and a common large one, without the browser's own bars.

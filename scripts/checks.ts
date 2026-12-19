@@ -13,6 +13,7 @@ import {
   shapesWithCapo,
   transposeKey,
 } from '../src/music/chords.ts';
+import { writtenLength } from '../src/features/score/tex.ts';
 import { noteAt, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
 
@@ -80,7 +81,7 @@ export function checkTune({ id, notes, beatsPerBar }: Tune): string[] {
   const problems: string[] = [];
   let beat = 0;
   notes.forEach(({ note, length, guitar }, index) => {
-    if (guitar && midi(noteAt(guitar.string, guitar.fret)) !== midi(note)) {
+    if (guitar && note && midi(noteAt(guitar.string, guitar.fret)) !== midi(note)) {
       problems.push(
         `${id}: note ${index + 1} is ${note}, but string ${guitar.string} fret ${guitar.fret} sounds ${noteAt(guitar.string, guitar.fret)}`,
       );
@@ -160,7 +161,7 @@ export function checkLessons({
           problems.push(`${where}: ${tune.title} has only ${bars} bars`);
         }
         const playable = tune.notes.every((note) =>
-          instrument === 'guitar' ? note.guitar : note.pianoFinger,
+          note.note === null || (instrument === 'guitar' ? note.guitar : note.pianoFinger),
         );
         if (!playable) problems.push(`${where}: ${tune.title} has no ${instrument} fingering`);
       }
@@ -190,8 +191,12 @@ export function checkSong(song: Song, tunes: Tune[]): string[] {
       return problems;
     }
     if (!song.guitar && !song.piano) say('needs at least one instrument');
-    if (song.guitar && !tune.notes.every((note) => note.guitar)) say('the tune has no guitar fingering');
-    if (song.piano && !tune.notes.every((note) => note.pianoFinger)) say('the tune has no piano fingering');
+    const notes = tune.notes.filter(({ note }) => note !== null);
+    for (const length of new Set(tune.notes.map((note) => note.length))) {
+      if (!writtenLength(length, song.timeSignature)) say(`a length of ${length} beats cannot be written as one note`);
+    }
+    if (song.guitar && !notes.every((note) => note.guitar)) say('the tune has no guitar fingering');
+    if (song.piano && !notes.every((note) => note.pianoFinger)) say('the tune has no piano fingering');
     if (Number(song.timeSignature[0]) !== tune.beatsPerBar) say('the time signature does not match the tune');
     return problems;
   }

@@ -7,7 +7,7 @@ import { songs, teaches } from '../../generated/songs.ts';
 import type { Instrument } from '../../storage/preferences.ts';
 import { Frame } from '../lesson/Frame.tsx';
 import { linkTo } from '../path/steps.ts';
-import { TunePlayer } from '../player/TunePlayer.tsx';
+import { ScorePlayer } from '../score/ScorePlayer.tsx';
 import { ChartPlayer } from './ChartPlayer.tsx';
 import { inWords, lessonFor } from './library.ts';
 import { useReadiness } from './useSongs.ts';
@@ -86,10 +86,10 @@ function SongView({ song }: { song: Song }) {
               <ChartPlayer key={instrument} song={song} instrument={instrument} />
             </>
           ) : (
-            <TunePlayer
+            <ScorePlayer
               key={instrument}
               tune={tunes.find(({ id }) => id === song.score)!}
-              bpm={song.bpm ?? 60}
+              song={song}
               instrument={instrument}
             />
           )

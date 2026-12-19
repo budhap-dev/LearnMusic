@@ -155,7 +155,8 @@ export const tune = z.strictObject({
   notes: z
     .array(
       z.strictObject({
-        note: noteName,
+        /** null is a rest. */
+        note: noteName.nullable(),
         /** In beats. */
         length: z.number().positive(),
         guitar: fretPlace.optional(),

@@ -66,6 +66,21 @@ export function SettingsPage() {
         onChange={(value) => setPreferences({ guitarHand: value })}
       />
       <ProgressFile />
+      <p className="text-sm text-muted">
+        Scores are drawn by{' '}
+        <a className="underline" href="https://github.com/CoderLine/alphaTab">
+          alphaTab
+        </a>{' '}
+        (
+        <a className="underline" href="/licenses/alphatab.txt">
+          MPL 2.0 licence
+        </a>
+        ) with the Bravura font (
+        <a className="underline" href="/licenses/bravura.txt">
+          OFL 1.1 licence
+        </a>
+        ).
+      </p>
     </Page>
   );
 }

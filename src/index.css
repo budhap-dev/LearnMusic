@@ -192,6 +192,20 @@
   }
 }
 
+/*
+ * Full scores follow the theme. engrave.ts draws the notes in black, which alphaTab leaves
+ * out because it is the default, and the lines in grey.
+ */
+.score svg {
+  fill: var(--text);
+}
+.score [fill='#808080'] {
+  fill: var(--muted);
+}
+.score .now * {
+  fill: var(--on-now);
+}
+
 /* Diagrams */
 .finger-1 {
   --finger: var(--pop-1);
