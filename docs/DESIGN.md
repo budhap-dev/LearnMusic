@@ -8,6 +8,12 @@ One colour, marigold, always means **play this now**. It moves across the chord 
 
 Use solid colours, not gradients. Colour themes follow the music: copper for guitar, blue for piano, and one colour for each stage.
 
+## Logo
+
+A guitar pick with piano keys cut out of it, so one shape stands for both instruments. It is one solid colour and never uses `now`.
+
+The shape is in `src/app/components/Logo.tsx`, `public/favicon.svg` and `public/icon.svg`. After changing `icon.svg`, run `npm run icons` to redraw the home screen icons.
+
 ## Colour
 
 | Token | Light | Dark | Use |
@@ -91,7 +97,8 @@ Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip
 ## Layout
 
 - The main navigation is a bottom bar on phones and a side bar from 768 px wide.
-- Design for a phone first, from 360 px wide. Song pages also support landscape, because phones sit on music stands.
+- Design for a phone first, from 360 px wide. Song and lesson pages also support landscape, because phones sit on music stands. There, the count and controls move to the right, so the timeline and diagram stay in view. Use the `short:` variant in `src/index.css` for this layout.
+- Use `px-safe` for side padding at the edge of the screen, so nothing sits under a phone's camera notch.
 - Play, tempo and loop stay within thumb reach at the bottom. Touch targets are at least 44 px.
 - While a song plays, hide everything except the diagram, timeline and controls, and keep the screen awake.
 - Space plays and pauses. Arrow keys move between sections.

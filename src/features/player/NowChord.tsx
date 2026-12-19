@@ -47,7 +47,7 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
             sounding ? [6, 5, 4, 3, 2, 1].filter((string) => shape.frets[6 - string] !== 'x') : []
           }
           leftHanded={leftHanded}
-          className="w-44"
+          className="w-44 short:w-36"
         />
       </div>
     );
@@ -55,8 +55,8 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
 
   if (!piano) return null;
   return (
-    <div className="flex flex-col items-center gap-2">
-      <p className="flex items-baseline gap-4">
+    <div className="flex flex-col items-center gap-2 short:grid short:grid-cols-[7rem_minmax(0,1fr)] short:gap-x-4">
+      <p className="flex items-baseline gap-4 short:flex-col short:items-center short:gap-0">
         <span className={`font-bold ${size}`}>{chord}</span>
         <span className="text-lg text-muted">{hint}</span>
       </p>
@@ -69,10 +69,10 @@ export function NowChord({ chord, next, countingIn, sounding, guitar, piano }: P
           finger: piano.fingers[i],
           active: sounding,
         }))}
-        className="w-full max-w-lg"
+        className="w-full max-w-lg short:col-start-2 short:row-span-2 short:row-start-1 short:max-h-44"
       />
       {piano.bass && (
-        <p className="flex items-center gap-3 font-semibold">
+        <p className="flex items-center gap-3 font-semibold short:flex-col short:gap-1">
           Left hand
           <span
             className={`grid h-11 min-w-14 place-items-center rounded-xl border-3 px-3 text-2xl font-bold ${

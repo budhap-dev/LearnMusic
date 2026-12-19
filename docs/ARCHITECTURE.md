@@ -50,6 +50,7 @@ content/
   tunes/          public-domain melodies and original exercises, with their source
   chords/         guitar shapes and piano voicings
   schema.ts       the Zod schema for all of the above
+public/           icons, and the manifest for adding the app to a home screen
 scripts/          checks content, then writes it to src/generated/
 src/
   app/            router, layout, themes

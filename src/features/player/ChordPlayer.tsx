@@ -47,7 +47,7 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
   const inBar = beat === null ? null : Math.floor(((beat % BEATS) + BEATS) % BEATS);
 
   return (
-    <PlayerLayout>
+    <PlayerLayout count={<BeatCount beatsPerBar={BEATS} active={inBar} />}>
       <Timeline
         items={chords.map((label, i) => ({ beat: i * BEATS, length: BEATS, label }))}
         length={trackLength(track)}
@@ -56,7 +56,7 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
         started={beat !== null}
         loop
         description={`Chords in order: ${chords.join(', ')}`}
-        className="w-full"
+        className="w-full short:mx-auto short:max-w-84"
       />
       <NowChord
         chord={chord}
@@ -84,7 +84,6 @@ export function ChordPlayer({ chords, hand, bpm, instrument }: Props) {
             : undefined
         }
       />
-      <BeatCount beatsPerBar={BEATS} active={inBar} />
     </PlayerLayout>
   );
 }

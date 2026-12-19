@@ -35,7 +35,7 @@ export function PlayerControls() {
 
   return (
     <div role="group" aria-label="Player" className="mx-auto max-w-md space-y-1">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 short:flex-wrap">
         <button type="button" aria-label="Slower" className={round} onClick={() => setBpm(bpm - 5)}>
           −
         </button>
@@ -49,7 +49,7 @@ export function PlayerControls() {
         <button
           type="button"
           onClick={toggle}
-          className="flex min-h-14 w-34 items-center justify-center gap-2 rounded-full bg-accent text-lg font-bold text-on-accent"
+          className="flex min-h-14 w-34 items-center justify-center gap-2 rounded-full short:min-h-12 short:w-full bg-accent text-lg font-bold text-on-accent"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="currentColor">
             <path d={playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'} />
@@ -57,7 +57,7 @@ export function PlayerControls() {
           {playing ? 'Pause' : 'Play'}
         </button>
       </div>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between short:flex-col short:items-start">
         <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
           <input
             type="checkbox"

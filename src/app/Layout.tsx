@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { InstrumentSwitch } from './components/InstrumentSwitch.tsx';
+import { Logo } from './components/Logo.tsx';
 import { MainNav } from './components/MainNav.tsx';
 
 /** The header and navigation. Lessons leave these out. */
@@ -24,9 +25,15 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className="flex flex-wrap items-center justify-between gap-2 bg-accent px-4 py-2 text-text">
-        <span className="font-heading text-lg font-bold text-on-accent md:text-2xl">LearnMusic</span>
-        <InstrumentSwitch />
+      <header className="flex flex-wrap items-center justify-between gap-2 bg-accent px-safe py-2 text-text">
+        <span className="flex items-center gap-2 font-heading text-lg font-bold text-on-accent md:text-2xl">
+          <Logo className="size-7 md:size-9" />
+          LearnMusic
+        </span>
+        {/* The smallest phones have no room for the icons as well as the words. */}
+        <div className="max-[24.25rem]:[&_svg]:hidden">
+          <InstrumentSwitch />
+        </div>
       </header>
       <div className="grow md:grid md:grid-cols-[14rem_1fr]">
         <MainNav />
@@ -34,7 +41,7 @@ export function Layout() {
           ref={main}
           id="main"
           tabIndex={-1}
-          className="px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:p-8"
+          className="px-safe pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:p-8"
         >
           <div key={pathname} className="animate-page-enter">
             <Outlet />

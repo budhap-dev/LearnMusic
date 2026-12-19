@@ -56,7 +56,7 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
   const inBar = (b: number) => Math.floor(((b % tune.beatsPerBar) + tune.beatsPerBar) % tune.beatsPerBar);
 
   return (
-    <PlayerLayout>
+    <PlayerLayout count={<BeatCount beatsPerBar={tune.beatsPerBar} active={beat === null ? null : inBar(beat)} />}>
       <Timeline
         items={notes.map(({ beat: start, length, note }) => ({ beat: start, length, label: pitchClass(note) }))}
         length={trackLength(track)}
@@ -65,7 +65,7 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
         started={beat !== null}
         loop
         description={`Notes in order: ${notes.map(({ note }) => pitchClass(note)).join(', ')}`}
-        className="w-full"
+        className="w-full short:mx-auto short:max-w-84"
       />
       {instrument === 'guitar' ? (
         <Fretboard
@@ -78,7 +78,7 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
             ...place,
             active: now?.guitar?.string === place.string && now.guitar.fret === place.fret,
           }))}
-          className="mx-auto w-full max-w-lg"
+          className="mx-auto w-full max-w-lg short:max-h-52"
         />
       ) : (
         <Keyboard
@@ -90,10 +90,9 @@ export function TunePlayer({ tune, bars, bpm, instrument }: Props) {
             finger: pianoFinger,
             active: now?.note === note,
           }))}
-          className="mx-auto w-full max-w-sm"
+          className="mx-auto w-full max-w-sm short:max-h-52"
         />
       )}
-      <BeatCount beatsPerBar={tune.beatsPerBar} active={beat === null ? null : inBar(beat)} />
     </PlayerLayout>
   );
 }

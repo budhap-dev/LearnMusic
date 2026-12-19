@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="" width="72" height="72">
+
 # LearnMusic
 
 Learn guitar and piano step by step, with animated diagrams that show you exactly what to play and when.
@@ -31,6 +33,8 @@ You need Node 24.
 npm install
 npm run dev
 ```
+
+To try it on a phone, run `npm run dev -- --host` and open the "Network" address it prints. The phone must be on the same Wi-Fi.
 
 The checks to run before a pull request are listed in [AGENTS.md](AGENTS.md). The browser tests need `npx playwright install chromium` once.
 
