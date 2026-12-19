@@ -1,5 +1,18 @@
-import type { GuitarShape, LearningPath, Lesson, PianoVoicing, Tune } from '../content/schema.ts';
-import { invert, parseChord } from '../src/music/chords.ts';
+import type {
+  GuitarShape,
+  LearningPath,
+  Lesson,
+  PianoVoicing,
+  Song,
+  Tune,
+} from '../content/schema.ts';
+import {
+  chordsWithKeyboardTranspose,
+  invert,
+  parseChord,
+  shapesWithCapo,
+  transposeKey,
+} from '../src/music/chords.ts';
 import { noteAt, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
 
@@ -152,6 +165,59 @@ export function checkLessons({
         if (!playable) problems.push(`${where}: ${tune.title} has no ${instrument} fingering`);
       }
     });
+  }
+  return problems;
+}
+
+/** Checks one song against music theory and against the rules in docs/SONG_CONTENT.md. */
+export function checkSong(song: Song, tunes: Tune[]): string[] {
+  const problems: string[] = [];
+  const say = (problem: string) => problems.push(`${song.id}: ${problem}`);
+
+  if (song.status === 'verified') {
+    if (!song.verifiedBy || !song.verifiedOn) say('a verified song needs verifiedBy and verifiedOn');
+    if (song.toVerify.length > 0) say('a verified song cannot have anything left to verify');
+    if (song.bpm === null) say('a verified song needs a bpm');
+    if (song.kind === 'chord-chart' && song.sections.length === 0) say('a verified song needs sections');
+  } else if (song.toVerify.length === 0) {
+    say('a draft must list what is left to verify');
+  }
+
+  if (song.kind === 'full-score') {
+    const tune = tunes.find(({ id }) => id === song.score);
+    if (!tune) {
+      say(`no tune "${song.score}"`);
+      return problems;
+    }
+    if (!song.guitar && !song.piano) say('needs at least one instrument');
+    if (song.guitar && !tune.notes.every((note) => note.guitar)) say('the tune has no guitar fingering');
+    if (song.piano && !tune.notes.every((note) => note.pianoFinger)) say('the tune has no piano fingering');
+    if (Number(song.timeSignature[0]) !== tune.beatsPerBar) say('the time signature does not match the tune');
+    return problems;
+  }
+
+  const { key, guitar, piano, progressions, sections } = song;
+  const sounding = [...new Set(Object.values(progressions).flat())];
+
+  for (const { label, progression } of sections) {
+    if (!progressions[progression]) say(`${label} uses a progression that does not exist: "${progression}"`);
+  }
+  if (transposeKey(key, -guitar.capo) !== guitar.shapesKey) {
+    say(`with capo ${guitar.capo} the shapes are in ${transposeKey(key, -guitar.capo)}`);
+  }
+  if (transposeKey(key, -piano.keyboardTranspose) !== piano.easyKey) {
+    say(`with transpose ${piano.keyboardTranspose} the piano plays in ${transposeKey(key, -piano.keyboardTranspose)}`);
+  }
+
+  for (const shape of shapesWithCapo(sounding, key, guitar.capo)) {
+    const options = [shape, guitar.easier[shape]].map((chord) => `chord:${chord}`);
+    if (!options.some((option) => guitar.requires.includes(option))) say(`guitar does not require ${shape}`);
+  }
+  if (guitar.capo > 0 !== guitar.requires.includes('technique:capo')) {
+    say('guitar must require technique:capo only when it uses one');
+  }
+  for (const chord of chordsWithKeyboardTranspose(sounding, key, piano.keyboardTranspose)) {
+    if (!piano.requires.includes(`chord:${chord}`)) say(`piano does not require ${chord}`);
   }
   return problems;
 }

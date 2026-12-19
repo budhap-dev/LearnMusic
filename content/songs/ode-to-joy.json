@@ -1,0 +1,15 @@
+{
+  "id": "ode-to-joy",
+  "title": "Ode to Joy",
+  "artist": "Ludwig van Beethoven",
+  "kind": "full-score",
+  "status": "draft",
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
+  "key": "C major",
+  "timeSignature": "4/4",
+  "bpm": 60,
+  "score": "ode-to-joy",
+  "guitar": { "stage": 1, "requires": ["notes:guitar-strings-1-2"] },
+  "piano": { "stage": 1, "requires": ["technique:five-finger-position"] },
+  "links": { "recording": null, "sheetMusic": null }
+}

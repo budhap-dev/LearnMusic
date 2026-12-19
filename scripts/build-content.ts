@@ -1,10 +1,11 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
-import { guitarShape, lesson, path, pianoVoicing, tune } from '../content/schema.ts';
+import { guitarShape, lesson, path, pianoVoicing, song, tune } from '../content/schema.ts';
 import {
   checkGuitarShape,
   checkLessons,
   checkPianoVoicing,
+  checkSong,
   checkTune,
   checkUnique,
 } from './checks.ts';
@@ -36,6 +37,7 @@ const guitarShapes = load('content/chords/guitar.json', z.array(guitarShape));
 const pianoVoicings = load('content/chords/piano.json', z.array(pianoVoicing));
 const tunes = loadFolder('content/tunes', tune);
 const lessons = loadFolder('content/lessons', lesson);
+const songs = loadFolder('content/songs', song);
 const paths = [load('content/paths/guitar.json', path), load('content/paths/piano.json', path)];
 
 const problems = [
@@ -44,6 +46,7 @@ const problems = [
   ...checkUnique(guitarShapes.map((shape) => shape.chord), 'Guitar chord'),
   ...checkUnique(pianoVoicings.map((v) => `${v.chord} ${v.hand}`), 'Piano chord'),
   ...tunes.flatMap(checkTune),
+  ...songs.flatMap((item) => checkSong(item, tunes)),
   ...checkLessons({ lessons, paths, tunes, guitarShapes, pianoVoicings }),
 ];
 
@@ -76,6 +79,15 @@ write('lessons', ['Lesson', 'Tune'], {
   lessons: ['Lesson[]', lessons],
   tunes: ['Tune[]', tunes],
 });
+// Loaded with the songs pages.
+write('songs', ['Song'], {
+  songs: ['Song[]', songs],
+  /** What each lesson teaches, to work out which songs are ready. */
+  teaches: [
+    'Record<string, string[]>',
+    Object.fromEntries(lessons.map((item) => [item.id, item.teaches])),
+  ],
+});
 // Small enough to load with the first page.
 write('paths', ['LearningPath'], {
   paths: ['LearningPath[]', paths],
@@ -86,5 +98,5 @@ write('paths', ['LearningPath'], {
 });
 
 console.log(
-  `Content: ${lessons.length} lessons, ${tunes.length} tunes, ${guitarShapes.length} guitar chords, ${pianoVoicings.length} piano chords`,
+  `Content: ${lessons.length} lessons, ${tunes.length} tunes, ${songs.length} songs, ${guitarShapes.length} guitar chords, ${pianoVoicings.length} piano chords`,
 );

@@ -171,3 +171,77 @@ export type Lesson = z.infer<typeof lesson>;
 export type LessonStep = Lesson['steps'][number];
 export type LearningPath = z.infer<typeof path>;
 export type Tune = z.infer<typeof tune>;
+
+// Songs. The rules behind this are in docs/SONG_CONTENT.md.
+
+const requirement = z.string().regex(/^(chord|technique|notes):/);
+const key = z.string().regex(/^[A-G][#b]? (major|minor)$/, 'must be a key such as "E major"');
+
+const songBase = {
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  title: line,
+  artist: line,
+  /** Only a person who has played the song may set this to `verified`. */
+  status: z.literal(['draft', 'verified']),
+  /** What is not confirmed yet. */
+  toVerify: z.array(line),
+  verifiedBy: z.string().optional(),
+  verifiedOn: z.iso.date().optional(),
+  key,
+  timeSignature: z.literal(['3/4', '4/4', '6/8']),
+  bpm: z.int().min(30).max(220).nullable(),
+  links: z.strictObject({ recording: z.url().nullable(), sheetMusic: z.url().nullable() }),
+};
+
+/**
+ * Section names are limited to these, so that words from a song can never be used as one.
+ */
+const sectionLabel = z
+  .string()
+  .regex(/^(Intro|Verse|Pre-chorus|Chorus|Bridge|Instrumental|Outro)( [1-9])?$/);
+
+/**
+ * A modern song: chords and structure only. Strict objects refuse any other field, so
+ * adding lyrics or a melody stops the build.
+ */
+export const chordChart = z.strictObject({
+  ...songBase,
+  kind: z.literal('chord-chart'),
+  guitar: z.strictObject({
+    stage,
+    capo: z.int().min(0).max(9),
+    shapesKey: key,
+    requires: z.array(requirement).min(1),
+    /** Simpler shapes to use in place of harder ones. */
+    easier: z.record(z.string(), z.string()).default({}),
+  }),
+  piano: z.strictObject({
+    stage,
+    easyKey: key,
+    /** The number to set on a keyboard's transpose button so that the easy key sounds right. */
+    keyboardTranspose: z.int().min(-6).max(6),
+    requires: z.array(requirement).min(1),
+  }),
+  /** Chords as they sound, one for each bar. */
+  progressions: z.record(z.string(), z.array(z.string()).min(1)),
+  sections: z.array(
+    z.strictObject({ label: sectionLabel, progression: z.string(), bars: z.int().min(1).max(64) }),
+  ),
+  rights: z.strictObject({ basis: z.literal('chords-and-structure-only') }),
+});
+
+/** A public-domain work or an original exercise, with its melody in content/tunes. */
+export const fullScore = z.strictObject({
+  ...songBase,
+  kind: z.literal('full-score'),
+  /** A tune id. The tune records where it came from. */
+  score: z.string(),
+  guitar: z.strictObject({ stage, requires: z.array(requirement).min(1) }).optional(),
+  piano: z.strictObject({ stage, requires: z.array(requirement).min(1) }).optional(),
+});
+
+export const song = z.discriminatedUnion('kind', [chordChart, fullScore]);
+
+export type ChordChart = z.infer<typeof chordChart>;
+export type FullScore = z.infer<typeof fullScore>;
+export type Song = z.infer<typeof song>;
