@@ -66,7 +66,7 @@ One JSON file per song in `content/songs/`.
 - `stage` is when a student has learned everything in `requires`. The app works out whether a song is ready from the lessons a student has finished.
 - `npm run content` checks that the capo, keys, shapes and chords all agree.
 - The schema has no `lyrics` or `melody` field for `chord-chart`, so the build fails if one is added.
-- Full scores have `score`, the id of a melody in `content/tunes/`, which records its source. PR 10 decides whether longer pieces need another format.
+- Full scores have `score`, the id of a melody in `content/tunes/`, which records its source. In a tune, a `note` of `null` is a rest. Use rests to fill the first bar when a tune starts before beat 1. Every length must be one that can be written as a single note. There are no tied notes, so a note cannot cross a bar line.
 
 ### Status
 

@@ -8,6 +8,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **First usable release = Phases 0 to 3:** stages 1 to 3 for both instruments, three chord charts and five full scores.
 
+**Guitar first, from 19 December 2026:** the owner wants the guitar side nearly finished before more piano work. New piano lessons and piano parts wait.
+
 ## Phase 0: Foundations
 
 - [x] **PR 1. Project setup** (`chore/project-setup`)
@@ -42,8 +44,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   Yellow, Thinking Out Loud, Photograph.
   All three are in the app as drafts, as a practice loop of the main chords.
   *Done when:* the owner has played each one against the recording and marked it `verified`.
-- [ ] **PR 10. Full score player** (`feat/full-score-player`)
-  Start with a half-day trial of alphaTab: notation, guitar tab, piano grand staff, cursor, loading cost. Record the result in [ARCHITECTURE.md](ARCHITECTURE.md), then build.
+- [x] **PR 10. Full score player** (`feat/full-score-player`)
+  Notation with guitar tab, drawn by alphaTab and moved by our own clock. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Piano shows the right hand only. The left hand comes with the next piano work.
 - [ ] **PR 11. First five full scores** (`content/first-full-scores`)
   Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday.
 
@@ -98,7 +100,7 @@ More full scores, after the first five. Check each one's rights as described in 
 | Name | LearnMusic | Yes. GitHub redirects old links after a rename |
 | Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
 | Hosting | Cloudflare Pages, as the app is fully static | Yes, until PR 16 |
-| Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Fallback: VexFlow | Yes, until PR 10 is merged |
+| Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). | No |
 | Code licence | **Open.** Without one, the code is public to read but not licensed for reuse | Owner to decide |
 
 ## Risks

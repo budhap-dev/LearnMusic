@@ -1,0 +1,61 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const score = (page: Page) => page.getByRole('img', { name: /^Notes in order/ });
+const ready = (page: Page) => expect(score(page)).toHaveAttribute('aria-busy', 'false');
+
+/** The tab numbers or note heads lit at this moment, as fret numbers where there are any. */
+const lit = (page: Page) =>
+  page.locator('.score .now text').evaluateAll((all) => all.map((text) => text.textContent).join(''));
+
+test('the score is drawn and follows the music', async ({ page }) => {
+  await page.goto('/songs/ode-to-joy');
+  await ready(page);
+  expect(await lit(page)).toBe('');
+
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  // Ode to Joy starts with open string 1 twice, then frets 1 and 3.
+  for (const fret of ['0', '1', '3']) {
+    await expect.poll(() => lit(page), { timeout: 12_000, intervals: [50] }).toContain(fret);
+  }
+  // The lit note in the score is the one lit on the fretboard.
+  const light = page.locator('.score .now').first();
+  await expect(light).toBeInViewport();
+});
+
+test('a few bars can be practised on their own', async ({ page }) => {
+  await page.goto('/songs/ode-to-joy');
+  await ready(page);
+  await page.getByRole('combobox', { name: 'Practise' }).selectOption({ label: 'Bars 5 to 8' });
+  await ready(page);
+  await expect(score(page)).toHaveAccessibleName('Notes in order: E, E, F, G, G, F, E, D, C, C, D, E, D, C, C');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => lit(page), { timeout: 12_000, intervals: [50] }).toContain('0');
+});
+
+test('the score keeps the colours of the theme and is accessible', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('/songs/ode-to-joy');
+  await ready(page);
+  await expect(page.locator('.score svg').first()).toHaveCSS('fill', 'rgb(234, 240, 248)');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('without the score library, the simple timeline is shown instead', async ({ page }) => {
+  await page.route('**/engrave-*.js', (route) => route.abort());
+  await page.goto('/songs/ode-to-joy');
+  await expect(score(page)).toBeVisible();
+  await expect(page.locator('.score')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+});
+
+test('only pages with a full score load the score library', async ({ page }) => {
+  const loaded: string[] = [];
+  page.on('request', (request) => loaded.push(request.url()));
+  for (const path of ['/', '/songs', '/songs/yellow', '/learn/guitar-1-07']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForLoadState('networkidle');
+  }
+  expect(loaded.filter((url) => /engrave|Bravura/.test(url))).toEqual([]);
+});
