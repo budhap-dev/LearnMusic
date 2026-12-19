@@ -1,0 +1,20 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+*.local
+.env*
+!.env.example
+.DS_Store
+.wrangler
+src/generated/
+
+# Licensed music files belong to whoever bought them. Keep them out of the repo.
+/private/
+*.gp
+*.gp3
+*.gp4
+*.gp5
+*.gpx

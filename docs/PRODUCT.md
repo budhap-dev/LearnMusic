@@ -1,0 +1,71 @@
+# Product
+
+## Who it is for
+
+Beginners, including teenagers, learning guitar or piano at home with or without a teacher. The app assumes no knowledge of music.
+
+## Principles
+
+1. **Show, then play.** Every instruction has a diagram. Text supports it.
+2. **One new thing at a time.** A lesson adds one shape, rhythm or idea.
+3. **Real songs early.** The first full song arrives in stage 3.
+4. **No punishment.** No lost streaks or lives. Students can repeat or skip anything.
+
+## Screens
+
+| Screen | What the student does there |
+|---|---|
+| Home | Picks an instrument, or continues from the last lesson |
+| Path | Sees the five stages as a map, with the current step highlighted |
+| Lesson | Follows short steps: see it, hear it, try it slowly, play it in time |
+| Stage check | Ticks off "ready to move on" statements after trying them |
+| Songs | Searches and filters. Sees which songs are ready to play |
+| Song | Plays along with a chord chart or full score |
+| Tools | Metronome, chord finder and, later, a tuner |
+| Settings | Theme, left-handed mode, note names, reduced motion, export of progress |
+
+## Learning paths
+
+Each lesson takes 5 to 10 minutes.
+
+### Guitar
+
+| Stage | Lessons | Ready to move on when you can |
+|---|---|---|
+| **1. First sounds** | Parts of the guitar; posture; tuning; reading a chord diagram and tab; plucking; notes on strings 1 and 2; *Ode to Joy* | Tune the guitar, and play *Ode to Joy* slowly without stopping |
+| **2. First chords** | Em; G; C; D; clean notes; changing in pairs; counting four beats | Change between G, C and D every four beats at 60 bpm |
+| **3. First songs** | Down strums; down-up strums; A, E, Am, Dm; using a capo; reading a song map; first full song | Play one whole song at 75% speed |
+| **4. Fuller playing** | Bm7 then Bm; small F then full F; slash chords; muting; dynamics | Play a song with a barre chord at 75% speed |
+| **5. Confident player** | Fingerpicking; steady tempo; recovering from mistakes; playing along; building a set of three songs | Play three songs at full speed |
+
+### Piano
+
+| Stage | Lessons | Ready to move on when you can |
+|---|---|---|
+| **1. First sounds** | Posture and hand shape; finding C; note names; finger numbers; five-finger position; reading the treble staff; *Ode to Joy* | Play *Ode to Joy* with the right hand without stopping |
+| **2. First chords** | C; F; G; Am; chords in the right hand; bass notes in the left; counting four beats | Change between C, F and G every four beats at 60 bpm |
+| **3. First songs** | Hands together; simple left-hand patterns; Dm and Em; transpose button; reading a song map; first full song | Play one whole song at 75% speed |
+| **4. Fuller playing** | Inversions; smooth changes; D, A, E and Bm; sustain pedal; bass staff | Play a song using inversions at 75% speed |
+| **5. Confident player** | Broken chords; rhythm patterns; dynamics; playing along; building a set of three songs | Play three songs at full speed |
+
+## Unlocking songs
+
+A song is marked "ready to play" when the student has finished the lessons for every chord and technique it needs. Nothing is hidden: other songs can still be opened and show what is left to learn.
+
+| Song | Guitar needs | Ready at | Piano, easy key | Ready at |
+|---|---|---|---|---|
+| Yellow | G, D, C, capo | Stage 3 | C, G, F | Stage 3 |
+| Thinking Out Loud | D, G, A | Stage 3 | C, F, G, and C/E (E in the left hand) | Stage 3 |
+| Photograph | D, Bm, A, G, capo | Stage 4 | C, Am, G, F | Stage 3 |
+
+Guitar requirements are for the easier versions in [SONG_CONTENT.md](SONG_CONTENT.md).
+
+## Not in the first release
+
+Accounts, payments, social features, microphone feedback, video lessons and native mobile apps.
+
+## Success
+
+- A complete beginner reaches a first full song using only the app.
+- Any song page makes sense within 10 seconds of opening it.
+- Students finish a stage 1 lesson without asking for help. Test this with at least two real beginners before release.

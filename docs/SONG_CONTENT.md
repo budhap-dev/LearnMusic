@@ -1,0 +1,94 @@
+# Song content
+
+This repo is public, so everything in it is published. These are project rules, not legal advice.
+
+## Two kinds of song
+
+| | Full score | Chord chart |
+|---|---|---|
+| For | Public-domain works and original exercises | Modern, copyrighted songs |
+| Melody in notation or tab | Yes | **No** |
+| Lyrics | Yes, if public domain | **No**, not even one line |
+| Chords, key, tempo, capo, song map | Yes | Yes |
+| Strumming and left-hand patterns | Yes | Yes, written by us |
+| Riffs, solos, exact picking patterns | Yes, if public domain | **No** |
+| Link to official recording or licensed sheet music | Optional | Yes |
+
+Never copy from tab, chord or lyrics sites. Sections in a chord chart are labelled "Verse 1" or "Chorus", never with words from the song.
+
+### Before adding a full score
+
+Check the tune, the words **and** the arrangement separately. An old tune can have a modern arrangement that is still protected. In the UK, copyright generally lasts for 70 years after the author's death. Record the composer, lyricist, dates and source edition in `rights`. Write our own simple arrangement instead of copying a modern one.
+
+## Song format
+
+One JSON file per song in `content/songs/`.
+
+```json
+{
+  "id": "photograph",
+  "title": "Photograph",
+  "artist": "Ed Sheeran",
+  "kind": "chord-chart",
+  "status": "draft",
+  "toVerify": ["bpm", "sections", "bar counts"],
+  "key": "E major",
+  "timeSignature": "4/4",
+  "bpm": null,
+  "guitar": {
+    "capo": 2,
+    "shapesKey": "D major",
+    "requires": ["chord:D", "chord:Bm", "chord:A", "chord:G", "technique:capo"],
+    "easier": { "Bm": "Bm7" }
+  },
+  "piano": {
+    "easyKey": "C major",
+    "keyboardTranspose": 4,
+    "requires": ["chord:C", "chord:Am", "chord:G", "chord:F"]
+  },
+  "progressions": {
+    "main": ["E", "C#m", "B", "A"]
+  },
+  "sections": [],
+  "links": { "recording": null, "sheetMusic": null },
+  "rights": { "basis": "chords-and-structure-only" }
+}
+```
+
+- Chords are stored as they **sound**. The app works out guitar shapes from the capo and piano chords from the easy key.
+- Each section has a `label`, a `progression` and a number of `bars`.
+- The schema has no `lyrics` or `melody` field for `chord-chart`, so the build fails if one is added.
+- Full scores add `score`, a path to a MusicXML or alphaTex file.
+
+### Status
+
+| Status | Meaning |
+|---|---|
+| `draft` | Something is unconfirmed. The app shows "Not checked yet" |
+| `verified` | A person has played it against the recording. Add `verifiedBy` and `verifiedOn` |
+
+An AI assistant must never set a song to `verified`.
+
+## First songs
+
+### Chord charts
+
+These are starting points and all need checking by ear.
+
+| Song | Sounding chords | Guitar, easier version | Piano, easy key |
+|---|---|---|---|
+| Yellow (Coldplay) | B, F#, E | Capo 4: G, D, C | C, G, F with keyboard transpose −1 |
+| Thinking Out Loud (Ed Sheeran) | D, D/F#, G, A | No capo: D, G, A, with plain D in place of D/F# | C, C/E, F, G with keyboard transpose +2 |
+| Photograph (Ed Sheeran) | E, C#m, B, A | Capo 2: D, Bm, A, G | C, Am, G, F with keyboard transpose +4 |
+
+These are the main chords only. Other sections may use more.
+
+### Full scores
+
+| Song | Origin to record in `rights` | Teaches |
+|---|---|---|
+| Ode to Joy | Beethoven, 1824 | Stage 1 notes in a five-finger position |
+| Twinkle Twinkle Little Star | French melody, 18th century; words by Jane Taylor, 1806 | Simple jumps |
+| Amazing Grace | Words by John Newton, 1779; tune "New Britain", early 19th century | 3/4 time |
+| Greensleeves | Traditional English, 16th century | Minor key |
+| Happy Birthday | Patty and Mildred Hill. Confirm status before adding | A song everyone can use |

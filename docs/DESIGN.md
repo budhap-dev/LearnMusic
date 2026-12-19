@@ -1,0 +1,74 @@
+# Design
+
+## The idea: follow the light
+
+One colour, marigold, always means **play this now**. It moves across the chord timeline, strumming arrows, fretboard and keys on the same beat. Nothing else in the app uses it, so a student always knows where to look.
+
+Everything around it stays calm: one main diagram per screen, few words and plenty of space.
+
+## Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `bg` | `#F5F8FB` | `#0F1828` | Page |
+| `surface` | `#FFFFFF` | `#1A2639` | Panels |
+| `text` | `#14213A` | `#EAF0F8` | Main text |
+| `muted` | `#51607A` | `#9DACC4` | Secondary text |
+| `guitar` | `#A8480F` | `#F09A5E` | Guitar accents, after copper strings |
+| `piano` | `#1D5AB8` | `#7FB0FF` | Piano accents |
+| `now` | `#FFC53D` | `#FFC53D` | Play this now. Text on it is always `#14213A` |
+| `ok` | `#1B7A4B` | Choose in PR 2 | Completed |
+
+The text and accent colours above reach at least 4.5:1 against the page background. Check any new pair.
+
+`now` does not stand out enough on a light page by itself. Always give it a dark outline or a shape change as well.
+
+## Type
+
+- **Headings:** Bricolage Grotesque
+- **Text, chord names and numbers:** Atkinson Hyperlegible Next, chosen because similar characters are easy to tell apart
+
+Both are open source and served from the app. Body text is at least 16 px. The current chord name is at least 48 px, so it can be read from a music stand.
+
+## Diagrams
+
+| Diagram | Shows | Rules |
+|---|---|---|
+| Chord diagram | One guitar chord | Low E on the left, numbered fingers, `x` for muted, `o` for open |
+| Fretboard | Notes and scales | Same finger numbers and colours as the chord diagram |
+| Keyboard | Notes and chords | Finger numbers on keys, labels `L` and `R` for hands |
+| Hand | Finger numbering | Guitar: 1 to 4 from the index finger. Piano: 1 to 5 from the thumb |
+| Strum pattern | One bar | Arrows for down and up, with the count written below |
+| Timeline | Song progress | Current chord large, next chord visible before it is needed |
+| Path map | Five stages | Completed, current and upcoming differ by shape as well as colour |
+
+Every diagram is SVG, has a text description such as "G major: middle finger on string 6, fret 3…", and has a left-handed version where it applies.
+
+## Motion
+
+Animation explains timing or movement. If it does neither, leave it out.
+
+| Movement | How it behaves |
+|---|---|
+| Beat highlight | Appears on the beat and fades across it. Driven by the transport |
+| Chord change | Fingers slide from the old shape to the new one, starting one beat early. Fingers that stay put do not move |
+| Strum | The arrow lights up and strings ripple in the order they are played |
+| Piano key | Presses down in 80 ms and releases in 120 ms |
+| Timeline | Moves steadily with the music, with no jumps |
+| Page and panel changes | 200 ms fade with a small slide |
+| Stage complete | The path draws itself to the next stage, once, in under 1.5 s |
+
+- Animate only `transform` and `opacity`, at 60 frames per second on a mid-range phone.
+- **With reduced motion on:** no sliding or rippling. The highlight steps from beat to beat, so the app stays usable.
+- Nothing flashes more than three times a second, including at fast tempos.
+
+## Layout
+
+- Design for a phone first, from 360 px wide. Song pages also support landscape, because phones sit on music stands.
+- Play, tempo and loop stay within thumb reach at the bottom. Touch targets are at least 44 px.
+- While a song plays, hide everything except the diagram, timeline and controls, and keep the screen awake.
+- Space plays and pauses. Arrow keys move between sections.
+
+## Words
+
+Use short, plain sentences: "Press the strings down close to the fret." Explain a musical term the first time it appears. Never make the student feel slow.

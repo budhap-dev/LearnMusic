@@ -1,0 +1,137 @@
+# Architecture
+
+A static web app. There is no server and no database. Content is checked when the app is built, and progress is stored in the browser.
+
+```mermaid
+flowchart LR
+  subgraph Build
+    C[content/ JSON and Markdown] --> V[Validate with Zod] --> G[src/generated]
+  end
+  subgraph Browser
+    G --> P[Path and lessons]
+    G --> S[Song player]
+    T[Transport: audio clock] --> A[Sound]
+    T --> D[Diagrams]
+    M[Music core] --> D
+    M --> A
+    P --> D
+    S --> D
+    P <--> I[(IndexedDB: progress and imports)]
+  end
+```
+
+## Stack
+
+| Need | Choice | Licence |
+|---|---|---|
+| App | React 19, TypeScript strict, Vite | MIT, Apache-2.0 |
+| Styling | Tailwind CSS 4 with CSS variables | MIT |
+| Routing | React Router | MIT |
+| Animation | Motion for interface transitions, plain SVG for diagrams | MIT |
+| Sound and timing | Tone.js | MIT |
+| Music theory | Tonal, wrapped by `src/music/` | MIT |
+| Full scores | alphaTab, subject to the PR 10 trial | MPL-2.0 |
+| Storage | Dexie over IndexedDB | Apache-2.0 |
+| Validation | Zod | MIT |
+| Tests | Vitest, Testing Library, Playwright, axe | MIT, Apache-2.0, MPL-2.0 |
+
+ChordSheetJS is GPL-2.0, so we do not use it. ChordPro import needs only a small parser of our own.
+
+Use npm and Node 22. Check the current stable versions when setting up the project.
+
+## Folders
+
+```
+content/
+  songs/          one JSON file per song
+  paths/          guitar.json, piano.json
+  lessons/        one Markdown file per lesson
+  chords/         guitar shapes and piano voicings
+scripts/          content validation
+src/
+  app/            router, layout, themes
+  music/          notes, chords, transposing, capo (pure functions)
+  audio/          transport, metronome, instruments
+  diagrams/       ChordDiagram, Fretboard, Keyboard, StrumPattern, Timeline
+  features/       path, lesson, songs, player, tools, settings
+  storage/        progress and imported files
+```
+
+`music/` imports nothing from the rest of the app. `diagrams/` receives data through props and does not load content or play sound.
+
+## Timing
+
+This is the part most likely to go wrong, so it has firm rules.
+
+- One `Transport` wraps Tone.js and is the only source of musical time.
+- Notes are scheduled slightly ahead on the audio clock.
+- Diagrams read the transport's position on each animation frame and draw that state. They never count time themselves.
+- Allow for the delay between scheduling a sound and hearing it, so the picture matches what the student hears.
+- Changing tempo, looping or returning to a background tab must need no special handling in a diagram.
+- Audio starts only after a tap or key press, as browsers require.
+
+```ts
+interface TransportState {
+  status: 'stopped' | 'counting-in' | 'playing' | 'paused';
+  bpm: number;          // after slow-down
+  bar: number;          // from 0
+  beat: number;         // from 0, with fractions
+  chordIndex: number;
+}
+```
+
+## Data
+
+The song format is in [SONG_CONTENT.md](SONG_CONTENT.md).
+
+```ts
+type Instrument = 'guitar' | 'piano';
+
+interface GuitarShape {
+  chord: string;                  // "Bm7"
+  frets: (number | 'x')[];        // string 6 to string 1
+  fingers: (0 | 1 | 2 | 3 | 4)[]; // 0 = none
+  barre?: { fret: number; from: number; to: number };
+  level: 1 | 2 | 3 | 4 | 5;
+}
+
+interface PianoVoicing {
+  chord: string;
+  hand: 'left' | 'right';
+  notes: string[];                // ["C4", "E4", "G4"]
+  fingers: (1 | 2 | 3 | 4 | 5)[];
+  inversion: 0 | 1 | 2;
+}
+
+interface Lesson {
+  id: string;                     // "guitar-2-03"
+  instrument: Instrument;
+  stage: 1 | 2 | 3 | 4 | 5;
+  title: string;
+  teaches: string[];              // "chord:G", "technique:capo"
+  steps: ('see' | 'hear' | 'slow' | 'in-time')[];
+}
+
+interface Progress {
+  lessonId: string;
+  completedAt: string;
+}
+```
+
+Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
+
+## Privacy and safety
+
+No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner, and sound is processed on the device. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
+
+## Tests
+
+| Level | Covers |
+|---|---|
+| Unit | Music core, transport logic, content schema |
+| Component | Each diagram against known shapes, including left-handed mode |
+| End to end | Complete a lesson, play a song, reload and keep progress |
+| Accessibility | axe on every main screen |
+| By hand | Sound and timing on a real iPhone and Android phone before release |
+
+Targets for PR 16: Lighthouse scores of 90 or more for performance and 100 for accessibility, and no full score code loaded on other pages.

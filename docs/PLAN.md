@@ -1,0 +1,89 @@
+# Plan
+
+Each item below is one pull request. Work from top to bottom, because later items depend on earlier ones.
+
+**First usable release = Phases 0 to 3:** stages 1 to 3 for both instruments, three chord charts and five full scores.
+
+## Phase 0: Foundations
+
+- [ ] **PR 1. Project setup** (`chore/project-setup`)
+  Vite, React, TypeScript strict, Tailwind, router, lint, unit tests and a CI workflow with a job named `build`. Also add `.github/pull_request_template.md` from the checklist in [CONTRIBUTING.md](../CONTRIBUTING.md).
+  *Done when:* CI passes and an empty page loads. **Owner step after merge:** make `build` a required check on `main`.
+- [ ] **PR 2. Design system and app shell** (`feat/app-shell`)
+  Colours, fonts, light and dark themes, navigation, the instrument switch and motion tokens from [DESIGN.md](DESIGN.md).
+  *Done when:* the shell works on phone and desktop, by keyboard and with reduced motion.
+- [ ] **PR 3. Music core** (`feat/music-core`)
+  Pure functions for notes, chords, inversions, transposing and capo. Chord shape data for the stage 1 to 3 chords.
+  *Done when:* tests cover sharps, flats, slash chords and the capo examples in [SONG_CONTENT.md](SONG_CONTENT.md).
+
+## Phase 1: Diagrams and sound
+
+- [ ] **PR 4. Chord diagram and fretboard** (`feat/guitar-diagrams`)
+  Finger numbers, open and muted strings, barre, left-handed mode.
+- [ ] **PR 5. Piano keyboard and hands** (`feat/piano-diagrams`)
+  Keys, note names, finger numbers, left and right hand.
+- [ ] **PR 6. Audio engine** (`feat/audio-engine`)
+  One transport, metronome, count-in, tempo, chord playback for both instruments, strumming arrows.
+  *Done when:* diagrams stay on the beat through a tempo change and after the tab has been in the background.
+
+*Phase 1 is done when* a `/lab` page shows every diagram moving in time with the metronome.
+
+## Phase 2: Songs
+
+- [ ] **PR 7. Song format and library** (`feat/song-library`)
+  Zod schema, build-time validation, search, and filters for instrument, stage and type.
+- [ ] **PR 8. Chord chart player** (`feat/chord-chart-player`)
+  Sections, moving chord timeline, next-chord preview, loop, slow-down, transpose, capo and easy version.
+- [ ] **PR 9. First three chord charts** (`content/first-chord-charts`)
+  Yellow, Thinking Out Loud, Photograph.
+  *Done when:* the owner has played each one against the recording and marked it `verified`.
+- [ ] **PR 10. Full score player** (`feat/full-score-player`)
+  Start with a half-day trial of alphaTab: notation, guitar tab, piano grand staff, cursor, loading cost. Record the result in [ARCHITECTURE.md](ARCHITECTURE.md), then build.
+- [ ] **PR 11. First five full scores** (`content/first-full-scores`)
+  Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday.
+
+## Phase 3: Learning paths
+
+- [ ] **PR 12. Path engine** (`feat/learning-path`)
+  Path map, lesson page, stage checks, song unlocks, progress saved on the device, export and import of progress.
+- [ ] **PR 13. Guitar stages 1 and 2** (`content/guitar-stages-1-2`)
+- [ ] **PR 14. Piano stages 1 and 2** (`content/piano-stages-1-2`)
+- [ ] **PR 15. Stage 3 for both** (`content/stage-3`)
+- [ ] **PR 16. Release** (`chore/release`)
+  Hosting, offline support, accessibility and speed checks, and a full run on a real phone.
+
+## Phase 4: After the first release
+
+- [ ] **PR 17. Stage 4 for both** (`content/stage-4`)
+- [ ] **PR 18. Stage 5 for both** (`content/stage-5`)
+- [ ] **PR 19. Play along with a recording** (`feat/play-along`)
+  Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time.
+- [ ] **PR 20. Import your own files** (`feat/import`)
+  MusicXML and ChordPro, stored only on the user's device.
+- [ ] **PR 21. Guitar tuner** (`feat/tuner`)
+  Microphone pitch detection, processed on the device.
+
+## Later
+
+Ideas go here, not into a current pull request: listening to the student play and giving feedback, teacher view with several students, MIDI keyboard input, ukulele and bass.
+
+## Decisions
+
+| Decision | Choice | Can it change? |
+|---|---|---|
+| Name | LearnMusic | Yes. GitHub redirects old links after a rename |
+| Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
+| Hosting | Cloudflare Pages, as the app is fully static | Yes, until PR 16 |
+| Full score library | alphaTab, subject to the PR 10 trial. Fallback: VexFlow | Yes, in PR 10 |
+| Code licence | **Open.** Without one, the code is public to read but not licensed for reuse | Owner to decide |
+
+## Risks
+
+| Risk | What we do about it |
+|---|---|
+| Animation drifts from the sound | One audio clock drives everything. Tested in PR 6 |
+| Wrong chords in a song | Songs stay `draft`, with a visible label, until someone plays them through |
+| Copyrighted material gets in | Schema has no lyrics or melody fields for chord charts, and the pull request checklist asks |
+| Full score library is heavy | Loaded only on full score pages. Size measured in PR 10 |
+| Sound blocked on phones | Audio starts only after a tap, and is tested on a real iPhone |
+| Scope grows | The release line is the end of Phase 3 |
