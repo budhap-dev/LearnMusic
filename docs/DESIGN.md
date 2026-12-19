@@ -1,5 +1,7 @@
 # Design
 
+> **This is changing.** The new design is in [REDESIGN.md](REDESIGN.md), and Phase 5 in [PLAN.md](PLAN.md) builds it. Where the two differ, REDESIGN.md wins. This file describes what is live now.
+
 ## The idea: follow the light
 
 One colour, marigold, always means **play this now**. It moves across the chord timeline, strumming arrows, fretboard and keys on the same beat. Nothing else in the app uses it, so a student always knows where to look.

@@ -90,6 +90,40 @@ Each item below is one pull request. Work from top to bottom, because later item
   Uses the tuner's pitch detection to check what the student plays, as described in [PRODUCT.md](PRODUCT.md#listening-to-the-student). Start with a trial: record how often it is right for single notes and for chords, on a real guitar and a real piano. Then build only the parts that are reliable.
   *Done when:* the trial results are in [ARCHITECTURE.md](ARCHITECTURE.md), and a student can play *Ode to Joy* and see which notes matched.
 
+## Phase 5: Redesign
+
+Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pictures in `docs/mockups/` and the background drawings in `docs/theme-art/`. To build the next item, paste [prompts/redesign.md](prompts/redesign.md) into an AI assistant. Build in this order. Each item must leave the live app looking finished.
+
+- [x] **PR 28. Redesign spec** (`docs/redesign`)
+  The target design, the mock-ups, this phase and the prompt.
+- [ ] **PR 29. Six music themes and new type** (`feat/new-look`)
+  Surf, Jazz club, Concert hall, Synthwave, Campfire and Record shop: the colours, the three page gradients and the background pictures. Also the Anybody font, `ChordName`, plain buttons and corners, the theme tiles and Lights in Settings, and a theme for each instrument. Old colour names point at the new ones. `Scene`, `Motif` and the five old themes go.
+  *Done when:* every page looks right in all six themes, light and dark, the new contrast checks pass at both ends of each gradient and over the pictures, and a student's old theme carries over.
+- [ ] **PR 30. The neck and the keyboard** (`feat/neck-and-keys`)
+  `Neck` and `Keys`, upright and sideways, with inlays, lit strings and left-handed mode. Chord diagrams, the fretboard, tab, staff, hands and pictures move onto a dark ground.
+  *Done when:* `/lab` shows each part in every theme, and lessons still read clearly.
+- [ ] **PR 31. Learn page** (`feat/learn-page`)
+  The path as a neck or keyboard, in place of Home and Path. Four items in the navigation, and links in the header on desktop. Old `/path` links still work.
+  *Done when:* a student can start, carry on, repeat or skip ahead on both instruments, and done, next and later can be told apart without colour.
+- [ ] **PR 32. Progress** (`feat/progress`)
+  Coming back from a lesson, the Land, Open and Ring animations, the end of a stage, and All stages at `/stages`. The separate finish screen goes.
+  *Done when:* finishing a lesson shows the note land once and not on a reload, and the whole guitar course fits on a 390 by 844 screen.
+- [ ] **PR 33. Song player** (`feat/song-player`)
+  `Lane` and `SongParts`, the neck or keyboard across the screen, the Set up panel, and the sideways and desktop layouts. Lessons with a player use the same parts. Full scores move onto the lane.
+  *Done when:* marigold appears only on the lane and on the neck or keys, and `/lab` still measures sound and picture within 25 ms.
+- [ ] **PR 34. Lessons** (`feat/lesson-look`)
+  Phase buttons, Next buttons that say what comes next, and strings that can be played by touch.
+  *Done when:* every lesson opens with its steps in the right order, including `guitar-1-06` and `piano-1-02`.
+- [ ] **PR 35. Songs and tuner** (`feat/songs-and-tuner`)
+  Songs grouped by how close the student is, with chords shown as learned or still to learn. The tuner on the neck.
+  *Done when:* the groups match the finished lessons on both instruments, and unchecked songs still say so.
+- [ ] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)
+  The six theme animations, the stage tune, the movement of the background pictures, and the Zoom, Swap, Repaint, First strum and Learned animations.
+  *Done when:* each runs at 60 frames a second on a mid-range phone, stops when the page is left, and has a still version for reduced motion.
+- [ ] **PR 37. Finish the redesign** (`chore/finish-redesign`)
+  Remove the old colour names and unused code. Check every screen against the checklist in [REDESIGN.md](REDESIGN.md). Draw the app icon again in the new colours. Move the last rules into [DESIGN.md](DESIGN.md), then delete `REDESIGN.md`, its prompt, the mock-ups and `docs/theme-art/`, once the drawings live in `src/`.
+  *Done when:* Lighthouse is still 90 or more for performance and 100 for accessibility, and the phone check in [RELEASE.md](RELEASE.md) passes again.
+
 ## Later
 
 Ideas go here, not into a current pull request: a metronome and a chord finder on the Tools page, teacher view with several students, MIDI keyboard input, ukulele and bass.
@@ -109,6 +143,7 @@ More full scores, after the first five. Check each one's rights as described in 
 | Decision | Choice | Can it change? |
 |---|---|---|
 | Name | Pick & Keys, after the logo. Chosen by the owner on 19 December 2026. The repo and the storage on the device keep the first name, `LearnMusic` | Yes, but a new web address loses saved progress |
+| Design | The instrument is the interface, as in [REDESIGN.md](REDESIGN.md). Six music themes, with background pictures and three gradients, replace the first five. Chosen on 19 December 2026 | Yes |
 | Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
 | Hosting | Vercel, as the app is fully static. Chosen by the owner on 19 December 2026 | Yes. Progress does not follow to a new address |
 | Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). | No |
