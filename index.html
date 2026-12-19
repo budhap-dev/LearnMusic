@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-palette="sunset">
+<html lang="en" data-palette="surf">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,6 +7,7 @@
       name="description"
       content="Learn guitar and piano step by step, with animated diagrams that show you what to play and when."
     />
+    <meta name="theme-color" content="#b9dacd" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -16,9 +17,14 @@
       // flashes. src/storage/preferences.ts owns this data and checks it properly.
       try {
         const saved = JSON.parse(localStorage.getItem('learnmusic:preferences')) ?? {};
-        for (const name of ['theme', 'palette', 'motion', 'instrument']) {
-          if (saved[name]) document.documentElement.dataset[name] = saved[name];
+        const data = document.documentElement.dataset;
+        for (const name of ['theme', 'motion', 'instrument']) {
+          if (saved[name]) data[name] = saved[name];
         }
+        // Each instrument has its own theme. "palette" was one theme for both, before the redesign.
+        const piano = saved.instrument === 'piano';
+        const old = { campfire: 'folk', neon: 'synth', lounge: 'vinyl', blossom: 'hall' }[saved.palette];
+        data.palette = saved[piano ? 'pianoPalette' : 'guitarPalette'] ?? old ?? (piano ? 'hall' : 'surf');
       } catch {
         // Nothing saved, or storage is blocked. The defaults apply.
       }
