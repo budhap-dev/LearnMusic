@@ -69,6 +69,7 @@
   --color-lane-block: var(--lane-block);
   --color-wood: var(--wood);
   --color-felt: var(--felt);
+  --color-spark: var(--spark);
   --color-tint: var(--tint);
   --color-on-text: var(--on-text);
   --color-on-finger: var(--on-finger);
@@ -501,6 +502,166 @@
 }
 @utility animate-ring-down {
   animation: ring-down 600ms linear;
+}
+
+/* A wave along the strings. Each one starts a little after the one before. */
+@keyframes wave-across {
+  12% { transform: translateX(-9px); }
+  36% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  82% { transform: translateX(3px); }
+}
+@utility animate-wave-across {
+  animation: wave-across 900ms ease-in-out;
+}
+@keyframes wave-down {
+  12% { transform: translateY(-9px); }
+  36% { transform: translateY(8px); }
+  60% { transform: translateY(-5px); }
+  82% { transform: translateY(3px); }
+}
+@utility animate-wave-down {
+  animation: wave-down 900ms ease-in-out;
+}
+
+/* The moving pieces of a theme, in src/app/components/themeMoves.tsx. Each sets how far it goes. */
+@keyframes smoke {
+  from { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  33% { transform: translate(var(--sway), calc(var(--rise) * 0.33)); }
+  66% { opacity: 1; transform: translate(calc(var(--sway) * -1), calc(var(--rise) * 0.66)); }
+  to { opacity: 0; transform: translate(0, var(--rise)); }
+}
+@utility animate-smoke {
+  animation: smoke 1800ms ease-in-out both;
+}
+@utility animate-firefly {
+  animation: smoke 1700ms ease-in-out both;
+}
+@keyframes glide {
+  from { opacity: 0; transform: translate(0, 0); }
+  10%,
+  85% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+@utility animate-glide {
+  animation: glide 1500ms linear both;
+}
+@keyframes level {
+  from,
+  20%,
+  40%,
+  60%,
+  80% { transform: scaleY(0.08); }
+  10% { transform: scaleY(0.8); }
+  30% { transform: scaleY(1); }
+  50% { transform: scaleY(0.65); }
+  70% { transform: scaleY(0.9); }
+  90% { transform: scaleY(0.5); }
+  to { transform: scaleY(0); }
+}
+@utility animate-level {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: level 1700ms ease-in-out both;
+}
+@keyframes roll {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+}
+@utility animate-roll {
+  animation: roll 1800ms cubic-bezier(0.35, 0, 0.65, 1) both;
+}
+
+/* The background drawings: each rises into place, then the main one makes one small movement. */
+@keyframes drift-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@utility animate-drift-in {
+  animation: drift-in 380ms var(--ease-settle) backwards;
+}
+@keyframes rock {
+  25% { transform: rotate(4deg); }
+  55% { transform: rotate(-2.5deg); }
+  80% { transform: rotate(1deg); }
+}
+@utility animate-rock {
+  transform-origin: 50% 90%;
+  animation: rock 1400ms ease-in-out 500ms;
+}
+@keyframes sway {
+  25%,
+  75% { transform: rotate(5deg); }
+  50% { transform: rotate(-3deg); }
+}
+@utility animate-sway {
+  transform-origin: 50% 90%;
+  animation: sway 1800ms ease-in-out 500ms;
+}
+@keyframes lift {
+  40% { transform: translateY(-6px); }
+  75% { transform: translateY(1.5px); }
+}
+@utility animate-lift {
+  animation: lift 1000ms ease-in-out 500ms;
+}
+@keyframes sunrise {
+  from { transform: translateY(40px); }
+}
+@utility animate-sunrise {
+  animation: sunrise 1600ms var(--ease-settle) 300ms backwards;
+}
+@keyframes spin-down {
+  from { transform: rotate(-360deg); }
+}
+@utility animate-spin-down {
+  animation: spin-down 1900ms cubic-bezier(0.1, 0.6, 0.3, 1) 500ms;
+}
+
+/* The outline of a chord filling in, once the student has learned it. */
+@keyframes fill-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+@utility animate-fill-in {
+  animation: fill-in 400ms var(--ease-settle) 300ms backwards;
+}
+
+/*
+ * A new theme growing as a circle over the old one, in src/app/repaint.ts. Both lie behind the
+ * page, so nothing on it stops working.
+ */
+.paint-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.paint-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--bg), var(--bg-2));
+}
+.paint-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* A copy of a neck or of keys that is on its way out, in src/app/ghost.ts. */
+.ghost-box {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.ghost {
+  position: absolute;
+  margin: 0;
+}
+.ghost * {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

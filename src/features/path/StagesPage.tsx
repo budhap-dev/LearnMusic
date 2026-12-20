@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { Page } from '../../app/components/Page.tsx';
 import { useMedia } from '../../app/useMedia.ts';
@@ -7,6 +8,7 @@ import { useProgress } from '../../storage/progress.ts';
 import { CourseKeys, CourseNeck } from './Course.tsx';
 import { currentStage, idsOf, lessonsDone, linkTo, nextStep, pathFor, statusOf } from './steps.ts';
 import { useSizes } from './useSizes.ts';
+import { useZoom } from './useZoom.ts';
 
 /** The room for a stage that is not written yet, in steps on the desktop and in pixels on a phone. */
 const EMPTY = { steps: 8, height: 88 };
@@ -19,6 +21,8 @@ export function StagesPage() {
   const tall = useMedia('(min-height: 50rem)');
   const path = pathFor(instrument);
   const { ref, sizes } = useSizes<HTMLOListElement>(wide ? 'width' : 'height', `${instrument} ${wide} ${ready}`);
+  const picture = useRef<HTMLDivElement>(null);
+  useZoom({ page: 'course', instrument, sideways: wide, picture, names: ref, ready: sizes.length > 0 });
   if (!ready) return null; // For a moment, until saved progress has been read.
 
   const next = nextStep(path, done);
@@ -62,6 +66,8 @@ export function StagesPage() {
 
       <div className={`relative ${wide ? '-mx-8 -mb-8' : ''}`}>
         <div
+          ref={picture}
+          data-picture
           className={wide ? 'absolute inset-x-0 top-0' : `absolute top-0 ${guitar ? 'left-0' : '-left-4'}`}
           style={wide ? { height: breadth } : { width: guitar ? breadth : breadth + 17 }}
         >

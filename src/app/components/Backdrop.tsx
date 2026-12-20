@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { paletteOf, usePreferences } from '../../storage/preferences.ts';
 import { themes, tilt } from '../themes.ts';
 import { Drawing } from './Drawing.tsx';
@@ -18,17 +19,33 @@ const placesAboveNeck = [
   'hidden lg:block lg:left-[66%] lg:top-80 lg:size-38 short:hidden',
 ];
 
+/** Whether the drawings have moved in this visit. */
+let seen = false;
+
 /**
  * The theme's drawings, very faint, behind a page. Never in a lesson or a song, where
  * nothing may compete with the neck. The opacity is set once, so overlaps get no darker.
+ * They move when they are first seen in a visit, and when the theme changes.
  */
 export function Backdrop({ aboveNeck = false }: { aboveNeck?: boolean }) {
   const palette = paletteOf(usePreferences());
+  const [shown, setShown] = useState(() => ({ palette, moves: !seen }));
+  if (shown.palette !== palette) setShown({ palette, moves: true });
+  useEffect(() => {
+    seen = true;
+  }, []);
   return (
     <div aria-hidden="true" className="backdrop pointer-events-none fixed inset-0 -z-1 overflow-hidden opacity-(--picture)">
       {themes[palette].drawings.map((name, i) => (
-        <div key={name} className={`absolute ${(aboveNeck ? placesAboveNeck : places)[i]}`} style={{ rotate: `${tilt[name] ?? 0}deg` }}>
-          <Drawing name={name} className="size-full" />
+        <div key={name} className={`absolute ${(aboveNeck ? placesAboveNeck : places)[i]}`}>
+          <div
+            className={`size-full ${shown.moves ? 'decor animate-drift-in' : ''}`}
+            style={shown.moves ? { animationDelay: `${i * 80}ms` } : undefined}
+          >
+            <div className="size-full" style={{ rotate: `${tilt[name] ?? 0}deg` }}>
+              <Drawing name={name} className={`size-full ${shown.moves && i === 0 ? `decor ${themes[palette].move}` : ''}`} />
+            </div>
+          </div>
         </div>
       ))}
     </div>

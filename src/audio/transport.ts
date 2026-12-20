@@ -4,9 +4,11 @@ import 'tone/build/esm/core/clock/Transport.js';
 import { Context } from 'tone/build/esm/core/context/Context.js';
 import { getContext, setContext } from 'tone/build/esm/core/Global.js';
 import { drumBar, type DrumId, type DrumSound } from '../music/drums.ts';
-import { buffer, fade, hush, mutedBuffer, noteBuffer, openOutput, output, play, ring } from './output.ts';
+import { buffer, fade, heardNow, hush, mutedBuffer, noteBuffer, openOutput, output, play, ring } from './output.ts';
 import { click, hat, kick, snare } from './tones.ts';
 import { trackLength, type Track } from './track.ts';
+
+export { heardNow };
 
 // The only source of musical time in the app. Sounds are scheduled here, slightly
 // ahead, on the audio clock. Diagrams ask `beatNow()` where the music is and draw that.
@@ -67,11 +69,6 @@ function wake() {
       if (getTransport().state === 'stopped') change({ status: 'stopped' });
     });
   }
-}
-
-/** The moment being heard now. Sound takes time to reach the speaker, or longer to headphones. */
-export function heardNow(): number {
-  return output.currentTime - (output.outputLatency || output.baseLatency || 0);
 }
 
 const drumSounds = { kick, snare, hat };

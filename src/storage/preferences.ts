@@ -96,6 +96,9 @@ export function setPreferences(change: Partial<Preferences>) {
   update(next);
 }
 
+/** The settings now, for code outside a component. */
+export const getPreferences = () => current;
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);

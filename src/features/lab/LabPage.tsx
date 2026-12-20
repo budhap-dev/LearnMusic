@@ -11,7 +11,10 @@ import { describeVoicing } from '../../diagrams/describe.ts';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { noteAt } from '../../music/guitar.ts';
 import { usePreferences, type Palette } from '../../storage/preferences.ts';
+import { Drawing } from '../../app/components/Drawing.tsx';
+import { MOVES, themeMoves } from '../../app/components/themeMoves.tsx';
 import { themes } from '../../app/themes.ts';
+import { useMoment } from '../../app/useMoment.ts';
 import { Page } from '../../app/components/Page.tsx';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { SongParts } from '../player/SongParts.tsx';
@@ -26,6 +29,28 @@ const parts = [
   { label: 'Chorus', bars: 8 },
   { label: 'Outro', bars: 4 },
 ];
+
+/** What a theme does on the neck, on the keys and behind the page. */
+function ThemeAnimation({ id, leftHanded }: { id: Palette; leftHanded: boolean }) {
+  const [moving, start] = useMoment(MOVES);
+  const { drawings, move } = themes[id];
+  return (
+    <>
+      <div className="flex items-center justify-between px-3">
+        <button type="button" onClick={start} className="btn btn-primary">
+          Move {themes[id].label}
+        </button>
+        <Drawing name={drawings[0]} className={`size-20 ${moving ? `decor ${move}` : ''}`} />
+      </div>
+      <Neck sideways length={390} breadth={120} head={24} frets={5} leftHanded={leftHanded} moves={moving ? themeMoves(id, 'guitar') : undefined} className="w-full" />
+      <div className="flex justify-between px-3">
+        <Neck length={300} breadth={132} frets={5} leftHanded={leftHanded} edges moves={moving ? themeMoves(id, 'guitar') : undefined} className="w-1/3" />
+        <Keys upright to="C5" depth={150} moves={moving ? themeMoves(id, 'piano') : undefined} className="w-1/3" />
+      </div>
+      <Keys from="C4" to="E5" names="none" depth={130} moves={moving ? themeMoves(id, 'piano') : undefined} className="w-full" />
+    </>
+  );
+}
 
 /** Every diagram in one place, for checking them by eye. */
 export function LabPage() {
@@ -78,6 +103,7 @@ export function LabPage() {
               </div>
             </InlayShape>
             <Keys from="C4" to="E5" marks={voicingOf('G', 'right').notes.map((note, i) => ({ note, finger: voicingOf('G', 'right').fingers[i] }))} className="w-full" />
+            <ThemeAnimation id={id} leftHanded={leftHanded} />
           </li>
         ))}
       </ul>

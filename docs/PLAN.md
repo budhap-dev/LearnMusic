@@ -119,7 +119,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 35. Songs and tuner** (`feat/songs-and-tuner`)
   Songs grouped by how close the student is, with chords shown as learned or still to learn. The tuner on the neck.
   *Done when:* the groups match the finished lessons on both instruments, and unchecked songs still say so.
-- [ ] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)
+- [x] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)
   The six theme animations, the stage tune, the movement of the background pictures, and the Zoom, Swap, Repaint, First strum and Learned animations.
   *Done when:* each runs at 60 frames a second on a mid-range phone, stops when the page is left, and has a still version for reduced motion.
 - [x] **PR 38. With capo mode** (`feat/with-capo`)

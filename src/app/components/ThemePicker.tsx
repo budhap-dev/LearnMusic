@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import { paletteOf, setPreferences, usePreferences, type Palette } from '../../storage/preferences.ts';
+import { paletteOf, usePreferences, type Palette } from '../../storage/preferences.ts';
+import { repaint } from '../repaint.ts';
 import { themes } from '../themes.ts';
 import { Drawing } from './Drawing.tsx';
 
@@ -33,7 +34,7 @@ export function ThemePicker() {
                 name={name}
                 value={id}
                 checked={chosen}
-                onChange={() => setPreferences({ [guitar ? 'guitarPalette' : 'pianoPalette']: id })}
+                onChange={(event) => repaint(event.currentTarget, { [guitar ? 'guitarPalette' : 'pianoPalette']: id })}
                 className="absolute inset-0 z-10 cursor-pointer appearance-none rounded-xl outline-none forced-colors:checked:border-4"
               />
               {/* Drawn over the tile, so that a thicker border moves nothing. */}

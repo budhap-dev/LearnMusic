@@ -30,7 +30,7 @@ Each theme sets these in `src/themes.css`:
 | `lane`, `lane-block` | The dark ground of diagrams, and blocks on it. The same in light and dark |
 | `wood` | The neck. The same in light and dark |
 | `felt` | The strip at the back of the piano keys, and the instruments in pictures |
-| `spark` | The moving parts of the theme's animation. Not used yet |
+| `spark` | The moving parts of the theme's animation, on the neck. On white keys they are `felt`, because `spark` is too pale to see there |
 
 These are the same in every theme, in `src/index.css`:
 
@@ -79,6 +79,7 @@ Names, drawings, tilts and inlays are in `src/app/themes.ts`. `Neck` gets the in
 - The main drawing is large and low on the right. The second is about half its size, near the top right. The other two are small. A phone shows three.
 - The opacity is set once on the whole `Backdrop`, so overlaps do not get darker.
 - It stays still while the page scrolls, takes no taps, and is hidden from screen readers.
+- The drawings rise into place when they are first seen in a visit, and when the theme changes. Then the main one makes one small movement. See "Theme animations" below.
 - On the desktop Learn page all four go above the neck.
 - It appears on every main page, the stage check and the error pages. **It never appears in a lesson or a song.**
 
@@ -133,6 +134,8 @@ The path is the instrument. Each lesson is a fret, from the nut down, or a white
 - The frets and keys take their sizes from the names beside them (`useSizes`), so a longer name never drifts away from its fret.
 
 **Coming back from a lesson.** Finishing a lesson returns here at once, with no screen in between. Its fret is still open and bare. The note lands and its string rings, or on a piano the key goes down and the tick beside it lands. Then the count changes, the next fret opens, and its button takes the focus. It plays once, and not again on a reload. Pressing any fret cuts it short.
+
+**The stage tune.** Finishing a stage check then plays the stage as a tune. On a guitar each note sounds the open string it sits on, and on a piano each step sounds its own key. The note and its string, or the key, turn `now` while they are heard. Notes are 150 ms apart, or closer in a long stage, so that the tune fits in 1.5 seconds. The theme's animation follows. Pressing a fret or leaving the page stops both. Where there can be no sound, only the animation plays.
 
 **The end of a stage.** When every lesson and the check are done, all frets are closed. Below the last one is the next stage: its name, how many lessons it has and "Start stage 3". If it is not written yet, it says "Coming later" and leads to Songs.
 
@@ -189,10 +192,31 @@ Elsewhere, short decoration is welcome: strings that ring, keys that dip. It nev
 | String | Shakes from side to side when it rings, and dies away in 600 ms |
 | Note landing | Drops from 1.9 times its size, dips to 0.88 and settles, in 300 ms |
 | Opening a fret | The other frets, notes and names slide apart in 260 ms, and what is new fades in. Everything takes its new place first and moves from the old one, so a tap always works (`useSlide`) |
+| Stage to course, and back | The neck shrinks or grows in 350 ms, so that the stage stays the same piece of neck (`useZoom`) |
+| Theme or instrument changes | The new paint grows as a circle from what was pressed, behind the page, in 350 ms (`repaint`). When the instrument changes, the neck and the keys cross-fade too |
+| First strum | The strings ring from 6 to 1, 60 ms apart, when Learn first opens in a visit. White keys dip in the same way |
+| A chord just learned | Its dashed outline on the Songs page fills in, in 400 ms, the next time the page opens |
 | Piano key | Presses down in 80 ms and releases in 120 ms |
 | Lane | Moves steadily with the music, with no jumps |
 | Page and panel changes | 200 ms fade with a small movement |
 | Buttons and cards | Shrink to 0.97 while pressed, in 100 ms |
+
+### Theme animations
+
+Each theme has one animation on the neck or keys, and one small movement of its main drawing. They play when the theme is chosen in Settings, where the piece of neck below the tiles shows them. The one on the neck also plays after a stage tune.
+
+| Theme | On the neck or keys | Main drawing |
+|---|---|---|
+| Surf | Each string swings in turn, from 6 to 1. White keys dip in turn | The guitar rocks |
+| Jazz club | 11 notes drift up and sway | The saxophone sways twice |
+| Concert hall | 9 notes glide from the nut along the strings | The piano lifts and settles |
+| Synthwave | 15 level bars jump up from the edge with string 6, or from the front of the keys | The sun rises |
+| Campfire | 16 fireflies rise and sway | The guitar rocks |
+| Record shop | One record rolls along the neck | The record turns once and slows to a stop |
+
+The pieces are in `src/app/components/themeMoves.tsx` and their movement is in `src/index.css`. They lie behind fingers and notes, there are never more than 16, they exist only while they move, and all are gone in 2.5 seconds. `/lab` has a button for each theme.
+
+### Rules
 
 - Animate only `transform` and `opacity`, at 60 frames per second on a mid-range phone.
 - Use the duration and distance variables in `src/index.css`. They become zero with reduced motion on.

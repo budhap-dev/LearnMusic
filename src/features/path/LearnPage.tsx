@@ -2,20 +2,25 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import type { LearningPath } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
+import { MOVES, themeMoves } from '../../app/components/themeMoves.tsx';
 import { Page } from '../../app/components/Page.tsx';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { useMedia } from '../../app/useMedia.ts';
+import { useMoment } from '../../app/useMoment.ts';
+import type { Moves } from '../../diagrams/Neck.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
-import { usePreferences } from '../../storage/preferences.ts';
+import { paletteOf, usePreferences } from '../../storage/preferences.ts';
 import { useProgress } from '../../storage/progress.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { StageEnd } from './StageEnd.tsx';
 import { StageList } from './StageList.tsx';
 import { StageKeys, StageNeck } from './StageNeck.tsx';
-import { capital, currentStage, ending, inWords, isFinished, lessonsDone, linkTo, nextStep, pathFor, stepsIn, type Done, type Stage, type Step } from './steps.ts';
+import { capital, checkId, currentStage, ending, inWords, isFinished, lessonsDone, linkTo, nextStep, pathFor, stepsIn, type Done, type Stage, type Step } from './steps.ts';
 import { useLanding } from './useLanding.ts';
 import { useSizes } from './useSizes.ts';
 import { useSlide } from './useSlide.ts';
+import { useStageTune } from './useStageTune.ts';
+import { useZoom } from './useZoom.ts';
 
 /** The stage in the address, or else the one the student is in. */
 export function LearnPage() {
@@ -60,8 +65,13 @@ interface View {
   done: Done;
 }
 
+/** The strings ring once in a visit, when the page first opens. */
+let strummed = false;
+const STRUM: Moves = { sweep: { kind: 'ring', gap: 60 } };
+
 function StageView({ path, stage, done: saved }: View) {
-  const { instrument, guitarHand } = usePreferences();
+  const preferences = usePreferences();
+  const { instrument, guitarHand } = preferences;
   const wide = useMedia('(min-width: 64rem)');
   const tall = useMedia('(min-height: 50rem)');
   const steps = stepsIn(instrument, stage);
@@ -77,6 +87,25 @@ function StageView({ path, stage, done: saved }: View) {
   const [chosen, setChosen] = useState<string>();
   const open = steps.find(({ id }) => id === (chosen ?? landed)) ?? steps.find(({ id }) => !done.has(id));
   const end = isFinished(instrument, stage, done) ? ending(path, stage, done) : undefined;
+
+  // Finishing a stage plays its tune, and then the theme's animation.
+  const finishes = landing && isFinished(instrument, stage, saved) && (!landing.again || landing.finished === checkId(instrument, stage.stage));
+  const [heard, setHeard] = useState(false);
+  const [moving, startMoving] = useMoment(MOVES);
+  const sounding = useStageTune(instrument, steps.length, Boolean(finishes) && moment === 'after' && !heard && !chosen, () => {
+    setHeard(true);
+    if (!still) startMoving();
+  });
+  const [strums] = useState(() => !strummed && !landing && !still);
+  useEffect(() => {
+    strummed = true;
+  }, []);
+  const [strumming, strum] = useMoment(1000);
+  useEffect(() => {
+    if (strums) strum();
+  }, [strums, strum]);
+  const decoration = moving ? themeMoves(paletteOf(preferences), instrument) : strumming ? STRUM : undefined;
+  const moves = chosen ? undefined : decoration;
 
   const button = useRef<HTMLAnchorElement>(null);
   const back = Boolean(landing) && moment === 'after';
@@ -95,6 +124,8 @@ function StageView({ path, stage, done: saved }: View) {
   const { ref, sizes } = useSizes<HTMLOListElement>(wide ? 'width' : 'height', `${open?.id} ${wide}`);
   const { ref: below, sizes: rest } = useSizes<HTMLDivElement>('height', `${wide} ${Boolean(end)}`);
   const box = useRef<HTMLDivElement>(null);
+  const picture = useRef<HTMLDivElement>(null);
+  useZoom({ page: 'stage', instrument, sideways: wide, picture, names: ref, stage: stage.stage, ready: sizes.length > 0 });
   useSlide(box, `${open?.id} ${Boolean(landed)}`, sizes, still);
 
   // The note may land further down than the screen shows.
@@ -159,12 +190,17 @@ function StageView({ path, stage, done: saved }: View) {
           )}
           <nav aria-label="Stages">
             <StageList path={path} done={done} current={stage.stage} />
+            <p className="mt-4 px-4 text-lg">
+              <AllStages />
+            </p>
           </nav>
         </div>
       )}
 
       <div ref={box} className={`relative ${wide ? '-mx-8 -mb-8' : ''}`}>
         <div
+          ref={picture}
+          data-picture
           className={wide ? 'absolute inset-x-0 top-0' : `absolute top-0 ${guitar ? 'left-0' : '-left-4'}`}
           style={wide ? { height: breadth } : { width: guitar ? breadth : breadth + 17 }}
         >
@@ -174,6 +210,8 @@ function StageView({ path, stage, done: saved }: View) {
             open={open?.id}
             landing={moment === 'land' ? landed : undefined}
             waiting={Boolean(landed)}
+            sounding={sounding}
+            moves={moves}
             sizes={sizes}
             sideways={wide}
             breadth={breadth}
