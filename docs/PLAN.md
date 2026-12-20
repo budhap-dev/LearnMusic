@@ -6,6 +6,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **Added on 19 December 2026:** PRs 22 to 24. PR 22 is built next, before PR 10.
 
+**Added on 20 December 2026:** PRs 38 and 39, asked for by the owner. They come before PR 37.
+
 **First usable release = Phases 0 to 3:** guitar stages 1 to 3, piano stages 1 and 2, three chord charts and five full scores.
 
 **Guitar first, from 19 December 2026:** the owner wants the guitar side nearly finished before more piano work. New piano lessons and piano parts wait.
@@ -108,7 +110,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 32. Progress** (`feat/progress`)
   Coming back from a lesson, the Land, Open and Ring animations, the end of a stage, and All stages at `/stages`. The separate finish screen goes.
   *Done when:* finishing a lesson shows the note land once and not on a reload, and the whole guitar course fits on a 390 by 844 screen.
-- [ ] **PR 33. Song player** (`feat/song-player`)
+- [x] **PR 33. Song player** (`feat/song-player`)
   `Lane` and `SongParts`, the neck or keyboard across the screen, the Set up panel, and the sideways and desktop layouts. Lessons with a player use the same parts. Full scores move onto the lane.
   *Done when:* marigold appears only on the lane and on the neck or keys, and `/lab` still measures sound and picture within 25 ms.
 - [ ] **PR 34. Lessons** (`feat/lesson-look`)
@@ -120,6 +122,12 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [ ] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)
   The six theme animations, the stage tune, the movement of the background pictures, and the Zoom, Swap, Repaint, First strum and Learned animations.
   *Done when:* each runs at 60 frames a second on a mid-range phone, stops when the page is left, and has a still version for reduced motion.
+- [ ] **PR 38. With capo mode** (`feat/with-capo`)
+  Asked for by the owner on 20 December 2026. One switch on a chord song, on guitar, for playing it with or without a capo, as described in [PRODUCT.md](PRODUCT.md#asked-for-by-the-owner-not-built-yet). Today the capo is a list of frets in Set up.
+  *Done when:* the switch changes the shapes and the capo fret but not the key that sounds. If the app has no diagram for a chord without the capo, it says so and never shows a wrong shape.
+- [ ] **PR 39. A sound when the instrument changes** (`feat/switch-sound`)
+  Asked for by the owner on 20 December 2026. Pressing Guitar plays one very short string, and pressing Piano one very short key, through the same audio as the rest of the app.
+  *Done when:* each press plays one sound, opening the app plays none, and the switch still works at once if sound is blocked.
 - [ ] **PR 37. Finish the redesign** (`chore/finish-redesign`)
   Remove the old colour names and unused code. Check every screen against the checklist in [REDESIGN.md](REDESIGN.md). Draw the app icon again in the new colours. Move the last rules into [DESIGN.md](DESIGN.md), then delete `REDESIGN.md`, its prompt, the mock-ups and `docs/theme-art/`, once the drawings live in `src/`.
   *Done when:* Lighthouse is still 90 or more for performance and 100 for accessibility, and the phone check in [RELEASE.md](RELEASE.md) passes again.

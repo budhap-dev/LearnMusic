@@ -39,10 +39,15 @@ for (const viewport of [
 
         const picture = page.getByRole('img', { name: diagram });
         await expect(picture).toBeInViewport({ ratio: 0.99 });
-        await insideScreen(page, 'timeline', page.getByRole('img', { name: /in order/ }));
+        await insideScreen(page, 'lane or score', page.getByRole('img', { name: /in order/ }));
         const shown = await insideScreen(page, 'diagram', picture);
         const controls = await insideScreen(page, 'controls', page.getByRole('group', { name: 'Player' }));
-        expect(shown.x + shown.width).toBeLessThanOrEqual(controls.x);
+        if (name.endsWith('chords')) {
+          const title = (await page.locator('h1 + p').boundingBox())!;
+          const chord = (await page.locator('[class*="text-"] > span > .font-heading').first().boundingBox())!;
+          expect(chord.y).toBeGreaterThanOrEqual(title.y + title.height - 1);
+        }
+        expect(controls.x + controls.width).toBeLessThanOrEqual(shown.x);
       });
     }
   });

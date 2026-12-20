@@ -157,6 +157,36 @@
     color: var(--text);
   }
 
+  /* A choice that shows its name and its value in one small button. */
+  .chip {
+    position: relative;
+    display: grid;
+    min-height: 3.5rem;
+    border-radius: 0.75rem;
+    background: var(--tint);
+    font-weight: 700;
+  }
+  .chip > span {
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .chip > select {
+    max-width: 14rem;
+    padding: 1.5rem 1rem 0.25rem;
+    border-radius: inherit;
+    appearance: none;
+    field-sizing: content;
+    cursor: pointer;
+  }
+  .chip option {
+    background: var(--bg);
+    color: var(--text);
+  }
+
   /* A row of choices. */
   .seg {
     border-radius: 0.75rem;

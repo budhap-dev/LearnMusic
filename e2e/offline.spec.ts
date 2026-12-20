@@ -94,7 +94,7 @@ test('after one visit, the whole app opens without a connection', async ({ page,
   await expect(page.getByText('Next: Em', { exact: true })).toBeVisible({ timeout: 15_000 });
 });
 
-test('a full score is kept once it has been opened, and has a simple timeline until then', async ({ page, host }) => {
+test('a full score is kept once it has been opened, and shows the notes on the lane until then', async ({ page, host }) => {
   await saveApp(page, host);
   await host.stop();
   await page.goto(host.url('/songs/ode-to-joy'));

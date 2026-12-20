@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FullScore, Tune } from '../../../content/schema.ts';
 import { Select } from '../../app/components/Select.tsx';
 import type { Instrument } from '../../storage/preferences.ts';
-import { DrumSelect } from '../player/DrumSelect.tsx';
+import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
 import { TunePlayer } from '../player/TunePlayer.tsx';
 import { parts } from './parts.ts';
 
@@ -16,6 +16,7 @@ interface Props {
 export function ScorePlayer({ song, tune, instrument }: Props) {
   const [chosen, setChosen] = useState(-1);
   const choices = parts(tune);
+  useDrums(song.drums);
 
   return (
     <div className="space-y-5">
@@ -37,7 +38,7 @@ export function ScorePlayer({ song, tune, instrument }: Props) {
             ))}
           </Select>
         )}
-        <DrumSelect start={song.drums} />
+        <DrumSelect />
       </section>
     </div>
   );

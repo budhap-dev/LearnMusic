@@ -41,7 +41,7 @@
     {
       "phase": "in-time",
       "title": "Leave the click behind",
-      "text": "Untick \"Click on each beat\" and follow the guitar alone, as you would with another player.",
+      "text": "Open Set up and untick \"Click on each beat\". Follow the guitar alone, as you would with another player.",
       "tip": "Try the same steps with a recording you love: tap, count, one strum a bar, then more.",
       "show": {
         "type": "play-song",

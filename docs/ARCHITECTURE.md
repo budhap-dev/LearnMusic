@@ -56,7 +56,7 @@ src/
   app/            router, layout, themes, background drawings
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
-  diagrams/       ChordName, Neck, ChordDiagram, Fretboard, Keys, StrumPattern, PickPattern, Timeline
+  diagrams/       ChordName, Neck, ChordDiagram, ChordBox, Fretboard, Keys, Lane
   features/       path, lesson, songs, score, player, tools, settings, lab
   storage/        settings, progress and imported files
   worker/         keeps the app on the device
@@ -116,7 +116,7 @@ Rules that follow from it:
 
 VexFlow is smaller, at 184 kB compressed before its font, but leaves line layout and reading scores to us. It stays the fallback.
 
-How it is built, in `src/features/score/`: `tex.ts` turns a tune into alphaTex, `engrave.ts` is the only file that loads alphaTab, and `ScoreStrip.tsx` slides the drawing and lights the current note. If the library cannot be loaded, the simple timeline is shown instead.
+How it is built, in `src/features/score/`: `tex.ts` turns a tune into alphaTex, `engrave.ts` is the only file that loads alphaTab, and `ScoreStrip.tsx` slides the drawing and lights the current note. If the library cannot be loaded, the lane shows the notes instead.
 
 Not tried yet: a real phone.
 
@@ -178,7 +178,7 @@ Song unlocks are worked out by comparing a song's `requires` with the `teaches` 
 
 `src/worker/sw.ts` is a small service worker of our own. After the first visit it keeps the app on the device, about 1 MB.
 
-- The score library and rare font files are kept the first time they are used. Until then, a full score opened offline shows the simple timeline.
+- The score library and rare font files are kept the first time they are used. Until then, a full score opened offline shows the notes on the lane.
 - A new version downloads in the background and waits. The student is offered it on the main pages, never in a lesson or song.
 - `scripts/release.ts` writes the list of files into the worker at build time. The worker runs only in the built app, not with `npm run dev`.
 - Browser tests block the worker, except in `e2e/offline.spec.ts`, which turns a real server off and on.

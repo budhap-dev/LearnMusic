@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { setUp } from './setUp.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -60,12 +61,14 @@ test('a check of a later stage goes back to that stage', async ({ page }) => {
 
 test('a picking pattern shows which string each finger plucks, and follows the chord', async ({ page }) => {
   await page.goto('/songs/quiet-river');
-  await page.getByRole('combobox', { name: 'Rhythm' }).selectOption({ label: 'Pick one string a beat' });
+  await setUp.open(page);
+  await setUp.choice(page, 'Rhythm').selectOption({ label: 'Pick one string a beat' });
+  await setUp.close(page);
   const pattern = page.getByRole('img', { name: /^Picking pattern/ });
   await expect(pattern).toHaveAccessibleName(
     'Picking pattern: 1 thumb on string 5, 2 index on string 3, 3 middle on string 2, 4 ring on string 1',
   );
-  await page.getByRole('combobox', { name: 'Practise' }).selectOption({ label: 'Outro' });
+  await page.getByRole('button', { name: 'Outro' }).click();
   await expect(pattern).toHaveAccessibleName(/1 thumb on string 4/);
 });
 

@@ -1,9 +1,9 @@
 import type { TrackEvent } from '../../audio/track.ts';
-import type { Strum } from '../../diagrams/StrumPattern.tsx';
+import type { Pattern, Strum } from '../../diagrams/Lane.tsx';
 import type { GuitarShape } from '../../../content/schema.ts';
 import { noteAt } from '../../music/guitar.ts';
 import { midi, noteFromMidi } from '../../music/notes.ts';
-import { pickedString, pickingSteps, type PickingId } from '../../music/picking.ts';
+import { isPicking, pickedString, pickingSteps, type PickingId } from '../../music/picking.ts';
 
 /** Raises notes by a capo. */
 export const withCapo = (notes: string[], capo: number) =>
@@ -48,6 +48,19 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
   return beatsPerBar === 4
     ? ['down', null, 'down', 'up', null, 'up', 'down', 'up']
     : Array.from({ length: beatsPerBar * 2 }, (_, i) => (i === 1 ? null : i % 2 ? 'up' : 'down'));
+}
+
+/** One bar of a rhythm for the lane, as strums or as the strings to pluck in a shape. */
+export function barPattern(id: RhythmId, beatsPerBar: number, shape?: GuitarShape): Pattern {
+  if (shape && isPicking(id)) {
+    const steps = pickingSteps(id, beatsPerBar).map((fingers) =>
+      fingers.map((finger) => ({ finger, string: pickedString(finger, shape.frets) })),
+    );
+    return { kind: 'pick', steps };
+  }
+  const steps = rhythm(id, beatsPerBar);
+  // A pianist has no up strums.
+  return shape ? { kind: 'strum', steps } : { kind: 'rhythm', steps: steps.map((step) => (step === 'up' ? 'down' : step)) };
 }
 
 /** Turns bars of chord shapes and a picking pattern into things to sound. Each chord rings until the next. */

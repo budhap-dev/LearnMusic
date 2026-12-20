@@ -4,6 +4,8 @@ import { ChordName } from '../../diagrams/ChordName.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
+import { Lane } from '../../diagrams/Lane.tsx';
+import { ChordBox } from '../../diagrams/ChordBox.tsx';
 import { InlayShape, Neck } from '../../diagrams/Neck.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
@@ -12,7 +14,16 @@ import { usePreferences, type Palette } from '../../storage/preferences.ts';
 import { themes } from '../../app/themes.ts';
 import { Page } from '../../app/components/Page.tsx';
 import { shapeOf, voicingOf } from '../chords.ts';
+import { SongParts } from '../player/SongParts.tsx';
+import { barPattern, type RhythmId } from '../player/rhythm.ts';
 import { TimingLab } from './TimingLab.tsx';
+
+const rhythms: RhythmId[] = ['folk', 'muted', 'accents', 'pick', 'pick-flow', 'pick-pinch'];
+const parts = [
+  { label: 'Verse', bars: 8 },
+  { label: 'Chorus', bars: 8 },
+  { label: 'Outro', bars: 4 },
+];
 
 /** Every diagram in one place, for checking them by eye. */
 export function LabPage() {
@@ -20,10 +31,27 @@ export function LabPage() {
   const [pressed, setPressed] = useState<{ string: number; fret: number }>();
 
   const [key, setKey] = useState<string>();
+  const [part, setPart] = useState(-1);
 
   return (
     <Page title="Lab">
       <TimingLab />
+
+      <h2>The parts of a song</h2>
+      <SongParts parts={parts} current={Math.max(0, part)} progress={0.4} only={part} onChoose={setPart} />
+
+      <h2>The lane with each kind of rhythm</h2>
+      {rhythms.map((id) => (
+        <Lane
+          key={id}
+          items={[{ beat: 0, length: 4, label: 'Am' }]}
+          length={4}
+          beatsPerBar={4}
+          beat={1}
+          pattern={barPattern(id, 4, shapeOf('Am'))}
+          description="Chords in order: Am"
+        />
+      ))}
 
       <h2>The neck and the keys in every theme</h2>
       <ul className="grid gap-6 md:grid-cols-2">
@@ -61,6 +89,13 @@ export function LabPage() {
           </li>
         ))}
       </ul>
+
+      <h2>The next chord</h2>
+      <div className="flex flex-wrap gap-4">
+        {guitarShapes.map((shape) => (
+          <ChordBox key={`${shape.chord} ${shape.name}`} shape={shape} leftHanded={leftHanded} className="w-20" />
+        ))}
+      </div>
 
       <h2>Fretboard</h2>
       <Fretboard

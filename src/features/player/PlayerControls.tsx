@@ -3,7 +3,8 @@ import { useTransport } from '../../audio/hooks.ts';
 import { Icon } from '../../app/components/icons.tsx';
 import { getState, pause, setBpm, setMetronome, start, stop } from '../../audio/transport.ts';
 
-const round = 'btn btn-quiet size-12 shrink-0 p-0 text-2xl';
+/** A lesson has one row of controls, so they are a little smaller. */
+const square = 'btn btn-quiet shrink-0 p-0 text-2xl sm:size-13 short:size-11';
 
 const toggle = () => (getState().status === 'playing' ? pause() : start());
 
@@ -16,15 +17,39 @@ function useScreenAwake(awake: boolean) {
   }, [awake]);
 }
 
-/** Play, speed and metronome. The same on every screen with moving music. Space plays and pauses. */
-export function PlayerControls() {
-  const { status, bpm, metronome } = useTransport();
+export function ClickBox() {
+  const { metronome } = useTransport();
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
+      <input
+        type="checkbox"
+        checked={metronome}
+        onChange={(event) => setMetronome(event.target.checked)}
+        className="size-6 shrink-0 accent-(--text)"
+      />
+      Click on each beat
+    </label>
+  );
+}
+
+interface Props {
+  /** The speed of the song itself, when it is known. */
+  songBpm?: number | null;
+  /** A song has room for a wide Play button, and has the click in Set up. */
+  page?: boolean;
+  click?: boolean;
+}
+
+/** Play and speed. The same on every screen with moving music. Space plays and pauses. */
+export function PlayerControls({ songBpm, page = false, click = true }: Props) {
+  const { status, bpm } = useTransport();
   const playing = status === 'playing';
+  const step = `${square} ${page ? 'size-12' : 'size-11'}`;
   useScreenAwake(playing);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const onControl = (event.target as Element).closest('button, a, input, select, summary, [role=button]');
+      const onControl = (event.target as Element).closest('button, a, input, select, summary, dialog, [role=button]');
       if (event.key !== ' ' || event.repeat || onControl) return;
       event.preventDefault();
       toggle();
@@ -34,47 +59,43 @@ export function PlayerControls() {
   }, []);
 
   return (
-    <div role="group" aria-label="Player" className="mx-auto max-w-md space-y-1">
-      <div className="flex items-center justify-between gap-2 short:flex-wrap">
-        <button type="button" aria-label="Slower" className={round} onClick={() => setBpm(bpm - 5)}>
-          −
-        </button>
-        <output aria-label="Speed" className="w-14 text-center leading-tight">
-          <span className="block text-2xl font-bold">{bpm}</span>
-          <span className="block text-sm text-muted">speed</span>
-        </output>
-        <button type="button" aria-label="Faster" className={round} onClick={() => setBpm(bpm + 5)}>
-          +
-        </button>
+    <div role="group" aria-label="Player" className={page ? 'mx-auto max-w-xl' : 'mx-auto max-w-md'}>
+      <div className={`flex items-center gap-2 short:flex-wrap ${page ? 'flex-wrap sm:flex-nowrap sm:gap-4' : ''}`}>
+        <div className="flex items-center gap-1 short:w-full short:justify-between">
+          <button type="button" aria-label="Slower" className={step} onClick={() => setBpm(bpm - 5)}>
+            −
+          </button>
+          <output aria-label="Speed" className={`text-center leading-tight ${songBpm ? (page ? 'w-21' : 'w-18') : 'w-12'}`}>
+            <span className="block font-heading text-2xl font-bold">{bpm}</span>{' '}
+            <span className={`block ${page ? 'text-sm' : 'text-xs'} short:text-xs`}>
+              {songBpm ? `${Math.round((bpm / songBpm) * 100)}% speed` : 'speed'}
+            </span>
+          </output>
+          <button type="button" aria-label="Faster" className={step} onClick={() => setBpm(bpm + 5)}>
+            +
+          </button>
+        </div>
         <button
           type="button"
           onClick={toggle}
-          className="btn btn-primary min-h-15 w-34 px-2 short:min-h-12 short:w-full"
+          className={`btn btn-primary min-w-24 grow px-2 short:min-h-12 ${
+            page ? 'min-h-16 text-xl max-sm:order-last max-sm:w-full short:order-none short:w-auto' : 'min-h-13'
+          }`}
         >
-          <Icon name={playing ? 'pause' : 'play'} />
+          <Icon name={playing ? 'pause' : 'play'} className="size-5" />
           {playing ? 'Pause' : 'Play'}
         </button>
-      </div>
-      <div className="flex items-center justify-between short:flex-col short:items-start">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
-          <input
-            type="checkbox"
-            checked={metronome}
-            onChange={(event) => setMetronome(event.target.checked)}
-            className="size-6 accent-(--text)"
-          />
-          Click on each beat
-        </label>
         <button
           type="button"
+          aria-label="Start again"
           onClick={stop}
           disabled={status === 'stopped'}
-          className="inline-flex min-h-11 items-center gap-1.5 px-2 font-semibold underline disabled:text-muted disabled:no-underline"
+          className={`${step} ${page ? 'max-sm:ml-auto short:ml-0' : ''}`}
         >
-          <Icon name="again" className="size-5" />
-          Start again
+          <Icon name="again" />
         </button>
       </div>
+      {click && <ClickBox />}
     </div>
   );
 }

@@ -39,32 +39,36 @@ export function ChordDiagram({
   const highest = Math.max(0, ...pressed);
   const firstFret = highest <= frets ? 1 : Math.min(...pressed);
   const marks = progress < 0.5 || !next ? shape : next;
-  const head = breadth / 8;
+  const head = Math.min(breadth / 8, 34);
 
-  const draw = ({ at, gap }: NeckView) => (
-    <>
-      {marks.frets.map((fret, index) => {
-        const { x, y } = at(6 - index, 0);
-        const mark = gap * 0.17;
-        if (fret === 0) return <circle key={index} cx={x} cy={y} r={mark * 1.15} fill="none" className="stroke-bone" strokeWidth="3" />;
-        if (fret !== 'x') return null;
-        return (
-          <path
-            key={index}
-            d={`M${x - mark} ${y - mark}l${mark * 2} ${mark * 2}m0 ${-mark * 2}l${-mark * 2} ${mark * 2}`}
-            className="stroke-bone"
-            strokeWidth="3.5"
-          />
-        );
-      })}
-      {firstFret > 1 && (
-        <text {...(sideways ? { x: at(1, firstFret).x, y: 14 } : { x: 10, y: at(1, firstFret).y + 5 })} fontSize="15" className="fill-bone">
-          {firstFret}
-        </text>
-      )}
-      <Fingers shape={shape} next={next} progress={progress} at={at} r={gap * 0.46} />
-    </>
-  );
+  const draw = ({ at, gap, cell }: NeckView) => {
+    const last = cell(1, firstFret + frets - 1);
+    const r = Math.min(gap * 0.46, (sideways ? last.width : last.height) * 0.44, 26);
+    return (
+      <>
+        {marks.frets.map((fret, index) => {
+          const { x, y } = at(6 - index, 0);
+          const mark = Math.min(gap * 0.17, 8);
+          if (fret === 0) return <circle key={index} cx={x} cy={y} r={mark * 1.15} fill="none" className="stroke-bone" strokeWidth="3" />;
+          if (fret !== 'x') return null;
+          return (
+            <path
+              key={index}
+              d={`M${x - mark} ${y - mark}l${mark * 2} ${mark * 2}m0 ${-mark * 2}l${-mark * 2} ${mark * 2}`}
+              className="stroke-bone"
+              strokeWidth="3.5"
+            />
+          );
+        })}
+        {firstFret > 1 && (
+          <text {...(sideways ? { x: at(1, firstFret).x, y: 14 } : { x: 10, y: at(1, firstFret).y + 5 })} fontSize="15" className="fill-bone">
+            {firstFret}
+          </text>
+        )}
+        <Fingers shape={shape} next={next} progress={progress} at={at} r={r} />
+      </>
+    );
+  };
 
   return (
     <Neck

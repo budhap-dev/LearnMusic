@@ -55,7 +55,7 @@ test('the score keeps the colours of the theme and is accessible', async ({ page
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
-test('without the score library, the simple timeline is shown instead', async ({ page }) => {
+test('without the score library, the lane shows the notes instead', async ({ page }) => {
   await page.route('**/engrave-*.js', (route) => route.abort());
   await page.goto('/songs/ode-to-joy');
   await expect(score(page)).toBeVisible();

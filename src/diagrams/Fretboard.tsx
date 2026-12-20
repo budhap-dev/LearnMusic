@@ -15,6 +15,9 @@ export interface FretboardNote {
 interface Props {
   notes?: readonly FretboardNote[];
   frets?: number;
+  /** The size of the picture along the strings and across them. */
+  length?: number;
+  breadth?: number;
   leftHanded?: boolean;
   /** Describes the picture for people who cannot see it. */
   description: string;
@@ -27,6 +30,8 @@ interface Props {
 export function Fretboard({
   notes = [],
   frets = 4,
+  length = 400,
+  breadth = 216,
   leftHanded = false,
   description,
   onPress,
@@ -34,8 +39,8 @@ export function Fretboard({
 }: Props) {
   return (
     <Neck
-      length={400}
-      breadth={216}
+      length={length}
+      breadth={breadth}
       head={52}
       sideways
       leftHanded={leftHanded}
@@ -48,7 +53,7 @@ export function Fretboard({
       {({ at, cell, gap }) => (
         <>
           {[1, 2, 3, 4, 5, 6].map((string) => (
-            <text key={string} x={leftHanded ? 391 : 9} y={at(string, 0).y + 5} fontSize="13" className="fill-bone">
+            <text key={string} x={leftHanded ? length - 9 : 9} y={at(string, 0).y + 5} fontSize="13" className="fill-bone">
               {string}
             </text>
           ))}
@@ -67,7 +72,7 @@ export function Fretboard({
             )}
           {notes.map(({ string, fret, finger, active, label }) => {
             const { x, y } = at(string, fret);
-            const r = gap * (active ? 0.48 : 0.42);
+            const r = Math.min(gap, 38) * (active ? 0.48 : 0.42);
             return (
               <g
                 key={`${string}-${fret}`}
