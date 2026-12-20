@@ -1,7 +1,7 @@
 import type { GuitarShape } from '../../../content/schema.ts';
 import { Fingers } from '../../diagrams/Fingers.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
-import { Neck, NUT, type NeckView } from '../../diagrams/Neck.tsx';
+import { Neck, NUT, type Moves, type NeckView } from '../../diagrams/Neck.tsx';
 import { keysFor, stringOf, type Done, type Step } from './steps.ts';
 
 interface Props {
@@ -21,6 +21,9 @@ interface Props {
   rest?: number;
   /** The note of the open step is about to land, so its fret is bare. */
   waiting?: boolean;
+  /** The step that sounds now, from 0, while the stage plays its tune. */
+  sounding?: number | null;
+  moves?: Moves;
 }
 
 const TICK = 'M-7.5 .5l5 5.5 10-11.5';
@@ -67,7 +70,7 @@ function ChordInFret({ shape, view, fret, sideways, leftHanded, breadth }: {
  * The steps of a stage as keys. Finished ones are in a shade. The tick, the number and the
  * name are beside each key.
  */
-export function StageKeys({ steps, done, landing, sizes, sideways, breadth }: Props) {
+export function StageKeys({ steps, done, landing, sizes, sideways, breadth, sounding, moves }: Props) {
   const notes = keysFor(steps.length);
   return (
     <Keys
@@ -76,20 +79,26 @@ export function StageKeys({ steps, done, landing, sizes, sideways, breadth }: Pr
       sizes={sizes}
       depth={breadth}
       names="all"
-      marks={steps.flatMap(({ id }, i) => (done.has(id) ? [{ note: notes[i]!, done: true, lands: id === landing }] : []))}
+      marks={steps.flatMap(({ id }, i) =>
+        done.has(id) ? [{ note: notes[i]!, done: true, lands: id === landing, active: i === sounding }] : [],
+      )}
+      moves={moves}
       className="block w-full"
     />
   );
 }
 
 /** The steps of a stage as frets: a pearl note for a finished one, and the next one open. */
-export function StageNeck({ steps, done, open, landing, sizes, sideways, breadth, leftHanded = false, rest = 0, waiting = false }: Props) {
+export function StageNeck({ steps, done, open, landing, sizes, sideways, breadth, leftHanded = false, rest = 0, waiting = false, sounding = null, moves }: Props) {
   const wires = sizes.map((_, i) => sizes.slice(0, i + 1).reduce((sum, size) => sum + size, 0));
   const end = wires.at(-1) ?? 0;
   const head = sideways ? 30 : 0;
   const last = steps.length;
   const r = sideways ? breadth * 0.08 : 16;
   const landed = steps.find(({ id }) => id === landing);
+  const sounds = sounding === null ? undefined : steps[sounding];
+  // Two notes in a row can be on one string, so each step has its own number.
+  const ringing = sounds ? { [stringOf(sounds.number)]: sounds.number + 1 } : landed && { [stringOf(landed.number)]: 1 };
 
   return (
     <Neck
@@ -100,7 +109,9 @@ export function StageNeck({ steps, done, open, landing, sizes, sideways, breadth
       head={head}
       wires={wires}
       edges={!sideways}
-      ringing={landed && { [stringOf(landed.number)]: 1 }}
+      ringing={ringing}
+      lit={sounds && [stringOf(sounds.number)]}
+      moves={moves}
       inlays={(fret) => {
         const step = steps[fret - 1];
         if (!step || done.has(step.id) || step.id === open) return 0;
@@ -137,10 +148,10 @@ export function StageNeck({ steps, done, open, landing, sizes, sideways, breadth
               const x = sideways ? middle.x : string.x;
               const y = sideways ? string.y : middle.y;
               return (
-                <g key={id} data-done={id} data-slide={`note ${id}`}>
+                <g key={id} data-done={id} data-sounding={id === sounds?.id || undefined} data-slide={`note ${id}`}>
                   <g transform={`translate(${x} ${y})`}>
                     <g className={id === landing ? 'decor animate-land' : undefined}>
-                      <circle r={r} className="fill-pearl" />
+                      <circle r={r} className={id === sounds?.id ? 'fill-now' : 'fill-pearl'} />
                       <path
                         d={TICK}
                         transform={`scale(${r / 16})`}

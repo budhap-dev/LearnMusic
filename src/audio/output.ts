@@ -17,6 +17,11 @@ export function openOutput() {
   if (output.state !== 'running') output.resume().catch(() => undefined);
 }
 
+/** The moment being heard now. Sound takes time to reach the speaker, or longer to headphones. */
+export function heardNow(): number {
+  return output.currentTime - (output.outputLatency || output.baseLatency || 0);
+}
+
 export function buffer(name: string, make: (sampleRate: number) => Float32Array): AudioBuffer {
   let found = buffers.get(name);
   if (!found) {

@@ -8,6 +8,7 @@ import { ChordName } from '../../diagrams/ChordName.tsx';
 import { songs } from '../../generated/songs.ts';
 import type { Instrument } from '../../storage/preferences.ts';
 import { chordsIn, grouped, restToLearn, search, type Filters, type GroupId } from './library.ts';
+import { useBefore } from './useNewChords.ts';
 import { useReadiness } from './useSongs.ts';
 
 const kinds = [
@@ -22,25 +23,42 @@ const field = 'field text-lg';
 /** The closer the song, the lighter the band behind it. */
 const bands: Record<GroupId, string> = { ready: 'pearl', close: 'bg-surface', far: '' };
 
+interface ChordProps {
+  name: string;
+  learned: boolean;
+  /** Learned since the page was last open, so its outline fills in. */
+  isNew: boolean;
+}
+
 /** A solid block is a chord the student knows. A dashed one is still to learn. */
-function Chord({ name, learned }: { name: string; learned: boolean }) {
+function Chord({ name, learned, isNew }: ChordProps) {
+  const block = 'grid place-items-center rounded-lg border-2 px-1.5';
+  const outline = `${block} border-dashed border-text`;
   return (
-    <span
-      className={`grid h-8.5 min-w-10 place-items-center rounded-lg border-2 px-1.5 text-[1.0625rem] ${
-        learned ? 'border-text bg-text text-on-text' : 'border-dashed border-text'
-      }`}
-    >
+    <span className="relative grid h-8.5 min-w-10 text-[1.0625rem]">
       <span className="sr-only">
         {name}, {learned ? 'learned' : 'still to learn'}.
       </span>
-      <span aria-hidden="true">
+      {isNew && <span aria-hidden="true" className={`absolute inset-0 ${outline}`} />}
+      <span
+        aria-hidden="true"
+        className={learned ? `${block} border-text bg-text text-on-text ${isNew ? 'decor animate-fill-in' : ''}` : outline}
+      >
         <ChordName list>{name}</ChordName>
       </span>
     </span>
   );
 }
 
-function Row({ song, instrument, missing }: { song: Song; instrument: Instrument; missing: string[] }) {
+interface RowProps {
+  song: Song;
+  instrument: Instrument;
+  missing: string[];
+  /** What was missing when the page was last open. */
+  before: string[];
+}
+
+function Row({ song, instrument, missing, before }: RowProps) {
   const chords = chordsIn(song, instrument, missing);
   const rest = restToLearn(song, missing);
   const capo = instrument === 'guitar' && song.kind === 'chord-chart' ? song.guitar.capo : 0;
@@ -56,7 +74,7 @@ function Row({ song, instrument, missing }: { song: Song; instrument: Instrument
       {chords.length > 0 && (
         <span className="flex flex-wrap gap-1.25">
           {chords.map((chord) => (
-            <Chord key={chord.name} {...chord} />
+            <Chord key={chord.name} {...chord} isNew={chord.learned && before.includes(`chord:${chord.name}`)} />
           ))}
         </span>
       )}
@@ -66,6 +84,7 @@ function Row({ song, instrument, missing }: { song: Song; instrument: Instrument
 
 export function SongsPage() {
   const { instrument, missing } = useReadiness();
+  const before = useBefore();
   const [filters, setFilters] = useState(everything);
   const [searching, setSearching] = useState(false);
   const box = useRef<HTMLInputElement>(null);
@@ -158,7 +177,7 @@ export function SongsPage() {
             <ul className="grid max-w-6xl gap-x-16 lg:grid-cols-2">
               {group.songs.map((song) => (
                 <li key={song.id}>
-                  <Row song={song} instrument={instrument} missing={missing(song)} />
+                  <Row song={song} instrument={instrument} missing={missing(song)} before={before(song)} />
                 </li>
               ))}
             </ul>

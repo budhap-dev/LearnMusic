@@ -1,4 +1,5 @@
 import { isBlackKey, midi, noteFromMidi, pitchClass } from '../music/notes.ts';
+import type { Area, Moves } from './Neck.tsx';
 import { pressProps } from './press.ts';
 
 export interface KeyMark {
@@ -32,6 +33,8 @@ interface Props {
   sizes?: readonly number[];
   /** Fills a box of this size, in place of `depth` and `sizes`. */
   box?: { width: number; height: number };
+  /** Decoration for a moment. It goes over the keys, and in a sweep the white keys dip in turn. */
+  moves?: Moves;
   /** Describes the picture. Without it, the picture is hidden from screen readers. */
   description?: string;
   /** Makes every key a button. */
@@ -52,6 +55,7 @@ export function Keys({
   depth: long = 172,
   sizes,
   box: fill,
+  moves,
   description,
   onPress,
   className,
@@ -90,7 +94,11 @@ export function Keys({
     };
   });
 
+  const { sweep } = moves ?? {};
+  const dip = upright ? 'animate-press-in' : 'animate-press-down';
+
   const drawKey = ({ note, black, along, width, mark }: (typeof keys)[number]) => {
+    const dips = mark?.lands || (sweep && !black);
     const length = black ? depth * 0.6 : depth;
     const centre = along + width / 2;
     const r = black ? finger.black : finger.white;
@@ -102,8 +110,9 @@ export function Keys({
       <g key={note} data-slide={`key ${note}`} data-stretch={!black || undefined}>
         <g
           className={`piano-key ${mark?.active ? (upright ? 'piano-key-in' : 'piano-key-down') : ''} ${
-            mark?.lands ? `decor ${upright ? 'animate-press-in' : 'animate-press-down'}` : ''
+            dips ? `decor ${dip}` : ''
           }`}
+          style={sweep && { animationDelay: `${white.indexOf(note) * sweep.gap}ms` }}
           data-note={note}
           data-active={mark?.active || undefined}
         >
@@ -170,6 +179,7 @@ export function Keys({
   };
 
   const { width, height } = box(0, 0, total, felt + depth + 5);
+  const area: Area = { width, height, sideways: !upright, leftHanded: false, base: upright ? 'right' : 'bottom' };
   return (
     <svg
       role={description ? (onPress ? 'group' : 'img') : undefined}
@@ -184,6 +194,8 @@ export function Keys({
       {/* Black keys lie on top, so they are drawn after the white ones. */}
       {keys.filter((key) => !key.black).map(drawKey)}
       {keys.filter((key) => key.black).map(drawKey)}
+      {moves?.under?.(area)}
+      {moves?.over?.(area)}
       <rect {...box(0, 0, total, felt)} className="fill-felt" />
       {keys.map(({ note, along, width: size, mark }) => {
         if (!mark?.hand) return null;

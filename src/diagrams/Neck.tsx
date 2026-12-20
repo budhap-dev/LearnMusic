@@ -16,6 +16,33 @@ export interface NeckView {
   cell: (string: number, fret: number) => { x: number; y: number; width: number; height: number };
 }
 
+/** The space that decoration can move in: the whole neck, or all the keys. */
+export interface Area {
+  width: number;
+  height: number;
+  sideways: boolean;
+  leftHanded: boolean;
+  /** The edge that things stand on when they grow across it: the side of string 6, or the front of the keys. */
+  base: 'bottom' | 'left' | 'right';
+}
+
+/** Strings or keys that move one after another, as decoration. */
+export interface Sweep {
+  /** `ring` is a strum, and `wave` is a slower and wider swing. */
+  kind: 'ring' | 'wave';
+  /** From one to the next, in milliseconds. */
+  gap: number;
+}
+
+/** Short decoration on a neck or on keys. See `app/components/themeMoves.tsx`. */
+export interface Moves {
+  sweep?: Sweep;
+  /** Drawn behind the strings. Keys have none, so there it goes over them. */
+  under?: (area: Area) => ReactNode;
+  /** Drawn over the strings or the keys, and behind fingers and notes. */
+  over?: (area: Area) => ReactNode;
+}
+
 interface Props {
   /** The size of the picture along the strings and across them. */
   length: number;
@@ -44,6 +71,8 @@ interface Props {
   faint?: readonly number[];
   /** A number for each string that rings. A new number makes it ring again. */
   ringing?: Readonly<Partial<Record<number, number>>>;
+  /** Decoration for a moment. Leave it out while music plays. */
+  moves?: Moves;
   /**
    * Called for each string that a finger touches or is dragged across, with the fret it is at.
    * Give people who cannot point a button that does the same.
@@ -79,6 +108,7 @@ export function Neck({
   lit = [],
   faint = [],
   ringing = {},
+  moves,
   onPluck,
   description,
   interactive = false,
@@ -142,6 +172,20 @@ export function Neck({
     passed.forEach((string) => onPluck(string, fret));
   };
 
+  const area: Area = {
+    width: sideways ? length : breadth,
+    height: sideways ? breadth : length,
+    sideways,
+    leftHanded,
+    base: sideways ? 'bottom' : leftHanded ? 'right' : 'left',
+  };
+  const sweep = moves?.sweep;
+  const swing = sweep?.kind === 'wave' ? 'wave' : 'ring';
+  const strumming = {
+    ring: sideways ? 'animate-ring-down' : 'animate-ring-across',
+    wave: sideways ? 'animate-wave-down' : 'animate-wave-across',
+  }[swing];
+
   const line = (along: number, size: number) => box(along - size / 2, 0, size, breadth);
   const narrowest = Math.min(...wires.map((at, i) => at - (wires[i - 1] ?? 0)));
   const size = Math.min(Math.min(gap, narrowest) * 0.5, 22);
@@ -193,18 +237,21 @@ export function Neck({
         </g>
       ))}
 
+      {moves?.under?.(area)}
+
       {strings.map((string) => {
         const now = lit.includes(string);
         const wide = 1 + string * 0.45 + (now ? 2 : 0);
         const ring = ringing[string];
         return (
           <rect
-            key={`${string} ${ring ?? ''}`}
+            key={`${string} ${ring ?? ''} ${sweep?.kind ?? ''}`}
             data-string={string}
             data-lit={now || undefined}
             {...box(head, across(string) - wide / 2, length - head, wide)}
             opacity={faint.includes(string) ? 0.4 : undefined}
-            className={`${now ? 'fill-now' : 'fill-string'} ${ring === undefined ? '' : `decor ${sideways ? 'animate-ring-down' : 'animate-ring-across'}`}`}
+            className={`${now ? 'fill-now' : 'fill-string'} ${ring === undefined && !sweep ? '' : `decor ${strumming}`}`}
+            style={sweep && { animationDelay: `${(6 - string) * sweep.gap}ms` }}
           />
         );
       })}
@@ -216,6 +263,7 @@ export function Neck({
           <rect {...box(head, breadth - 3, length - head, 3)} className="fill-bone" />
         </>
       )}
+      {moves?.over?.(area)}
       {children?.(view)}
       {onPluck && (
         <rect
