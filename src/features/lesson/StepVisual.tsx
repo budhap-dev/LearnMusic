@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChordChart, Visual } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
-import { playNow } from '../../audio/transport.ts';
+import { playNow } from '../../audio/output.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
