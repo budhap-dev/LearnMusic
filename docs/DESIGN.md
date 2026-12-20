@@ -4,7 +4,7 @@
 
 ## The idea: follow the light
 
-One colour, marigold, always means **play this now**. It moves across the chord timeline, strumming arrows, fretboard and keys on the same beat. Nothing else in the app uses it, so a student always knows where to look.
+One colour, marigold, always means **play this now**. While music plays it is in two places: on the lane for **when**, and on the neck or keys for **where**. Nothing else in the app uses it, so a student always knows where to look.
 
 **Bright colour belongs to fingers and to "now".** Everything else is the theme's paint, which may be a soft gradient, and its dark ink. Inside a lesson there is one main diagram, few words and plenty of space.
 
@@ -108,9 +108,8 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Fretboard | Notes and scales, on a neck | Sideways, with string 1 at the top. Same finger numbers and colours as the chord diagram |
 | Keys | Notes and chords | White keys with a front edge, black keys and the `felt` strip behind them. Finger numbers on keys, and `L` and `R` for hands on the felt. Can stand upright, with the low keys at the top |
 | Hand | Finger numbering | Guitar: 1 to 4 from the index finger, and p, i, m, a for the plucking hand. Piano: 1 to 5 from the thumb |
-| Strum pattern | One bar | Arrows for down and up, with the count written below. Loud strums have a larger arrow, soft ones a smaller arrow, and muted ones a cross |
-| Pick pattern | One bar | String 1 at the top. Letters p, i, m and a show the finger, on the string it plucks, with the count below |
-| Timeline | Song progress | Current chord large, next chord visible before it is needed |
+| Lane | What to play and when | Blocks move past a fixed marker. Below them is the number of each beat, with what the hand does: arrows for down and up, larger for loud and smaller for soft, a cross for muted, or the letters p, i, m and a. The block being played is `pearl`, and only the current beat is `now`. It counts during the count-in too |
+| Chord box | The chord that comes next | Small, in the colour of the text, with no finger numbers. The name is beside it |
 | Stage | The lessons of a stage as the frets of a neck, or as white keys from C | See "The Learn page" below |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
 | Tuner meter | How far a string is from its note | "In tune" is in the middle, too low on the left. Always paired with words that say which way to turn the peg |
@@ -142,6 +141,18 @@ The whole course is one neck, with a line of bone at the end of each stage. Fini
 
 Beside each stage are its number, its name, its `goal` and how far the student is. The current one is on a block of `text`. The whole course fits on a screen of 390 by 844 px.
 
+### Where music plays
+
+`PlayerLayout` has the same places in songs and lessons. On a phone they are, from the top: the title and Set up, the parts of the song, the chord and the next one, the neck or keys, the lane, then speed and Play.
+
+- **A song has the whole screen.** The neck or the keys take the height that is left, so nothing from the title to Play needs scrolling. What to learn first and what nobody has checked come after it. "Not checked yet" beside the title leads there.
+- **The chord** is 120 px, 196 px on a computer and up to 100 px on a phone held sideways. A long name is smaller, so that nothing below it moves when the chord changes.
+- **The neck** shows four frets upright on a phone, and five sideways from 640 px wide or on a phone held sideways. `useBox` measures the space, and the picture is drawn to fill it.
+- **The keys** show the right hand. From 640 px wide the left hand's key is there too, marked `L`. Below that, its name is in words.
+- **Song parts** are as wide as their number of bars, and the current one fills as it plays. Pressing one repeats it, and pressing it again goes back to the whole song. A song with no confirmed parts has no strip.
+- **Set up** holds every other choice. From 1024 px wide the rhythm, drums, capo and key are also beside the chord.
+- **Held sideways,** the chord, Set up and Play are on the left. The parts, the neck and the lane are on the right.
+
 ## Motion
 
 While music plays, animation only explains timing or movement.
@@ -157,7 +168,7 @@ Elsewhere, short decoration is welcome: strings that ring, keys that dip. It nev
 | Note landing | Drops from 1.9 times its size, dips to 0.88 and settles, in 300 ms |
 | Opening a fret | The other frets, notes and names slide apart in 260 ms, and what is new fades in. Everything takes its new place first and moves from the old one, so a tap always works (`useSlide`) |
 | Piano key | Presses down in 80 ms and releases in 120 ms |
-| Timeline | Moves steadily with the music, with no jumps |
+| Lane | Moves steadily with the music, with no jumps |
 | Page and panel changes | 200 ms fade with a small movement |
 | Buttons and cards | Shrink to 0.97 while pressed, in 100 ms |
 
@@ -169,11 +180,11 @@ Elsewhere, short decoration is welcome: strings that ring, keys that dip. It nev
 ## Layout
 
 - The main navigation is Learn, Songs, Tools and Settings: a bar at the bottom on phones, and a row of links in the header from 768 px wide.
-- Design for a phone first, from 360 px wide. Song and lesson pages also support landscape, because phones sit on music stands. There, the count and controls move to the right, so the timeline and diagram stay in view. Use the `short:` variant in `src/index.css` for this layout.
+- Design for a phone first, from 360 px wide. Song and lesson pages also support landscape, because phones sit on music stands. There, the chord and controls move to the left, so the neck and the lane stay in view. Use the `short:` variant in `src/index.css` for this layout.
 - Use `px-safe` for side padding at the edge of the screen, so nothing sits under a phone's camera notch.
 - Play, tempo and loop stay within thumb reach at the bottom. Touch targets are at least 44 px.
-- While a song plays, hide everything except the diagram, timeline and controls, and keep the screen awake.
-- Space plays and pauses. Arrow keys move between sections.
+- While a song plays, show only the chord, the parts, the neck or keys, the lane and the controls, and keep the screen awake.
+- Space plays and pauses. Arrow keys move between the parts of a song.
 
 ## Words
 

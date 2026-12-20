@@ -4,15 +4,14 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { beatNow, getState, heardNow, onBeatScheduled } from '../../audio/transport.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
-import { StrumPattern } from '../../diagrams/StrumPattern.tsx';
-import { Timeline } from '../../diagrams/Timeline.tsx';
+import { Lane, type Strum } from '../../diagrams/Lane.tsx';
 import { guitarShapes, pianoVoicings } from '../../generated/content.ts';
 import { shapeNotes } from '../../music/guitar.ts';
 import { usePreferences } from '../../storage/preferences.ts';
 import { PlayerControls } from '../player/PlayerControls.tsx';
 
 const chords = ['G', 'C', 'Am', 'G'];
-const strums: ('down' | 'up' | null)[] = ['down', null, 'down', 'up', null, 'up', 'down', 'up'];
+const strums: Strum[] = ['down', null, 'down', 'up', null, 'up', 'down', 'up'];
 const BEATS = 4;
 
 /** The largest gap, in milliseconds, between a beat being heard and being drawn. */
@@ -64,7 +63,7 @@ export function TimingLab() {
       beatsPerBar: BEATS,
       events: chords.flatMap((chord, bar) =>
         strums.flatMap((strum, step) => {
-          if (!strum) return [];
+          if (strum !== 'down' && strum !== 'up') return [];
           const notes =
             instrument === 'guitar'
               ? shapeNotes(guitarShapes.find((s) => s.chord === chord)!.frets)
@@ -77,11 +76,11 @@ export function TimingLab() {
   );
   useTrack(track, 80);
 
-  const beat = useBeat((b) => b) ?? 0;
+  const position = useBeat((b) => b);
+  const beat = position ?? 0;
   const length = trackLength(track);
   const bar = Math.max(0, Math.floor(beat / BEATS)) % chords.length;
   const items = chords.map((label, i) => ({ beat: i * BEATS, length: BEATS, label }));
-  const step = beat < 0 ? null : Math.floor((beat % BEATS) * 2);
   const sounding = eventAt(track.events, beat) >= 0;
   const shape = (chord: string) => guitarShapes.find((s) => s.chord === chord)!;
   const voicing = pianoVoicings.find((v) => v.chord === chords[bar])!;
@@ -89,16 +88,14 @@ export function TimingLab() {
   return (
     <section aria-label="Timing" className="space-y-4">
       <h2>Everything on one clock</h2>
-      <Timeline
+      <Lane
         items={items}
         length={length}
         beatsPerBar={BEATS}
-        beat={beat}
-        loop
-        description={`Chords: ${chords.join(', ')}`}
-        className="w-full"
+        beat={position}
+        pattern={{ kind: 'strum', steps: strums }}
+        description={`Chords in order: ${chords.join(', ')}`}
       />
-      <StrumPattern steps={strums} beatsPerBar={BEATS} active={step} className="mx-auto w-full max-w-sm" />
       <div className="grid gap-4 sm:grid-cols-2">
         <ChordDiagram
           shape={shape(chords[bar]!)}

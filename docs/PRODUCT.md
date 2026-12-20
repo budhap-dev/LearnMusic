@@ -20,9 +20,16 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | Lesson | Follows short steps: see it, hear it, try it slowly, play it in time |
 | Stage check | Ticks off "ready to move on" statements after trying them |
 | Songs | Searches and filters. Sees which songs are ready to play |
-| Song | Plays along with a chord chart or full score |
+| Song | Plays along with a chord chart or full score. The chord, the neck or keys and the lane fill the screen. Presses a part to repeat it, and opens Set up to change the rhythm, drums, key, capo, shapes or speed |
 | Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
 | Settings | A theme for each instrument, Lights (up, down or the same as the device), movement, left-handed mode, and saving progress to a file |
+
+### Asked for by the owner, not built yet
+
+Added on 20 December 2026. [PLAN.md](PLAN.md) has an item for each.
+
+- **With capo mode.** On guitar, one switch on a chord song turns the capo on or off. With the capo, the student sees the easy shapes and which fret the capo goes on. Without it, they see the shapes for the same key on an open neck. The song sounds the same either way. Today a capo can only be chosen by fret, in Set up.
+- **A sound when the instrument changes.** Pressing Guitar plays one very short string, and pressing Piano plays one very short key.
 
 ## Learning paths
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { setUp } from './setUp.ts';
 
 // Each drum sound has its own length, in seconds. See src/audio/tones.ts.
 const KICK = 0.3;
@@ -62,18 +63,21 @@ test('drums play on the beat, and can change while the music plays', async ({ pa
 });
 
 test('our own songs start with a rhythm and drums, and other songs do not', async ({ page }) => {
-  const rhythm = page.getByRole('combobox', { name: 'Rhythm' });
   await page.goto('/songs/evening-train');
-  await expect(rhythm).toHaveValue('folk');
-  await expect(drums(page)).toHaveValue('busy');
+  await setUp.open(page);
+  await expect(setUp.choice(page, 'Rhythm')).toHaveValue('folk');
+  await expect(setUp.choice(page, 'Drums')).toHaveValue('busy');
   await page.goto('/songs/yellow');
-  await expect(rhythm).toHaveValue('hold');
-  await expect(drums(page)).toHaveValue('none');
+  await setUp.open(page);
+  await expect(setUp.choice(page, 'Rhythm')).toHaveValue('hold');
+  await expect(setUp.choice(page, 'Drums')).toHaveValue('none');
 });
 
 test('drums do not follow the student into the next song', async ({ page }) => {
   await page.goto('/songs/morning-road');
-  await expect(drums(page)).toHaveValue('simple');
+  await setUp.open(page);
+  await expect(setUp.choice(page, 'Drums')).toHaveValue('simple');
+  await setUp.close(page);
   await page.getByRole('link', { name: 'Close and go to songs' }).click();
   await page.getByRole('link', { name: /Ode to Joy/ }).click();
   await expect(drums(page)).toHaveValue('none');

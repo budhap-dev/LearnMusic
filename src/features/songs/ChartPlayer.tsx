@@ -1,26 +1,24 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ChordChart } from '../../../content/schema.ts';
 import { Select } from '../../app/components/Select.tsx';
-import { useBeat, useTrack } from '../../audio/hooks.ts';
+import { useTrack } from '../../audio/hooks.ts';
+import type { Track } from '../../audio/track.ts';
 import { setBpm } from '../../audio/transport.ts';
-import { eventAt, trackLength, type Track } from '../../audio/track.ts';
-import { describeVoicing } from '../../diagrams/describe.ts';
-import { Timeline } from '../../diagrams/Timeline.tsx';
-import type { DrumId } from '../../music/drums.ts';
 import { transposeChords } from '../../music/chords.ts';
+import type { DrumId } from '../../music/drums.ts';
 import { shapeNotes } from '../../music/guitar.ts';
-import { isPicking, pluckedAt } from '../../music/picking.ts';
-import { midi, noteFromMidi, isBlackKey, pitchClass } from '../../music/notes.ts';
+import { isBlackKey, midi, noteFromMidi } from '../../music/notes.ts';
 import { leftHand, rightHand } from '../../music/piano.ts';
-import { usePreferences, type Instrument } from '../../storage/preferences.ts';
-import { useReducedMotion } from '../../storage/useReducedMotion.ts';
+import { isPicking } from '../../music/picking.ts';
+import type { Instrument } from '../../storage/preferences.ts';
 import { hasShape, shapeOf } from '../chords.ts';
-import { BarPattern } from '../player/BarPattern.tsx';
-import { DrumSelect } from '../player/DrumSelect.tsx';
-import { NowChord } from '../player/NowChord.tsx';
-import { PlayerLayout } from '../player/PlayerLayout.tsx';
+import { ChordScreen } from '../player/ChordScreen.tsx';
+import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
+import { ClickBox, PlayerControls } from '../player/PlayerControls.tsx';
+import { SongParts } from '../player/SongParts.tsx';
 import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
 import { capoChoices, firstBars, guitarShapesFor, keyChoices, sectionsOf } from './arrange.ts';
+import { useSetUp } from './SetUp.tsx';
 
 /** A comfortable speed for practice when the song's own is not confirmed. */
 const PRACTICE_BPM = 70;
@@ -53,13 +51,15 @@ interface Props {
   /** The rhythm to start with. */
   startRhythm?: RhythmId;
   startDrums?: DrumId;
+  /** The close button and title, when the song has a page of its own. */
+  title?: ReactNode;
 }
 
-/** A chord chart to play along with. Choices below the player change how it is played. */
-export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums }: Props) {
+const handOf = (chord: string) => ({ hand: 'right' as const, ...rightHand(chord) });
+
+/** A chord chart to play along with. The choices in Set up change how it is played. */
+export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums, title }: Props) {
   const guitar = instrument === 'guitar';
-  const leftHanded = usePreferences().guitarHand === 'left';
-  const reduced = useReducedMotion();
   const beatsPerBar = Number(song.timeSignature[0]);
   const bpm = song.bpm ?? PRACTICE_BPM;
 
@@ -73,7 +73,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
   const [only, setOnly] = useState(-1);
 
   const sections = useMemo(() => sectionsOf(song), [song]);
-  const picking = guitar && isPicking(rhythmId) ? rhythmId : null;
+  useDrums(startDrums);
 
   const { track, bars, starts } = useMemo(() => {
     const chosen = only < 0 ? sections : [sections[only]!];
@@ -92,32 +92,19 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
       track: {
         instrument,
         beatsPerBar,
-        events: picking
-          ? pickingEvents(shown.map(shapeOf), picking, beatsPerBar, capo)
+        events: guitar && isPicking(rhythmId)
+          ? pickingEvents(shown.map(shapeOf), rhythmId, beatsPerBar, capo)
           : eventsFor(played, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar),
       } satisfies Track,
     };
-  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, rhythmId, picking, beatsPerBar]);
+  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, rhythmId, beatsPerBar]);
   useTrack(track, bpm);
-
-  const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
-  const at = Math.max(0, beat ?? 0);
-  const bar = Math.floor(at / beatsPerBar) % bars.length;
-  const chord = bars[bar]!;
-  const next = bars[(bar + 1) % bars.length]!;
-  const playing = beat !== null && beat >= 0;
-  const inBar = playing ? at % beatsPerBar : null;
-  const section = starts.findLast(({ first }) => first <= bar)!;
-
-  // Strings light up for a moment at each strum. Piano keys stay lit while they are held.
-  const event = playing ? track.events[eventAt(track.events, at)] : undefined;
-  const sounding = event !== undefined && event.touch !== 'mute' && (!guitar || picking !== null || at - event.beat < 0.5);
 
   // Left and right arrows choose a section, unless a control is using them.
   useEffect(() => {
     const onKey = ({ key, target }: KeyboardEvent) => {
       if (key !== 'ArrowLeft' && key !== 'ArrowRight') return;
-      if ((target as Element).closest('input, select, textarea')) return;
+      if ((target as Element).closest('input, select, textarea, dialog')) return;
       const last = sections.length - 1;
       if (last > 0) setOnly((now) => Math.max(-1, Math.min(last, now + (key === 'ArrowRight' ? 1 : -1))));
     };
@@ -136,7 +123,6 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     if (!choices.includes(capo)) setCapo(choices[0]!);
   };
 
-  const voicing = guitar ? undefined : rightHand(chord);
   const top = guitar ? 0 : Math.max(midi('E5'), ...bars.flatMap((name) => rightHand(name).notes.map(midi)));
   const highest = noteFromMidi(isBlackKey(noteFromMidi(top)) ? top + 1 : top);
   // How far the keyboard must be raised for these keys to match the recording.
@@ -147,146 +133,166 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     guitarShapesFor(song, Object.values(song.progressions).flat(), { shift, capo, easy: simple }, hasShape)?.join();
   const hasEasier = shapes(true) !== shapes(false);
 
-  return (
-    <div className="space-y-5">
-      <PlayerLayout
-        count={
-          <BarPattern
-            id={rhythmId}
-            beatsPerBar={beatsPerBar}
-            inBar={inBar}
-            shape={guitar ? shapeOf(chord) : undefined}
-          />
-        }
-      >
-        <p className="flex flex-wrap items-baseline justify-between gap-x-4 font-bold">
-          <span className="text-xl">{section.label}</span>
-          <span>
-            {guitar ? (capo > 0 ? `Capo on fret ${capo}` : 'No capo') : `Playing in ${keys.find((k) => k.shift === shift)!.name}`}
-          </span>
-        </p>
-        <Timeline
-          items={bars.map((label, i) => ({ beat: i * beatsPerBar, length: beatsPerBar, label }))}
-          length={trackLength(track)}
-          beatsPerBar={beatsPerBar}
-          beat={beat ?? 0}
-          started={beat !== null}
-          loop
-          description={`Chords in order: ${bars.join(', ')}`}
-          className="w-full short:mx-auto short:max-w-84"
-        />
-        <NowChord
-          chord={chord}
-          next={next}
-          countingIn={beat !== null && beat < 0}
-          sounding={sounding}
-          guitar={
-            guitar
-              ? {
-                  shape: shapeOf(chord),
-                  nextShape: shapeOf(next),
-                  progress: reduced ? 0 : Math.max(0, (at % beatsPerBar) - (beatsPerBar - 1)),
-                  leftHanded,
-                  strings: picking ? pluckedAt(picking, beatsPerBar, inBar ?? 0, shapeOf(chord).frets) : undefined,
-                }
-              : undefined
-          }
-          piano={
-            voicing && {
-              ...voicing,
-              from: 'C4',
-              to: highest,
-              description: describeVoicing({ hand: 'right', ...voicing }),
-              bass: bass ? pitchClass(leftHand(chord)) : undefined,
-            }
-          }
-        />
-      </PlayerLayout>
 
+  const rhythmSelect = (chip?: boolean) => (
+    <Select label="Rhythm" chip={chip} value={rhythmId} onChange={(value) => setRhythmId(value as RhythmId)}>
+      {rhythmNames[instrument].map(([id, name]) => (
+        <option key={id} value={id}>
+          {name}
+        </option>
+      ))}
+    </Select>
+  );
+  const keySelect = (chip?: boolean) => (
+    <Select
+      label={guitar ? 'Key it sounds in' : 'Key to play in'}
+      chip={chip}
+      value={shift}
+      onChange={(value) => changeKey(Number(value))}
+    >
+      {keys.map((key) => (
+        <option key={key.shift} value={key.shift}>
+          {key.name}
+          {key.shift === 0
+            ? ' (the song)'
+            : !guitar && key.shift === -song.piano.keyboardTranspose
+              ? ' (easiest)'
+              : ''}
+        </option>
+      ))}
+    </Select>
+  );
+  const capoSelect = (chip?: boolean) =>
+    guitar && (
+      <Select label="Capo" chip={chip} value={capo} onChange={(value) => setCapo(Number(value))}>
+        {capoChoices(song, shift, easy, hasShape).map((fret) => (
+          <option key={fret} value={fret}>
+            {fret === 0 ? 'No capo' : `Fret ${fret}`}
+          </option>
+        ))}
+      </Select>
+    );
+
+  const setUp = useSetUp(
+    <>
+      <div className="grid gap-4 min-[24rem]:grid-cols-2">
+        {rhythmSelect()}
+        <DrumSelect />
+        {keySelect()}
+        {capoSelect()}
+      </div>
       {song.bpm !== null && (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Speed compared with the song">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Speed compared with the song">
           {[50, 75, 100].map((percent) => (
             <button
               key={percent}
               type="button"
               onClick={() => setBpm((bpm * percent) / 100)}
-              className="btn btn-quiet min-h-11 px-4 text-base"
+              className="btn btn-quiet min-h-12 grow px-4 text-base"
             >
               {percent === 100 ? 'Full speed' : `${percent}%`}
             </button>
           ))}
         </div>
       )}
-
-      <section aria-label="How to play it" className="card space-y-4 p-4">
-        <h2>Make it yours</h2>
-        <div className="flex flex-wrap gap-4">
-          {sections.length > 1 && (
-            <Select label="Practise" value={only} onChange={(value) => setOnly(Number(value))}>
-              <option value={-1}>Whole song</option>
-              {sections.map(({ label }, i) => (
-                <option key={i} value={i}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          )}
-          <Select label="Rhythm" value={rhythmId} onChange={(value) => setRhythmId(value as RhythmId)}>
-            {rhythmNames[instrument].map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </Select>
-          <DrumSelect start={startDrums} />
-          <Select
-            label={guitar ? 'Key it sounds in' : 'Key to play in'}
-            value={shift}
-            onChange={(value) => changeKey(Number(value))}
-          >
-            {keys.map((key) => (
-              <option key={key.shift} value={key.shift}>
-                {key.name}
-                {key.shift === 0
-                  ? ' (the song)'
-                  : !guitar && key.shift === -song.piano.keyboardTranspose
-                    ? ' (easiest)'
-                    : ''}
-              </option>
-            ))}
-          </Select>
-          {guitar && (
-            <Select label="Capo" value={capo} onChange={(value) => setCapo(Number(value))}>
-              {capoChoices(song, shift, easy, hasShape).map((fret) => (
-                <option key={fret} value={fret}>
-                  {fret === 0 ? 'No capo' : `Fret ${fret}`}
-                </option>
-              ))}
-            </Select>
-          )}
-        </div>
-        {song.rights.basis !== 'original' && (
-          <p className="text-muted">The rhythms and drums are ours, for practice. The recording may use others.</p>
-        )}
+      <div>
         {((guitar && hasEasier) || !guitar) && (
           <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
             <input
               type="checkbox"
               checked={guitar ? easy : bass}
               onChange={(e) => (guitar ? changeEasy(e.target.checked) : setBass(e.target.checked))}
-              className="size-6 accent-(--text)"
+              className="size-6 shrink-0 accent-(--text)"
             />
             {guitar ? 'Use easier chord shapes' : 'Add left-hand bass notes'}
           </label>
         )}
-        {!guitar && (
-          <p>
-            {toRecording === 0
-              ? 'This matches the key of the recording.'
-              : `To match the recording, set your keyboard’s transpose button to ${toRecording > 0 ? '+' : '−'}${Math.abs(toRecording)}.`}
-          </p>
-        )}
-      </section>
-    </div>
+        <ClickBox />
+      </div>
+      {!guitar && (
+        <p>
+          {toRecording === 0
+            ? 'This matches the key of the recording.'
+            : `To match the recording, set your keyboard’s transpose button to ${toRecording > 0 ? '+' : '−'}${Math.abs(toRecording)}.`}
+        </p>
+      )}
+      {song.rights.basis !== 'original' && (
+        <p className="text-muted">The rhythms and drums are ours, for practice. The recording may use others.</p>
+      )}
+    </>,
+  );
+
+  const note = guitar
+    ? capo > 0 && `Capo on fret ${capo}`
+    : shift !== 0 && `Playing in ${keys.find((key) => key.shift === shift)!.name}`;
+
+  return (
+    <>
+      <ChordScreen
+        track={track}
+        bars={bars}
+        rhythm={rhythmId}
+        piano={guitar ? undefined : { handOf, from: 'C4', to: highest, bassOf: bass ? leftHand : undefined }}
+        page={Boolean(title)}
+        head={
+          <div className="flex items-center gap-2">
+            {title}
+            <button
+              type="button"
+              onClick={setUp.open}
+              className={`ml-auto min-h-11 shrink-0 cursor-pointer px-2 font-bold underline underline-offset-4 ${
+                title ? 'short:hidden roomy:hidden' : ''
+              }`}
+            >
+              Set up
+            </button>
+          </div>
+        }
+        parts={
+          sections.length > 1
+            ? ({ bar, inBar, playing }) => {
+                const part = starts.findLastIndex(({ first }) => first <= bar);
+                const current = only < 0 ? part : only;
+                return (
+                  <SongParts
+                    parts={sections.map(({ label, chords }) => ({ label, bars: chords.length }))}
+                    current={current}
+                    progress={
+                      playing ? (bar - starts[part]!.first + inBar / beatsPerBar) / sections[current]!.chords.length : 0
+                    }
+                    only={only}
+                    onChoose={setOnly}
+                  />
+                );
+              }
+            : undefined
+        }
+        note={note ? () => note : undefined}
+        choices={
+          title && (
+            <>
+              <button
+                type="button"
+                onClick={setUp.open}
+                className="ml-auto hidden min-h-11 cursor-pointer font-bold short:order-last underline underline-offset-4 short:block"
+              >
+                Set up
+              </button>
+              <div className="ml-auto hidden grow basis-0 flex-wrap items-center justify-end gap-2.5 roomy:flex">
+                {rhythmSelect(true)}
+                <DrumSelect chip />
+                {capoSelect(true)}
+                {keySelect(true)}
+                <button type="button" onClick={setUp.open} className="btn btn-quiet min-h-14 px-4 text-base">
+                  Set up
+                </button>
+              </div>
+            </>
+          )
+        }
+        controls={<PlayerControls page={Boolean(title)} songBpm={song.bpm} click={false} />}
+      />
+      {setUp.panel}
+    </>
   );
 }

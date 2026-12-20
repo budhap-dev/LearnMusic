@@ -11,16 +11,19 @@ const names: [DrumId, string][] = [
   ['busy', 'Busy beat'],
 ];
 
-/** Chooses a drum beat, also while the music plays. The drums stop when the song closes. */
-export function DrumSelect({ start = 'none' }: { start?: DrumId }) {
-  const { drums } = useTransport();
+/** Starts with the drums of a song. They stop when the song closes. */
+export function useDrums(start: DrumId = 'none') {
   useEffect(() => {
     setDrums(start);
     return () => setDrums('none');
   }, [start]);
+}
 
+/** Chooses a drum beat, also while the music plays. */
+export function DrumSelect({ chip }: { chip?: boolean }) {
+  const { drums } = useTransport();
   return (
-    <Select label="Drums" value={drums} onChange={(value) => setDrums(value as DrumId)}>
+    <Select label="Drums" chip={chip} value={drums} onChange={(value) => setDrums(value as DrumId)}>
       {names.map(([id, name]) => (
         <option key={id} value={id}>
           {name}

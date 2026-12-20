@@ -345,7 +345,7 @@ In order, on a phone: close, title and **Set up**; the parts of the song; the ch
 - **Piano:** `Keys` takes the place of the neck. Keep the left-hand bass note.
 - Songs that nobody has checked must still say "Not checked yet" beside the title. The pictures leave this out by mistake. Keep the list of what to check and "Learn these first" below the player.
 
-Lessons that play chords or tunes use the same parts, without Set up.
+Lessons that play chords or tunes use the same parts, without Set up. Lessons that play a whole song keep it, because their steps ask the student to change the rhythm, the shapes and the speed.
 
 **Full scores:** put the moving strip on `lane`, with notes in `pearl` and the current note in `now`. Nothing else about the score changes.
 

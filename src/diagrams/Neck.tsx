@@ -113,7 +113,7 @@ export function Neck({
 
   const line = (along: number, size: number) => box(along - size / 2, 0, size, breadth);
   const narrowest = Math.min(...wires.map((at, i) => at - (wires[i - 1] ?? 0)));
-  const size = Math.min(gap, narrowest) * 0.5;
+  const size = Math.min(Math.min(gap, narrowest) * 0.5, 22);
 
   return (
     <svg

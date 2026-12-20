@@ -18,7 +18,7 @@
     {
       "phase": "slow",
       "title": "One part at a time",
-      "text": "Under \"Practise\", choose Verse 1, then Chorus. Press 75% to slow it down.",
+      "text": "Press Verse 1 above the chord to repeat it, then Chorus. To slow the song down, open Set up and press 75%.",
       "tip": "One strum a bar is enough at first.",
       "show": {
         "type": "play-song",
@@ -28,7 +28,7 @@
     {
       "phase": "in-time",
       "title": "From start to finish",
-      "text": "Choose the whole song and play to the end. Keep going, whatever happens.",
+      "text": "Now play the whole song, to the end. Keep going, whatever happens.",
       "tip": "Missed a chord? Wait for the next bar and join in again.",
       "show": {
         "type": "play-song",

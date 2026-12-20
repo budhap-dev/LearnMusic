@@ -2,22 +2,23 @@ import { useMemo } from 'react';
 import type { Tune } from '../../../content/schema.ts';
 import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
-import { BeatCount } from '../../diagrams/BeatCount.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
-import { Timeline } from '../../diagrams/Timeline.tsx';
+import { Lane } from '../../diagrams/Lane.tsx';
 import { midi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { ScoreStrip } from '../score/ScoreStrip.tsx';
+import { PlayerControls } from './PlayerControls.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
+import { filled, Stage } from './Stage.tsx';
 
 interface Props {
   tune: Tune;
   bars?: [number, number];
   bpm: number;
   instrument: Instrument;
-  /** Shows the written music in place of the simple timeline. */
+  /** Shows the written music in place of the lane. */
   score?: { songKey: string; timeSignature: string };
 }
 
@@ -56,25 +57,21 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
   const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
   const index = beat === null ? -1 : eventAt(notes, beat);
   const now = notes[index];
-  const inBar = (b: number) => Math.floor(((b % tune.beatsPerBar) + tune.beatsPerBar) % tune.beatsPerBar);
 
   const description = `Notes in order: ${notes.map(({ note }) => pitchClass(note)).join(', ')}`;
-  const timeline = (
-    <Timeline
+  const lane = (
+    <Lane
       items={notes.map(({ beat: start, length, note }) => ({ beat: start, length, label: pitchClass(note) }))}
       length={trackLength(track)}
       beatsPerBar={tune.beatsPerBar}
-      beat={beat ?? 0}
-      started={beat !== null}
-      loop
+      beat={beat}
       description={description}
-      className="w-full short:mx-auto short:max-w-84"
     />
   );
 
   return (
-    <PlayerLayout count={<BeatCount beatsPerBar={tune.beatsPerBar} active={beat === null ? null : inBar(beat)} />}>
-      {score ? (
+    <PlayerLayout controls={<PlayerControls />}>
+      {score && (
         <ScoreStrip
           {...score}
           tune={tune}
@@ -82,37 +79,45 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
           instrument={instrument}
           beat={beat}
           description={description}
-          fallback={timeline}
-        />
-      ) : (
-        timeline
-      )}
-      {instrument === 'guitar' ? (
-        <Fretboard
-          leftHanded={leftHanded}
-          description="Where to put your fingers for each note"
-          notes={distinct(
-            notes.flatMap(({ guitar }) => (guitar ? [guitar] : [])),
-            ({ string, fret }) => `${string}-${fret}`,
-          ).map((place) => ({
-            ...place,
-            active: now?.guitar?.string === place.string && now.guitar.fret === place.fret,
-          }))}
-          className={`mx-auto w-full max-w-lg short:max-h-52 ${score ? 'short:hidden' : ''}`}
-        />
-      ) : (
-        <Keys
-          from="C4"
-          to={notes.some(({ note }) => midi(note) > midi('G4')) ? 'C5' : 'G4'}
-          description="Which key and finger to use for each note"
-          marks={distinct(notes, ({ note }) => note).map(({ note, pianoFinger }) => ({
-            note,
-            finger: pianoFinger,
-            active: now?.note === note,
-          }))}
-          className={`mx-auto w-full max-w-sm short:max-h-52 ${score ? 'short:hidden' : ''}`}
+          fallback={lane}
         />
       )}
+      {/* Held sideways, a phone has no room for the neck as well as the written music. */}
+      <Stage className={score ? 'short:hidden' : ''}>
+        {(box) =>
+          instrument === 'guitar' ? (
+            <Fretboard
+              leftHanded={leftHanded}
+              length={box.width}
+              breadth={box.height}
+              description="Where to put your fingers for each note"
+              notes={distinct(
+                notes.flatMap(({ guitar }) => (guitar ? [guitar] : [])),
+                ({ string, fret }) => `${string}-${fret}`,
+              ).map((place) => ({
+                ...place,
+                active: now?.guitar?.string === place.string && now.guitar.fret === place.fret,
+              }))}
+              className={filled}
+            />
+          ) : (
+            <Keys
+              from="C4"
+              to={notes.some(({ note }) => midi(note) > midi('G4')) ? 'C5' : 'G4'}
+              box={box}
+              description="Which key and finger to use for each note"
+              marks={distinct(notes, ({ note }) => note).map(({ note, pianoFinger }) => ({
+                note,
+                finger: pianoFinger,
+                active: now?.note === note,
+              }))}
+              className={filled}
+            />
+          )
+        }
+      </Stage>
+      {/* Written music has its own place for the notes, so the lane only counts. */}
+      {score ? <Lane length={trackLength(track)} beatsPerBar={tune.beatsPerBar} beat={beat} /> : lane}
     </PlayerLayout>
   );
 }

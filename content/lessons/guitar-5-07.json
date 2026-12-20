@@ -19,7 +19,7 @@
     {
       "phase": "slow",
       "title": "The verse",
-      "text": "Under \"Practise\", choose Verse 1 and press 75%. Move the thumb first when the chord changes.",
+      "text": "Press Verse 1 to repeat it. Open Set up and press 75%. Move the thumb first when the chord changes.",
       "show": {
         "type": "play-song",
         "song": "quiet-river",
@@ -30,7 +30,7 @@
       "phase": "in-time",
       "title": "The whole song",
       "text": "Play from start to finish. The chorus can be a little louder than the verse.",
-      "tip": "For a bigger chorus, try the pattern with two strings a beat.",
+      "tip": "For a bigger chorus, open Set up and choose the rhythm with two strings a beat.",
       "show": {
         "type": "play-song",
         "song": "quiet-river",

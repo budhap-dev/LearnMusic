@@ -95,7 +95,7 @@ export function ScoreStrip({
       role="img"
       aria-label={description}
       aria-busy={!engraving}
-      className="score @container relative min-h-48 overflow-hidden ground short:min-h-0"
+      className="score @container relative min-h-48 overflow-hidden ground rounded-none short:min-h-0"
     >
       {!engraving && <p className="absolute inset-0 grid place-items-center text-muted">Loading the score…</p>}
       <div className="relative w-max min-w-full" style={{ transform: slide }}>

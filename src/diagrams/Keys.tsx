@@ -30,6 +30,8 @@ interface Props {
   depth?: number;
   /** How wide each white key is. Without it, they are all the same. */
   sizes?: readonly number[];
+  /** Fills a box of this size, in place of `depth` and `sizes`. */
+  box?: { width: number; height: number };
   /** Describes the picture. Without it, the picture is hidden from screen readers. */
   description?: string;
   /** Makes every key a button. */
@@ -47,8 +49,9 @@ export function Keys({
   marks = [],
   names = 'marked',
   upright = false,
-  depth = 172,
+  depth: long = 172,
   sizes,
+  box: fill,
   description,
   onPress,
   className,
@@ -56,12 +59,15 @@ export function Keys({
   const first = midi(from);
   const all = Array.from({ length: midi(to) - first + 1 }, (_, i) => noteFromMidi(first + i));
   const white = all.filter((note) => !isBlackKey(note));
-  const widths = white.map((_, i) => sizes?.[i] ?? KEY);
+  const widths = white.map((_, i) => (fill ? fill.width / white.length : (sizes?.[i] ?? KEY)));
   const startOf = (index: number) => widths.slice(0, index).reduce((sum, width) => sum + width, 0);
   const total = startOf(white.length);
   const blackWidth = Math.min(...widths) * 0.62;
   // The letters for the hands sit on the felt.
   const felt = marks.some((mark) => mark.hand) ? 26 : 12;
+  const depth = fill ? fill.height - felt - 5 : long;
+  // Fingers are as large as the keys allow, between the black keys and the letters.
+  const finger = { white: Math.min(widths[0]! * 0.37, 24, Math.max(13, (depth * 0.4 - FRONT - 24) / 2)), black: Math.min(blackWidth * 0.44, 18) };
 
   // From a place along the keys, and a distance from the back, to a place on the screen.
   const box = (along: number, back: number, width: number, length: number) =>
@@ -85,7 +91,9 @@ export function Keys({
   const drawKey = ({ note, black, along, width, mark }: (typeof keys)[number]) => {
     const length = black ? depth * 0.6 : depth;
     const centre = along + width / 2;
-    const dot = point(centre, felt + (black ? length - 18 : depth * 0.72));
+    const r = black ? finger.black : finger.white;
+    // On short keys, the finger moves up to leave room for the letter.
+    const dot = point(centre, felt + (black ? length - 18 : Math.min(depth * 0.72, depth - FRONT - 28 - r)));
     const colour = mark?.active ? 'fill-now' : black ? 'fill-key-black' : mark?.done ? 'fill-bone' : 'fill-key-white';
     const letter = point(centre, felt + length - FRONT - 12);
     return (
@@ -143,12 +151,12 @@ export function Keys({
                 <circle
                   cx={dot.x}
                   cy={dot.y}
-                  r={black ? 12 : 16}
+                  r={r}
                   fill="var(--finger)"
                   className="stroke-key-black"
                   strokeWidth="2"
                 />
-                <text x={dot.x} y={dot.y + 6} fontSize="18" className="fill-on-finger">
+                <text x={dot.x} y={dot.y + r * 0.38} fontSize={r * 1.12} className="fill-on-finger">
                   {mark.finger}
                 </text>
               </g>

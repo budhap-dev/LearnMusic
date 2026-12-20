@@ -84,10 +84,103 @@
 /* A phone held sideways. Wide enough for two columns, too short for one. */
 @custom-variant short (@media (orientation: landscape) and (min-width: 33rem) and (max-height: 30rem));
 
+/* A computer, or a large tablet held sideways: room for everything side by side. */
+@custom-variant roomy (@media (min-width: 64rem) and (min-height: 30.01rem));
+
 /* Side padding that also clears the camera notch when a phone is held sideways. */
 @utility px-safe {
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/*
+ * A screen where music plays. PlayerLayout fills the places. A song has the whole screen, and the
+ * neck or the keys take the height that is left. In a lesson, `--neck` is how tall they are.
+ */
+@layer components {
+  .player {
+    --neck: clamp(11.5rem, 100dvh - 34rem, 17rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'parts' 'now' 'stage' 'controls';
+    scroll-margin-top: 0.5rem;
+  }
+  .player-stage {
+    grid-area: stage;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .player-controls {
+    grid-area: controls;
+    position: sticky;
+    bottom: calc(var(--footer, 0rem) + env(safe-area-inset-bottom));
+    padding-block: 0.75rem;
+  }
+
+  .player-page {
+    grid-template-rows: auto auto auto minmax(18rem, 1fr) auto;
+    height: 100svh;
+    max-height: 60rem;
+    scroll-margin-top: 0;
+  }
+  .player-page > :not(.player-stage) {
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+  /* Where there is room, what comes after the player shows that it is there. */
+  @media (height >= 50rem) {
+    .player-page {
+      height: calc(100svh - 3rem);
+    }
+  }
+  @media (width >= 64rem) and (height > 30rem) {
+    .player-page.player-parts {
+      grid-template-columns: minmax(auto, 24rem) minmax(0, 1fr);
+      grid-template-areas: 'head parts' 'now now' 'stage stage' 'controls controls';
+      grid-template-rows: auto auto minmax(18rem, 1fr) auto;
+    }
+  }
+
+  /* In a lesson on a phone, the neck and the lane still run to the edge of the screen. */
+  @media (width < 48rem) {
+    .player-lesson > :is(.player-stage, .player-controls) {
+      margin-inline: -1rem;
+    }
+    .player-lesson > .player-controls {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 33rem) and (max-height: 30rem) {
+    .player {
+      grid-template-columns: clamp(12.5rem, 25vw, 14rem) minmax(0, 1fr);
+      grid-template-areas: 'head stage' 'now stage' 'controls stage';
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      column-gap: 1rem;
+      height: calc(100dvh - 1rem);
+    }
+    .player-parts {
+      grid-template-areas: 'head parts' 'head stage' 'now stage' 'controls stage';
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+    .player-page {
+      column-gap: 0;
+      height: 100dvh;
+    }
+    .player-page > :not(.player-stage) {
+      padding-inline-end: 0.75rem;
+    }
+    .player-lesson > :is(.player-stage, .player-controls) {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .player-controls {
+      position: static;
+      background: none;
+      padding-block: 0.5rem;
+    }
+  }
 }
 
 @layer base {

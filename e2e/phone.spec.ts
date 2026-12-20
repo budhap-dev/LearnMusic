@@ -15,6 +15,7 @@ const insideScreen = async (page: Page, name: string, element: ReturnType<Page['
 const cases = [
   { name: 'guitar chords', path: '/songs/photograph', instrument: 'guitar', diagram: /^D major/ },
   { name: 'piano chords', path: '/songs/photograph', instrument: 'piano', diagram: /^Right hand/ },
+  { name: 'a piano song with parts, its chords', path: '/songs/morning-road', instrument: 'piano', diagram: /^Right hand/ },
   { name: 'a guitar melody', path: '/songs/ode-to-joy', instrument: 'guitar', diagram: /^Notes in order/ },
   { name: 'a piano melody', path: '/songs/ode-to-joy', instrument: 'piano', diagram: /^Notes in order/ },
 ];
@@ -39,10 +40,16 @@ for (const viewport of [
 
         const picture = page.getByRole('img', { name: diagram });
         await expect(picture).toBeInViewport({ ratio: 0.99 });
-        await insideScreen(page, 'timeline', page.getByRole('img', { name: /in order/ }));
+        await insideScreen(page, 'lane or score', page.getByRole('img', { name: /in order/ }));
         const shown = await insideScreen(page, 'diagram', picture);
         const controls = await insideScreen(page, 'controls', page.getByRole('group', { name: 'Player' }));
-        expect(shown.x + shown.width).toBeLessThanOrEqual(controls.x);
+        if (name.endsWith('chords')) {
+          const title = (await page.locator('h1 + p').boundingBox())!;
+          const chord = (await page.locator('.player-now > *').boundingBox())!;
+          expect(chord.y, 'the chord is below the title').toBeGreaterThanOrEqual(title.y + title.height - 1);
+          expect(chord.y + chord.height, 'and above the controls').toBeLessThanOrEqual(controls.y + 1);
+        }
+        expect(controls.x + controls.width).toBeLessThanOrEqual(shown.x);
       });
     }
   });

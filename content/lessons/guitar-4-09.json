@@ -10,7 +10,7 @@
       "phase": "hear",
       "title": "Evening Train",
       "text": "We wrote this song for you to practise Bm. Press Play and find the Bm in the verse.",
-      "tip": "It starts with Bm7. Untick \"Use easier chord shapes\" when you want the barre chord.",
+      "tip": "It starts with Bm7. When you want the barre chord, open Set up and untick \"Use easier chord shapes\".",
       "show": {
         "type": "play-song",
         "song": "evening-train"
@@ -19,7 +19,7 @@
     {
       "phase": "slow",
       "title": "The verse on its own",
-      "text": "Under \"Practise\", choose Verse 1. Go round until Em to Bm feels calm.",
+      "text": "Press Verse 1 above the chord to repeat it. Go round until Em to Bm feels calm.",
       "show": {
         "type": "play-song",
         "song": "evening-train"
@@ -28,7 +28,7 @@
     {
       "phase": "slow",
       "title": "Verse and chorus",
-      "text": "Press 75% and play the whole song with one strum a bar.",
+      "text": "Open Set up and press 75%. Play the whole song with one strum a bar.",
       "tip": "Let your hand rest for a moment on every chord that is not a barre.",
       "show": {
         "type": "play-song",
@@ -38,7 +38,7 @@
     {
       "phase": "in-time",
       "title": "Make it yours",
-      "text": "Choose a rhythm: down and up, strum and mute, or soft and loud.",
+      "text": "Open Set up and choose a rhythm: down and up, strum and mute, or soft and loud.",
       "show": {
         "type": "play-song",
         "song": "evening-train"
