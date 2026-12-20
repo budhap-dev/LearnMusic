@@ -19,7 +19,7 @@ interface GuitarPartsProps {
 
 export function GuitarParts({ highlight, leftHanded = false, className }: GuitarPartsProps) {
   const dim = (part: GuitarPart) => ({ opacity: !highlight || highlight === part ? 1 : 0.25 });
-  const labelX = highlight ? Math.min(268, Math.max(92, partX[highlight])) : 180;
+  const labelX = highlight ? Math.min(268, Math.max(112, partX[highlight])) : 180;
   const flip = (x: number) => (leftHanded ? 360 - x : x);
 
   return (

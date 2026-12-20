@@ -94,7 +94,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 ## Phase 5: Redesign
 
-Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pictures in `docs/mockups/` and the background drawings in `docs/theme-art/`. To build the next item, paste [prompts/redesign.md](prompts/redesign.md) into an AI assistant. Build in this order. Each item must leave the live app looking finished.
+Added on 19 December 2026. The design is in [DESIGN.md](DESIGN.md). The spec, the mock-ups and the original drawings were deleted when the last item was built, and are in the Git history. Build in this order. Each item must leave the live app looking finished.
 
 - [x] **PR 28. Redesign spec** (`docs/redesign`)
   The target design, the mock-ups, this phase and the prompt.
@@ -129,12 +129,15 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
   Asked for by the owner on 20 December 2026. Pressing Guitar plays one very short string, and pressing Piano one very short key, through the same audio as the rest of the app.
   *Done when:* each change plays one sound, opening the app plays none, and the switch still works at once if sound is blocked.
 - [ ] **PR 37. Finish the redesign** (`chore/finish-redesign`)
-  Remove the old colour names and unused code. Check every screen against the checklist in [REDESIGN.md](REDESIGN.md). Draw the app icon again in the new colours. Move the last rules into [DESIGN.md](DESIGN.md), then delete `REDESIGN.md`, its prompt, the mock-ups and `docs/theme-art/`, once the drawings live in `src/`.
+  Remove the old colour names and unused code. Check every screen against the checklist in [DESIGN.md](DESIGN.md#checking-a-screen). Draw the app icon again in the new colours. Move the last rules into `DESIGN.md`, then delete the redesign spec, its prompt, the mock-ups and the original drawings.
+  Still to do by the owner: the phone check in [RELEASE.md](RELEASE.md). The full score page is below 90 on some runs, as [ARCHITECTURE.md](ARCHITECTURE.md#tests) explains.
   *Done when:* Lighthouse is still 90 or more for performance and 100 for accessibility, and the phone check in [RELEASE.md](RELEASE.md) passes again.
 
 ## Later
 
 Ideas go here, not into a current pull request: a metronome and a chord finder on the Tools page, teacher view with several students, MIDI keyboard input, ukulele and bass.
+
+Wider piano keys to tap on a phone in *Find C* (`piano-1-02`). It shows two octaves, so a white key is about 24 px wide there and a black one 16 px.
 
 More full scores, after the first five. Check each one's rights as described in [SONG_CONTENT.md](SONG_CONTENT.md) before adding it.
 
@@ -151,7 +154,7 @@ More full scores, after the first five. Check each one's rights as described in 
 | Decision | Choice | Can it change? |
 |---|---|---|
 | Name | Pick & Keys, after the logo. Chosen by the owner on 19 December 2026. The repo and the storage on the device keep the first name, `LearnMusic` | Yes, but a new web address loses saved progress |
-| Design | The instrument is the interface, as in [REDESIGN.md](REDESIGN.md). Six music themes, with background pictures and three gradients, replace the first five. Chosen on 19 December 2026 | Yes |
+| Design | The instrument is the interface, as in [DESIGN.md](DESIGN.md). Six music themes, with background pictures and three gradients, replace the first five. Chosen on 19 December 2026 | Yes |
 | Accounts | None. Progress stays on the device | Yes, if a teacher view is added |
 | Hosting | Vercel, as the app is fully static. Chosen by the owner on 19 December 2026 | Yes. Progress does not follow to a new address |
 | Full score library | alphaTab, for drawing only. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). | No |

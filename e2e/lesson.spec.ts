@@ -125,6 +125,20 @@ test('a finger plays across the strings, and scrolls the page along them', async
   await expect.poll(scrolled).toBeGreaterThan(50);
 });
 
+for (const guitarHand of ['right', 'left']) {
+  test(`the names of the parts fit in the picture, ${guitarHand}-handed`, async ({ page }) => {
+    await page.addInitScript(
+      (hand) => localStorage.setItem('learnmusic:preferences', JSON.stringify({ guitarHand: hand })),
+      guitarHand,
+    );
+    await page.goto('/learn/guitar-1-03');
+    const label = await page.getByText('Head and tuning pegs').boundingBox();
+    const picture = await page.getByRole('img', { name: /head and tuning pegs/ }).boundingBox();
+    expect(label!.x).toBeGreaterThan(picture!.x);
+    expect(label!.x + label!.width).toBeLessThan(picture!.x + picture!.width);
+  });
+}
+
 test('a stage check needs every box ticked', async ({ page }) => {
   await page.goto('/learn/guitar-1-check');
   const ready = page.getByRole('button', { name: 'I am ready' });
