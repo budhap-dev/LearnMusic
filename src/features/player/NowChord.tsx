@@ -1,7 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { GuitarShape } from '../../../content/schema.ts';
 import { ChordBox } from '../../diagrams/ChordBox.tsx';
-import { ChordName } from '../../diagrams/ChordName.tsx';
+import { ChordName, widthOf } from '../../diagrams/ChordName.tsx';
 
 interface Props {
   chord: string;
@@ -20,13 +20,6 @@ interface Props {
   choice?: ReactNode;
   children?: ReactNode;
 }
-
-/**
- * How wide a chord name is, counted in its own height. The letters get smaller only when the
- * name would push the next chord to another line, which would move everything below it.
- */
-const widthOf = (name: string) =>
-  ({ '--w': [1.05, 1.6, 2.05, 2.6][name.length - 1] ?? 2.9 }) as CSSProperties;
 
 /** The chord to play now, large enough to read from a music stand, and the one after it. */
 export function NowChord({ chord, next, nextShape, leftHanded, countingIn, large, note, bass, choice, children }: Props) {

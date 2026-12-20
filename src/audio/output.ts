@@ -89,6 +89,24 @@ export function playNow(instrument: Instrument, notes: readonly string[], strum?
   ring(instrument, { notes, strum }, time, output.destination);
 }
 
+const plucked = new Map<string, GainNode>();
+
+/** Plays one guitar string straight away and lets the others ring on. Call it from a tap or a drag. */
+export function pluck(note: string) {
+  openOutput();
+  const time = output.currentTime + 0.005;
+  // The same string starts again, so its last note ends.
+  const before = plucked.get(note);
+  if (before) {
+    fade(before, time);
+    ringing = ringing.filter((gain) => gain !== before);
+  }
+  // Quiet enough for six strings at once.
+  const gain = play(noteBuffer('guitar', note), time, 0.28, output.destination);
+  plucked.set(note, gain);
+  ringing.push(gain);
+}
+
 /** How long the sound of an instrument lasts, in seconds, before it fades. */
 const SHORT = 0.25;
 /** Open string 3, and the C above middle C. */

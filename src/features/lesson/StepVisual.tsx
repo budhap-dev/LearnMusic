@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChordChart, Visual } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
-import { playNow } from '../../audio/output.ts';
+import { playNow, pluck } from '../../audio/output.ts';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
-import { ChordName } from '../../diagrams/ChordName.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Hand } from '../../diagrams/Hand.tsx';
@@ -18,6 +17,7 @@ import { pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { ChordPlayer } from '../player/ChordPlayer.tsx';
+import { filled, Stage } from '../player/Stage.tsx';
 import { TunePlayer } from '../player/TunePlayer.tsx';
 import { ChartPlayer } from '../songs/ChartPlayer.tsx';
 import { SongMap } from '../songs/SongMap.tsx';
@@ -30,7 +30,7 @@ function HearButton({ onClick, children }: { onClick: () => void; children: stri
     <button
       type="button"
       onClick={onClick}
-      className="btn btn-primary px-5 text-base"
+      className="btn btn-primary shrink-0 px-5 text-base whitespace-nowrap"
     >
       <Icon name="sound" />
       {children}
@@ -53,6 +53,24 @@ function useFlash<T>() {
   ] as const;
 }
 
+/** The strings that ring after a touch, and the ones that are lit for a moment. */
+function useStrings() {
+  const [ringing, setRinging] = useState<Partial<Record<number, number>>>({});
+  const [lit, setLit] = useState<number[]>([]);
+  const timer = useRef<number>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const ring = (strings: readonly number[]) => {
+    setRinging((now) => ({ ...now, ...Object.fromEntries(strings.map((string) => [string, (now[string] ?? 0) + 1])) }));
+    setLit((now) => [...new Set([...now, ...strings])]);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setLit([]), 900);
+  };
+  return { ringing, lit, ring };
+}
+
+/** How tall the neck and the keys are. The step sets `--neck`. */
+const NECK = 'h-(--neck)';
+
 /** The content checks make sure that the song exists and is a chord chart. */
 const chartOf = (id: string) => songs.find((song) => song.id === id) as ChordChart;
 
@@ -60,23 +78,43 @@ type Of<T extends Visual['type']> = Extract<Visual, { type: T }>;
 
 function GuitarChord({ chord }: Of<'chord'>) {
   const leftHanded = usePreferences().guitarHand === 'left';
-  const [strings, flash] = useFlash<number[]>();
+  const { ringing, lit, ring } = useStrings();
   const shape = shapeOf(chord);
   const played = [6, 5, 4, 3, 2, 1].filter((string) => shape.frets[6 - string] !== 'x');
   return (
-    <div className="flex flex-col items-center gap-3">
-      <p>
-        <ChordName className="text-6xl">{chord}</ChordName>
-      </p>
-      <ChordDiagram shape={shape} activeStrings={strings ?? []} leftHanded={leftHanded} className="w-56" />
-      <HearButton
-        onClick={() => {
-          playNow('guitar', shapeNotes(shape.frets), 'down');
-          flash(played);
-        }}
-      >
-        Hear it
-      </HearButton>
+    <div className="space-y-3">
+      <Stage height={NECK}>
+        {(box, wide) => (
+          <ChordDiagram
+            shape={shape}
+            activeStrings={lit}
+            ringing={ringing}
+            onPluck={(string) => {
+              const fret = shape.frets[6 - string];
+              if (fret === undefined || fret === 'x') return;
+              pluck(noteAt(string, fret));
+              ring([string]);
+            }}
+            leftHanded={leftHanded}
+            sideways={wide}
+            frets={wide ? 5 : 4}
+            length={wide ? box.width : box.height}
+            breadth={wide ? box.height : box.width}
+            className={filled}
+          />
+        )}
+      </Stage>
+      <div className="column flex items-center gap-4">
+        <HearButton
+          onClick={() => {
+            playNow('guitar', shapeNotes(shape.frets), 'down');
+            ring(played);
+          }}
+        >
+          Hear it
+        </HearButton>
+        <p className="leading-tight">Or run your thumb across the strings.</p>
+      </div>
     </div>
   );
 }
@@ -85,49 +123,70 @@ function PianoChord({ chord, hand }: Of<'chord'>) {
   const [on, flash] = useFlash<boolean>();
   const voicing = voicingOf(chord, hand);
   return (
-    <div className="flex flex-col items-center gap-3">
-      <p>
-        <ChordName className="text-6xl">{chord}</ChordName>
-      </p>
-      <Keys
-        from={hand === 'left' ? 'C3' : 'C4'}
-        to={hand === 'left' ? 'B3' : 'E5'}
-        description={describeVoicing(voicing)}
-        marks={voicing.notes.map((note, i) => ({ note, hand, finger: voicing.fingers[i], active: Boolean(on) }))}
-        className="w-full max-w-lg"
-      />
-      <HearButton
-        onClick={() => {
-          playNow('piano', voicing.notes);
-          flash(true);
-        }}
-      >
-        Hear it
-      </HearButton>
+    <div className="space-y-3">
+      <Stage height={NECK}>
+        {(box) => (
+          <Keys
+            from={hand === 'left' ? 'C3' : 'C4'}
+            to={hand === 'left' ? 'B3' : 'E5'}
+            box={box}
+            description={describeVoicing(voicing)}
+            marks={voicing.notes.map((note, i) => ({ note, hand, finger: voicing.fingers[i], active: Boolean(on) }))}
+            className={filled}
+          />
+        )}
+      </Stage>
+      <div className="column">
+        <HearButton
+          onClick={() => {
+            playNow('piano', voicing.notes);
+            flash(true);
+          }}
+        >
+          Hear it
+        </HearButton>
+      </div>
     </div>
   );
 }
 
 function FretNotes({ notes }: Of<'fretboard'>) {
   const leftHanded = usePreferences().guitarHand === 'left';
-  const [active, flash] = useFlash<number>();
+  const { ringing, ring } = useStrings();
+  const [active, flash] = useFlash<{ string: number; fret: number }>();
+  const isActive = (note: { string: number; fret: number }) => note.string === active?.string && note.fret === active.fret;
+  const marks = notes.map((note) => ({ ...note, active: isActive(note) }));
   return (
     <div className="space-y-3">
-      <Fretboard
-        leftHanded={leftHanded}
-        description={notes
-          .map(({ string, fret }) => `${pitchClass(noteAt(string, fret))}: string ${string}, ${fret === 0 ? 'open' : `fret ${fret}`}`)
-          .join('; ')}
-        notes={notes.map((note, i) => ({ ...note, active: i === active }))}
-        className="mx-auto w-full max-w-lg"
-      />
-      <ul className="flex flex-wrap justify-center gap-2">
+      <Stage height={NECK}>
+        {(box) => (
+          <Fretboard
+            leftHanded={leftHanded}
+            length={box.width}
+            breadth={box.height}
+            description={notes
+              .map(({ string, fret }) => `${pitchClass(noteAt(string, fret))}: string ${string}, ${fret === 0 ? 'open' : `fret ${fret}`}`)
+              .join('; ')}
+            // Any place can be touched, as on a real neck. It shows its note for a moment.
+            notes={active && !notes.some(isActive) ? [...marks, { ...active, active: true }] : marks}
+            ringing={ringing}
+            onPluck={(string, fret) => {
+              pluck(noteAt(string, fret));
+              ring([string]);
+              flash({ string, fret });
+            }}
+            className={filled}
+          />
+        )}
+      </Stage>
+      <ul className="column flex flex-wrap gap-2">
         {notes.map((note, i) => (
           <li key={i}>
             <HearButton
               onClick={() => {
                 playNow('guitar', [noteAt(note.string, note.fret)]);
-                flash(i);
+                ring([note.string]);
+                flash(note);
               }}
             >
               {pitchClass(noteAt(note.string, note.fret))}
@@ -144,23 +203,54 @@ function KeysToPress({ from, to, marks, names }: Of<'keyboard'>) {
   const marked = marks.map((mark) => ({ ...mark, active: mark.note === active }));
   const extra = active && !marks.some(({ note }) => note === active) ? [{ note: active, active: true }] : [];
   return (
-    <Keys
-      from={from}
-      to={to}
-      names={names}
-      description="Keys you can press"
-      marks={[...marked, ...extra]}
-      onPress={(note) => {
-        playNow('piano', [note]);
-        flash(note);
-      }}
-      className="mx-auto w-full max-w-lg"
-    />
+    <Stage height={NECK}>
+      {(box) => (
+        <Keys
+          from={from}
+          to={to}
+          names={names}
+          box={box}
+          description="Keys you can press"
+          marks={[...marked, ...extra]}
+          onPress={(note) => {
+            playNow('piano', [note]);
+            flash(note);
+          }}
+          className={filled}
+        />
+      )}
+    </Stage>
   );
 }
 
+/** These run to the edges of the screen. Everything else stays in line with the words. */
+const wide: readonly Visual['type'][] = [
+  'fretboard',
+  'keyboard',
+  'chord',
+  'find-keys',
+  'find-frets',
+  'play-tune',
+  'play-chords',
+  'play-song',
+];
+
+interface Props {
+  show: Visual;
+  instrument: Instrument;
+}
+
 /** The one main picture of a step. */
-export function StepVisual({ show, instrument }: { show: Visual; instrument: Instrument }) {
+export const StepVisual = (props: Props) =>
+  wide.includes(props.show.type) ? (
+    <Picture {...props} />
+  ) : (
+    <div className="column">
+      <Picture {...props} />
+    </div>
+  );
+
+function Picture({ show, instrument }: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const picture = 'mx-auto w-full max-w-md';
 

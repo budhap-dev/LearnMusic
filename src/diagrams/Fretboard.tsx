@@ -23,6 +23,10 @@ interface Props {
   description: string;
   /** Makes every place on the neck a button. */
   onPress?: (string: number, fret: number) => void;
+  /** A number for each string that rings. A new number makes it ring again. */
+  ringing?: Readonly<Partial<Record<number, number>>>;
+  /** Called for each string a finger touches, with the fret it is at. */
+  onPluck?: (string: number, fret: number) => void;
   className?: string;
 }
 
@@ -35,6 +39,8 @@ export function Fretboard({
   leftHanded = false,
   description,
   onPress,
+  ringing,
+  onPluck,
   className,
 }: Props) {
   return (
@@ -46,6 +52,8 @@ export function Fretboard({
       leftHanded={leftHanded}
       frets={frets}
       lit={notes.flatMap(({ string, active }) => (active ? [string] : []))}
+      ringing={ringing}
+      onPluck={onPluck}
       description={description}
       interactive={Boolean(onPress)}
       className={className}

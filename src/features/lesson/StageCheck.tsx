@@ -46,7 +46,7 @@ export function StageCheck({ id, path, stage }: Props) {
       }
     >
       <Backdrop />
-      <div className="animate-page-enter space-y-5">
+      <div className="column animate-page-enter space-y-5">
         <h1 className="text-3xl">Ready to move on?</h1>
         <p className="text-lg">Try each of these on your {path.instrument}. Tick it when you can do it.</p>
         <ul className="space-y-3">

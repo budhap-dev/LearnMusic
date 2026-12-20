@@ -27,19 +27,21 @@ export function ScorePlayer({ song, tune, instrument }: Props) {
         instrument={instrument}
         score={{ songKey: song.key, timeSignature: song.timeSignature }}
       />
-      <section aria-label="How to play it" className="card flex flex-wrap gap-4 p-4">
-        {choices.length > 1 && (
-          <Select label="Practise" value={chosen} onChange={(value) => setChosen(Number(value))}>
-            <option value={-1}>The whole piece</option>
-            {choices.map(([first, last], i) => (
-              <option key={first} value={i}>
-                Bars {first} to {last}
-              </option>
-            ))}
-          </Select>
-        )}
-        <DrumSelect />
-      </section>
+      <div className="column">
+        <section aria-label="How to play it" className="card flex flex-wrap gap-4 p-4">
+          {choices.length > 1 && (
+            <Select label="Practise" value={chosen} onChange={(value) => setChosen(Number(value))}>
+              <option value={-1}>The whole piece</option>
+              {choices.map(([first, last], i) => (
+                <option key={first} value={i}>
+                  Bars {first} to {last}
+                </option>
+              ))}
+            </Select>
+          )}
+          <DrumSelect />
+        </section>
+      </div>
     </div>
   );
 }

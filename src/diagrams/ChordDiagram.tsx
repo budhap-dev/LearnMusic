@@ -11,6 +11,10 @@ interface Props {
   progress?: number;
   /** Strings sounding now, counted 6 (lowest) to 1. */
   activeStrings?: readonly number[];
+  /** A number for each string that rings. A new number makes it ring again. */
+  ringing?: Readonly<Partial<Record<number, number>>>;
+  /** Called for each string a finger touches, muted or not. */
+  onPluck?: (string: number) => void;
   leftHanded?: boolean;
   /** The neck lying down, with the nut on the left. */
   sideways?: boolean;
@@ -27,6 +31,8 @@ export function ChordDiagram({
   next,
   progress = 0,
   activeStrings = [],
+  ringing,
+  onPluck,
   leftHanded = false,
   sideways = false,
   length = 290,
@@ -84,6 +90,8 @@ export function ChordDiagram({
       frets={frets}
       firstFret={firstFret}
       lit={activeStrings}
+      ringing={ringing}
+      onPluck={onPluck}
       faint={marks.frets.flatMap((fret, index) => (fret === 'x' ? [6 - index] : []))}
       description={describeShape(shape)}
       className={className}

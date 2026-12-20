@@ -1,4 +1,5 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useRef, type PointerEvent, type ReactNode } from 'react';
+import { nearestString, stringsPassed } from './pluck.ts';
 import { fretWires } from './spacing.ts';
 
 /** The shape of the marks on the neck, in a box of 24 by 24. The theme sets it. */
@@ -43,6 +44,11 @@ interface Props {
   faint?: readonly number[];
   /** A number for each string that rings. A new number makes it ring again. */
   ringing?: Readonly<Partial<Record<number, number>>>;
+  /**
+   * Called for each string that a finger touches or is dragged across, with the fret it is at.
+   * Give people who cannot point a button that does the same.
+   */
+  onPluck?: (string: number, fret: number) => void;
   /** Describes the picture. Without it, the picture is hidden from screen readers. */
   description?: string;
   /** Set when the neck holds buttons. */
@@ -73,12 +79,15 @@ export function Neck({
   lit = [],
   faint = [],
   ringing = {},
+  onPluck,
   description,
   interactive = false,
   className,
   children,
 }: Props) {
   const inlay = useContext(InlayShape);
+  /** Where the finger is, and the string it landed on, which must not sound twice. */
+  const finger = useRef<{ across: number; landed?: number }>(null);
   const gap = (breadth * 0.84) / 5;
   const start = head + NUT;
 
@@ -111,6 +120,28 @@ export function Neck({
     },
   };
 
+  const pluckAt = (event: PointerEvent<SVGRectElement>, down: boolean) => {
+    if (!onPluck || (!down && !finger.current)) return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - left) / width;
+    const y = (event.clientY - top) / height;
+    const to = (sideways ? y : x) * breadth;
+    const along = (sideways ? (leftHanded ? 1 - x : x) : y) * length;
+    const past = wires.findIndex((_, index) => along < wire(index));
+    const fret = along < head ? 0 : firstFret + (past < 0 ? wires.length - 1 : past);
+    const places = strings.map((string) => ({ string, across: across(string) }));
+    if (down) {
+      const landed = nearestString(places, to);
+      finger.current = { across: to, landed };
+      onPluck(landed, fret);
+      return;
+    }
+    const { across: from, landed } = finger.current!;
+    const passed = stringsPassed(places, from, to).filter((string) => string !== landed);
+    finger.current = { across: to, landed: passed.length > 0 ? undefined : landed };
+    passed.forEach((string) => onPluck(string, fret));
+  };
+
   const line = (along: number, size: number) => box(along - size / 2, 0, size, breadth);
   const narrowest = Math.min(...wires.map((at, i) => at - (wires[i - 1] ?? 0)));
   const size = Math.min(Math.min(gap, narrowest) * 0.5, 22);
@@ -121,7 +152,9 @@ export function Neck({
       aria-label={description}
       aria-hidden={description ? undefined : true}
       viewBox={sideways ? `0 0 ${length} ${breadth}` : `0 0 ${breadth} ${length}`}
-      className={`neck ${className ?? ''}`}
+      // The page still scrolls along the strings. Across them, the finger plays. Chrome takes
+      // `touch-action` from the picture itself, and not from a shape inside it.
+      className={`neck ${onPluck ? `select-none touch-pinch-zoom ${sideways ? 'touch-pan-x' : 'touch-pan-y'}` : ''} ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
@@ -184,6 +217,22 @@ export function Neck({
         </>
       )}
       {children?.(view)}
+      {onPluck && (
+        <rect
+          data-pluck
+          width={sideways ? length : breadth}
+          height={sideways ? breadth : length}
+          fill="transparent"
+          className="cursor-pointer"
+          onPointerDown={(event) => {
+            if (event.button === 0) pluckAt(event, true);
+          }}
+          onPointerMove={(event) => pluckAt(event, false)}
+          onPointerUp={() => (finger.current = null)}
+          onPointerCancel={() => (finger.current = null)}
+          onPointerLeave={() => (finger.current = null)}
+        />
+      )}
     </svg>
   );
 }

@@ -6,6 +6,7 @@ import { Staff } from '../../diagrams/Staff.tsx';
 import { noteAt } from '../../music/guitar.ts';
 import { pitchClass, soundsSame } from '../../music/notes.ts';
 import { usePreferences } from '../../storage/preferences.ts';
+import { filled, Stage } from '../player/Stage.tsx';
 
 type Answer = { right: boolean; pressed: string } | null;
 
@@ -39,21 +40,23 @@ interface FrameProps {
 
 function Frame({ prompt, index, total, answer, onRestart, children }: FrameProps) {
   return (
-    <div className="space-y-4">
-      <div className="flex min-h-14 items-center justify-between gap-3 tile px-5 py-2">
-        <p className="text-xl font-bold">{prompt ?? 'You found them all!'}</p>
-        {prompt ? (
-          <p className="shrink-0 font-semibold">
-            {index + 1} of {total}
-          </p>
-        ) : (
-          <button type="button" onClick={onRestart} className="min-h-11 shrink-0 font-bold underline">
-            Play again
-          </button>
-        )}
+    <div className="space-y-4 short:space-y-2 short:[--neck:clamp(9.5rem,100dvh-10rem,16rem)]">
+      <div className="column">
+        <div className="flex min-h-14 items-center justify-between gap-3 tile px-5 py-2 short:min-h-11 short:py-0">
+          <p className="text-xl font-bold">{prompt ?? 'You found them all!'}</p>
+          {prompt ? (
+            <p className="shrink-0 font-semibold">
+              {index + 1} of {total}
+            </p>
+          ) : (
+            <button type="button" onClick={onRestart} className="min-h-11 shrink-0 font-bold underline">
+              Play again
+            </button>
+          )}
+        </div>
       </div>
       {children}
-      <p role="status" className="min-h-7 text-center text-lg font-semibold">
+      <p role="status" className="column min-h-7 text-lg font-semibold">
         {answer && (
           <span key={`${index} ${answer.pressed}`} className="decor inline-block animate-pop">
             {answer.right ? `✓ Yes, that is ${answer.pressed}.` : `That was ${answer.pressed}. Have another go.`}
@@ -83,26 +86,31 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
         <Staff
           notes={[target ?? notes.at(-1)!]}
           description={`A note on the staff: ${pitchClass(target ?? notes.at(-1)!)}`}
-          className="mx-auto w-56"
+          className="mx-auto w-56 short:w-36"
         />
       )}
-      <Keys
-        from={from}
-        to={to}
-        names={ask === 'staff' ? 'all' : 'marked'}
-        description="Keys to press"
-        marks={last ? [{ note: last.note, active: true, ok: last.ok }] : []}
-        onPress={(note) => {
-          playNow('piano', [note]);
-          // Any C is a correct C, unless the staff shows exactly which one.
-          const right =
-            target !== undefined &&
-            (ask === 'staff' ? soundsSame(note, target) : pitchClass(note) === pitchClass(target));
-          setLast({ note, ok: right });
-          if (target) game.guess(right, pitchClass(note).replace('#', ' sharp'));
-        }}
-        className={`mx-auto w-full ${ask === 'staff' ? 'max-w-56' : 'max-w-lg'}`}
-      />
+      <Stage height={ask === 'staff' ? 'h-40 short:h-28' : 'h-(--neck)'}>
+        {(box) => (
+          <Keys
+            from={from}
+            to={to}
+            box={box}
+            names={ask === 'staff' ? 'all' : 'marked'}
+            description="Keys to press"
+            marks={last ? [{ note: last.note, active: true, ok: last.ok }] : []}
+            onPress={(note) => {
+              playNow('piano', [note]);
+              // Any C is a correct C, unless the staff shows exactly which one.
+              const right =
+                target !== undefined &&
+                (ask === 'staff' ? soundsSame(note, target) : pitchClass(note) === pitchClass(target));
+              setLast({ note, ok: right });
+              if (target) game.guess(right, pitchClass(note).replace('#', ' sharp'));
+            }}
+            className={filled}
+          />
+        )}
+      </Stage>
     </Frame>
   );
 }
@@ -117,20 +125,26 @@ export function FindFrets({ places }: { places: { string: number; fret: number }
 
   return (
     <Frame prompt={prompt} index={game.index} total={places.length} answer={game.answer} onRestart={game.restart}>
-      <Fretboard
-        leftHanded={leftHanded}
-        description="Places to press"
-        notes={last ? [{ ...last, active: true, label: pitchClass(noteAt(last.string, last.fret)) }] : []}
-        onPress={(string, fret) => {
-          const note = noteAt(string, fret);
-          playNow('guitar', [note]);
-          setLast({ string, fret });
-          if (!target) return;
-          const right = string === target.string && fret === target.fret;
-          game.guess(right, `${pitchClass(note).replace('#', ' sharp')} on string ${string}`);
-        }}
-        className="mx-auto w-full max-w-lg"
-      />
+      <Stage height="h-(--neck)">
+        {(box) => (
+          <Fretboard
+            leftHanded={leftHanded}
+            length={box.width}
+            breadth={box.height}
+            description="Places to press"
+            notes={last ? [{ ...last, active: true, label: pitchClass(noteAt(last.string, last.fret)) }] : []}
+            onPress={(string, fret) => {
+              const note = noteAt(string, fret);
+              playNow('guitar', [note]);
+              setLast({ string, fret });
+              if (!target) return;
+              const right = string === target.string && fret === target.fret;
+              game.guess(right, `${pitchClass(note).replace('#', ' sharp')} on string ${string}`);
+            }}
+            className={filled}
+          />
+        )}
+      </Stage>
     </Frame>
   );
 }
