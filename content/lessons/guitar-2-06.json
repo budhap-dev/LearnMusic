@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "Change in pairs",
+  "summary": "Move between two chords in time.",
   "teaches": ["technique:chord-changes"],
   "steps": [
     {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../app/components/icons.tsx';
-import { lessonTitles } from '../../generated/paths.ts';
+import { lessonCards } from '../../generated/paths.ts';
 import { linkTo } from '../path/steps.ts';
 
 interface Props {
@@ -9,13 +9,15 @@ interface Props {
   text: string;
   /** The next lesson or stage check. */
   next?: string;
+  /** The stage to go back to. Without it, the one the student is in. */
+  back?: string;
 }
 
 /** The end of a lesson or a stage, and where to go next. */
-export function Done({ title, text, next }: Props) {
+export function Done({ title, text, next, back = '/' }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
-  const nextTitle = next && (lessonTitles[next] ?? 'Check that you are ready to move on');
+  const nextTitle = next && (lessonCards[next]?.title ?? 'Check that you are ready to move on');
 
   return (
     <main className="flex min-h-dvh flex-col">
@@ -35,10 +37,10 @@ export function Done({ title, text, next }: Props) {
           <Icon name="next" />
         </Link>
         <Link
-          to="/path"
+          to={back}
           className="flex min-h-12 items-center justify-center text-lg font-bold underline"
         >
-          Back to the path
+          Back to Learn
         </Link>
       </div>
     </main>

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "A whole song with a barre chord",
+  "summary": "Use Bm in a real song.",
   "teaches": ["technique:barre-song"],
   "steps": [
     {

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Slash chords",
+  "summary": "Chords with a new lowest note.",
   "teaches": ["chord:D/F#", "chord:G/B", "technique:slash-chords"],
   "steps": [
     {

@@ -103,6 +103,7 @@ describe('checkLessons', () => {
     instrument: 'guitar',
     stage: 1,
     title: 'Lesson',
+    summary: 'Summary',
     teaches: ['chord:C'],
     steps: [step({ type: 'chord', chord: 'C', hand: 'right' })],
   };

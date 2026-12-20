@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "Keep steady time",
+  "summary": "Keep going when the sound stops.",
   "teaches": ["technique:steady-time"],
   "steps": [
     {

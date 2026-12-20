@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Pluck a string",
+  "summary": "Make a clear sound, then keep a beat.",
   "teaches": ["technique:plucking"],
   "steps": [
     {

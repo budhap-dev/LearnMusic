@@ -102,7 +102,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 30. The neck and the keyboard** (`feat/neck-and-keys`)
   `Neck` and `Keys`, upright and sideways, with inlays, lit strings and left-handed mode. Chord diagrams and the fretboard move from the plain `lane` panel they got in PR 29 onto wood. The piece of neck or keyboard below the theme tiles in Settings.
   *Done when:* `/lab` shows each part in every theme, and lessons still read clearly.
-- [ ] **PR 31. Learn page** (`feat/learn-page`)
+- [x] **PR 31. Learn page** (`feat/learn-page`)
   The path as a neck or keyboard, in place of Home and Path. Four items in the navigation, and links in the header on desktop. Old `/path` links still work.
   *Done when:* a student can start, carry on, repeat or skip ahead on both instruments, and done, next and later can be told apart without colour.
 - [ ] **PR 32. Progress** (`feat/progress`)

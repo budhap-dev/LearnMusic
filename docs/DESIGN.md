@@ -38,7 +38,7 @@ These are the same in every theme, in `src/index.css`:
 |---|---|
 | `now`, `on-now` | Play this now |
 | `pop-1` to `pop-5`, `on-finger` | Fingers 1 to 5, and the number on them |
-| `pearl` | Text on the lane |
+| `pearl` | Finished notes, and text on the lane |
 | `inlay`, `string`, `fret`, `bone` | The parts of a neck |
 | `key-white`, `key-black` | Piano keys |
 | `ok` | "Right" and "in tune", only on `wood` or `lane` |
@@ -79,6 +79,7 @@ Names, drawings, tilts and inlays are in `src/app/themes.ts`. `Neck` gets the in
 - The main drawing is large and low on the right. The second is about half its size, near the top right. The other two are small. A phone shows three.
 - The opacity is set once on the whole `Backdrop`, so overlaps do not get darker.
 - It stays still while the page scrolls, takes no taps, and is hidden from screen readers.
+- On the desktop Learn page all four go above the neck.
 - It appears on every main page, the stage check and the error pages. **It never appears in a lesson or a song.**
 
 ## Type
@@ -110,7 +111,7 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Strum pattern | One bar | Arrows for down and up, with the count written below. Loud strums have a larger arrow, soft ones a smaller arrow, and muted ones a cross |
 | Pick pattern | One bar | String 1 at the top. Letters p, i, m and a show the finger, on the string it plucks, with the count below |
 | Timeline | Song progress | Current chord large, next chord visible before it is needed |
-| Path map | Five stages, each with a staff that gains a filled note for every finished lesson | Completed, current and upcoming differ by shape as well as colour |
+| Stage | The lessons of a stage as the frets of a neck, or as white keys from C | See "The Learn page" below |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
 | Tuner meter | How far a string is from its note | "In tune" is in the middle, too low on the left. Always paired with words that say which way to turn the peg |
 | Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
@@ -121,11 +122,21 @@ Each finger keeps its own colour in every diagram, always with its number.
 
 Every diagram is SVG, has a text description such as "G major: middle finger on string 6, fret 3…", and has a left-handed version where it applies.
 
+### The Learn page
+
+The path is the instrument. Each lesson is a fret, from the nut down, or a white key. The stage check is the last one. On a phone the neck stands upright with the names beside it. From 1024 px wide it runs across the screen with the names below it.
+
+- **One fret is open:** the next lesson, or the one the student pressed. It is about 196 px tall, and the others are about 53 px. A lesson about one chord shows its fingers there. Any other lesson shows its number on a pearl note.
+- **Done, next and later differ by shape.** Done is a pearl note with a tick, or a shaded key, with a tick beside the name. Next is open, or has the word "Next" when another fret is open. Later is a bare fret.
+- Finished notes sit on strings 4, 3, 4, 2, 5, 4, 3, 4, 2, 3, 5, 4 in turn, so a stage draws the shape of a tune. The last fret has the double inlay, and frets 3, 5, 7 and 9 have a single one.
+- The button says "Start", "Carry on", "Play it again" or "Look ahead". Nothing is locked.
+- The frets and keys take their sizes from the names beside them (`useSizes`), so a longer name never drifts away from its fret.
+
 ## Motion
 
 While music plays, animation only explains timing or movement.
 
-Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip. It never runs for more than five seconds, never runs while music plays, and stops with reduced motion. Give it the `decor` class.
+Elsewhere, short decoration is welcome: strings that ring, keys that dip. It never runs for more than five seconds, never runs while music plays, and stops with reduced motion. Give it the `decor` class.
 
 | Movement | How it behaves |
 |---|---|
@@ -145,7 +156,7 @@ Elsewhere, short decoration is welcome: strings that ring on Home, keys that dip
 
 ## Layout
 
-- The main navigation is a bottom bar on phones and a side bar from 768 px wide.
+- The main navigation is Learn, Songs, Tools and Settings: a bar at the bottom on phones, and a row of links in the header from 768 px wide.
 - Design for a phone first, from 360 px wide. Song and lesson pages also support landscape, because phones sit on music stands. There, the count and controls move to the right, so the timeline and diagram stay in view. Use the `short:` variant in `src/index.css` for this layout.
 - Use `px-safe` for side padding at the edge of the screen, so nothing sits under a phone's camera notch.
 - Play, tempo and loop stay within thumb reach at the bottom. Touch targets are at least 44 px.

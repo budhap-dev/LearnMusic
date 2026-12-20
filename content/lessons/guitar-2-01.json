@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "Your first chord: Em",
+  "summary": "Two fingers, six strings.",
   "teaches": ["chord:Em"],
   "steps": [
     {

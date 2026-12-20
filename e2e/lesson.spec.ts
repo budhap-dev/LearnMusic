@@ -19,18 +19,16 @@ async function finishLesson(page: Page) {
 
 test('finish a lesson, reload, and progress is kept', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Start lesson 1' }).click();
+  await page.getByRole('link', { name: 'Start: Meet your guitar' }).click();
   await finishLesson(page);
   await expect(heading(page)).toHaveText('Lesson done!');
   await expect(heading(page)).toBeFocused();
 
-  await page.getByRole('link', { name: 'Back to the path' }).click();
-  await expect(page.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to Learn' }).click();
+  await expect(page.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
-
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Carry on: Hold it comfortably' })).toBeVisible();
 });
 
 test('a lesson works by keyboard, and focus follows each step', async ({ page }) => {
@@ -97,8 +95,8 @@ test('progress can be saved to a file and opened on another device', async ({ pa
     buffer: readFileSync(file),
   });
   await expect(other.getByRole('status')).toHaveText('Added 1 finished lesson.');
-  await other.goto('/path');
-  await expect(other.getByRole('link', { name: 'Meet your guitar Done' })).toBeVisible();
+  await other.goto('/');
+  await expect(other.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
 });
 
 test('an unknown lesson says so', async ({ page }) => {

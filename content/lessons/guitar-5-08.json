@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "Build a set of three songs",
+  "summary": "Three songs, ready to play for others.",
   "teaches": ["technique:set-of-three"],
   "steps": [
     {

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "Pluck with your fingers",
+  "summary": "Thumb and three fingers, no pick.",
   "teaches": ["technique:fingerpicking"],
   "steps": [
     {

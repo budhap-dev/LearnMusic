@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Hold it comfortably",
+  "summary": "Sit well, and number your fingers.",
   "teaches": ["technique:guitar-posture", "technique:finger-numbers"],
   "steps": [
     {

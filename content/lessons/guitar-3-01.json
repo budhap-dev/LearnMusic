@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Down strums",
+  "summary": "Strum on every beat.",
   "teaches": ["technique:down-strums"],
   "steps": [
     {

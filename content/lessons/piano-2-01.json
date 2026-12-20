@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 2,
   "title": "Your first chord: C",
+  "summary": "Three keys: C, E and G.",
   "teaches": ["chord:C"],
   "steps": [
     {

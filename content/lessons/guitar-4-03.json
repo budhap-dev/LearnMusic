@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Small F",
+  "summary": "An F with only four strings.",
   "teaches": ["chord:Small F"],
   "steps": [
     {

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Bm, your first barre chord",
+  "summary": "One finger across five strings.",
   "teaches": ["chord:Bm", "technique:barre"],
   "steps": [
     {

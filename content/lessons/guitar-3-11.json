@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Your first whole song",
+  "summary": "Play Morning Road from start to end.",
   "teaches": ["technique:first-song"],
   "steps": [
     {

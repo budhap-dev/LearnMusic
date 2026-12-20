@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 2,
   "title": "Left-hand bass notes",
+  "summary": "One low note for each chord.",
   "teaches": ["technique:bass-notes"],
   "steps": [
     {

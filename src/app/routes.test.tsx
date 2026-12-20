@@ -23,8 +23,12 @@ beforeEach(() => {
 
 describe('routes', () => {
   it.each([
-    ['/', 'Learn guitar'],
-    ['/path', 'Your guitar path'],
+    ['/', 'First sounds'],
+    ['/stages', 'All stages'],
+    ['/stages/3', 'First songs'],
+    ['/stages/6', 'Page not found'],
+    ['/path', 'First sounds'],
+    ['/path#stage-3', 'First songs'],
     ['/songs', 'Songs'],
     ['/tools', 'Tools'],
     ['/settings', 'Settings'],
@@ -40,13 +44,13 @@ describe('routes', () => {
     const user = userEvent.setup();
     renderAt('/');
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
-    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    expect(nav.getByRole('link', { name: 'Learn' })).toHaveAttribute('aria-current', 'page');
 
     await user.click(nav.getByRole('link', { name: 'Songs' }));
 
     await waitFor(() => expect(pageHeading()).toHaveTextContent('Songs'));
     expect(nav.getByRole('link', { name: 'Songs' })).toHaveAttribute('aria-current', 'page');
-    expect(nav.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(nav.getByRole('link', { name: 'Learn' })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('main')).toHaveFocus();
   });
 });
@@ -56,11 +60,13 @@ describe('instrument switch', () => {
     const user = userEvent.setup();
     renderAt('/');
     expect(screen.getByRole('radio', { name: 'Guitar' })).toBeChecked();
+    expect(await screen.findByRole('button', { name: 'Tune up' })).toBeVisible();
 
     await user.click(screen.getByRole('radio', { name: 'Piano' }));
 
     expect(screen.getByRole('radio', { name: 'Piano' })).toBeChecked();
-    expect(pageHeading()).toHaveTextContent('Learn piano');
+    expect(screen.getByRole('button', { name: 'Find C' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Tune up' })).not.toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('data-instrument', 'piano');
   });
 });

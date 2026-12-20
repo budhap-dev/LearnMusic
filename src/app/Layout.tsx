@@ -22,7 +22,7 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <Backdrop />
+      <Backdrop aboveNeck={pathname === '/' || /^\/stages\/\d/.test(pathname)} />
       <a
         href="#main"
         className="fixed top-2 left-2 z-30 -translate-y-20 rounded-xl bg-text px-4 py-3 font-semibold text-on-text focus:translate-y-0"
@@ -34,22 +34,20 @@ export function Layout() {
           <Logo className="size-7 md:size-9" />
           {APP_NAME}
         </span>
+        <MainNav />
         <InstrumentSwitch />
       </header>
-      <div className="grow md:grid md:grid-cols-[14rem_1fr]">
-        <MainNav />
-        <main
-          ref={main}
-          id="main"
-          tabIndex={-1}
-          className="px-safe pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:p-8"
-        >
-          <UpdateNotice />
-          <div key={pathname} className="animate-page-enter">
-            <Outlet />
-          </div>
-        </main>
-      </div>
+      <main
+        ref={main}
+        id="main"
+        tabIndex={-1}
+        className="flex grow flex-col px-safe pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:p-8"
+      >
+        <UpdateNotice />
+        <div key={pathname} className="flex grow animate-page-enter flex-col">
+          <Outlet />
+        </div>
+      </main>
     </div>
   );
 }

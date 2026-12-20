@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 2,
   "title": "The G chord",
+  "summary": "Three keys: G, B and D.",
   "teaches": ["chord:G"],
   "steps": [
     {

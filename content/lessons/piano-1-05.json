@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Five fingers, five keys",
+  "summary": "One finger for each white key.",
   "teaches": ["technique:five-finger-position"],
   "steps": [
     {

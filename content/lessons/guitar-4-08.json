@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Sharps on strings 3 and 4",
+  "summary": "F sharp and G sharp.",
   "teaches": ["notes:guitar-sharps"],
   "steps": [
     {

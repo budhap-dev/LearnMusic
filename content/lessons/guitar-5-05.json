@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "When something goes wrong",
+  "summary": "Miss a chord, and come back in.",
   "teaches": ["technique:recovering"],
   "steps": [
     {

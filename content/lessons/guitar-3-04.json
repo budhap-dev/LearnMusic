@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "The A chord",
+  "summary": "Three fingers in a row.",
   "teaches": ["chord:A"],
   "steps": [
     {

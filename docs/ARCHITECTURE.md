@@ -168,7 +168,7 @@ interface Progress {
 }
 ```
 
-Lessons are JSON, not Markdown, because every step needs a picture that can be checked. `content/schema.ts` lists the kinds of `Visual`. To add a lesson, write its file, add its id to `content/paths/` and run `npm run content`.
+Lessons are JSON, not Markdown, because every step needs a picture that can be checked. `content/schema.ts` lists the kinds of `Visual`. To add a lesson, write its file, add its id to `content/paths/` and run `npm run content`. Its `summary`, of at most 50 characters, is the line the Learn page shows. That page loads only the titles, summaries and chords, not the whole lessons.
 
 Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
 

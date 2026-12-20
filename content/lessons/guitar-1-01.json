@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Meet your guitar",
+  "summary": "The parts, and what each one does.",
   "teaches": ["technique:guitar-parts"],
   "steps": [
     {

@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Number your fingers",
+  "summary": "Thumb is 1, little finger is 5.",
   "teaches": ["technique:finger-numbers"],
   "steps": [
     {

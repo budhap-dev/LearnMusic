@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Find C",
+  "summary": "Use the black keys as a map.",
   "teaches": ["notes:piano-c"],
   "steps": [
     {

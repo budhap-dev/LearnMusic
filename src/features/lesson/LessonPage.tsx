@@ -5,8 +5,8 @@ import { Icon } from '../../app/components/icons.tsx';
 import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { lessons } from '../../generated/lessons.ts';
-import { completeSoon, loadProgress } from '../../storage/progress.ts';
-import { pathFor, stepAfter } from '../path/steps.ts';
+import { completeSoon, loadProgress, useProgress } from '../../storage/progress.ts';
+import { pathFor, placeOf, stepAfter } from '../path/steps.ts';
 import { Done } from './Done.tsx';
 import { Frame, primaryButton, secondaryButton } from './Frame.tsx';
 import { StageCheck } from './StageCheck.tsx';
@@ -22,6 +22,9 @@ const phases: Record<LessonStep['phase'], string> = {
 function LessonSteps({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const { done } = useProgress();
+  const path = pathFor(lesson.instrument);
+  const back = placeOf(path, lesson.id, done);
   const moved = useRef(false);
 
   useEffect(() => {
@@ -53,7 +56,8 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
       <Done
         title="Lesson done!"
         text={`You finished “${lesson.title}”.`}
-        next={stepAfter(pathFor(lesson.instrument), lesson.id)}
+        next={stepAfter(path, lesson.id)}
+        back={back}
       />
     );
   }
@@ -62,6 +66,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
   return (
     <Frame
       title={lesson.title}
+      closeTo={back}
       progress={{ at: index, of: lesson.steps.length }}
       footer={
         <>

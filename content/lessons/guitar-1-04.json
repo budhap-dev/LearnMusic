@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Read the pictures",
+  "summary": "Chord pictures and tab, made simple.",
   "teaches": ["technique:chord-diagrams", "technique:tab"],
   "steps": [
     {

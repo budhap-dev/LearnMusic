@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "A whole song with your fingers",
+  "summary": "Play Quiet River from start to end.",
   "teaches": ["technique:picked-song"],
   "steps": [
     {

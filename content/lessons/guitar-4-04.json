@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Full F",
+  "summary": "One finger across all six strings.",
   "teaches": ["chord:F"],
   "steps": [
     {

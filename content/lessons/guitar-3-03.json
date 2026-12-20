@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "The E chord",
+  "summary": "The same shape as Am, moved across.",
   "teaches": ["chord:E"],
   "steps": [
     {

@@ -1,11 +1,17 @@
-import type { RouteObject } from 'react-router';
-import { HomePage } from '../features/home/HomePage.tsx';
-import { PathPage } from '../features/path/PathPage.tsx';
+import { Navigate, useLocation, type RouteObject } from 'react-router';
+import { LearnPage } from '../features/path/LearnPage.tsx';
+import { StagesPage } from '../features/path/StagesPage.tsx';
 import { Layout } from './Layout.tsx';
 import { ErrorPage } from './pages/ErrorPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { Root } from './Root.tsx';
+
+/** Links from before the redesign: "/path", and "/path#stage-3" for one stage. */
+function OldPath() {
+  const stage = /^#stage-([1-5])$/.exec(useLocation().hash)?.[1];
+  return <Navigate replace to={stage ? `/stages/${stage}` : '/'} />;
+}
 
 export const routes: RouteObject[] = [
   {
@@ -17,8 +23,10 @@ export const routes: RouteObject[] = [
       {
         element: <Layout />,
         children: [
-          { path: '/', element: <HomePage /> },
-          { path: '/path', element: <PathPage /> },
+          { path: '/', element: <LearnPage /> },
+          { path: '/stages', element: <StagesPage /> },
+          { path: '/stages/:stage', element: <LearnPage /> },
+          { path: '/path', element: <OldPath /> },
           {
             path: '/songs',
             lazy: async () => ({
