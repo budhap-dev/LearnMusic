@@ -39,6 +39,7 @@ const shapes = {
   next: { line: 'M5 12h14M13 6l6 6-6 6' },
   save: { line: 'M12 4v11M7 10.5l5 5 5-5M5 20h14' },
   open: { line: 'M12 16V5M7 9.5l5-5 5 5M5 20h14' },
+  away: { line: 'M9 6H5v13h13v-4M13 4h7v7M20 4l-9 9' },
   again: { line: 'M5 12a7 7 0 1 0 2.5-5.4M5 3.5v4.5h4.5' },
 } satisfies Record<string, Shape>;
 

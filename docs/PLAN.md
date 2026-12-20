@@ -82,8 +82,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
 - [ ] **PR 25. Piano stages 3 to 5** (`content/piano-stages-3-5`)
   Waits until the owner is ready to go back to piano. Includes the left hand in full scores, and piano parts for the four scores that have none.
-- [ ] **PR 19. Play along with a recording** (`feat/play-along`)
-  Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time.
+- [x] **PR 19. Play along with a recording** (`feat/play-along`)
+  Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time. The speed of the three songs is not confirmed yet, so the student taps it first. This also helps the owner to check them for PR 9.
 - [ ] **PR 20. Import your own files** (`feat/import`)
   MusicXML and ChordPro, stored only on the user's device.
 - [x] **PR 21. Guitar tuner** (`feat/tuner`)
