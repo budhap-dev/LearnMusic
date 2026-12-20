@@ -72,7 +72,7 @@ export function Staff({ notes, showNames = false, active, description, className
               x2={stemUp ? x + 8 : x - 8}
               y1={y}
               y2={stemUp ? y - 44 : y + 44}
-              className={now ? 'stroke-on-now' : 'stroke-accent'}
+              className={now ? 'stroke-on-now' : 'stroke-text'}
               strokeWidth="3"
             />
             <ellipse
@@ -81,7 +81,7 @@ export function Staff({ notes, showNames = false, active, description, className
               rx="9.5"
               ry="7"
               transform={`rotate(-20 ${x} ${y})`}
-              className={now ? 'fill-on-now' : 'fill-accent'}
+              className={now ? 'fill-on-now' : 'fill-text'}
             />
             {showNames && (
               <text x={x} y="154" fontSize="19" className="fill-text">

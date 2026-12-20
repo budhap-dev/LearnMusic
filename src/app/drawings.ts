@@ -1,5 +1,5 @@
 // The background drawings, made for this app. Each fills a box of 100 by 100 and takes the
-// colour of the text around it. The originals are in docs/theme-art/.
+// colour of the text around it.
 
 interface Shape {
   d: string;

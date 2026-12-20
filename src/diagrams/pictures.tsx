@@ -19,7 +19,7 @@ interface GuitarPartsProps {
 
 export function GuitarParts({ highlight, leftHanded = false, className }: GuitarPartsProps) {
   const dim = (part: GuitarPart) => ({ opacity: !highlight || highlight === part ? 1 : 0.25 });
-  const labelX = highlight ? Math.min(268, Math.max(92, partX[highlight])) : 180;
+  const labelX = highlight ? Math.min(268, Math.max(112, partX[highlight])) : 180;
   const flip = (x: number) => (leftHanded ? 360 - x : x);
 
   return (
@@ -205,7 +205,7 @@ export function Capo({ leftHanded = false, className }: PictureProps) {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <path key={i} d={`M20 ${38 + i * 16}h292`} className="stroke-string" strokeWidth={1.5 + i * 0.5} />
         ))}
-        <rect x="112" y="14" width="24" height="128" rx="10" className="fill-accent" />
+        <rect x="112" y="14" width="24" height="128" rx="10" className="fill-text" />
       </g>
       <g className="fill-text">
         <text x={flip(124)} y="166">

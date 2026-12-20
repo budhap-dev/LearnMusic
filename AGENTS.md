@@ -8,7 +8,7 @@
 1. `docs/PLAN.md`: what to build next, and what "done" means for it.
 2. The document for the area you are changing: `PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md` or `SONG_CONTENT.md` in `docs/`.
 
-For anything a student sees, also read `docs/REDESIGN.md`. It wins over `DESIGN.md` and `PRODUCT.md` until Phase 5 in the plan is finished.
+For anything a student sees, also work through "Checking a screen" at the end of `docs/DESIGN.md`.
 
 ## Workflow
 - Never commit or push to `main`. It is protected.

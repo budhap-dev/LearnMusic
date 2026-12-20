@@ -22,15 +22,14 @@ export interface TransportState {
   metronome: boolean;
   /** A drum beat under the music, after the count-in. */
   drums: DrumId;
-  loop: boolean;
 }
 
-export const MIN_BPM = 30;
-export const MAX_BPM = 160;
+const MIN_BPM = 30;
+const MAX_BPM = 160;
 
 const getTransport = () => getContext().transport;
 
-let state: TransportState = { status: 'stopped', bpm: 60, metronome: true, drums: 'none', loop: true };
+let state: TransportState = { status: 'stopped', bpm: 60, metronome: true, drums: 'none' };
 const listeners = new Set<() => void>();
 const beatListeners = new Set<(beat: number, time: number) => void>();
 
@@ -63,11 +62,6 @@ function wake() {
   if (!ready) {
     ready = true;
     setContext(new Context(output));
-    // Tone stops the clock by itself at the end of a track that does not loop.
-    // The event arrives late, so check that nothing has started again since.
-    getTransport().on('stop', () => {
-      if (getTransport().state === 'stopped') change({ status: 'stopped' });
-    });
   }
 }
 
@@ -85,7 +79,7 @@ function schedule(next: Track) {
   // The count-in comes before the loop, so it is heard once.
   transport.loopStart = ticks(countIn);
   transport.loopEnd = ticks(countIn + length);
-  transport.loop = state.loop;
+  transport.loop = true;
 
   for (let beat = -countIn; beat < length; beat++) {
     const strong = (beat + countIn) % next.beatsPerBar === 0;
@@ -118,13 +112,6 @@ function schedule(next: Track) {
       ring(next.instrument, event, time, bus);
     }, ticks(event.beat + countIn));
   }
-
-  transport.schedule((time) => {
-    if (!state.loop) {
-      hush(time);
-      transport.stop(time);
-    }
-  }, ticks(countIn + length));
 }
 
 function openBus() {
@@ -183,11 +170,6 @@ export function setDrums(drums: DrumId) {
   if (drums !== state.drums) change({ drums, metronome: drums === 'none' });
 }
 
-export function setLoop(loop: boolean) {
-  if (state.status !== 'stopped') getTransport().loop = loop;
-  change({ loop });
-}
-
 /**
  * Where the music is, in beats from 0, as heard now. Negative during the count-in.
  * Null when stopped.
@@ -199,6 +181,3 @@ export function beatNow(): number | null {
     state.status === 'paused' ? transport.ticks : transport.getTicksAtTime(Math.max(0, heardNow()));
   return position / transport.PPQ - track.beatsPerBar;
 }
-
-/** Whether sound is really running. False if the browser is still blocking it. */
-export const isRunning = () => ready && getContext().state === 'running';

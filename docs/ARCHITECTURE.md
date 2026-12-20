@@ -89,7 +89,6 @@ interface TransportState {
   bpm: number;
   metronome: boolean;
   drums: 'none' | 'soft' | 'simple' | 'busy';
-  loop: boolean;
 }
 
 beatNow(): number | null   // from 0, with fractions; negative in the count-in; null when stopped
@@ -202,3 +201,5 @@ No accounts, cookies, analytics or third-party trackers. Microphone access is us
 | By hand | Sound and timing on a real iPhone and Android phone before release |
 
 Lighthouse targets are 90 or more for performance and 100 for accessibility, and no full score code loaded on other pages. Measured on 19 December 2026 on a simulated phone, with files compressed as a host does: 91 to 99 for performance and 100 for accessibility, on eight pages. Scores vary by a few points between runs.
+
+Measured again on 20 December 2026, after the redesign, on eight pages: 100 for accessibility on all of them, and 93 to 98 for performance on seven. The eighth, a full score, gives 94 on some runs and 83 on others, and did the same before the last pull request. On a slow phone its words appear after about 3.2 seconds, but Chrome counts the page as drawn at about 4.5, after it has faded in. The music follows at about 8 seconds, because the engraving code and its font are large. Loading the engraving code after the fonts, or the heading font earlier, did not help.

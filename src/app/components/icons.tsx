@@ -37,11 +37,9 @@ const shapes = {
     line: 'M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6',
   },
   next: { line: 'M5 12h14M13 6l6 6-6 6' },
-  back: { line: 'M19 12H5M11 6l-6 6 6 6' },
   save: { line: 'M12 4v11M7 10.5l5 5 5-5M5 20h14' },
   open: { line: 'M12 16V5M7 9.5l5-5 5 5M5 20h14' },
   again: { line: 'M5 12a7 7 0 1 0 2.5-5.4M5 3.5v4.5h4.5' },
-  chords: { body: 'M5 5h14v15H5z', cut: 'M9.7 5v15M14.3 5v15M5 10h14M5 15h14' },
 } satisfies Record<string, Shape>;
 
 export type IconName = keyof typeof shapes;

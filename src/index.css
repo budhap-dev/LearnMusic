@@ -55,8 +55,6 @@
   --color-ok: var(--ok);
   --color-now: var(--now);
   --color-on-now: var(--on-now);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
   --color-pop-1: var(--pop-1);
   --color-pop-2: var(--pop-2);
   --color-pop-3: var(--pop-3);
@@ -425,17 +423,6 @@
 
 @utility animate-press-in {
   animation: press-in 200ms ease-out;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-}
-
-@utility animate-rise {
-  animation: rise 380ms var(--ease-settle) backwards;
 }
 
 /* A string settling after it is plucked. */

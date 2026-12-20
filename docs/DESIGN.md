@@ -1,8 +1,10 @@
 # Design
 
-> **This is changing.** The new design is in [REDESIGN.md](REDESIGN.md), and Phase 5 in [PLAN.md](PLAN.md) builds it. Where the two differ, REDESIGN.md wins. This file describes what is live now.
+## The idea: the instrument is the interface
 
-## The idea: follow the light
+The path is a guitar neck or a piano keyboard, and a finished lesson is a note on it. Playing a song fills the screen with the same neck, only closer. The neck or keyboard is the picture. Around it there is plain type, with faint drawings behind.
+
+## Follow the light
 
 One colour, marigold, always means **play this now**. While music plays it is in two places: on the lane for **when**, and on the neck or keys for **where**. Nothing else in the app uses it, so a student always knows where to look.
 
@@ -12,7 +14,7 @@ One colour, marigold, always means **play this now**. While music plays it is in
 
 A guitar pick with piano keys cut out of it, so one shape stands for both instruments. It is one solid colour and never uses `now`.
 
-The shape is in `src/app/components/Logo.tsx`, `public/favicon.svg` and `public/icon.svg`. After changing `icon.svg`, run `npm run icons` to redraw the home screen icons.
+The shape is in `src/app/components/Logo.tsx`, `public/favicon.svg` and `public/icon.svg`. The app icon is the pick in the dark ink of Surf on its sea green, the same in every theme. After changing `icon.svg`, run `npm run icons` to redraw the home screen icons.
 
 ## Colour
 
@@ -45,9 +47,9 @@ These are the same in every theme, in `src/index.css`:
 
 - **Diagrams always sit on a dark ground.** The neck is `wood` and the keys have their own ground. Give any other diagram the `ground` class, which paints `lane` and swaps the text colours inside it.
 - On a page, show "done" with a tick and the normal text colour, because `ok` is too faint there.
-- Never use `now` or a finger colour for decoration.
+- Never use `now` or a finger colour for decoration. `spark` must not look like `now`.
+- The browser's own toolbar is `bg`.
 - Never put `tint` on top of `surface`. In the dark, text on both together is too faint. So a form field inside a panel has an outline and no fill.
-- `accent` and `on-accent` are names from the old design, which mean `text` and `on-text`. They go when every screen is rebuilt.
 
 `scripts/colours.test.ts` checks every theme with the lights up and down. `text` and `muted` reach 4.5:1 at every tenth of the gradient, with and without a drawing behind, and with `tint` or `surface` on top. Fingers, strings, inlays, `spark`, `ok` and `now` reach 3:1 on `wood` and `lane`.
 
@@ -70,11 +72,11 @@ Each theme is a kind of music and the place it is played. The student picks one 
 | Campfire | `folk` | Spring green | Bog oak | Leaf | Acoustic guitar, campfire, pines, quavers |
 | Record shop | `vinyl` | Cool grey | Ebony | Ring | Record, headphones, turntable, cassette |
 
-Names, drawings, tilts and inlays are in `src/app/themes.ts`. `Neck` gets the inlay from the `InlayShape` context, which `Root` sets. Below the theme tiles, Settings shows a piece of the neck or keys in the theme in use. Themes do not use band names, logos or album art.
+Names, drawings, tilts and inlays are in `src/app/themes.ts`. An inlay is drawn in a box of 24 by 24. `Neck` gets the inlay from the `InlayShape` context, which `Root` sets. Below the theme tiles, Settings shows a piece of the neck or keys in the theme in use. Themes do not use band names, logos or album art.
 
 ### Background drawings
 
-`Backdrop` places the theme's four drawings behind the page. The shapes are our own work, in `src/app/drawings.ts`.
+`Backdrop` places the theme's four drawings behind the page. The shapes are our own work, in `src/app/drawings.ts`, each in a box of 100 by 100. Do not swap in an icon set or photos.
 
 - The main drawing is large and low on the right. The second is about half its size, near the top right. The other two are small. A phone shows three.
 - The opacity is set once on the whole `Backdrop`, so overlaps do not get darker.
@@ -222,6 +224,7 @@ The pieces are in `src/app/components/themeMoves.tsx` and their movement is in `
 - Use the duration and distance variables in `src/index.css`. They become zero with reduced motion on.
 - **With reduced motion on**, from the device or from Settings: no sliding or rippling. The highlight steps from beat to beat, so the app stays usable.
 - Nothing flashes more than three times a second, including at fast tempos.
+- A tap always works at once, even in the middle of an animation. Leaving the page stops it.
 
 ## Layout
 
@@ -235,3 +238,19 @@ The pieces are in `src/app/components/themeMoves.tsx` and their movement is in `
 ## Words
 
 Use short, plain sentences: "Press the strings down close to the fret." Explain a musical term the first time it appears. Never make the student feel slow.
+
+- Say "stage", "lesson" and "done". Do not say "level", "unlock", "streak" or "score" about progress.
+- A count is words and numbers the student can use: "Three of seven done".
+- A button says what happens next, and keeps that name on the next screen.
+
+## Checking a screen
+
+`main` goes live on merge, so the app must look finished after every pull request. Check a screen that changed:
+
+- [ ] At 360 px, 390 px and 1440 px wide, and on a phone held sideways
+- [ ] In all six themes, with the lights up and down. Text is easy to read at both ends of a gradient and over the drawings
+- [ ] For guitar, piano and left-handed guitar
+- [ ] By keyboard, with a screen reader's labels, and with reduced motion
+- [ ] Touch targets are at least 44 px
+- [ ] Progress and settings saved by the live version still work
+- [ ] No extra weight on pages that do not need it
