@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTransport } from '../../audio/hooks.ts';
 import { Icon } from '../../app/components/icons.tsx';
 import { getState, pause, setBpm, setMetronome, start, stop } from '../../audio/transport.ts';
@@ -9,7 +9,7 @@ const square = 'btn btn-quiet min-h-0 shrink-0 p-0 text-2xl short:size-11 roomy:
 const toggle = () => (getState().status === 'playing' ? pause() : start());
 
 /** Phones on music stands must not go to sleep during a song. */
-function useScreenAwake(awake: boolean) {
+export function useScreenAwake(awake: boolean) {
   useEffect(() => {
     if (!awake || !('wakeLock' in navigator)) return;
     const lock = navigator.wakeLock.request('screen').catch(() => undefined);
@@ -38,14 +38,21 @@ interface Props {
   /** A song has room for a wide Play button, and has the click in Set up. */
   page?: boolean;
   click?: boolean;
+  /** Puts the focus on Play, when these controls take the place of others. */
+  focus?: boolean;
 }
 
 /** Play and speed. The same on every screen with moving music. Space plays and pauses. */
-export function PlayerControls({ songBpm, page = false, click = true }: Props) {
+export function PlayerControls({ songBpm, page = false, click = true, focus }: Props) {
   const { status, bpm } = useTransport();
   const playing = status === 'playing';
   const step = `${square} ${page ? 'size-12' : 'size-11'}`;
+  const play = useRef<HTMLButtonElement>(null);
   useScreenAwake(playing);
+
+  useEffect(() => {
+    if (focus) play.current?.focus({ preventScroll: true });
+  }, [focus]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -77,6 +84,7 @@ export function PlayerControls({ songBpm, page = false, click = true }: Props) {
         </div>
         <button
           type="button"
+          ref={play}
           onClick={toggle}
           className={`btn btn-primary min-w-24 grow px-2 short:min-h-12 ${
             page ? 'min-h-16 text-xl max-sm:order-last max-sm:w-full short:order-none short:w-auto' : 'min-h-13'

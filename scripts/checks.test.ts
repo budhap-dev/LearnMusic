@@ -171,6 +171,13 @@ describe('checkSong', () => {
     expect(song.safeParse(chart).success).toBe(true);
   });
 
+  it('links only to secure web pages', () => {
+    const linkTo = (recording: string) => song.safeParse({ ...chart, links: { ...chart.links, recording } }).success;
+    expect(linkTo('https://example.com/song')).toBe(true);
+    expect(linkTo('http://example.com/song')).toBe(false);
+    expect(linkTo('javascript:alert(1)')).toBe(false);
+  });
+
   it('finds a wrong capo, a wrong transpose and a missing chord', () => {
     expect(checkSong({ ...chart, guitar: { ...chart.guitar, shapesKey: 'C major' } }, [])[0]).toContain('D major');
     expect(checkSong({ ...chart, piano: { ...chart.piano, easyKey: 'D major' } }, [])[0]).toContain('C major');

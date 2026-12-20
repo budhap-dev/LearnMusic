@@ -79,6 +79,7 @@ This is the part most likely to go wrong, so it has firm rules.
 - The tune at the end of a stage is in `src/audio/tune.ts`. It schedules its notes on the same audio clock and tells the Learn page which one is being heard, without the transport. `useFinish` gets the sounds ready in the tap that ends the stage, because a browser allows sound only from a tap.
 - Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
 - The tuner reads the microphone in `src/audio/microphone.ts` and finds the note with the McLeod pitch method in `src/music/pitch.ts`. Tests check that it is within 4 cents on all six strings, using generated sound. It is for one note at a time and cannot read chords. Browsers allow the microphone only on HTTPS pages and on `localhost`.
+- A recording plays outside the app, so the student's taps say where it is. `src/audio/follow.ts` turns taps into a speed and a position with pure functions, in seconds on the audio clock. While following, the transport schedules nothing, and `beatNow()` works out the beat from the last tap. Diagrams notice no difference. A tap counts from the moment the finger goes down.
 - Drum beats are data in `src/music/drums.ts`. The transport schedules them one beat at a time on the audio clock, so they can change while the music plays.
 - Instrument and drum sounds are generated in `src/audio/tones.ts`, so there are no recordings to download or license. Their tuning is tested, because students tune to them.
 - `/lab` shows every moving diagram and measures the gap between sound and picture. A browser test keeps it under 25 ms.
@@ -188,7 +189,7 @@ Song unlocks are worked out by comparing a song's `requires` with the `teaches` 
 
 The built page carries a content security policy, also written by `scripts/release.ts`. It allows scripts, files and requests only from the app's own address, so nothing can be loaded from or sent to another site. `vercel.json` adds the other security headers.
 
-No accounts, cookies, analytics or third-party trackers. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
+No accounts, cookies, analytics or third-party trackers. A link to a recording is an ordinary link to another site, which sees a visit only if the student presses it. Microphone access is used only by the tuner and, later, by listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
 
 ## Tests
 

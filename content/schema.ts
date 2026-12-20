@@ -225,6 +225,8 @@ export type Tune = z.infer<typeof tune>;
 const requirement = z.string().regex(/^(chord|technique|notes):/);
 const key = z.string().regex(/^[A-G][#b]? (major|minor)$/, 'must be a key such as "E major"');
 
+const webPage = z.url({ protocol: /^https$/ });
+
 const songBase = {
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: line,
@@ -240,7 +242,8 @@ const songBase = {
   bpm: z.int().min(30).max(220).nullable(),
   /** Our own drum beat to start with. Leave it out for a song by someone else. */
   drums: z.literal(['soft', 'simple', 'busy']).optional(),
-  links: z.strictObject({ recording: z.url().nullable(), sheetMusic: z.url().nullable() }),
+  /** The artist's or publisher's own pages. They open in a new tab, only when pressed. */
+  links: z.strictObject({ recording: webPage.nullable(), sheetMusic: webPage.nullable() }),
 };
 
 /**

@@ -33,6 +33,18 @@ On guitar, every chord song has a **With capo** switch. The song keeps its key e
 - **Off:** the shapes for the same key with no capo. These can be harder, such as B, F# and E for *Yellow*.
 - If the app has no picture for a chord in that key without a capo, the switch stays on, and Set up says which chord is missing.
 
+### With the recording
+
+A song with a link to its official recording has **Play with the recording** in Set up. The recording opens on YouTube, in a new tab, only when the student presses the link. Nothing from YouTube is inside the app. On a phone, play the recording on another device, because most phones stop it when the student comes back to the app.
+
+1. Start the recording and tap the beat. Four even taps give the speed, and more make it more exact. A song with a confirmed speed does not need this.
+2. Press **Start** on the first beat of the first chord.
+3. If the chart drifts, press **Back in time** on the first beat of any bar. It moves to the nearest bar and, after four bars or more, corrects the speed too.
+
+The app stays silent. Guitar goes to the key of the recording, and piano says which transpose number to set. Leaving goes back to practice at the speed that was tapped.
+
+While a song has no confirmed parts, the chart is only a loop of its main chords, so the recording may change chords at other times.
+
 ## Learning paths
 
 Each lesson takes 5 to 10 minutes.

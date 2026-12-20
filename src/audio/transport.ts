@@ -4,6 +4,7 @@ import 'tone/build/esm/core/clock/Transport.js';
 import { Context } from 'tone/build/esm/core/context/Context.js';
 import { getContext, setContext } from 'tone/build/esm/core/Global.js';
 import { drumBar, type DrumId, type DrumSound } from '../music/drums.ts';
+import { backInTime, beatAt, follow, type Following } from './follow.ts';
 import { buffer, fade, heardNow, hush, mutedBuffer, noteBuffer, openOutput, output, play, ring } from './output.ts';
 import { click, hat, kick, snare } from './tones.ts';
 import { trackLength, type Track } from './track.ts';
@@ -37,6 +38,8 @@ let track: Track | undefined;
 /** Whether the clock runs on the app's audio output yet. */
 let ready = false;
 let bus: GainNode | undefined;
+/** While the music is a recording outside the app. Then nothing is scheduled or heard here. */
+let following: Following | undefined;
 
 function change(next: Partial<TransportState>) {
   state = { ...state, ...next };
@@ -145,6 +148,7 @@ export function start() {
 
 export function pause() {
   if (state.status !== 'playing') return;
+  if (following) return stop();
   getTransport().pause();
   closeBus();
   change({ status: 'paused' });
@@ -152,8 +156,12 @@ export function pause() {
 
 export function stop() {
   if (state.status === 'stopped') return;
-  getTransport().stop();
-  closeBus();
+  if (following) {
+    following = undefined;
+  } else {
+    getTransport().stop();
+    closeBus();
+  }
   change({ status: 'stopped' });
 }
 
@@ -161,6 +169,31 @@ export function setBpm(bpm: number) {
   const next = Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(bpm)));
   if (state.status !== 'stopped') getTransport().bpm.value = next;
   change({ bpm: next });
+}
+
+/**
+ * The moment of a tap on the audio clock. A recording is not played by this app, so there is no
+ * delay to allow for. Needs the sound output to be open already, because opening it takes time.
+ */
+export function tapTime(event: { timeStamp: number }): number {
+  openOutput();
+  const since = (performance.now() - event.timeStamp) / 1000;
+  return output.currentTime - Math.min(0.2, Math.max(0, since));
+}
+
+/** Starts the chart at its first beat, in time with a recording. The app itself stays silent. */
+export function startFollowing(time: number, bpm: number) {
+  if (!track || state.status !== 'stopped') return;
+  following = follow(time, bpm);
+  change({ status: 'playing', bpm: Math.round(bpm) });
+}
+
+/** A tap on the first beat of a bar brings the chart back to the recording. Returns the speed. */
+export function correctFollowing(time: number): number | undefined {
+  if (!track || !following) return;
+  following = backInTime(following, time, track.beatsPerBar);
+  change({ bpm: Math.round(following.bpm) });
+  return following.bpm;
 }
 
 export const setMetronome = (metronome: boolean) => change({ metronome });
@@ -176,6 +209,7 @@ export function setDrums(drums: DrumId) {
  */
 export function beatNow(): number | null {
   if (!track || state.status === 'stopped') return null;
+  if (following) return beatAt(following, output.currentTime, trackLength(track));
   const transport = getTransport();
   const position =
     state.status === 'paused' ? transport.ticks : transport.getTicksAtTime(Math.max(0, heardNow()));

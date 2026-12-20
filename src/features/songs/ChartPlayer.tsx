@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ChordChart } from '../../../content/schema.ts';
+import { Icon } from '../../app/components/icons.tsx';
 import { Select } from '../../app/components/Select.tsx';
 import { Switch } from '../../app/components/Switch.tsx';
 import { useTrack } from '../../audio/hooks.ts';
 import type { Track } from '../../audio/track.ts';
-import { setBpm } from '../../audio/transport.ts';
+import { openOutput } from '../../audio/output.ts';
+import { getState, setBpm, stop } from '../../audio/transport.ts';
 import { transposeChords } from '../../music/chords.ts';
 import type { DrumId } from '../../music/drums.ts';
 import { shapeNotes } from '../../music/guitar.ts';
@@ -15,6 +17,7 @@ import type { Instrument } from '../../storage/preferences.ts';
 import { hasShape, isBarre, shapeOf } from '../chords.ts';
 import { ChordScreen } from '../player/ChordScreen.tsx';
 import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
+import { FollowControls } from '../player/FollowControls.tsx';
 import { ClickBox, PlayerControls } from '../player/PlayerControls.tsx';
 import { SongParts } from '../player/SongParts.tsx';
 import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
@@ -56,6 +59,8 @@ interface Props {
   title?: ReactNode;
 }
 
+const signed = (number: number) => `${number > 0 ? '+' : '−'}${Math.abs(number)}`;
+
 const handOf = (chord: string) => ({ hand: 'right' as const, ...rightHand(chord) });
 
 /** A chord chart to play along with. The choices in Set up change how it is played. */
@@ -72,6 +77,9 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
   const [rhythmId, setRhythmId] = useState<RhythmId>(startRhythm);
   /** Which section goes round, or -1 for the whole song. */
   const [only, setOnly] = useState(-1);
+  /** Playing with the official recording. `left` after that, so that Play can take the focus. */
+  const [recording, setRecording] = useState<'on' | 'left'>();
+  const following = recording === 'on';
 
   const sections = useMemo(() => sectionsOf(song), [song]);
   useDrums(startDrums);
@@ -125,6 +133,20 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
   const changeEasy = (nextEasy: boolean) => {
     setEasy(nextEasy);
     keepCapo(shift, nextEasy);
+  };
+
+  const joinRecording = (event: MouseEvent) => {
+    stop();
+    openOutput(); // Now, so that the first tap is timed well.
+    event.currentTarget.closest('dialog')?.close();
+    // A guitar starts in the key of the recording. A piano may have a transpose button instead.
+    if (guitar) changeKey(0);
+    setRecording('on');
+  };
+  const leaveRecording = () => {
+    stop();
+    setBpm(getState().bpm); // The speed of the recording, if practice can go that fast.
+    setRecording('left');
   };
 
   const top = guitar ? 0 : Math.max(midi('E5'), ...bars.flatMap((name) => rightHand(name).notes.map(midi)));
@@ -193,9 +215,20 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
 
   const setUp = useSetUp(
     <>
+      {song.links.recording && !following && (
+        <div>
+          <button type="button" onClick={joinRecording} className="btn btn-quiet w-full">
+            <Icon name="sound" />
+            Play with the recording
+          </button>
+          <p className="mt-2 text-muted">
+            Play it on another device or in another window. The app stays silent, and you tap to keep the chords in time.
+          </p>
+        </div>
+      )}
       <div className="grid gap-4 min-[24rem]:grid-cols-2">
         {rhythmSelect()}
-        <DrumSelect />
+        {!following && <DrumSelect />}
         {keySelect()}
         {capoSelect()}
       </div>
@@ -211,7 +244,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
           </p>
         </div>
       )}
-      {song.bpm !== null && (
+      {song.bpm !== null && !following && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Speed compared with the song">
           {[50, 75, 100].map((percent) => (
             <button
@@ -237,13 +270,13 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
             {guitar ? 'Use easier chord shapes' : 'Add left-hand bass notes'}
           </label>
         )}
-        <ClickBox />
+        {!following && <ClickBox />}
       </div>
       {!guitar && (
         <p>
           {toRecording === 0
             ? 'This matches the key of the recording.'
-            : `To match the recording, set your keyboard’s transpose button to ${toRecording > 0 ? '+' : '−'}${Math.abs(toRecording)}.`}
+            : `To match the recording, set your keyboard’s transpose button to ${signed(toRecording)}.`}
         </p>
       )}
       {song.rights.basis !== 'original' && (
@@ -252,7 +285,13 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     </>,
   );
 
-  const note = !guitar && shift !== 0 && `Playing in ${keys.find((key) => key.shift === shift)!.name}`;
+  const inKey = `Playing in ${keys.find((key) => key.shift === shift)!.name}`;
+  const note =
+    following && toRecording !== 0
+      ? guitar
+        ? `${inKey}. The recording is in ${song.key}.`
+        : `Set your keyboard’s transpose to ${signed(toRecording)}.`
+      : !guitar && shift !== 0 && inKey;
 
   return (
     <>
@@ -296,7 +335,8 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
             : undefined
         }
         note={note ? () => note : undefined}
-        choice={capoSwitch('justify-end short:gap-1.5', true)}
+        // A phone held sideways has no room for it beside the taps. It is also in Set up.
+        choice={capoSwitch(`justify-end short:gap-1.5 ${following ? 'short:hidden' : ''}`, true)}
         choices={
           title && (
             <>
@@ -309,7 +349,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
               </button>
               <div className="ml-auto hidden grow basis-0 flex-wrap items-center justify-end gap-2.5 roomy:flex">
                 {rhythmSelect(true)}
-                <DrumSelect chip />
+                {!following && <DrumSelect chip />}
                 {capoSwitch('min-h-14 rounded-xl bg-tint px-4 font-bold')}
                 {capoSelect(true)}
                 {keySelect(true)}
@@ -320,7 +360,13 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
             </>
           )
         }
-        controls={<PlayerControls page={Boolean(title)} songBpm={song.bpm} click={false} />}
+        controls={
+          following ? (
+            <FollowControls recording={song.links.recording!} songBpm={song.bpm} onLeave={leaveRecording} />
+          ) : (
+            <PlayerControls page={Boolean(title)} songBpm={song.bpm} click={false} focus={recording === 'left'} />
+          )
+        }
       />
       {setUp.panel}
     </>
