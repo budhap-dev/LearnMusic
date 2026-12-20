@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { setSongsOpened } from './songsOpened.ts';
 
 export interface Progress {
   /** A lesson id such as "guitar-1-01", or a stage check such as "guitar-1-check". */
@@ -87,6 +88,20 @@ export async function importProgress(text: string): Promise<number> {
   const items = parseProgress(text);
   await store(items);
   return items.length;
+}
+
+/** Forgets every finished lesson. Returns false, and changes nothing, if they could not be removed. */
+export async function resetProgress(): Promise<boolean> {
+  await loadProgress();
+  try {
+    await (await import('./db.ts')).clear();
+  } catch {
+    return false;
+  }
+  setSongsOpened(null);
+  state = { ready: true, done: new Map() };
+  listeners.forEach((listener) => listener());
+  return true;
 }
 
 function subscribe(listener: () => void) {

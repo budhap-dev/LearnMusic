@@ -30,6 +30,34 @@ it('adds progress from a file to what is already there', async () => {
   expect(ids).toEqual(expect.arrayContaining(['piano-1-02', 'guitar-1-01']));
 });
 
+it('forgets everything after a reset, and can read a saved file again', async () => {
+  const first = await import('./progress.ts');
+  await first.complete('guitar-1-01');
+  const saved = first.exportProgress();
+  localStorage.setItem('learnmusic:songs-opened', '2026-01-01T00:00:00.000Z');
+  expect(await first.resetProgress()).toBe(true);
+  expect(parseProgress(first.exportProgress())).toEqual([]);
+  expect(localStorage.getItem('learnmusic:songs-opened')).toBeNull();
+
+  vi.resetModules(); // A new visit.
+  const second = await import('./progress.ts');
+  await second.loadProgress();
+  expect(parseProgress(second.exportProgress())).toEqual([]);
+  await second.importProgress(saved);
+  expect(second.exportProgress()).toBe(saved);
+});
+
+it('changes nothing if the saved progress cannot be removed', async () => {
+  vi.doMock('./db.ts', () => ({
+    readAll: () => Promise.resolve([item]),
+    clear: () => Promise.reject(new Error('blocked')),
+  }));
+  const progress = await import('./progress.ts');
+  expect(await progress.resetProgress()).toBe(false);
+  expect(progress.exportProgress()).toContain(item.lessonId);
+  vi.doUnmock('./db.ts');
+});
+
 it.each([
   'not json',
   'null',

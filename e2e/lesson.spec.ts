@@ -201,6 +201,55 @@ test('progress can be saved to a file and opened on another device', async ({ pa
   await expect(other.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
 });
 
+test('progress can be reset, after a question, and brought back from a file', async ({ page }) => {
+  const progress = ['guitar-1-01', 'guitar-1-02', 'guitar-1-check', 'piano-1-01'].map((lessonId) => ({
+    lessonId,
+    completedAt: '2026-01-02T03:04:05.000Z',
+  }));
+  const open = () =>
+    page.locator('input[type=file]').setInputFiles({
+      name: 'progress.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ app: 'LearnMusic', version: 1, progress })),
+    });
+  const reset = page.getByRole('button', { name: 'Reset progress' });
+  const question = page.getByRole('dialog', { name: 'Reset your progress?' });
+
+  await page.goto('/settings');
+  await expect(reset).toBeDisabled();
+  await page.getByRole('radio', { name: 'Campfire' }).check();
+  await open();
+  await expect(reset).toBeEnabled();
+
+  // By keyboard. Enter on the safe choice keeps everything, and so does Escape.
+  for (const key of ['Enter', 'Escape']) {
+    await reset.focus();
+    await page.keyboard.press('Enter');
+    await expect(question).toContainText('2 guitar lessons, 1 piano lesson and 1 stage check');
+    await expect(page.getByRole('button', { name: 'Keep my progress' })).toBeFocused();
+    await page.keyboard.press(key);
+    await expect(question).toBeHidden();
+    await expect(reset).toBeFocused();
+  }
+
+  await reset.click();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await question.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByRole('status')).toContainText('Your progress is reset.');
+  await expect(page.getByRole('heading', { name: 'Your progress' })).toBeFocused();
+  await expect(reset).toBeDisabled();
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Start: Meet your guitar' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'folk');
+
+  await page.goto('/settings');
+  await expect(reset).toBeDisabled();
+  await open();
+  await expect(page.getByRole('status')).toHaveText('Added 4 finished lessons.');
+  await expect(reset).toBeEnabled();
+});
+
 test('an unknown lesson says so', async ({ page }) => {
   await page.goto('/learn/guitar-9-99');
   await expect(heading(page)).toHaveText('Page not found');
