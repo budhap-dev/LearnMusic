@@ -48,6 +48,20 @@ describe('ChordDiagram', () => {
   });
 });
 
+describe('ChordDiagram high on the neck', () => {
+  it('shows shapes that are far apart one after the other, each with its own frets', () => {
+    const at = (progress: number) =>
+      render(<ChordDiagram shape={shape('E')} next={shape('C#m')} progress={progress} />).container;
+    const fret = (container: HTMLElement) => [...container.querySelectorAll('text.fill-bone')].map((t) => t.textContent);
+    expect(fret(at(0.4))).toEqual([]); // E is at the nut, so it needs no number.
+    expect(fret(at(0.6))).toEqual(['4']);
+    const inside = [...at(0.6).querySelectorAll<SVGElement>('[data-finger]')].map(
+      (dot) => dot.style.transform.match(/[\d.]+(?=px)/g)!.map(Number)[1]!,
+    );
+    expect(Math.max(...inside)).toBeLessThan(290);
+  });
+});
+
 describe('Fretboard', () => {
   it('reports the string and fret pressed by pointer and by keyboard', async () => {
     const onPress = vi.fn();

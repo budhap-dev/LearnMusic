@@ -122,8 +122,8 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [ ] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)
   The six theme animations, the stage tune, the movement of the background pictures, and the Zoom, Swap, Repaint, First strum and Learned animations.
   *Done when:* each runs at 60 frames a second on a mid-range phone, stops when the page is left, and has a still version for reduced motion.
-- [ ] **PR 38. With capo mode** (`feat/with-capo`)
-  Asked for by the owner on 20 December 2026. One switch on a chord song, on guitar, for playing it with or without a capo, as described in [PRODUCT.md](PRODUCT.md#asked-for-by-the-owner-not-built-yet). Today the capo is a list of frets in Set up.
+- [x] **PR 38. With capo mode** (`feat/with-capo`)
+  Asked for by the owner on 20 December 2026. One switch on a chord song, on guitar, for playing it with or without a capo, as described in [PRODUCT.md](PRODUCT.md#with-or-without-a-capo). It adds the shapes for B, F# and C#m, so that every song works both ways in its own key.
   *Done when:* the switch changes the shapes and the capo fret but not the key that sounds. If the app has no diagram for a chord without the capo, it says so and never shows a wrong shape.
 - [x] **PR 39. A sound when the instrument changes** (`feat/switch-sound`)
   Asked for by the owner on 20 December 2026. Pressing Guitar plays one very short string, and pressing Piano one very short key, through the same audio as the rest of the app.

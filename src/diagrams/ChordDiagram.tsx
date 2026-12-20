@@ -34,11 +34,15 @@ export function ChordDiagram({
   frets = 4,
   className,
 }: Props) {
-  // Shapes high on the neck start at their lowest pressed fret.
-  const pressed = [shape, next].flatMap((s) => s?.frets.filter((f): f is number => f !== 'x' && f > 0) ?? []);
-  const highest = Math.max(0, ...pressed);
-  const firstFret = highest <= frets ? 1 : Math.min(...pressed);
   const marks = progress < 0.5 || !next ? shape : next;
+  const pressedIn = (shapes: (GuitarShape | undefined)[]) =>
+    shapes.flatMap((s) => s?.frets.filter((f): f is number => f !== 'x' && f > 0) ?? []);
+  const both = pressedIn([shape, next]);
+  // Two shapes too far apart for one picture are shown one after the other, with no slide.
+  const apart = Math.max(0, ...both) > frets && Math.max(...both) - Math.min(...both) >= frets;
+  // Shapes high on the neck start at their lowest pressed fret.
+  const pressed = apart ? pressedIn([marks]) : both;
+  const firstFret = Math.max(0, ...pressed) <= frets ? 1 : Math.min(...pressed);
   const head = Math.min(breadth / 8, 34);
 
   const draw = ({ at, gap, cell }: NeckView) => {
@@ -65,7 +69,7 @@ export function ChordDiagram({
             {firstFret}
           </text>
         )}
-        <Fingers shape={shape} next={next} progress={progress} at={at} r={r} />
+        <Fingers {...(apart ? { shape: marks } : { shape, next, progress })} at={at} r={r} />
       </>
     );
   };

@@ -41,13 +41,15 @@ interface Props {
   head?: ReactNode;
   parts?: (now: Moment) => ReactNode;
   note?: (now: Moment) => ReactNode;
+  /** A small choice under the next chord. */
+  choice?: ReactNode;
   /** Beside the chord, where there is room. */
   choices?: ReactNode;
   controls: ReactNode;
 }
 
 /** One chord a bar: its name, where the fingers go, and the lane with the rhythm. */
-export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, note, choices, controls }: Props) {
+export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, note, choice, choices, controls }: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
   const { beatsPerBar, events } = track;
@@ -87,6 +89,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
           countingIn={beat !== null && beat < 0}
           large={page}
           note={note?.(moment)}
+          choice={choice}
           bass={
             bass && (
               <p className="flex items-baseline gap-2">

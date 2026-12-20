@@ -25,11 +25,13 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
 | Settings | A theme for each instrument, Lights (up, down or the same as the device), movement, left-handed mode, and saving progress to a file |
 
-### Asked for by the owner, not built yet
+### With or without a capo
 
-Added on 20 December 2026. The item is in [PLAN.md](PLAN.md).
+On guitar, every chord song has a **With capo** switch. The song keeps its key either way, so it sounds the same. Only the shapes change.
 
-- **With capo mode.** On guitar, one switch on a chord song turns the capo on or off. With the capo, the student sees the easy shapes and which fret the capo goes on. Without it, they see the shapes for the same key on an open neck. The song sounds the same either way. Today a capo can only be chosen by fret, in Set up.
+- **On:** the capo goes where the song has it. If the song has none, or the key was changed, the app picks the lowest fret with the fewest barre chords. The student can choose another fret.
+- **Off:** the shapes for the same key with no capo. These can be harder, such as B, F# and E for *Yellow*.
+- If the app has no picture for a chord in that key without a capo, the switch stays on, and Set up says which chord is missing.
 
 ## Learning paths
 
