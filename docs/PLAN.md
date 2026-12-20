@@ -6,7 +6,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **Added on 19 December 2026:** PRs 22 to 24. PR 22 is built next, before PR 10.
 
-**Added on 20 December 2026:** PRs 38 and 39, asked for by the owner. They come before PR 37.
+**Added on 20 December 2026:** PRs 38, 39 and 40, asked for by the owner.
 
 **First usable release = Phases 0 to 3:** guitar stages 1 to 3, piano stages 1 and 2, three chord charts and five full scores.
 
@@ -128,6 +128,9 @@ Added on 19 December 2026. The design is in [DESIGN.md](DESIGN.md). The spec, th
 - [x] **PR 39. A sound when the instrument changes** (`feat/switch-sound`)
   Asked for by the owner on 20 December 2026. Pressing Guitar plays one very short string, and pressing Piano one very short key, through the same audio as the rest of the app.
   *Done when:* each change plays one sound, opening the app plays none, and the switch still works at once if sound is blocked.
+- [x] **PR 40. Reset progress** (`feat/reset-progress`)
+  Asked for by the owner on 20 December 2026. A button in Settings that removes every finished lesson and stage check, on both instruments, after a question that says what will go. Settings stay, and a file saved earlier can still be opened.
+  *Done when:* Learn starts at the first lesson again, also after a reload, and nothing goes without a second press.
 - [ ] **PR 37. Finish the redesign** (`chore/finish-redesign`)
   Remove the old colour names and unused code. Check every screen against the checklist in [DESIGN.md](DESIGN.md#checking-a-screen). Draw the app icon again in the new colours. Move the last rules into `DESIGN.md`, then delete the redesign spec, its prompt, the mock-ups and the original drawings.
   Still to do by the owner: the phone check in [RELEASE.md](RELEASE.md). The full score page is below 90 on some runs, as [ARCHITECTURE.md](ARCHITECTURE.md#tests) explains.

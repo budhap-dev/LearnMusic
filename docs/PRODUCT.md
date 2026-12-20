@@ -23,7 +23,7 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | Song | Plays along with a chord chart or full score. The chord, the neck or keys and the lane fill the screen. Presses a part to repeat it, and opens Set up to change the rhythm, drums, key, capo, shapes or speed |
 | Every page with the Guitar and Piano switch | Chooses the instrument, and hears one very short string or key |
 | Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
-| Settings | A theme for each instrument, Lights (up, down or the same as the device), movement, left-handed mode, and saving progress to a file |
+| Settings | A theme for each instrument, Lights (up, down or the same as the device), movement, left-handed mode, saving progress to a file, and resetting it. A reset asks first, and clears both instruments but no settings |
 
 ### With or without a capo
 
