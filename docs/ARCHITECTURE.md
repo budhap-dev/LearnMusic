@@ -75,6 +75,7 @@ This is the part most likely to go wrong, so it has firm rules.
 - Allow for the delay between scheduling a sound and hearing it, so the picture matches what the student hears.
 - Changing tempo, looping or returning to a background tab must need no special handling in a diagram.
 - Audio starts only after a tap or key press, as browsers require.
+- `src/audio/output.ts` holds the one audio output and plays single notes on it. The transport uses the same output. A page that only needs a note imports this small file, as the transport brings 48 kB with it.
 - Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
 - The tuner reads the microphone in `src/audio/microphone.ts` and finds the note with the McLeod pitch method in `src/music/pitch.ts`. Tests check that it is within 4 cents on all six strings, using generated sound. It is for one note at a time and cannot read chords. Browsers allow the microphone only on HTTPS pages and on `localhost`.
 - Drum beats are data in `src/music/drums.ts`. The transport schedules them one beat at a time on the audio clock, so they can change while the music plays.

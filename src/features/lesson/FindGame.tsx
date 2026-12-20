@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { playNow } from '../../audio/transport.ts';
+import { playNow } from '../../audio/output.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
 import { Staff } from '../../diagrams/Staff.tsx';

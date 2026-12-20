@@ -1,35 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { setUp } from './setUp.ts';
+import { recordSounds, soundsOf } from './sounds.ts';
 
 // Each drum sound has its own length, in seconds. See src/audio/tones.ts.
 const KICK = 0.3;
 const SNARE = 0.2;
 const HAT = 0.06;
 
-declare global {
-  interface Window {
-    started: { at: number; length: number }[];
-  }
-}
-
-test.beforeEach(async ({ page }) => {
-  // Notes every sound given to the audio clock, and when it will be heard.
-  await page.addInitScript(() => {
-    window.started = [];
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with its own `this` below
-    const start = AudioBufferSourceNode.prototype.start;
-    AudioBufferSourceNode.prototype.start = function (when = 0, ...rest) {
-      window.started.push({ at: when, length: this.buffer?.duration ?? 0 });
-      return start.call(this, when, ...rest);
-    };
-  });
-});
-
-const times = (page: Page, length: number) =>
-  page.evaluate(
-    (wanted) => window.started.filter((sound) => Math.abs(sound.length - wanted) < 0.001).map(({ at }) => at),
-    length,
-  );
+test.beforeEach(({ page }) => recordSounds(page));
 
 const drums = (page: Page) => page.getByRole('combobox', { name: 'Drums' });
 const click = (page: Page) => page.getByRole('checkbox', { name: 'Click on each beat' });
@@ -42,14 +20,14 @@ test('drums play on the beat, and can change while the music plays', async ({ pa
   await expect(click(page)).not.toBeChecked();
 
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(async () => (await times(page, HAT)).length, { timeout: 15_000 }).toBeGreaterThanOrEqual(10);
+  await expect.poll(async () => (await soundsOf(page, HAT)).length, { timeout: 15_000 }).toBeGreaterThanOrEqual(10);
 
   // At 80 beats a minute, the busy beat has a cymbal every half beat: 0.375 seconds.
-  const hats = await times(page, HAT);
+  const hats = await soundsOf(page, HAT);
   hats.slice(1).forEach((at, i) => expect(at - hats[i]!).toBeCloseTo(0.375, 2));
   // The first kick is on beat 1, and the first snare on beat 2.
-  const [kick] = await times(page, KICK);
-  const [snare] = await times(page, SNARE);
+  const [kick] = await soundsOf(page, KICK);
+  const [snare] = await soundsOf(page, SNARE);
   expect(kick).toBeCloseTo(hats[0]!, 2);
   expect(snare! - kick!).toBeCloseTo(0.75, 2);
 
@@ -57,9 +35,9 @@ test('drums play on the beat, and can change while the music plays', async ({ pa
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
   await expect(click(page)).toBeChecked();
   await page.waitForTimeout(500);
-  const before = (await times(page, HAT)).length;
+  const before = (await soundsOf(page, HAT)).length;
   await page.waitForTimeout(1000);
-  expect((await times(page, HAT)).length).toBe(before);
+  expect((await soundsOf(page, HAT)).length).toBe(before);
 });
 
 test('our own songs start with a rhythm and drums, and other songs do not', async ({ page }) => {

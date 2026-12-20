@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { playNow } from '../../audio/transport.ts';
+import { playNow } from '../../audio/output.ts';
 import { openString } from '../../music/guitar.ts';
 import { pitchClass } from '../../music/notes.ts';
 
