@@ -24,8 +24,8 @@ export interface TransportState {
   drums: DrumId;
 }
 
-export const MIN_BPM = 30;
-export const MAX_BPM = 160;
+const MIN_BPM = 30;
+const MAX_BPM = 160;
 
 const getTransport = () => getContext().transport;
 

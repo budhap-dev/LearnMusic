@@ -50,7 +50,6 @@ These are the same in every theme, in `src/index.css`:
 - Never use `now` or a finger colour for decoration. `spark` must not look like `now`.
 - The browser's own toolbar is `bg`.
 - Never put `tint` on top of `surface`. In the dark, text on both together is too faint. So a form field inside a panel has an outline and no fill.
-- `accent` and `on-accent` are names from the old design, which mean `text` and `on-text`. They go when every screen is rebuilt.
 
 `scripts/colours.test.ts` checks every theme with the lights up and down. `text` and `muted` reach 4.5:1 at every tenth of the gradient, with and without a drawing behind, and with `tint` or `surface` on top. Fingers, strings, inlays, `spark`, `ok` and `now` reach 3:1 on `wood` and `lane`.
 

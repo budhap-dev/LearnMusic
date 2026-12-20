@@ -37,8 +37,8 @@ export function Tab({ notes, className }: Props) {
         const y = TOP + (string - 1) * GAP;
         return (
           <g key={index}>
-            <circle cx={x} cy={y} r="13" className="fill-accent" />
-            <text x={x} y={y + 6} fontSize="18" className="fill-on-accent">
+            <circle cx={x} cy={y} r="13" className="fill-text" />
+            <text x={x} y={y + 6} fontSize="18" className="fill-on-text">
               {fret}
             </text>
           </g>

@@ -83,10 +83,6 @@
   --tint: light-dark(color-mix(in srgb, var(--text) 15%, transparent), color-mix(in srgb, var(--text) 13%, transparent));
   --surface: light-dark(rgb(255 255 255 / 42%), rgb(255 255 255 / 10%));
   --picture: 0.13;
-
-  /* Names from the old design, until every screen is rebuilt. */
-  --accent: var(--text);
-  --on-accent: var(--on-text);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -216,8 +212,6 @@
     --text: var(--pearl);
     --muted: var(--inlay);
     --on-text: var(--lane);
-    --accent: var(--pearl);
-    --on-accent: var(--lane);
     --tint: var(--lane-block);
     --surface: var(--lane-block);
     border-radius: 0.75rem;

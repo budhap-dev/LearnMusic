@@ -60,7 +60,7 @@ export function Hand({ hand, instrument, active = [], letters = false, className
                 >
                   <circle
                     r={isActive ? 17 : 14}
-                    className={isActive ? 'fill-now stroke-on-now' : letters ? 'fill-accent' : 'fill-(--finger)'}
+                    className={isActive ? 'fill-now stroke-on-now' : letters ? 'fill-text' : 'fill-(--finger)'}
                     strokeWidth="3"
                   />
                   <text y="6" fontSize="17" className={isActive ? 'fill-on-now' : 'fill-on-finger'}>
