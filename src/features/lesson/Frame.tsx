@@ -4,8 +4,8 @@ import { Icon } from '../../app/components/icons.tsx';
 
 interface Props {
   title: string;
-  /** Steps finished and in total, for the bar at the top. */
-  progress?: { at: number; of: number };
+  /** Under the title, or beside it on a phone held sideways. */
+  nav?: ReactNode;
   /** Buttons that stay at the bottom of the screen. */
   footer?: ReactNode;
   closeTo?: string;
@@ -16,7 +16,7 @@ interface Props {
 /** A screen with nothing on it but the lesson or song. */
 export function Frame({
   title,
-  progress,
+  nav,
   footer,
   closeTo = '/',
   closeLabel = 'Close and go to Learn',
@@ -26,8 +26,8 @@ export function Frame({
     <div
       className={`flex min-h-dvh flex-col ${footer ? '[--footer:5.25rem] short:[--footer:0rem]' : '[--footer:0rem]'}`}
     >
-      <header className="px-safe pt-2 pb-3">
-        <div className="mx-auto flex max-w-2xl items-center gap-3">
+      <header className="column pt-2 pb-3 short:flex short:items-center short:gap-4">
+        <div className="flex min-w-0 grow items-center gap-3">
           <Link
             to={closeTo}
             aria-label={closeLabel}
@@ -36,36 +36,18 @@ export function Frame({
             <Icon name="close" className="size-7" />
           </Link>
           <p className="grow truncate text-lg font-bold">{title}</p>
-          {progress && (
-            <p className="shrink-0 font-semibold">
-              <span className="sr-only">Step </span>
-              {progress.at + 1} of {progress.of}
-            </p>
-          )}
         </div>
-        {progress && (
-          <div aria-hidden="true" className="mx-auto mt-1 flex max-w-2xl gap-1.5">
-            {Array.from({ length: progress.of }, (_, i) => (
-              <span key={i} className="h-2 grow overflow-hidden rounded-full bg-current/30">
-                <span
-                  className={`block h-full origin-left rounded-full bg-current transition-transform duration-(--duration-page) ${
-                    i <= progress.at ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
-              </span>
-            ))}
-          </div>
-        )}
+        {nav && <div className="mt-2 short:mt-0 short:shrink-0">{nav}</div>}
       </header>
-      <main className="mx-auto w-full max-w-2xl grow px-safe pt-5 pb-6 short:max-w-4xl">{children}</main>
+      <main className="w-full grow pt-3 pb-6 short:pt-1">{children}</main>
       {footer && (
-        <footer className="paint sticky bottom-0 px-safe pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] short:static">
-          <div className="mx-auto flex max-w-2xl gap-3">{footer}</div>
+        <footer className="paint sticky bottom-0 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] short:static">
+          <div className="column flex gap-3">{footer}</div>
         </footer>
       )}
     </div>
   );
 }
 
-export const primaryButton = 'btn btn-primary min-h-15 grow';
+export const primaryButton = 'btn btn-primary min-h-15 grow px-4';
 export const secondaryButton = 'btn btn-quiet min-h-15';

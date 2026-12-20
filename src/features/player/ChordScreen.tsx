@@ -102,7 +102,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
         </NowChord>
       }
     >
-      <Stage fill={page}>
+      <Stage height={page ? 'grow' : undefined}>
         {(box, wide) => {
           if (shape) {
             return (

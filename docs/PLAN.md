@@ -113,7 +113,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 33. Song player** (`feat/song-player`)
   `Lane` and `SongParts`, the neck or keyboard across the screen, the Set up panel, and the sideways and desktop layouts. Lessons with a player use the same parts. Full scores move onto the lane.
   *Done when:* marigold appears only on the lane and on the neck or keys, and `/lab` still measures sound and picture within 25 ms.
-- [ ] **PR 34. Lessons** (`feat/lesson-look`)
+- [x] **PR 34. Lessons** (`feat/lesson-look`)
   Phase buttons, Next buttons that say what comes next, and strings that can be played by touch.
   *Done when:* every lesson opens with its steps in the right order, including `guitar-1-06` and `piano-1-02`.
 - [ ] **PR 35. Songs and tuner** (`feat/songs-and-tuner`)

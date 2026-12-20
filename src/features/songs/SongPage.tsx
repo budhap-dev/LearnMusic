@@ -106,8 +106,8 @@ function SongView({ song }: { song: Song }) {
           title={title}
         />
       ) : (
-        <div className="mx-auto max-w-2xl px-safe pt-2 short:max-w-4xl">
-          <div className="pb-3">{title}</div>
+        <div className="mx-auto max-w-2xl pt-2 short:max-w-240">
+          <div className="column pb-3">{title}</div>
           {part && song.kind === 'full-score' ? (
             <ScorePlayer
               key={instrument}
@@ -116,7 +116,7 @@ function SongView({ song }: { song: Song }) {
               instrument={instrument}
             />
           ) : (
-            <p className="text-lg">This song has no {instrument} part yet.</p>
+            <p className="column text-lg">This song has no {instrument} part yet.</p>
           )}
         </div>
       )}

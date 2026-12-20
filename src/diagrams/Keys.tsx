@@ -59,7 +59,9 @@ export function Keys({
   const first = midi(from);
   const all = Array.from({ length: midi(to) - first + 1 }, (_, i) => noteFromMidi(first + i));
   const white = all.filter((note) => !isBlackKey(note));
-  const widths = white.map((_, i) => (fill ? fill.width / white.length : (sizes?.[i] ?? KEY)));
+  // A few keys on a wide screen would be squares, so they leave room at the sides.
+  const widest = fill ? fill.height * 0.42 : 0;
+  const widths = white.map((_, i) => (fill ? Math.min(fill.width / white.length, widest) : (sizes?.[i] ?? KEY)));
   const startOf = (index: number) => widths.slice(0, index).reduce((sum, width) => sum + width, 0);
   const total = startOf(white.length);
   const blackWidth = Math.min(...widths) * 0.62;

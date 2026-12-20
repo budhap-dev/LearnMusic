@@ -141,6 +141,14 @@ The whole course is one neck, with a line of bone at the end of each stage. Fini
 
 Beside each stage are its number, its name, its `goal` and how far the student is. The current one is on a block of `text`. The whole course fits on a screen of 390 by 844 px.
 
+### A lesson
+
+- **The phases are buttons across the top:** See, Hear, Slowly, In time. They follow the lesson's own order, so a phase may appear twice. Neighbouring steps of one phase share a button, with a dot for each step. The current one is on a block of `text`. Each one leads to its first step, because nothing is locked.
+- **The button at the bottom says what comes next:** "Next: hear it", "Next: try it slowly", "Next: play it in time". When the phase stays the same it says "another look", "another listen", "another slow try" or "another go".
+- **The chord name stands beside the words.** Then come the neck or keys from edge to edge, the tip, and Back and Next. Everything else keeps to the `column`.
+- **The strings can be played.** Touching the neck or dragging across it sounds each string and makes it ring. Muted strings stay silent. The page still scrolls along the strings. Anything a finger can play also has a button, for people who use a keyboard.
+- On a phone held sideways the words are on the left and the picture is on the right. The phase buttons move up beside the title.
+
 ### Where music plays
 
 `PlayerLayout` has the same places in songs and lessons. On a phone they are, from the top: the title and Set up, the parts of the song, the chord and the next one, the neck or keys, the lane, then speed and Play.

@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { setUp } from './setUp.ts';
+import { recordSounds } from './sounds.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -37,6 +38,65 @@ test('a lesson works by keyboard, and focus follows each step', async ({ page })
   await page.keyboard.press('Enter');
   await expect(heading(page)).not.toHaveText(first!);
   await expect(heading(page)).toBeFocused();
+});
+
+test('the phase buttons show where the student is, and lead to any step', async ({ page }) => {
+  await page.goto('/learn/guitar-1-06');
+  const steps = page.getByRole('navigation', { name: 'Steps of this lesson' }).getByRole('button');
+  const current = page.locator('nav [aria-current=step]');
+  await expect(steps).toHaveText(['See', 'Slowly', 'See', /^Slowly, 2 steps/, 'In time']);
+  await expect(current).toHaveText('See');
+  await page.getByRole('button', { name: 'Next: try it slowly' }).click();
+  await expect(current).toHaveText('Slowly');
+
+  await steps.nth(3).click();
+  await expect(heading(page)).toBeFocused();
+  await expect(current).toHaveText(/^Slowly, step 1 of 2/);
+  await expect(page.getByRole('button', { name: 'Next: another slow try' })).toBeVisible();
+
+  // Every button is large enough to touch, and nothing is cut off.
+  for (const step of await steps.all()) {
+    const box = (await step.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(await step.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  await steps.nth(0).click();
+  await expect(heading(page)).toHaveText('E, F and G');
+});
+
+test('dragging across the strings plays each one, and a muted string stays silent', async ({ page }) => {
+  await recordSounds(page);
+  await page.goto('/learn/guitar-2-03');
+  const neck = page.getByRole('img', { name: /^C major/ });
+  const box = (await neck.boundingBox())!;
+  // The strings cross the screen on a computer, and run down it on a phone.
+  const sideways = box.width > 640;
+  const at = (part: number) =>
+    sideways
+      ? { x: box.x + box.width * 0.7, y: box.y + box.height * (1 - part) }
+      : { x: box.x + box.width * part, y: box.y + box.height * 0.7 };
+  const sounds = () => page.evaluate(() => window.started.length);
+
+  // String 6 is crossed out.
+  await page.mouse.move(at(0.08).x, at(0.08).y);
+  await page.mouse.down();
+  expect(await sounds()).toBe(0);
+  await page.mouse.move(at(0.99).x, at(0.99).y, { steps: 12 });
+  await page.mouse.up();
+  expect(await sounds()).toBe(5);
+  await expect(neck.locator('[data-lit]')).toHaveCount(5);
+
+  // Moving without pressing plays nothing. One touch plays one string.
+  await page.mouse.move(at(0.5).x, at(0.5).y, { steps: 4 });
+  expect(await sounds()).toBe(5);
+  await page.mouse.click(at(0.58).x, at(0.58).y);
+  expect(await sounds()).toBe(6);
+
+  // The button does the same for people who do not use a pointer.
+  await page.getByRole('button', { name: 'Hear it', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  expect(await sounds()).toBe(11);
 });
 
 test('a stage check needs every box ticked', async ({ page }) => {
@@ -123,18 +183,20 @@ for (const id of paths.flatMap((path) => path.stages.flatMap((stage) => stage.le
     await page.emulateMedia({ colorScheme: info.project.name === 'phone' ? 'light' : 'dark' });
     await page.goto(`/learn/${id}`);
 
+    const { steps } = JSON.parse(readFileSync(`content/lessons/${id}.json`, 'utf8')) as {
+      steps: { title: string; phase: 'see' | 'hear' | 'slow' | 'in-time' }[];
+    };
+    const names = { see: 'See', hear: 'Hear', slow: 'Slowly', 'in-time': 'In time' };
     const finish = page.getByRole('button', { name: 'Finish' });
-    for (;;) {
-      await expect(heading(page)).toBeVisible();
+    for (const { title, phase } of steps) {
+      await expect(heading(page)).toHaveText(title);
+      await expect(page.locator('nav [aria-current=step]')).toHaveText(new RegExp(`^${names[phase]}`));
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations, await heading(page).innerText()).toEqual([]);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
       ).toBeLessThanOrEqual(0);
-      if (await finish.isVisible()) break;
-      const before = await heading(page).textContent();
-      await page.getByRole('button', { name: 'Next' }).click();
-      await expect(heading(page)).not.toHaveText(before!);
+      if (title !== steps.at(-1)!.title) await page.getByRole('button', { name: 'Next' }).click();
     }
     await finish.click();
     // Back on the neck, with its note in place.

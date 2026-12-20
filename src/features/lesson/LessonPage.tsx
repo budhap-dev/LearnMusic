@@ -1,23 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
-import type { Lesson, LessonStep } from '../../../content/schema.ts';
+import type { Lesson } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
 import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
+import { ChordName, widthOf } from '../../diagrams/ChordName.tsx';
 import { lessons } from '../../generated/lessons.ts';
 import { loadProgress, useProgress } from '../../storage/progress.ts';
 import { pathFor, placeOf } from '../path/steps.ts';
 import { Frame, primaryButton, secondaryButton } from './Frame.tsx';
+import { nextLabel } from './phases.ts';
+import { PhaseButtons } from './PhaseButtons.tsx';
 import { StageCheck } from './StageCheck.tsx';
 import { StepVisual } from './StepVisual.tsx';
 import { useFinish } from './useFinish.ts';
-
-const phases: Record<LessonStep['phase'], string> = {
-  see: 'See it',
-  hear: 'Hear it',
-  slow: 'Try it slowly',
-  'in-time': 'Play it in time',
-};
 
 function LessonSteps({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(0);
@@ -33,7 +29,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
     void loadProgress(); // So that saving at the end is quick.
   }, [lesson]);
 
-  // After Next or Back, start reading at the new step.
+  // After Next, Back or a phase button, start reading at the new step.
   useEffect(() => {
     if (!moved.current) return;
     heading.current?.focus({ preventScroll: true });
@@ -51,34 +47,46 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
     <Frame
       title={lesson.title}
       closeTo={back}
-      progress={{ at: index, of: lesson.steps.length }}
+      nav={<PhaseButtons steps={lesson.steps} index={index} onChoose={go} />}
       footer={
         <>
           <button type="button" className={secondaryButton} disabled={index === 0} onClick={() => go(index - 1)}>
-            <Icon name="back" />
             Back
           </button>
           <button type="button" className={primaryButton} onClick={() => (last ? void finish() : go(index + 1))}>
-            {last ? 'Finish' : 'Next'}
-            <Icon name={last ? 'star' : 'next'} />
+            {nextLabel(lesson.steps, index)}
+            {last && <Icon name="star" />}
           </button>
         </>
       }
     >
-      <div key={index} className="animate-page-enter space-y-4">
-        <p className="inline-block rounded-lg bg-text px-3 py-1 text-[0.9375rem] font-bold text-on-text">
-          {phases[step.phase]}
-        </p>
-        <h1 ref={heading} tabIndex={-1} className="outline-none">
-          {step.title}
-        </h1>
-        <p className="text-lg">{step.text}</p>
-        <StepVisual show={step.show} instrument={lesson.instrument} />
+      <div key={index} className={`step animate-page-enter ${step.tip ? 'step-tip' : ''}`}>
+        <div className="column flex items-start gap-4 short:flex-col short:gap-3">
+          {step.show.type === 'chord' && (
+            <p
+              style={widthOf(step.show.chord)}
+              className="w-28 shrink-0 pt-1 text-[min(6.25rem,7rem/var(--w))] leading-[0.85] short:w-auto short:text-[min(4rem,5rem/var(--w))]"
+            >
+              <ChordName>{step.show.chord}</ChordName>
+            </p>
+          )}
+          <div className="min-w-0 space-y-1.5">
+            <h1 ref={heading} tabIndex={-1} className="text-[1.625rem] outline-none md:text-4xl short:text-xl">
+              {step.title}
+            </h1>
+            <p className="text-lg leading-snug short:text-base">{step.text}</p>
+          </div>
+        </div>
+        <div className="step-picture min-w-0">
+          <StepVisual show={step.show} instrument={lesson.instrument} />
+        </div>
         {step.tip && (
-          <p className="card p-3">
-            <strong>Tip: </strong>
-            {step.tip}
-          </p>
+          <div className="column">
+            <p className="card p-3">
+              <strong>Tip: </strong>
+              {step.tip}
+            </p>
+          </div>
         )}
       </div>
     </Frame>
