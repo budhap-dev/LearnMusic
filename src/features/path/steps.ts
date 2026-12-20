@@ -1,5 +1,6 @@
 import type { GuitarShape, LearningPath } from '../../../content/schema.ts';
 import { lessonCards, paths } from '../../generated/paths.ts';
+import { isBlackKey, noteFromMidi } from '../../music/notes.ts';
 import type { Instrument } from '../../storage/preferences.ts';
 
 export type Stage = LearningPath['stages'][number];
@@ -46,13 +47,6 @@ export function nextStep(path: LearningPath, done: Done): string | undefined {
   return stepsOf(path).find((id) => !done.has(id));
 }
 
-/** What comes after a step, whether or not it is done. */
-export function stepAfter(path: LearningPath, id: string): string | undefined {
-  const steps = stepsOf(path);
-  const index = steps.indexOf(id);
-  return index < 0 ? undefined : steps[index + 1];
-}
-
 /** The stage the student is in. Once everything is done, the last one that is written. */
 export function currentStage(path: LearningPath, done: Done): Stage {
   const written = path.stages.filter((stage) => stage.lessons.length > 0);
@@ -66,13 +60,17 @@ export function placeOf(path: LearningPath, id: string, done: Done): string {
   return !stage || stage === currentStage(path, done) ? '/' : `/stages/${stage.stage}`;
 }
 
+/** Whether every lesson of a stage is done, and its check. */
+export const isFinished = (instrument: Instrument, stage: Stage, done: Done) =>
+  stage.lessons.length > 0 && idsOf(instrument, stage).every((id) => done.has(id));
+
 export const lessonsDone = (stage: Stage, done: Done) =>
   stage.lessons.filter((id) => done.has(id)).length;
 
 /** How far the student is in a stage, in a few words. */
 export function statusOf(instrument: Instrument, stage: Stage, done: Done): string {
   if (stage.lessons.length === 0) return 'Coming later';
-  if (idsOf(instrument, stage).every((id) => done.has(id))) return 'Done';
+  if (isFinished(instrument, stage, done)) return 'Done';
   const count = lessonsDone(stage, done);
   return count > 0 ? `${count} of ${stage.lessons.length} done` : `${stage.lessons.length} lessons`;
 }
@@ -84,6 +82,57 @@ export const inWords = (count: number): string => words[count] ?? String(count);
 
 export const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
+/** What to offer after a finished stage. */
+export interface Ending {
+  title: string;
+  text: string;
+  to: string;
+  action: string;
+}
+
+export function ending(path: LearningPath, stage: Stage, done: Done): Ending {
+  const after = path.stages[stage.stage];
+  if (after && after.lessons.length > 0) {
+    const started = idsOf(path.instrument, after).some((id) => done.has(id));
+    return {
+      title: after.title,
+      text: `Stage ${after.stage}. ${capital(inWords(after.lessons.length))} ${after.lessons.length === 1 ? 'lesson' : 'lessons'}, then a check.`,
+      to: `/stages/${after.stage}`,
+      action: `${started ? 'Go to' : 'Start'} stage ${after.stage}`,
+    };
+  }
+  if (nextStep(path, done)) {
+    return {
+      title: 'Earlier lessons',
+      text: 'You looked ahead, and some lessons before this stage are still to do.',
+      to: '/',
+      action: 'Go to my place',
+    };
+  }
+  const songs = { to: '/songs', action: 'Choose a song' };
+  return after
+    ? {
+        ...songs,
+        title: after.title,
+        text: `Stage ${after.stage}. Coming later. You have finished every lesson we have written so far. Well played!`,
+      }
+    : {
+        ...songs,
+        title: 'Well played!',
+        text: 'You have finished the whole path. Now choose a song to add to your set.',
+      };
+}
+
 /** The guitar string that each step's note sits on, so that a finished stage draws a tune. */
 const melody = [4, 3, 4, 2, 5, 4, 3, 4, 2, 3, 5, 4];
 export const stringOf = (step: number): number => melody[(step - 1) % melody.length]!;
+
+/** White keys from middle C, one for each step. */
+export function keysFor(count: number): string[] {
+  const keys: string[] = [];
+  for (let key = 60; keys.length < count; key += 1) {
+    const note = noteFromMidi(key);
+    if (!isBlackKey(note)) keys.push(note);
+  }
+  return keys;
+}

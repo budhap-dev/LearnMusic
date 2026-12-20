@@ -30,7 +30,7 @@ test('finishing the lesson a song needs makes it ready', async ({ page }) => {
     await expect(heading(page)).not.toHaveText(before!);
   }
   await finish.click();
-  await expect(heading(page)).toHaveText('Lesson done!');
+  await expect(page.getByRole('status')).toHaveText('Stage 1 of 5. One of seven done.');
 
   await page.goto('/songs');
   await page.getByRole('checkbox', { name: 'Only songs I am ready for' }).check();

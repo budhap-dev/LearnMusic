@@ -21,11 +21,9 @@ test('finish a lesson, reload, and progress is kept', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Start: Meet your guitar' }).click();
   await finishLesson(page);
-  await expect(heading(page)).toHaveText('Lesson done!');
-  await expect(heading(page)).toBeFocused();
-
-  await page.getByRole('link', { name: 'Back to Learn' }).click();
   await expect(page.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Stage 1 of 5. One of seven done.');
+  await expect(page.getByRole('link', { name: 'Carry on: Hold it comfortably' })).toBeFocused();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Carry on: Hold it comfortably' })).toBeVisible();
@@ -46,17 +44,18 @@ test('a stage check needs every box ticked', async ({ page }) => {
   await expect(ready).toBeDisabled();
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await ready.click();
-  await expect(heading(page)).toHaveText('Stage 1 done!');
+  await expect(page).toHaveURL(/\/$/); // The lessons are not done, so the student is still in stage 1.
+  await expect(page.getByRole('button', { name: 'Ready to move on? done' })).toBeVisible();
 });
 
-test('the last stage check ends the path and leads to songs', async ({ page }) => {
+test('a check of a later stage goes back to that stage', async ({ page }) => {
   await page.goto('/learn/guitar-5-check');
   await expect(page.getByRole('button', { name: 'I am ready' })).toBeDisabled();
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await page.getByRole('button', { name: 'I am ready' }).click();
-  await expect(page.getByText('You have finished the whole path.')).toBeVisible();
-  await page.getByRole('link', { name: 'Choose a song' }).click();
-  await expect(heading(page)).toHaveText('Songs');
+  // Only the check is done, so the rest of stage 5 is still there to play.
+  await expect(heading(page)).toHaveText('Confident player');
+  await expect(page.getByRole('button', { name: 'Ready to move on? done' })).toBeVisible();
 });
 
 test('a picking pattern shows which string each finger plucks, and follows the chord', async ({ page }) => {
@@ -80,7 +79,7 @@ test('quiet bars tell the student to keep playing', async ({ page }) => {
 test('progress can be saved to a file and opened on another device', async ({ page, browser }) => {
   await page.goto('/learn/guitar-1-01');
   await finishLesson(page);
-  await expect(heading(page)).toHaveText('Lesson done!');
+  await expect(page.getByRole('button', { name: 'Meet your guitar done' })).toBeVisible();
   await page.goto('/settings');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save to a file' }).click();
@@ -135,7 +134,8 @@ for (const id of paths.flatMap((path) => path.stages.flatMap((stage) => stage.le
       await expect(heading(page)).not.toHaveText(before!);
     }
     await finish.click();
-    await expect(heading(page)).toHaveText('Lesson done!');
+    // Back on the neck, with its note in place.
+    await expect(page.locator('main ol').last().locator(`[data-finished="${id}"]`)).toBeVisible();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     expect(errors).toEqual([]);
   });

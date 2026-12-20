@@ -105,7 +105,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 31. Learn page** (`feat/learn-page`)
   The path as a neck or keyboard, in place of Home and Path. Four items in the navigation, and links in the header on desktop. Old `/path` links still work.
   *Done when:* a student can start, carry on, repeat or skip ahead on both instruments, and done, next and later can be told apart without colour.
-- [ ] **PR 32. Progress** (`feat/progress`)
+- [x] **PR 32. Progress** (`feat/progress`)
   Coming back from a lesson, the Land, Open and Ring animations, the end of a stage, and All stages at `/stages`. The separate finish screen goes.
   *Done when:* finishing a lesson shows the note land once and not on a reload, and the whole guitar course fits on a 390 by 844 screen.
 - [ ] **PR 33. Song player** (`feat/song-player`)

@@ -5,12 +5,12 @@ import { Icon } from '../../app/components/icons.tsx';
 import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { lessons } from '../../generated/lessons.ts';
-import { completeSoon, loadProgress, useProgress } from '../../storage/progress.ts';
-import { pathFor, placeOf, stepAfter } from '../path/steps.ts';
-import { Done } from './Done.tsx';
+import { loadProgress, useProgress } from '../../storage/progress.ts';
+import { pathFor, placeOf } from '../path/steps.ts';
 import { Frame, primaryButton, secondaryButton } from './Frame.tsx';
 import { StageCheck } from './StageCheck.tsx';
 import { StepVisual } from './StepVisual.tsx';
+import { useFinish } from './useFinish.ts';
 
 const phases: Record<LessonStep['phase'], string> = {
   see: 'See it',
@@ -25,6 +25,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
   const { done } = useProgress();
   const path = pathFor(lesson.instrument);
   const back = placeOf(path, lesson.id, done);
+  const finish = useFinish(path, lesson.id);
   const moved = useRef(false);
 
   useEffect(() => {
@@ -44,24 +45,7 @@ function LessonSteps({ lesson }: { lesson: Lesson }) {
     setIndex(to);
   };
 
-  // Saves first, so closing the page straight after "Lesson done!" loses nothing.
-  const finish = async () => {
-    await completeSoon(lesson.id);
-    go(lesson.steps.length);
-  };
-
-  const step = lesson.steps[index];
-  if (!step) {
-    return (
-      <Done
-        title="Lesson done!"
-        text={`You finished “${lesson.title}”.`}
-        next={stepAfter(path, lesson.id)}
-        back={back}
-      />
-    );
-  }
-
+  const step = lesson.steps[index]!;
   const last = index === lesson.steps.length - 1;
   return (
     <Frame

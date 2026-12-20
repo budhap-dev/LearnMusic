@@ -22,7 +22,7 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <Backdrop aboveNeck={pathname === '/' || /^\/stages\/\d/.test(pathname)} />
+      <Backdrop aboveNeck={pathname === '/' || pathname.startsWith('/stages')} />
       <a
         href="#main"
         className="fixed top-2 left-2 z-30 -translate-y-20 rounded-xl bg-text px-4 py-3 font-semibold text-on-text focus:translate-y-0"

@@ -170,6 +170,8 @@ interface Progress {
 
 Lessons are JSON, not Markdown, because every step needs a picture that can be checked. `content/schema.ts` lists the kinds of `Visual`. To add a lesson, write its file, add its id to `content/paths/` and run `npm run content`. Its `summary`, of at most 50 characters, is the line the Learn page shows. That page loads only the titles, summaries and chords, not the whole lessons.
 
+A finished lesson is saved first (`useFinish`). Its id then goes to the Learn page in the router's state, which the page clears as soon as it has read it (`useLanding`), so the note lands once.
+
 Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
 
 ## Working offline

@@ -132,6 +132,16 @@ The path is the instrument. Each lesson is a fret, from the nut down, or a white
 - The button says "Start", "Carry on", "Play it again" or "Look ahead". Nothing is locked.
 - The frets and keys take their sizes from the names beside them (`useSizes`), so a longer name never drifts away from its fret.
 
+**Coming back from a lesson.** Finishing a lesson returns here at once, with no screen in between. Its fret is still open and bare. The note lands and its string rings, or on a piano the key goes down and the tick beside it lands. Then the count changes, the next fret opens, and its button takes the focus. It plays once, and not again on a reload. Pressing any fret cuts it short.
+
+**The end of a stage.** When every lesson and the check are done, all frets are closed. Below the last one is the next stage: its name, how many lessons it has and "Start stage 3". If it is not written yet, it says "Coming later" and leads to Songs.
+
+### All stages
+
+The whole course is one neck, with a line of bone at the end of each stage. Finished steps are small pearl notes and the next one is a pearl ring. A lesson finished ahead of the rest leaves a gap. On a piano each stage starts again at C, with dark notes and a dark ring, because pearl does not show on white keys. A stage that is not written yet is plain wood.
+
+Beside each stage are its number, its name, its `goal` and how far the student is. The current one is on a block of `text`. The whole course fits on a screen of 390 by 844 px.
+
 ## Motion
 
 While music plays, animation only explains timing or movement.
@@ -144,6 +154,8 @@ Elsewhere, short decoration is welcome: strings that ring, keys that dip. It nev
 | Chord change | Fingers slide from the old shape to the new one, starting one beat early. Fingers that stay put do not move |
 | Strum | The arrow lights up and strings ripple in the order they are played |
 | String | Shakes from side to side when it rings, and dies away in 600 ms |
+| Note landing | Drops from 1.9 times its size, dips to 0.88 and settles, in 300 ms |
+| Opening a fret | The other frets, notes and names slide apart in 260 ms, and what is new fades in. Everything takes its new place first and moves from the old one, so a tap always works (`useSlide`) |
 | Piano key | Presses down in 80 ms and releases in 120 ms |
 | Timeline | Moves steadily with the music, with no jumps |
 | Page and panel changes | 200 ms fade with a small movement |

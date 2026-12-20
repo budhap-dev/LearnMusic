@@ -184,6 +184,12 @@
   transition-duration: var(--duration-key-press);
 }
 
+/* Keys grow and shrink from their first edge when another one opens. See useSlide. */
+[data-stretch] {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+
 .tuner-needle {
   transition: transform 120ms ease-out;
 }
@@ -225,6 +231,43 @@
 
 @utility animate-pop {
   animation: pop 320ms var(--ease-settle) backwards;
+}
+
+/* A note dropping onto the neck. */
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.88);
+  }
+}
+
+@utility animate-land {
+  animation: land 300ms var(--ease-settle);
+}
+
+/* A piano key going down in 80 ms and up in 120 ms. */
+@keyframes press-down {
+  40% {
+    transform: translateY(4px);
+  }
+}
+
+@utility animate-press-down {
+  animation: press-down 200ms ease-out;
+}
+
+@keyframes press-in {
+  40% {
+    transform: translateX(4px);
+  }
+}
+
+@utility animate-press-in {
+  animation: press-in 200ms ease-out;
 }
 
 @keyframes rise {
@@ -302,49 +345,6 @@
 }
 @utility animate-ring-down {
   animation: ring-down 600ms linear;
-}
-
-@keyframes vibrate {
-  0%,
-  60%,
-  100% {
-    transform: scaleY(0.02);
-  }
-  4%,
-  20%,
-  36% {
-    transform: scaleY(1);
-  }
-  12%,
-  28% {
-    transform: scaleY(-0.8);
-  }
-  44% {
-    transform: scaleY(-0.4);
-  }
-  52% {
-    transform: scaleY(0.2);
-  }
-}
-
-@utility animate-vibrate {
-  animation: vibrate 1.6s linear 2 both;
-}
-
-@keyframes key-dip {
-  0%,
-  30%,
-  100% {
-    transform: translateY(0);
-  }
-  10%,
-  20% {
-    transform: translateY(8px);
-  }
-}
-
-@utility animate-key-dip {
-  animation: key-dip 1.6s var(--ease-settle) 2 both;
 }
 
 @media (prefers-reduced-motion: reduce) {

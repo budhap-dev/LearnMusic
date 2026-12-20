@@ -2,14 +2,15 @@ import type { GuitarShape } from '../../../content/schema.ts';
 import { Fingers } from '../../diagrams/Fingers.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
 import { Neck, NUT, type NeckView } from '../../diagrams/Neck.tsx';
-import { noteFromMidi, isBlackKey } from '../../music/notes.ts';
-import { stringOf, type Done, type Step } from './steps.ts';
+import { keysFor, stringOf, type Done, type Step } from './steps.ts';
 
 interface Props {
   steps: readonly Step[];
   done: Done;
-  /** The step that is open. */
-  open: string;
+  /** The step that is open, if any. */
+  open?: string;
+  /** The step that was just finished: its note lands, and its string rings. */
+  landing?: string;
   /** How long each fret or key is, in pixels. */
   sizes: readonly number[];
   sideways: boolean;
@@ -18,6 +19,8 @@ interface Props {
   leftHanded?: boolean;
   /** Plain wood after the last fret. */
   rest?: number;
+  /** The note of the open step is about to land, so its fret is bare. */
+  waiting?: boolean;
 }
 
 const TICK = 'M-7.5 .5l5 5.5 10-11.5';
@@ -60,21 +63,11 @@ function ChordInFret({ shape, view, fret, sideways, leftHanded, breadth }: {
   );
 }
 
-/** White keys from middle C, one for each step. */
-function keysFor(count: number): string[] {
-  const keys: string[] = [];
-  for (let key = 60; keys.length < count; key += 1) {
-    const note = noteFromMidi(key);
-    if (!isBlackKey(note)) keys.push(note);
-  }
-  return keys;
-}
-
 /**
  * The steps of a stage as keys. Finished ones are in a shade. The tick, the number and the
  * name are beside each key.
  */
-export function StageKeys({ steps, done, sizes, sideways, breadth }: Props) {
+export function StageKeys({ steps, done, landing, sizes, sideways, breadth }: Props) {
   const notes = keysFor(steps.length);
   return (
     <Keys
@@ -83,19 +76,20 @@ export function StageKeys({ steps, done, sizes, sideways, breadth }: Props) {
       sizes={sizes}
       depth={breadth}
       names="all"
-      marks={steps.flatMap(({ id }, i) => (done.has(id) ? [{ note: notes[i]!, done: true }] : []))}
+      marks={steps.flatMap(({ id }, i) => (done.has(id) ? [{ note: notes[i]!, done: true, lands: id === landing }] : []))}
       className="block w-full"
     />
   );
 }
 
 /** The steps of a stage as frets: a pearl note for a finished one, and the next one open. */
-export function StageNeck({ steps, done, open, sizes, sideways, breadth, leftHanded = false, rest = 0 }: Props) {
+export function StageNeck({ steps, done, open, landing, sizes, sideways, breadth, leftHanded = false, rest = 0, waiting = false }: Props) {
   const wires = sizes.map((_, i) => sizes.slice(0, i + 1).reduce((sum, size) => sum + size, 0));
   const end = wires.at(-1) ?? 0;
   const head = sideways ? 30 : 0;
   const last = steps.length;
   const r = sideways ? breadth * 0.08 : 16;
+  const landed = steps.find(({ id }) => id === landing);
 
   return (
     <Neck
@@ -106,6 +100,7 @@ export function StageNeck({ steps, done, open, sizes, sideways, breadth, leftHan
       head={head}
       wires={wires}
       edges={!sideways}
+      ringing={landed && { [stringOf(landed.number)]: 1 }}
       inlays={(fret) => {
         const step = steps[fret - 1];
         if (!step || done.has(step.id) || step.id === open) return 0;
@@ -118,16 +113,22 @@ export function StageNeck({ steps, done, open, sizes, sideways, breadth, leftHan
           ? null
           : steps.map(({ id, number, shape }) => {
               const middle = view.middle(number);
-              if (id === open && shape) {
-                return <ChordInFret key={id} {...{ shape, view, sideways, leftHanded, breadth }} fret={number} />;
-              }
-              if (id === open) {
+              if (id === open && !waiting && shape) {
                 return (
-                  <g key={id} transform={`translate(${middle.x} ${middle.y})`}>
-                    <circle r={r * 1.2} className="fill-pearl" />
-                    <text y={r * 0.4} fontSize={r * 1.15} className="fill-on-finger">
-                      {number}
-                    </text>
+                  <g key={`open ${id}`} data-slide={`open ${id}`}>
+                    <ChordInFret {...{ shape, view, sideways, leftHanded, breadth }} fret={number} />
+                  </g>
+                );
+              }
+              if (id === open && !waiting) {
+                return (
+                  <g key={`open ${id}`} data-slide={`open ${id}`}>
+                    <g transform={`translate(${middle.x} ${middle.y})`}>
+                      <circle r={r * 1.2} className="fill-pearl" />
+                      <text y={r * 0.4} fontSize={r * 1.15} className="fill-on-finger">
+                        {number}
+                      </text>
+                    </g>
                   </g>
                 );
               }
@@ -136,17 +137,21 @@ export function StageNeck({ steps, done, open, sizes, sideways, breadth, leftHan
               const x = sideways ? middle.x : string.x;
               const y = sideways ? string.y : middle.y;
               return (
-                <g key={id} data-done={id} transform={`translate(${x} ${y})`}>
-                  <circle r={r} className="fill-pearl" />
-                  <path
-                    d={TICK}
-                    transform={`scale(${r / 16})`}
-                    fill="none"
-                    className="stroke-on-finger"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                <g key={id} data-done={id} data-slide={`note ${id}`}>
+                  <g transform={`translate(${x} ${y})`}>
+                    <g className={id === landing ? 'decor animate-land' : undefined}>
+                      <circle r={r} className="fill-pearl" />
+                      <path
+                        d={TICK}
+                        transform={`scale(${r / 16})`}
+                        fill="none"
+                        className="stroke-on-finger"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </g>
+                  </g>
                 </g>
               );
             })
