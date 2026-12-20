@@ -45,6 +45,13 @@ export const routes: RouteObject[] = [
             path: '/lab',
             lazy: async () => ({ Component: (await import('../features/lab/LabPage.tsx')).LabPage }),
           },
+          // Finds out how well the app can hear real instruments, before lessons listen.
+          {
+            path: '/lab/listening',
+            lazy: async () => ({
+              Component: (await import('../features/lab/ListeningLab.tsx')).ListeningLab,
+            }),
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

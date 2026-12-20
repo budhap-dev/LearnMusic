@@ -135,7 +135,7 @@ test('the security policy blocks nothing the app needs, and everything from else
   });
   page.on('pageerror', (error) => problems.push(error.message));
 
-  for (const path of ['/', '/stages', '/tools', '/settings', '/learn/guitar-2-01', '/lab']) {
+  for (const path of ['/', '/stages', '/tools', '/settings', '/learn/guitar-2-01', '/lab', '/lab/listening']) {
     await page.goto(host.url(path));
     await expect(heading(page)).toBeVisible();
   }

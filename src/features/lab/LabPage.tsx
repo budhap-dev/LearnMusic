@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
@@ -62,6 +63,9 @@ export function LabPage() {
 
   return (
     <Page title="Lab">
+      <Link to="/lab/listening" className="btn btn-quiet">
+        Listening trial
+      </Link>
       <TimingLab />
 
       <h2>The parts of a song</h2>

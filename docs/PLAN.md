@@ -90,6 +90,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   Shows the note, and whether to tighten or loosen the string. Microphone pitch detection, processed on the device.
 - [ ] **PR 24. Listen to the student** (`feat/listen`)
   Uses the tuner's pitch detection to check what the student plays, as described in [PRODUCT.md](PRODUCT.md#listening-to-the-student). Start with a trial: record how often it is right for single notes and for chords, on a real guitar and a real piano. Then build only the parts that are reliable.
+  The trial is built, at `/lab/listening`. Next, the owner plays through it on a real guitar and sends the results. The piano can follow later.
   *Done when:* the trial results are in [ARCHITECTURE.md](ARCHITECTURE.md), and a student can play *Ode to Joy* and see which notes matched.
 
 ## Phase 5: Redesign

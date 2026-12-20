@@ -13,8 +13,11 @@ export const MIC_SAMPLES = 4096;
 /** False in old browsers, and on pages that are not served over HTTPS. */
 export const hasMicrophone = () => 'mediaDevices' in navigator && 'getUserMedia' in navigator.mediaDevices;
 
-/** Asks for the microphone. Call it from a tap or key press. Rejects if the student says no. */
-export async function openMicrophone(): Promise<Microphone> {
+/**
+ * Asks for the microphone. Call it from a tap or key press. Rejects if the student says no.
+ * `samples` is how much of the newest sound to keep for reading, and must be a power of two.
+ */
+export async function openMicrophone(samples = MIC_SAMPLES): Promise<Microphone> {
   // Made before the question, because Safari allows it only during the tap.
   const context = new AudioContext();
   let stream: MediaStream;
@@ -29,7 +32,7 @@ export async function openMicrophone(): Promise<Microphone> {
   }
   if (context.state !== 'running') await context.resume();
   const analyser = context.createAnalyser();
-  analyser.fftSize = MIC_SAMPLES;
+  analyser.fftSize = samples;
   // Not connected to the speakers, so nothing is played back.
   const source = context.createMediaStreamSource(stream);
   source.connect(analyser);

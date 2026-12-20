@@ -9,6 +9,7 @@ const paths = [
   '/tools',
   '/settings',
   '/lab',
+  '/lab/listening',
   '/no-such-page',
 ];
 const LIGHT_PAGE = 'rgb(185, 218, 205)';
