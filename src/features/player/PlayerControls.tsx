@@ -4,7 +4,7 @@ import { Icon } from '../../app/components/icons.tsx';
 import { getState, pause, setBpm, setMetronome, start, stop } from '../../audio/transport.ts';
 
 /** A lesson has one row of controls, so they are a little smaller. */
-const square = 'btn btn-quiet shrink-0 p-0 text-2xl sm:size-13 short:size-11';
+const square = 'btn btn-quiet min-h-0 shrink-0 p-0 text-2xl short:size-11 roomy:size-13';
 
 const toggle = () => (getState().status === 'playing' ? pause() : start());
 
@@ -60,7 +60,7 @@ export function PlayerControls({ songBpm, page = false, click = true }: Props) {
 
   return (
     <div role="group" aria-label="Player" className={page ? 'mx-auto max-w-xl' : 'mx-auto max-w-md'}>
-      <div className={`flex items-center gap-2 short:flex-wrap ${page ? 'flex-wrap sm:flex-nowrap sm:gap-4' : ''}`}>
+      <div className={`flex items-center gap-2 short:flex-wrap ${page ? 'flex-wrap sm:flex-nowrap sm:gap-4 short:flex-wrap short:gap-2' : ''}`}>
         <div className="flex items-center gap-1 short:w-full short:justify-between">
           <button type="button" aria-label="Slower" className={step} onClick={() => setBpm(bpm - 5)}>
             −

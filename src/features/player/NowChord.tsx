@@ -34,13 +34,13 @@ export function NowChord({ chord, next, nextShape, leftHanded, countingIn, large
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 short:gap-x-3 short:gap-y-0">
       <p
         style={widthOf(chord)}
-        className={`grow text-[min(7.5rem,(100vw-12.5rem)/var(--w))] leading-none short:w-full short:text-[min(6.25rem,24dvh,11rem/var(--w))] ${
+        className={`grow text-[min(7.5rem,(100vw-12.5rem)/var(--w))] leading-none short:w-full short:text-[min(6.25rem,21dvh,11rem/var(--w))] ${
           large ? 'roomy:w-82 roomy:grow-0 roomy:text-[min(12.25rem,24dvh,20rem/var(--w))]' : ''
         }`}
       >
         {/* As tall as the largest name, so that nothing below moves when the chord changes. */}
         <span
-          className={`flex h-30 items-center short:h-[min(6.25rem,24dvh)] ${large ? 'roomy:h-[min(12.25rem,24dvh)]' : ''}`}
+          className={`flex h-30 items-center short:h-[min(6.25rem,21dvh)] ${large ? 'roomy:h-[min(12.25rem,24dvh)]' : ''}`}
         >
           <ChordName>{chord}</ChordName>
         </span>

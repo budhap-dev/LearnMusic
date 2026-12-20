@@ -35,7 +35,7 @@ export function PlayerLayout({ page = false, head, parts, now, controls, childre
     <div ref={top} className={`player ${page ? 'player-page' : 'player-lesson'} ${parts ? 'player-parts' : ''}`}>
       {head && <div className="py-2 [grid-area:head] short:pb-0">{head}</div>}
       {parts && <div className="min-w-0 pb-2 [grid-area:parts] self-center short:py-2 roomy:pt-2">{parts}</div>}
-      {now && <div className="min-w-0 self-center py-3 [grid-area:now] short:py-1">{now}</div>}
+      {now && <div className="player-now min-w-0 self-center py-3 [grid-area:now] short:py-0">{now}</div>}
       <div className="player-stage">{children}</div>
       <div className="player-controls paint">{controls}</div>
     </div>

@@ -178,6 +178,7 @@
     .player-controls {
       position: static;
       background: none;
+      padding-block: 0.5rem;
     }
   }
 }
