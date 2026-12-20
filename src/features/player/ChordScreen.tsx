@@ -5,11 +5,12 @@ import { ChordDiagram } from '../../diagrams/ChordDiagram.tsx';
 import { describeVoicing } from '../../diagrams/describe.ts';
 import { Keys, type KeyMark } from '../../diagrams/Keys.tsx';
 import { Lane } from '../../diagrams/Lane.tsx';
+import { parseChord } from '../../music/chords.ts';
 import { isPicking, pluckedAt } from '../../music/picking.ts';
 import { pitchClass } from '../../music/notes.ts';
 import { usePreferences } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
-import { shapeOf } from '../chords.ts';
+import { findShape } from '../chords.ts';
 import { NowChord } from './NowChord.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
 import { barPattern, type RhythmId } from './rhythm.ts';
@@ -70,7 +71,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
   const lit = piano || picking || (event && at - event.beat < (rhythm === 'hold' ? 1 : 0.5));
   const sounding = Boolean(event?.notes.length && event.touch !== 'mute' && lit);
 
-  const shape = piano ? undefined : shapeOf(chord);
+  const shape = piano ? undefined : findShape(chord);
   const strings = picking ? pluckedAt(picking, beatsPerBar, inBar, shape!.frets) : [6, 5, 4, 3, 2, 1];
   const bass = piano?.bassOf?.(chord);
 
@@ -84,7 +85,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
         <NowChord
           chord={chord}
           next={next}
-          nextShape={piano ? undefined : shapeOf(next)}
+          nextShape={piano ? undefined : findShape(next)}
           leftHanded={leftHanded}
           countingIn={beat !== null && beat < 0}
           large={page}
@@ -108,7 +109,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
             return (
               <ChordDiagram
                 shape={shape}
-                next={shapeOf(next)}
+                next={findShape(next)}
                 progress={reduced ? 0 : Math.max(0, inBar - (beatsPerBar - 1))}
                 activeStrings={sounding ? strings.filter((string) => shape.frets[6 - string] !== 'x') : []}
                 leftHanded={leftHanded}
@@ -120,7 +121,13 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
               />
             );
           }
-          if (!piano) return null;
+          if (!piano) {
+            return (
+              <p className="ground grid size-full place-content-center rounded-none p-4 text-center text-lg">
+                The app has no picture of {chord} yet. Its notes are {parseChord(chord).notes.join(', ')}.
+              </p>
+            );
+          }
           const hand = piano.handOf(chord);
           const marks: KeyMark[] = hand.notes.map((name, i) => ({ note: name, finger: hand.fingers[i], active: sounding }));
           // The left hand's key is an octave lower. There is room for it on a wide screen only.
@@ -146,7 +153,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
         length={trackLength(track)}
         beatsPerBar={beatsPerBar}
         beat={beat}
-        pattern={barPattern(rhythm, beatsPerBar, shape)}
+        pattern={barPattern(rhythm, beatsPerBar, shape, !piano)}
         description={`Chords in order: ${bars.join(', ')}`}
       />
     </PlayerLayout>

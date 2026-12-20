@@ -4,10 +4,13 @@ import { shapeName } from '../music/guitar.ts';
 
 // The content checks make sure that every chord a lesson names exists.
 
-export const shapeOf = (chord: string): GuitarShape =>
-  guitarShapes.find((shape) => shapeName(shape) === chord)!;
+/** Undefined if the app has no picture of it. That happens only in a student's own file. */
+export const findShape = (chord: string): GuitarShape | undefined =>
+  guitarShapes.find((shape) => shapeName(shape) === chord);
 
-export const hasShape = (chord: string) => guitarShapes.some((shape) => shapeName(shape) === chord);
+export const shapeOf = (chord: string): GuitarShape => findShape(chord)!;
+
+export const hasShape = (chord: string) => findShape(chord) !== undefined;
 
 export const isBarre = (chord: string) => Boolean(shapeOf(chord).barre);
 

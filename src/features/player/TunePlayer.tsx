@@ -5,7 +5,7 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
 import { Lane } from '../../diagrams/Lane.tsx';
-import { midi, pitchClass } from '../../music/notes.ts';
+import { midi, noteFromMidi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { ScoreStrip } from '../score/ScoreStrip.tsx';
@@ -26,11 +26,14 @@ interface Props {
 function cut({ notes, beatsPerBar }: Tune, bars?: [number, number]) {
   const from = bars ? (bars[0] - 1) * beatsPerBar : 0;
   const to = bars ? bars[1] * beatsPerBar : Infinity;
+  const close = 1e-4; // Triplets do not add up exactly.
   let beat = 0;
   return notes.flatMap(({ note, ...rest }) => {
     const start = beat;
     beat += rest.length;
-    return note && start >= from && start < to ? [{ ...rest, note, beat: start - from }] : [];
+    if (!note || start < from - close || start >= to - close) return [];
+    // A note held over the end of these bars is cut there.
+    return [{ ...rest, note, beat: start - from, length: Math.min(rest.length, to - start) }];
   });
 }
 
@@ -57,6 +60,13 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
   const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
   const index = beat === null ? -1 : eventAt(notes, beat);
   const now = notes[index];
+
+  // As few keys and frets as the notes need, so that each one is large.
+  const pitches = notes.map(({ note }) => midi(note));
+  const low = Math.min(midi('C4'), Math.floor(Math.min(...pitches) / 12) * 12);
+  const high = Math.max(...pitches);
+  const top = high <= midi('G4') ? 'G4' : noteFromMidi(Math.ceil(high / 12) * 12);
+  const frets = Math.max(4, ...notes.map(({ guitar }) => guitar?.fret ?? 0));
 
   const description = `Notes in order: ${notes.map(({ note }) => pitchClass(note)).join(', ')}`;
   const lane = (
@@ -88,6 +98,7 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
           instrument === 'guitar' ? (
             <Fretboard
               leftHanded={leftHanded}
+              frets={frets}
               length={box.width}
               breadth={box.height}
               description="Where to put your fingers for each note"
@@ -102,8 +113,8 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
             />
           ) : (
             <Keys
-              from="C4"
-              to={notes.some(({ note }) => midi(note) > midi('G4')) ? 'C5' : 'G4'}
+              from={noteFromMidi(low)}
+              to={top}
               box={box}
               description="Which key and finger to use for each note"
               marks={distinct(notes, ({ note }) => note).map(({ note, pianoFinger }) => ({

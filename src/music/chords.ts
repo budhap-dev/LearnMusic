@@ -73,6 +73,53 @@ export function transposeChords(chords: string[], key: string, semitones: number
   });
 }
 
+/** Other ways to write the same chord, and how the app writes it. */
+const otherNames: [RegExp, string][] = [
+  [/^(M|Maj|MAJ|ma|maj|major)$/, ''],
+  [/^(min|mi|minor|-)$/, 'm'],
+  [/^(M7|Maj7|MAJ7|ma7|Δ7?|major7)$/, 'maj7'],
+  [/^(min7|mi7|minor7|-7)$/, 'm7'],
+  [/^sus$/, 'sus4'],
+  [/^(add2|2)$/, 'add9'],
+];
+
+/** A chord as the app writes it, such as "Cmaj7" for "CM7". Null if it is not a chord. */
+export function tidyChord(written: string): string | null {
+  const [root, type, bass] = Chord.tokenize(written.trim().replaceAll('♯', '#').replaceAll('♭', 'b'));
+  if (!root) return null;
+  const plain = type.replace(/[()\s]/g, '');
+  const name = otherNames.find(([other]) => other.test(plain))?.[1] ?? plain;
+  const symbol = `${root}${name}${bass && bass !== root ? `/${bass}` : ''}`;
+  try {
+    return parseChord(symbol).notes.length > 1 ? symbol : null;
+  } catch {
+    return null;
+  }
+}
+
+const inMajor: Record<number, string> = { 0: 'major', 2: 'minor', 4: 'minor', 5: 'major', 7: 'major', 9: 'minor' };
+
+/** The key that fits some chords best. The first and last chord decide between close ones. */
+export function likelyKey(chords: string[]): string {
+  const read = chords.map((symbol) => {
+    const { root, notes } = parseChord(symbol);
+    const third = notes[1] ? (chroma(notes[1]) - chroma(root) + 12) % 12 : 4;
+    return { at: chroma(root), mode: third === 3 ? 'minor' : 'major' };
+  });
+  let best = { key: 'C major', points: -1 };
+  for (let tonic = 0; tonic < 12; tonic++) {
+    for (const mode of ['major', 'minor'] as const) {
+      // A minor key has the chords of the major key three semitones up.
+      const home = mode === 'major' ? tonic : tonic + 3;
+      const fits = read.filter((chord) => inMajor[(chord.at - home + 24) % 12] === chord.mode).length;
+      const isTonic = (chord?: (typeof read)[number]) => chord?.at === tonic && chord.mode === mode;
+      const points = fits + (isTonic(read[0]) ? 1.1 : 0) + (isTonic(read.at(-1)) ? 1 : 0);
+      if (points > best.points) best = { key: `${(mode === 'major' ? majorKeys : minorKeys)[tonic]} ${mode}`, points };
+    }
+  }
+  return best.key;
+}
+
 /** The shapes a guitarist plays with a capo so that these chords sound. */
 export function shapesWithCapo(sounding: string[], key: string, capo: number): string[] {
   return transposeChords(sounding, key, -capo);

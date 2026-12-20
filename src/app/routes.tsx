@@ -59,6 +59,10 @@ export const routes: RouteObject[] = [
         path: '/songs/:id',
         lazy: async () => ({ Component: (await import('../features/songs/SongPage.tsx')).SongPage }),
       },
+      {
+        path: '/my-songs/:id',
+        lazy: async () => ({ Component: (await import('../features/import/MySongPage.tsx')).MySongPage }),
+      },
     ],
   },
 ];

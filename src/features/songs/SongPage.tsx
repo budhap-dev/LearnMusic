@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import type { Song } from '../../../content/schema.ts';
-import { Icon } from '../../app/components/icons.tsx';
 import { setPageTitle } from '../../app/name.ts';
 import { NotFoundPage } from '../../app/pages/NotFoundPage.tsx';
 import { tunes } from '../../generated/lessons.ts';
@@ -11,6 +10,7 @@ import { linkTo } from '../path/steps.ts';
 import { ScorePlayer } from '../score/ScorePlayer.tsx';
 import { ChartPlayer } from './ChartPlayer.tsx';
 import { inWords, lessonFor } from './library.ts';
+import { SongTitle } from './SongTitle.tsx';
 import { useReadiness } from './useSongs.ts';
 
 /** What to learn first, with a link to each lesson that is written. */
@@ -69,29 +69,17 @@ function SongView({ song }: { song: Song }) {
   }, [song]);
 
   const title = (
-    <div className="flex min-w-0 items-center gap-2 short:grow">
-      <Link
-        to="/songs"
-        aria-label="Close and go to songs"
-        className="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl"
-      >
-        <Icon name="close" className="size-7" />
-      </Link>
-      <div className="min-w-0">
-        <h1 className="truncate text-xl leading-snug short:text-sm">{song.title}</h1>
-        <p className="truncate text-sm font-semibold short:text-xs">
-          {song.status !== 'verified' && (
-            <>
-              <a href="#to-check" className="underline underline-offset-2">
-                Not checked yet
-              </a>
-              {' · '}
-            </>
-          )}
-          {song.artist}
-        </p>
-      </div>
-    </div>
+    <SongTitle title={song.title}>
+      {song.status !== 'verified' && (
+        <>
+          <a href="#to-check" className="underline underline-offset-2">
+            Not checked yet
+          </a>
+          {' · '}
+        </>
+      )}
+      {song.artist}
+    </SongTitle>
   );
 
   return (

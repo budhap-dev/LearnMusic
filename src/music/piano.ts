@@ -1,6 +1,9 @@
 import { parseChord } from './chords.ts';
 import { chroma, midi } from './notes.ts';
 
+/** By the number of notes. A hand cannot play six at once, so those have no fingers. */
+const fingerings: Record<number, number[]> = { 2: [1, 5], 3: [1, 3, 5], 4: [1, 2, 3, 5], 5: [1, 2, 3, 4, 5] };
+
 /** A chord in the right hand, from its root in the octave above middle C. */
 export function rightHand(symbol: string): { notes: string[]; fingers: number[] } {
   const { root, notes } = parseChord(symbol.split('/')[0]!);
@@ -15,7 +18,7 @@ export function rightHand(symbol: string): { notes: string[]; fingers: number[] 
     const octave = [4, 5, 3, 6].find((o) => midi(`${name}${o}`) === previous)!;
     return `${name}${octave}`;
   });
-  return { notes: placed, fingers: placed.length === 3 ? [1, 3, 5] : [1, 2, 3, 5] };
+  return { notes: placed, fingers: fingerings[placed.length] ?? [] };
 }
 
 /** The bass note of a chord, in the octave below middle C. */

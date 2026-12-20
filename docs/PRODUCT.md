@@ -19,7 +19,7 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | All stages | Sees the whole course on one neck or row of keys, what each stage leads to, and how far they are. Opens any stage |
 | Lesson | Follows short steps: see it, hear it, try it slowly, play it in time. Can go to any of them. Plays the strings in the picture by touch |
 | Stage check | Ticks off "ready to move on" statements after trying them |
-| Songs | Sees which songs are ready, which are close and which are further along, and what each one still needs. Opens the search to find a song or filter by type and stage |
+| Songs | Sees which songs are ready, which are close and which are further along, and what each one still needs. Opens the search to find a song or filter by type and stage. Adds a song from a file |
 | Song | Plays along with a chord chart or full score. The chord, the neck or keys and the lane fill the screen. Presses a part to repeat it, and opens Set up to change the rhythm, drums, key, capo, shapes or speed |
 | Every page with the Guitar and Piano switch | Chooses the instrument, and hears one very short string or key |
 | Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
@@ -44,6 +44,21 @@ A song with a link to its official recording has **Play with the recording** in 
 The app stays silent. Guitar goes to the key of the recording, and piano says which transpose number to set. Leaving goes back to practice at the speed that was tapped.
 
 While a song has no confirmed parts, the chart is only a loop of its main chords, so the recording may change chords at other times.
+
+### Your own songs
+
+At the end of the Songs page, **Add a song file** opens a file from the device.
+
+| File | What the app makes |
+|---|---|
+| ChordPro | A chord song with every choice in Set up, and the words with their chords below the player |
+| MusicXML (`.musicxml`, `.xml` or `.mxl`) | A melody on the neck or keys. It has written music too, unless a note is held over a bar line or has an unusual length |
+
+- The file stays on the device. It is never uploaded, and it is not part of the saved progress file. Resetting progress does not remove it.
+- "About this file" says what the app had to decide. A ChordPro file does not say how long a chord lasts, so each chord gets one bar.
+- If a chord has no picture, the app names its notes and never shows another shape. A chord that it cannot read is left out of the music and listed.
+- From MusicXML the app takes the top line of the first part. On guitar it may move by whole octaves to fit the neck, and says so.
+- Music that the app cannot count, such as 12/8 or a piece that changes its time signature, is refused with the reason.
 
 ## Learning paths
 

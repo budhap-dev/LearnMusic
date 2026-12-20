@@ -6,8 +6,10 @@ import { Page } from '../../app/components/Page.tsx';
 import { RadioGroup } from '../../app/components/RadioGroup.tsx';
 import { ChordName } from '../../diagrams/ChordName.tsx';
 import { songs } from '../../generated/songs.ts';
+import { useImports } from '../../storage/imports.ts';
 import type { Instrument } from '../../storage/preferences.ts';
-import { chordsIn, grouped, restToLearn, search, type Filters, type GroupId } from './library.ts';
+import { AddFile } from '../import/AddFile.tsx';
+import { chordsIn, grouped, matches, restToLearn, search, type Filters, type GroupId } from './library.ts';
 import { useBefore } from './useNewChords.ts';
 import { useReadiness } from './useSongs.ts';
 
@@ -91,6 +93,13 @@ export function SongsPage() {
   const panel = useId();
   const change = (next: Partial<Filters>) => setFilters({ ...filters, ...next });
   const found = search(songs, filters, instrument);
+  const own = (useImports() ?? []).filter(
+    (file) =>
+      filters.stage === 0 && // A file has no stage.
+      (filters.kind === 'all' || (filters.kind === 'chord-chart') === (file.format === 'chordpro')) &&
+      matches(file, filters.text),
+  );
+  const count = found.length + own.length;
 
   return (
     <Page title="Songs" hideTitle className="space-y-4">
@@ -143,9 +152,9 @@ export function SongsPage() {
               </label>
             </div>
             <p role="status" className="font-semibold">
-              {found.length} {found.length === 1 ? 'song' : 'songs'} for {instrument}
+              {count} {count === 1 ? 'song' : 'songs'} for {instrument}
             </p>
-            {found.length === 0 && (
+            {count === 0 && (
               <button
                 type="button"
                 onClick={() => {
@@ -183,6 +192,29 @@ export function SongsPage() {
             </ul>
           </section>
         ))}
+        <section aria-labelledby="songs-own" className="bleed space-y-3 pt-3.5 pb-4">
+          <h2 id="songs-own" className="max-w-6xl font-sans text-base leading-normal font-semibold font-stretch-normal">
+            Your own songs
+          </h2>
+          {own.length > 0 && (
+            <ul className="grid max-w-6xl gap-x-16 lg:grid-cols-2">
+              {own.map((file) => (
+                <li key={file.id}>
+                  <Link to={`/my-songs/${file.id}`} className="lift block rounded-lg py-3 leading-snug">
+                    <span className="block text-xl leading-tight font-bold wrap-anywhere">{file.title}</span>
+                    <span className="block">
+                      {[file.artist, file.format === 'chordpro' ? 'Chords' : 'Melody'].filter(Boolean).join(' · ')}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="max-w-2xl">
+            Add a ChordPro file for chords and words, or a MusicXML file for a melody. It stays on this device.
+          </p>
+          <AddFile />
+        </section>
       </div>
     </Page>
   );

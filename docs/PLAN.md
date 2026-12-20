@@ -84,8 +84,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   Waits until the owner is ready to go back to piano. Includes the left hand in full scores, and piano parts for the four scores that have none.
 - [x] **PR 19. Play along with a recording** (`feat/play-along`)
   Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time. The speed of the three songs is not confirmed yet, so the student taps it first. This also helps the owner to check them for PR 9.
-- [ ] **PR 20. Import your own files** (`feat/import`)
-  MusicXML and ChordPro, stored only on the user's device.
+- [x] **PR 20. Import your own files** (`feat/import`)
+  MusicXML and ChordPro, stored only on the user's device. A ChordPro file becomes a chord song with its words. A MusicXML file becomes a melody. 27 more guitar shapes, such as G7 and Cadd9, so that most songs have a picture for every chord.
 - [x] **PR 21. Guitar tuner** (`feat/tuner`)
   Shows the note, and whether to tighten or loosen the string. Microphone pitch detection, processed on the device.
 - [ ] **PR 24. Listen to the student** (`feat/listen`)
@@ -139,6 +139,8 @@ Added on 19 December 2026. The design is in [DESIGN.md](DESIGN.md). The spec, th
 ## Later
 
 Ideas go here, not into a current pull request: a metronome and a chord finder on the Tools page, teacher view with several students, MIDI keyboard input, ukulele and bass.
+
+For a student's own files: chords that last half a bar or two bars, a choice of part in a MusicXML file, its chord names, and 9 or 12 beats in a bar.
 
 Wider piano keys to tap on a phone in *Find C* (`piano-1-02`). It shows two octaves, so a white key is about 24 px wide there and a black one 16 px.
 

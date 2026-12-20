@@ -3,8 +3,10 @@ import {
   chordInWords,
   chordsWithKeyboardTranspose,
   invert,
+  likelyKey,
   parseChord,
   shapesWithCapo,
+  tidyChord,
   transposeChords,
   transposeKey,
 } from './chords.ts';
@@ -102,3 +104,28 @@ describe('capo and keyboard transpose examples', () => {
     expect(chordsWithKeyboardTranspose(sounding, 'E major', 4)).toEqual(['C', 'Am', 'G', 'F']);
   });
 });
+
+describe('tidyChord', () => {
+  it.each([
+    ['CM7', 'Cmaj7'],
+    ['Amin', 'Am'],
+    ['A-7', 'Am7'],
+    ['Dsus', 'Dsus4'],
+    ['Cadd2', 'Cadd9'],
+    ['B♭', 'Bb'],
+    ['Am(maj7)', 'Ammaj7'],
+    ['G/B', 'G/B'],
+    ['G/G', 'G'],
+    ['F#m7b5', 'F#m7b5'],
+  ])('writes %s as %s', (written, tidy) => expect(tidyChord(written)).toBe(tidy));
+
+  it.each(['H7', 'N.C.', 'Verse', '', '*slow', 'x2'])('does not read "%s"', (written) => expect(tidyChord(written)).toBeNull());
+});
+
+it.each([
+  [['G', 'D', 'Em', 'C'], 'G major'],
+  [['Am', 'G', 'F', 'G', 'Am'], 'A minor'],
+  [['C', 'Am', 'F', 'G'], 'C major'],
+  [['D', 'A/C#', 'Bm7', 'G', 'D'], 'D major'],
+  [['E5'], 'E major'],
+])('works out the key of %s', (chords, key) => expect(likelyKey(chords)).toBe(key));

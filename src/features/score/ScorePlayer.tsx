@@ -7,13 +7,15 @@ import { TunePlayer } from '../player/TunePlayer.tsx';
 import { parts } from './parts.ts';
 
 interface Props {
-  song: FullScore;
+  song: Pick<FullScore, 'key' | 'bpm' | 'drums'> & { timeSignature: string };
   tune: Tune;
   instrument: Instrument;
+  /** Shows written music above the neck or keys. Without it, the notes are on the lane. */
+  written?: boolean;
 }
 
 /** A public-domain piece with its written music, whole or a few bars at a time. */
-export function ScorePlayer({ song, tune, instrument }: Props) {
+export function ScorePlayer({ song, tune, instrument, written = true }: Props) {
   const [chosen, setChosen] = useState(-1);
   const choices = parts(tune);
   useDrums(song.drums);
@@ -25,7 +27,7 @@ export function ScorePlayer({ song, tune, instrument }: Props) {
         bars={choices[chosen]}
         bpm={song.bpm ?? 60}
         instrument={instrument}
-        score={{ songKey: song.key, timeSignature: song.timeSignature }}
+        score={written ? { songKey: song.key, timeSignature: song.timeSignature } : undefined}
       />
       <div className="column">
         <section aria-label="How to play it" className="card flex flex-wrap gap-4 p-4">
