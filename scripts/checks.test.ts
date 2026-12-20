@@ -112,6 +112,7 @@ describe('checkLessons', () => {
     stages: ([1, 2, 3, 4, 5] as const).map((stage) => ({
       stage,
       title: 'Stage',
+      goal: 'Goal',
       lessons: stage === 1 ? ['guitar-1-01'] : [],
       check: ['Check'],
     })),

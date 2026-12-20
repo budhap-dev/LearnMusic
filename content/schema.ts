@@ -171,6 +171,8 @@ export const path = z.strictObject({
       z.strictObject({
         stage,
         title: line,
+        /** What the student can do at the end, in a few words, for the All stages page. */
+        goal: z.string().min(1).max(40),
         /** Lesson ids, in order. Empty until the stage is written. */
         lessons: z.array(z.string()),
         /** "Ready to move on when you can…" */

@@ -3,10 +3,10 @@ import { Link } from 'react-router';
 import type { LearningPath } from '../../../content/schema.ts';
 import { setPageTitle } from '../../app/name.ts';
 import { Backdrop } from '../../app/components/Backdrop.tsx';
-import { completeSoon, useProgress } from '../../storage/progress.ts';
-import { placeOf, stepAfter, type Stage } from '../path/steps.ts';
-import { Done } from './Done.tsx';
+import { useProgress } from '../../storage/progress.ts';
+import { placeOf, type Stage } from '../path/steps.ts';
 import { Frame, primaryButton, secondaryButton } from './Frame.tsx';
+import { useFinish } from './useFinish.ts';
 
 interface Props {
   id: string;
@@ -17,30 +17,13 @@ interface Props {
 /** "Ready to move on" statements, ticked by the student after trying them. */
 export function StageCheck({ id, path, stage }: Props) {
   const [ticked, setTicked] = useState<string[]>([]);
-  const [finished, setFinished] = useState(false);
   const { done } = useProgress();
-  const next = stepAfter(path, id);
   const back = placeOf(path, id, done);
+  const finish = useFinish(path, id);
 
   useEffect(() => {
     setPageTitle(`Stage ${stage.stage} check`);
   }, [stage]);
-
-  if (finished) {
-    return (
-      <Done
-        title={`Stage ${stage.stage} done!`}
-        text={
-          next
-            ? `“${stage.title}” is finished. The next stage is ready for you.`
-            : stage.stage === 5
-              ? 'You have finished the whole path. Choose a song you love, learn it well, and add it to your set.'
-              : `“${stage.title}” is finished. We are still writing the next stage, so keep these lessons fresh.`
-        }
-        next={next}
-      />
-    );
-  }
 
   return (
     <Frame
@@ -55,9 +38,7 @@ export function StageCheck({ id, path, stage }: Props) {
             type="button"
             className={primaryButton}
             disabled={ticked.length < stage.check.length}
-            onClick={() => {
-              void completeSoon(id).then(() => setFinished(true));
-            }}
+            onClick={() => void finish()}
           >
             I am ready
           </button>

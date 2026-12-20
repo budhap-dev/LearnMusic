@@ -4,6 +4,7 @@
     {
       "stage": 1,
       "title": "First sounds",
+      "goal": "Play Ode to Joy without stopping",
       "lessons": [
         "guitar-1-01",
         "guitar-1-02",
@@ -21,6 +22,7 @@
     {
       "stage": 2,
       "title": "First chords",
+      "goal": "Change chords in time",
       "lessons": [
         "guitar-2-01",
         "guitar-2-02",
@@ -38,6 +40,7 @@
     {
       "stage": 3,
       "title": "First songs",
+      "goal": "Play one whole song at 75% speed",
       "lessons": [
         "guitar-3-01",
         "guitar-3-02",
@@ -60,6 +63,7 @@
     {
       "stage": 4,
       "title": "Fuller playing",
+      "goal": "Play a song with a barre chord",
       "lessons": [
         "guitar-4-01",
         "guitar-4-02",
@@ -79,6 +83,7 @@
     {
       "stage": 5,
       "title": "Confident player",
+      "goal": "Play three songs at full speed",
       "lessons": [
         "guitar-5-01",
         "guitar-5-02",

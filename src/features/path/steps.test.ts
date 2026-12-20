@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { LearningPath } from '../../../content/schema.ts';
 import { paths } from '../../generated/paths.ts';
-import { currentStage, inWords, nextStep, pathFor, placeOf, statusOf, stepAfter, stepsIn, stepsOf, stringOf } from './steps.ts';
+import { currentStage, ending, inWords, nextStep, pathFor, placeOf, statusOf, stepsIn, stepsOf, stringOf } from './steps.ts';
 
-const stage = (n: 1 | 2 | 3 | 4 | 5, lessons: string[]) => ({ stage: n, title: '', lessons, check: [''] });
+const stage = (n: 1 | 2 | 3 | 4 | 5, lessons: string[]) => ({ stage: n, title: '', goal: '', lessons, check: [''] });
 const path: LearningPath = {
   instrument: 'guitar',
   stages: [stage(1, ['a', 'b']), stage(2, ['c']), stage(3, []), stage(4, []), stage(5, [])],
@@ -19,12 +19,6 @@ describe('path steps', () => {
     expect(nextStep(path, new Set())).toBe('a');
     expect(nextStep(path, new Set(['a', 'c']))).toBe('b');
     expect(nextStep(path, everything)).toBeUndefined();
-  });
-
-  it('finds what follows a step', () => {
-    expect(stepAfter(path, 'b')).toBe('guitar-1-check');
-    expect(stepAfter(path, 'guitar-2-check')).toBeUndefined();
-    expect(stepAfter(path, 'nothing')).toBeUndefined();
   });
 
   it('knows the stage a student is in, and stays on the last written one at the end', () => {
@@ -46,6 +40,29 @@ describe('path steps', () => {
     expect(statusOf('guitar', first!, new Set(['a', 'b']))).toBe('2 of 2 done');
     expect(statusOf('guitar', second!, everything)).toBe('Done');
     expect(statusOf('guitar', third!, everything)).toBe('Coming later');
+  });
+});
+
+describe('the end of a stage', () => {
+  const [first, second] = path.stages;
+  const full: LearningPath = { ...path, stages: path.stages.map((item) => ({ ...item, lessons: [`x${item.stage}`] })) };
+
+  it('leads to the next stage', () => {
+    expect(ending(path, first!, new Set(['a', 'b', 'guitar-1-check']))).toMatchObject({
+      text: 'Stage 2. One lesson, then a check.',
+      to: '/stages/2',
+      action: 'Start stage 2',
+    });
+    expect(ending(path, first!, everything).action).toBe('Go to stage 2');
+  });
+
+  it('says when the next stage is not written yet, and when the path is finished', () => {
+    expect(ending(path, second!, everything)).toMatchObject({ to: '/songs', text: expect.stringContaining('Coming later') as unknown });
+    expect(ending(full, full.stages[4]!, new Set(stepsOf(full))).text).toContain('the whole path');
+  });
+
+  it('leads back to lessons that were skipped', () => {
+    expect(ending(path, second!, new Set(['c', 'guitar-2-check'])).to).toBe('/');
   });
 });
 

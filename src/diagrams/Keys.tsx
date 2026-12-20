@@ -11,6 +11,10 @@ export interface KeyMark {
   ok?: boolean;
   /** Finished, shown in a shade. */
   done?: boolean;
+  /** Just finished: the key goes down and comes up once. */
+  lands?: boolean;
+  /** A small mark, where keys are too narrow for words: a finished step, or the next one. */
+  small?: 'note' | 'ring';
 }
 
 interface Props {
@@ -85,9 +89,11 @@ export function Keys({
     const colour = mark?.active ? 'fill-now' : black ? 'fill-key-black' : mark?.done ? 'fill-bone' : 'fill-key-white';
     const letter = point(centre, felt + length - FRONT - 12);
     return (
-      <g key={note}>
+      <g key={note} data-slide={`key ${note}`} data-stretch={!black || undefined}>
         <g
-          className={`piano-key ${mark?.active ? (upright ? 'piano-key-in' : 'piano-key-down') : ''}`}
+          className={`piano-key ${mark?.active ? (upright ? 'piano-key-in' : 'piano-key-down') : ''} ${
+            mark?.lands ? `decor ${upright ? 'animate-press-in' : 'animate-press-down'}` : ''
+          }`}
           data-note={note}
           data-active={mark?.active || undefined}
         >
@@ -121,6 +127,15 @@ export function Keys({
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+              />
+            )}
+            {mark?.small && (
+              <circle
+                cx={dot.x}
+                cy={dot.y}
+                r={Math.min(width * 0.3, 9)}
+                className={mark.small === 'note' ? 'fill-key-black' : 'fill-none stroke-key-black'}
+                strokeWidth={mark.small === 'ring' ? Math.min(width * 0.14, 4) : undefined}
               />
             )}
             {mark?.finger && !mark.ok && (

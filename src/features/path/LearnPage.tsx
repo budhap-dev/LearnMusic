@@ -8,10 +8,14 @@ import { useMedia } from '../../app/useMedia.ts';
 import { ChordName } from '../../diagrams/ChordName.tsx';
 import { usePreferences } from '../../storage/preferences.ts';
 import { useProgress } from '../../storage/progress.ts';
+import { useReducedMotion } from '../../storage/useReducedMotion.ts';
+import { StageEnd } from './StageEnd.tsx';
 import { StageList } from './StageList.tsx';
 import { StageKeys, StageNeck } from './StageNeck.tsx';
-import { capital, currentStage, inWords, lessonsDone, linkTo, nextStep, pathFor, stepsIn, type Done, type Stage, type Step } from './steps.ts';
+import { capital, currentStage, ending, inWords, isFinished, lessonsDone, linkTo, nextStep, pathFor, stepsIn, type Done, type Stage, type Step } from './steps.ts';
+import { useLanding } from './useLanding.ts';
 import { useSizes } from './useSizes.ts';
+import { useSlide } from './useSlide.ts';
 
 /** The stage in the address, or else the one the student is in. */
 export function LearnPage() {
@@ -56,44 +60,74 @@ interface View {
   done: Done;
 }
 
-function StageView({ path, stage, done }: View) {
+function StageView({ path, stage, done: saved }: View) {
   const { instrument, guitarHand } = usePreferences();
   const wide = useMedia('(min-width: 64rem)');
   const tall = useMedia('(min-height: 50rem)');
   const steps = stepsIn(instrument, stage);
+  const still = useReducedMotion();
+
+  // Coming back from a lesson, its fret stays open until the note has landed.
+  const { landing, moment, skip } = useLanding(steps.map(({ id }) => id));
+  const landed = moment === 'after' ? undefined : landing?.finished;
+  const without: Done = { has: (id) => id !== landed && saved.has(id) };
+  const done = landing?.again ? saved : without;
   const next = nextStep(path, done);
 
   const [chosen, setChosen] = useState<string>();
-  const open = steps.find(({ id }) => id === chosen) ?? steps.find(({ id }) => !done.has(id)) ?? steps[0]!;
+  const open = steps.find(({ id }) => id === (chosen ?? landed)) ?? steps.find(({ id }) => !done.has(id));
+  const end = isFinished(instrument, stage, done) ? ending(path, stage, done) : undefined;
+
   const button = useRef<HTMLAnchorElement>(null);
+  const back = Boolean(landing) && moment === 'after';
   useEffect(() => {
-    if (chosen) button.current?.focus({ preventScroll: true });
-  }, [chosen]);
+    if (!chosen && !back) return;
+    button.current?.focus({ preventScroll: true });
+    button.current?.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  }, [chosen, back, still]);
+  const choose = (id: string) => {
+    skip();
+    setChosen(id);
+  };
 
   const guitar = instrument === 'guitar';
   const leftHanded = guitar && guitarHand === 'left';
-  const { ref, sizes } = useSizes<HTMLOListElement>(wide ? 'width' : 'height', `${open.id} ${wide}`);
+  const { ref, sizes } = useSizes<HTMLOListElement>(wide ? 'width' : 'height', `${open?.id} ${wide}`);
+  const { ref: below, sizes: rest } = useSizes<HTMLDivElement>('height', `${wide} ${Boolean(end)}`);
+  const box = useRef<HTMLDivElement>(null);
+  useSlide(box, `${open?.id} ${Boolean(landed)}`, sizes, still);
+
+  // The note may land further down than the screen shows.
+  useEffect(() => {
+    if (landing) ref.current?.children[steps.findIndex(({ id }) => id === landing.finished)]?.scrollIntoView?.({ block: 'center' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page opens
+  }, []);
   const breadth = wide ? (tall ? 300 : 220) : guitar ? 132 : 152;
   const beside = guitar ? 'pl-39' : 'pl-[10.625rem]'; // The words start after the neck or the keys.
   const Picture = guitar ? StageNeck : StageKeys;
 
-  const verb = done.has(open.id)
-    ? 'Play it again'
-    : open.id !== next
-      ? 'Look ahead'
-      : open.id === path.stages[0]?.lessons[0]
-        ? 'Start'
-        : 'Carry on';
-  const action = (
-    <Link ref={button} to={linkTo(open.id)} aria-label={`${verb}: ${open.title}`} className="btn btn-primary">
+  const verb = !open
+    ? ''
+    : done.has(open.id)
+      ? 'Play it again'
+      : open.id !== next
+        ? 'Look ahead'
+        : open.id === path.stages[0]?.lessons[0]
+          ? 'Start'
+          : 'Carry on';
+  const action = open && (
+    <Link ref={button} to={linkTo(open.id)} aria-label={`${verb}: ${open.title}`} className="btn btn-primary scroll-mt-4 scroll-mb-28">
       {verb}
     </Link>
   );
 
+  // A guitar has the note on its string. On a piano, the tick beside the key drops into place.
+  const lands = (id: string) => !guitar && !chosen && id === landing?.finished;
+
   const rows = steps.map((step) => ({
     step,
-    isOpen: step.id === open.id,
-    mark: done.has(step.id) ? ('done' as const) : step.id === next && step.id !== open.id ? ('next' as const) : undefined,
+    isOpen: step.id === open?.id,
+    mark: done.has(step.id) ? ('done' as const) : step.id === next && step.id !== open?.id ? ('next' as const) : undefined,
   }));
 
   return (
@@ -102,8 +136,8 @@ function StageView({ path, stage, done }: View) {
         <h1>{stage.title}</h1>
         <p className="flex flex-wrap justify-between gap-x-4">
           <span role="status">
-            Stage {stage.stage} of {path.stages.length}. {capital(inWords(lessonsDone(stage, done)))} of{' '}
-            {inWords(stage.lessons.length)} done.
+            Stage {stage.stage} of {path.stages.length}.{' '}
+            {end ? 'Done.' : `${capital(inWords(lessonsDone(stage, done)))} of ${inWords(stage.lessons.length)} done.`}
           </span>
           {!wide && <AllStages />}
         </p>
@@ -112,34 +146,39 @@ function StageView({ path, stage, done }: View) {
       {wide && (
         <div className="grid grow grid-cols-[auto_1fr_23.75rem] content-center items-center gap-x-12 px-2 pb-8 xl:gap-x-24">
           <p aria-hidden="true">
-            <Big step={open} />
+            {open ? <Big text={open.chord ?? String(open.number)} /> : <Icon name="check" className="size-60" />}
           </p>
-          <section aria-label="Open lesson" className="max-w-sm space-y-4 justify-self-start">
-            <h2 className="text-4xl">{open.title}</h2>
-            <p className="text-xl">{open.summary}</p>
-            {action}
-            {!next && <Finished path={path} />}
-          </section>
+          {open ? (
+            <section aria-label="Open lesson" className="max-w-sm space-y-4 justify-self-start">
+              <h2 className="text-4xl">{open.title}</h2>
+              <p className="text-xl">{open.summary}</p>
+              {action}
+            </section>
+          ) : (
+            end && <StageEnd end={end} button={button} className="max-w-sm justify-self-start" />
+          )}
           <nav aria-label="Stages">
             <StageList path={path} done={done} current={stage.stage} />
           </nav>
         </div>
       )}
 
-      <div className={`relative ${wide ? '-mx-8 -mb-8' : ''}`}>
+      <div ref={box} className={`relative ${wide ? '-mx-8 -mb-8' : ''}`}>
         <div
           className={wide ? 'absolute inset-x-0 top-0' : `absolute top-0 ${guitar ? 'left-0' : '-left-4'}`}
           style={wide ? { height: breadth } : { width: guitar ? breadth : breadth + 17 }}
         >
           <Picture
             steps={steps}
-            done={done}
-            open={open.id}
+            done={moment === 'land' ? saved : without}
+            open={open?.id}
+            landing={moment === 'land' ? landed : undefined}
+            waiting={Boolean(landed)}
             sizes={sizes}
             sideways={wide}
             breadth={breadth}
             leftHanded={leftHanded}
-            rest={wide ? 0 : 152}
+            rest={wide ? 0 : (rest[0] ?? 53) + 96}
           />
         </div>
         <ol
@@ -152,13 +191,15 @@ function StageView({ path, stage, done }: View) {
             wide ? (
               <li
                 key={step.id}
+                data-slide={`step ${step.id} ${isOpen}`}
+                data-finished={done.has(step.id) ? step.id : undefined}
                 className="min-w-0 basis-0 text-center"
                 style={{ flexGrow: (guitar ? 0.965 ** i : 1) * (isOpen ? 2.15 : 1) }}
               >
-                <StepButton step={step} mark={mark} isOpen={isOpen} onOpen={setChosen} style={{ paddingTop: breadth + 18 }} className="flex-col items-center gap-0.5 px-1 pb-6" />
+                <StepButton step={step} mark={mark} isOpen={isOpen} lands={lands(step.id)} onOpen={choose} style={{ paddingTop: breadth + 18 }} className="flex-col items-center gap-0.5 px-1 pb-6" />
               </li>
             ) : (
-              <li key={step.id}>
+              <li key={step.id} data-slide={`step ${step.id} ${isOpen}`} data-finished={done.has(step.id) ? step.id : undefined}>
                 {isOpen ? (
                   <div className={`flex min-h-49 flex-col items-start justify-center gap-3 py-2 ${beside}`}>
                     <h2 className="text-[1.5625rem] leading-[1.1] font-black font-stretch-[108%] wrap-anywhere">
@@ -177,15 +218,21 @@ function StageView({ path, stage, done }: View) {
                     {action}
                   </div>
                 ) : (
-                  <StepButton step={step} mark={mark} onOpen={setChosen} className={`min-h-13.25 items-center justify-between gap-2 text-left ${beside}`} />
+                  <StepButton step={step} mark={mark} lands={lands(step.id)} onOpen={choose} className={`min-h-13.25 items-center justify-between gap-2 text-left ${beside}`} />
                 )}
               </li>
             ),
           )}
         </ol>
         {!wide && (
-          <div className={`relative flex min-h-13.25 items-center ${beside}`}>
-            {next ? <NextStage path={path} stage={stage} /> : <Finished path={path} />}
+          <div ref={below}>
+            <div data-slide="below" className={`relative flex min-h-13.25 items-center ${beside}`}>
+              {end ? (
+                <StageEnd end={end} button={open ? undefined : button} quiet={Boolean(open)} className="py-5" />
+              ) : (
+                <NextStage path={path} stage={stage} />
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -194,25 +241,23 @@ function StageView({ path, stage, done }: View) {
 }
 
 /** The chord or the number of the open lesson, as large as the screen allows. */
-function Big({ step }: { step: Step }) {
-  return (
-    <ChordName className={(step.chord?.length ?? 1) > 4 ? 'text-[9rem]' : 'text-[clamp(10rem,17vw,15.3rem)]'}>
-      {step.chord ?? String(step.number)}
-    </ChordName>
-  );
+function Big({ text }: { text: string }) {
+  return <ChordName className={text.length > 4 ? 'text-[9rem]' : 'text-[clamp(10rem,17vw,15.3rem)]'}>{text}</ChordName>;
 }
 
 interface ButtonProps {
   step: Step;
   mark?: 'done' | 'next';
   isOpen?: boolean;
+  /** Just finished, so its tick drops into place. */
+  lands?: boolean;
   onOpen: (id: string) => void;
   className: string;
   style?: { paddingTop: number };
 }
 
 /** A closed fret or key. It covers its part of the picture too. */
-function StepButton({ step, mark, isOpen = false, onOpen, className, style }: ButtonProps) {
+function StepButton({ step, mark, isOpen = false, lands = false, onOpen, className, style }: ButtonProps) {
   let name: ReactNode = <span className="leading-tight wrap-anywhere">{step.title}</span>;
   if (step.chord) {
     name = (
@@ -237,7 +282,7 @@ function StepButton({ step, mark, isOpen = false, onOpen, className, style }: Bu
       {name}
       {mark && (
         <span className="shrink-0 text-[0.9375rem]">
-          {mark === 'next' ? <span className="rounded-lg border-2 border-text px-2 py-0.5">Next</span> : <Icon name="check" className="size-5" />}
+          {mark === 'next' ? <span className="rounded-lg border-2 border-text px-2 py-0.5">Next</span> : <Icon name="check" className={`size-5 ${lands ? 'decor animate-land' : ''}`} />}
           {mark === 'done' && <span className="sr-only">done</span>}
         </span>
       )}
@@ -253,20 +298,5 @@ function NextStage({ path, stage }: { path: LearningPath; stage: Stage }) {
     <Link to={`/stages/${after.stage}`} className="flex min-h-11 items-center">
       Stage {after.stage}, {after.title}
     </Link>
-  );
-}
-
-function Finished({ path }: { path: LearningPath }) {
-  return (
-    <div className="space-y-3 py-4">
-      <p className="font-semibold">
-        {path.stages.every((stage) => stage.lessons.length > 0)
-          ? 'You have finished the whole path. Well played! Now choose a song to add to your set.'
-          : 'You have finished every lesson we have written so far. Well played!'}
-      </p>
-      <Link to="/songs" className="btn btn-quiet">
-        Choose a song
-      </Link>
-    </div>
   );
 }

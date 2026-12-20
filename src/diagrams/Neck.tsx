@@ -29,6 +29,10 @@ interface Props {
   firstFret?: number;
   /** How far each fret wire is from the nut. Without it, the wires are spaced as on a guitar. */
   wires?: readonly number[];
+  /** How thick each fret wire is. */
+  wire?: number;
+  /** Frets that end a part of the neck. Their wire is a line of bone. */
+  ends?: readonly number[];
   /** Marks on a fret: none, one, or two as on fret 12. */
   inlays?: (fret: number) => number;
   /** Bone edges along the neck, where it does not reach the edge of the screen. */
@@ -62,6 +66,8 @@ export function Neck({
   frets = 4,
   firstFret = 1,
   wires = fretWires(frets, length - head - NUT),
+  wire: thickness = 4,
+  ends = [],
   inlays = usualInlays,
   edges = false,
   lit = [],
@@ -106,7 +112,8 @@ export function Neck({
   };
 
   const line = (along: number, size: number) => box(along - size / 2, 0, size, breadth);
-  const size = gap * 0.5;
+  const narrowest = Math.min(...wires.map((at, i) => at - (wires[i - 1] ?? 0)));
+  const size = Math.min(gap, narrowest) * 0.5;
 
   return (
     <svg
@@ -128,21 +135,28 @@ export function Neck({
         return Array.from({ length: count }, (_, side) => {
           const move = side === 0 ? -apart : apart;
           return (
-            <path
-              key={`${fret} ${side}`}
-              d={inlay}
-              fillRule="evenodd"
-              className="fill-inlay"
-              transform={`translate(${x - size / 2 + (sideways ? 0 : move)} ${y - size / 2 + (sideways ? move : 0)}) scale(${size / 24})`}
-            />
+            <g key={`${fret} ${side}`} data-slide={`inlay ${fret} ${side}`}>
+              <path
+                d={inlay}
+                fillRule="evenodd"
+                className="fill-inlay"
+                transform={`translate(${x - size / 2 + (sideways ? 0 : move)} ${y - size / 2 + (sideways ? move : 0)}) scale(${size / 24})`}
+              />
+            </g>
           );
         });
       })}
 
       {wires.map((at, i) => (
-        <g key={i}>
-          <rect {...line(start + at, 4)} className="fill-fret" />
-          <rect {...line(start + at - 1, 1)} className="fill-bone" />
+        <g key={i} data-slide={`wire ${i}`}>
+          {ends.includes(firstFret + i) ? (
+            <rect {...line(start + at, thickness * 2)} className="fill-bone" />
+          ) : (
+            <>
+              <rect {...line(start + at, thickness)} className="fill-fret" />
+              <rect {...line(start + at - thickness / 4, thickness / 4)} className="fill-bone" />
+            </>
+          )}
         </g>
       ))}
 
