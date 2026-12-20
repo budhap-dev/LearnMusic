@@ -21,7 +21,7 @@ export function ErrorPage() {
           Try again
         </button>
         <a href="/" className="btn btn-quiet">
-          Go to the home page
+          Go to Learn
         </a>
       </div>
     </main>

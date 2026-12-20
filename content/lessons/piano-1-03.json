@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Name the white keys",
+  "summary": "The letters go from A to G, then start again.",
   "teaches": ["notes:piano-white-keys"],
   "steps": [
     {

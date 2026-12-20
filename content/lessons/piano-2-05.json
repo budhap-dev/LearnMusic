@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 2,
   "title": "Change in the right hand",
+  "summary": "Move between chords in time.",
   "teaches": ["technique:chord-changes"],
   "steps": [
     {

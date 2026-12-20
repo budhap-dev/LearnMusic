@@ -48,7 +48,8 @@ interface Props {
 }
 
 const strings = [1, 2, 3, 4, 5, 6];
-const NUT = 10;
+/** How thick the nut is. */
+export const NUT = 10;
 const usualInlays = (fret: number) => (fret % 12 === 0 ? 2 : [3, 5, 7, 9].includes(fret % 12) ? 1 : 0);
 
 /** A piece of guitar neck. What lies on it is drawn by `children`. */

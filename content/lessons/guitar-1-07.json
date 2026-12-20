@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Ode to Joy",
+  "summary": "Your first tune, one note at a time.",
   "teaches": ["technique:first-tune"],
   "steps": [
     {

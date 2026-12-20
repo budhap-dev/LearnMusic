@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "Count four beats",
+  "summary": "Feel where each bar begins.",
   "teaches": ["technique:counting-four"],
   "steps": [
     {

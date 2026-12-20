@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Read notes on the staff",
+  "summary": "From the page to the keys.",
   "teaches": ["notes:treble-c-to-g", "technique:treble-staff"],
   "steps": [
     {

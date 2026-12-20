@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Count three beats",
+  "summary": "Count 1, 2, 3 in every bar.",
   "teaches": ["technique:three-beats"],
   "steps": [
     {

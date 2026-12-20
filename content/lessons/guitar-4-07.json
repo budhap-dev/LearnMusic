@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Loud and soft",
+  "summary": "Make some strums stronger.",
   "teaches": ["technique:dynamics"],
   "steps": [
     {

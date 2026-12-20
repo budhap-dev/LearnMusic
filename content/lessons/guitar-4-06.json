@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 4,
   "title": "Muted strums",
+  "summary": "Add a click with your strumming hand.",
   "teaches": ["technique:muting"],
   "steps": [
     {

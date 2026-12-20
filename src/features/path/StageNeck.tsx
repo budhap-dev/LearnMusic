@@ -1,0 +1,156 @@
+import type { GuitarShape } from '../../../content/schema.ts';
+import { Fingers } from '../../diagrams/Fingers.tsx';
+import { Keys } from '../../diagrams/Keys.tsx';
+import { Neck, NUT, type NeckView } from '../../diagrams/Neck.tsx';
+import { noteFromMidi, isBlackKey } from '../../music/notes.ts';
+import { stringOf, type Done, type Step } from './steps.ts';
+
+interface Props {
+  steps: readonly Step[];
+  done: Done;
+  /** The step that is open. */
+  open: string;
+  /** How long each fret or key is, in pixels. */
+  sizes: readonly number[];
+  sideways: boolean;
+  /** How wide the neck is, or how long the keys are. */
+  breadth: number;
+  leftHanded?: boolean;
+  /** Plain wood after the last fret. */
+  rest?: number;
+}
+
+const TICK = 'M-7.5 .5l5 5.5 10-11.5';
+
+/** The chord of the open lesson, on three small frets inside its fret. */
+function ChordInFret({ shape, view, fret, sideways, leftHanded, breadth }: {
+  shape: GuitarShape;
+  view: NeckView;
+  fret: number;
+  sideways: boolean;
+  leftHanded: boolean;
+  breadth: number;
+}) {
+  const pressed = shape.frets.filter((f): f is number => f !== 'x' && f > 0);
+  const first = Math.max(...pressed) <= 3 ? 1 : Math.min(...pressed);
+  const place = (string: number, part: number) => {
+    const { x, y, width, height } = view.cell(string, fret);
+    return sideways
+      ? { x: x + width * (leftHanded ? 1 - part : part), y: y + height / 2 }
+      : { x: x + width / 2, y: y + height * part };
+  };
+  // Fingers side by side on one fret leave less room on a narrow neck.
+  const crowded = shape.frets.some((f, i) => f !== 'x' && f > 0 && f === shape.frets[i + 1] && f !== shape.barre?.fret);
+  const r = view.gap * (sideways || crowded || shape.barre ? 0.49 : 0.76);
+  return (
+    <>
+      {[1, 2].map((line) => {
+        const { x, y } = place(1, line / 3);
+        return (
+          <path key={line} d={sideways ? `M${x} 0V${breadth}` : `M0 ${y}H${breadth}`} className="stroke-fret" strokeWidth="1" opacity="0.7" />
+        );
+      })}
+      {first > 1 && (
+        <text {...(sideways ? { ...place(1, 1 / 6), dy: -view.gap * 0.6 } : { x: 10, y: place(1, 1 / 6).y + 5 })} fontSize="14" className="fill-bone">
+          {first}
+        </text>
+      )}
+      <Fingers shape={shape} at={(string, f) => place(string, (f - first + 0.5) / 3)} r={r} />
+    </>
+  );
+}
+
+/** White keys from middle C, one for each step. */
+function keysFor(count: number): string[] {
+  const keys: string[] = [];
+  for (let key = 60; keys.length < count; key += 1) {
+    const note = noteFromMidi(key);
+    if (!isBlackKey(note)) keys.push(note);
+  }
+  return keys;
+}
+
+/**
+ * The steps of a stage as keys. Finished ones are in a shade. The tick, the number and the
+ * name are beside each key.
+ */
+export function StageKeys({ steps, done, sizes, sideways, breadth }: Props) {
+  const notes = keysFor(steps.length);
+  return (
+    <Keys
+      to={notes.at(-1)}
+      upright={!sideways}
+      sizes={sizes}
+      depth={breadth}
+      names="all"
+      marks={steps.flatMap(({ id }, i) => (done.has(id) ? [{ note: notes[i]!, done: true }] : []))}
+      className="block w-full"
+    />
+  );
+}
+
+/** The steps of a stage as frets: a pearl note for a finished one, and the next one open. */
+export function StageNeck({ steps, done, open, sizes, sideways, breadth, leftHanded = false, rest = 0 }: Props) {
+  const wires = sizes.map((_, i) => sizes.slice(0, i + 1).reduce((sum, size) => sum + size, 0));
+  const end = wires.at(-1) ?? 0;
+  const head = sideways ? 30 : 0;
+  const last = steps.length;
+  const r = sideways ? breadth * 0.08 : 16;
+
+  return (
+    <Neck
+      length={head + NUT + end + rest}
+      breadth={breadth}
+      sideways={sideways}
+      leftHanded={leftHanded}
+      head={head}
+      wires={wires}
+      edges={!sideways}
+      inlays={(fret) => {
+        const step = steps[fret - 1];
+        if (!step || done.has(step.id) || step.id === open) return 0;
+        return fret === last ? 2 : [3, 5, 7, 9].includes(fret) ? 1 : 0;
+      }}
+      className="block w-full overflow-visible"
+    >
+      {(view) =>
+        sizes.length < steps.length
+          ? null
+          : steps.map(({ id, number, shape }) => {
+              const middle = view.middle(number);
+              if (id === open && shape) {
+                return <ChordInFret key={id} {...{ shape, view, sideways, leftHanded, breadth }} fret={number} />;
+              }
+              if (id === open) {
+                return (
+                  <g key={id} transform={`translate(${middle.x} ${middle.y})`}>
+                    <circle r={r * 1.2} className="fill-pearl" />
+                    <text y={r * 0.4} fontSize={r * 1.15} className="fill-on-finger">
+                      {number}
+                    </text>
+                  </g>
+                );
+              }
+              if (!done.has(id)) return null;
+              const string = view.at(stringOf(number), number);
+              const x = sideways ? middle.x : string.x;
+              const y = sideways ? string.y : middle.y;
+              return (
+                <g key={id} data-done={id} transform={`translate(${x} ${y})`}>
+                  <circle r={r} className="fill-pearl" />
+                  <path
+                    d={TICK}
+                    transform={`scale(${r / 16})`}
+                    fill="none"
+                    className="stroke-on-finger"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              );
+            })
+      }
+    </Neck>
+  );
+}

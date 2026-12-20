@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Down and up strums",
+  "summary": "Fill the gaps between the beats.",
   "teaches": ["technique:up-strums"],
   "steps": [
     {

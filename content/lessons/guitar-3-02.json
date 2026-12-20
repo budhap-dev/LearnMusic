@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "The Am chord",
+  "summary": "Three fingers, five strings.",
   "teaches": ["chord:Am"],
   "steps": [
     {

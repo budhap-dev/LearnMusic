@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "The C chord",
+  "summary": "Three fingers, five strings.",
   "teaches": ["chord:C"],
   "steps": [
     {

@@ -146,6 +146,8 @@ export const lesson = z.strictObject({
   instrument,
   stage,
   title: line,
+  /** What the student will do, in a few words, for the Learn page. */
+  summary: z.string().min(1).max(50),
   /** Such as "chord:G" or "technique:capo". Songs compare these with what they need. */
   teaches: z.array(z.string().regex(/^(chord|technique|notes):/)).min(1),
   steps: z
@@ -205,6 +207,14 @@ export const tune = z.strictObject({
 export type Visual = z.infer<typeof visual>;
 export type Lesson = z.infer<typeof lesson>;
 export type LessonStep = Lesson['steps'][number];
+/** What the Learn page shows of a lesson. Made from the lesson by scripts/build-content.ts. */
+export interface LessonCard {
+  title: string;
+  summary: string;
+  /** The chord, when the lesson is about a single one. */
+  chord?: string;
+  shape?: GuitarShape;
+}
 export type LearningPath = z.infer<typeof path>;
 export type Tune = z.infer<typeof tune>;
 

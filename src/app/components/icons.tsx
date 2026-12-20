@@ -12,8 +12,7 @@ interface Shape {
 const dot = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0z`;
 
 const shapes = {
-  home: { body: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z', cut: 'M9.5 20v-5.5h5V20' },
-  path: { body: dot(6, 19, 2) + dot(18, 5, 2), line: 'M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16' },
+  learn: { line: 'M8 3v18M16 3v18M8 7.5h8M8 12h8M8 16.5h8' },
   songs: { body: dot(6.5, 17.5, 2.5) + dot(17.5, 15.5, 2.5), line: 'M9 17.5V6l11-2v11.5' },
   tools: { body: 'M9 3h6l4 18H5z', cut: 'M6.5 15.5h11M12 15.5l4-8' },
   settings: { body: dot(15, 7, 3) + dot(9, 17, 3), line: 'M4 7h8M18 7h2M4 17h2M12 17h8' },

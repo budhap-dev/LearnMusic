@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "Play along with others",
+  "summary": "Listen, count, then join in.",
   "teaches": ["technique:playing-along"],
   "steps": [
     {

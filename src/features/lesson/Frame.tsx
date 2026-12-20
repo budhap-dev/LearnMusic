@@ -18,8 +18,8 @@ export function Frame({
   title,
   progress,
   footer,
-  closeTo = '/path',
-  closeLabel = 'Close and go to the path',
+  closeTo = '/',
+  closeLabel = 'Close and go to Learn',
   children,
 }: Props) {
   return (

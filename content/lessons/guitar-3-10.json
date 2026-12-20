@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Read a song map",
+  "summary": "See a whole song at a glance.",
   "teaches": ["technique:song-map"],
   "steps": [
     {

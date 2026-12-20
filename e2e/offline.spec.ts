@@ -80,8 +80,8 @@ test('after one visit, the whole app opens without a connection', async ({ page,
   await host.stop();
 
   for (const [path, title] of [
-    ['/', 'Learn guitar'],
-    ['/path', 'Your guitar path'],
+    ['/', 'First sounds'],
+    ['/stages', 'All stages'],
     ['/songs', 'Songs'],
     ['/tools', 'Tools'],
     ['/learn/guitar-1-01', /./],
@@ -122,7 +122,7 @@ test('a new version waits for the student, and never interrupts a lesson', async
   await page.goto(host.url('/'));
   await expect(notice).toBeVisible();
   await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Update now' }).click()]);
-  await expect(heading(page)).toHaveText('Learn guitar');
+  await expect(heading(page)).toHaveText('First sounds');
   await expect(notice).toBeHidden();
   const waiting = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting);
   expect(waiting).toBeNull();
@@ -135,7 +135,7 @@ test('the security policy blocks nothing the app needs, and everything from else
   });
   page.on('pageerror', (error) => problems.push(error.message));
 
-  for (const path of ['/', '/path', '/tools', '/settings', '/learn/guitar-2-01', '/lab']) {
+  for (const path of ['/', '/stages', '/tools', '/settings', '/learn/guitar-2-01', '/lab']) {
     await page.goto(host.url(path));
     await expect(heading(page)).toBeVisible();
   }
@@ -156,7 +156,7 @@ test('the security policy blocks nothing the app needs, and everything from else
 });
 
 test('the host sends every page of the app, and says when a file is missing', async ({ request, host }) => {
-  for (const path of ['/', '/path', '/learn/guitar-1-01', '/songs/ode-to-joy', '/no-such-page']) {
+  for (const path of ['/', '/path', '/stages/3', '/learn/guitar-1-01', '/songs/ode-to-joy', '/no-such-page']) {
     expect(await (await request.get(host.url(path))).text(), path).toContain('<div id="root">');
   }
   expect((await request.get(host.url('/assets/old-version.js'))).status()).toBe(404);

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Notes on strings 3 and 4",
+  "summary": "D, E, F, G and A.",
   "teaches": ["notes:guitar-strings-3-4"],
   "steps": [
     {

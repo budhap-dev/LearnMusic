@@ -15,8 +15,8 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 
 | Screen | What the student does there |
 |---|---|
-| Home | Picks an instrument, or continues from the last lesson |
-| Path | Sees the five stages as a map, with the current step highlighted |
+| Learn | Sees the current stage as a guitar neck or piano keys, one fret or key for each lesson. Starts, carries on, repeats or looks ahead |
+| All stages | Sees how far they are in each of the five stages, and opens any of them |
 | Lesson | Follows short steps: see it, hear it, try it slowly, play it in time |
 | Stage check | Ticks off "ready to move on" statements after trying them |
 | Songs | Searches and filters. Sees which songs are ready to play |

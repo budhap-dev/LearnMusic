@@ -3,8 +3,8 @@ import { Link } from 'react-router';
 import type { LearningPath } from '../../../content/schema.ts';
 import { setPageTitle } from '../../app/name.ts';
 import { Backdrop } from '../../app/components/Backdrop.tsx';
-import { completeSoon } from '../../storage/progress.ts';
-import { stepAfter, type Stage } from '../path/steps.ts';
+import { completeSoon, useProgress } from '../../storage/progress.ts';
+import { placeOf, stepAfter, type Stage } from '../path/steps.ts';
 import { Done } from './Done.tsx';
 import { Frame, primaryButton, secondaryButton } from './Frame.tsx';
 
@@ -18,7 +18,9 @@ interface Props {
 export function StageCheck({ id, path, stage }: Props) {
   const [ticked, setTicked] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const { done } = useProgress();
   const next = stepAfter(path, id);
+  const back = placeOf(path, id, done);
 
   useEffect(() => {
     setPageTitle(`Stage ${stage.stage} check`);
@@ -43,9 +45,10 @@ export function StageCheck({ id, path, stage }: Props) {
   return (
     <Frame
       title={`Stage ${stage.stage} check`}
+      closeTo={back}
       footer={
         <>
-          <Link to="/path" className={secondaryButton}>
+          <Link to={back} className={secondaryButton}>
             Practise more
           </Link>
           <button

@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 1,
   "title": "Tune up",
+  "summary": "Get all six strings right.",
   "teaches": ["technique:tuning"],
   "steps": [
     {

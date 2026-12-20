@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 const paths = [
   '/',
-  '/path',
+  '/stages',
+  '/stages/4',
   '/songs',
   '/tools',
   '/settings',
@@ -66,7 +67,7 @@ for (const [name, id] of Object.entries(palettes)) {
     await page.getByRole('radio', { name }).check();
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
-      for (const path of ['/settings', '/', '/path', '/songs', '/tools', '/songs/yellow', '/learn/guitar-1-check']) {
+      for (const path of ['/settings', '/', '/stages', '/songs', '/tools', '/songs/yellow', '/learn/guitar-1-check']) {
         await page.goto(path);
         await expect(heading(page)).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('data-palette', id);
@@ -143,7 +144,7 @@ test('touch targets are at least 44 px', async ({ page }) => {
   const smallest = 44 - 0.01; // Browsers report sizes with tiny rounding errors.
   await page.goto('/settings');
   const targets = await page.locator('nav a, label').all();
-  expect(targets).toHaveLength(20);
+  expect(targets).toHaveLength(19);
   for (const target of targets) {
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(smallest);
@@ -155,8 +156,12 @@ test('the header stays on one line', async ({ page }) => {
   await page.goto('/');
   await expect(heading(page)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  const header = await page.getByRole('banner').boundingBox();
-  expect(header?.height).toBeLessThan(80);
+  // 768 px is where the links move into the header.
+  for (const width of [page.viewportSize()!.width, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    const header = await page.getByRole('banner').boundingBox();
+    expect(header?.height, `${width} px wide`).toBeLessThan(80);
+  }
 });
 
 test('settings survive a reload and apply before the app loads', async ({ page }) => {
@@ -187,8 +192,9 @@ test('a light theme can be chosen on a dark device', async ({ page }) => {
 });
 
 test('works by keyboard alone', async ({ page }) => {
+  const inHeader = page.viewportSize()!.width >= 768;
   await page.goto('/');
-  await expect(heading(page)).toHaveText('Learn guitar');
+  await expect(heading(page)).toHaveText('First sounds');
 
   await page.keyboard.press('Tab');
   const skipLink = page.getByRole('link', { name: 'Skip to content' });
@@ -196,15 +202,24 @@ test('works by keyboard alone', async ({ page }) => {
   await expect(skipLink).toBeInViewport();
 
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Learn', exact: true })).toBeFocused();
+  for (const name of ['Songs', 'Tools', 'Settings']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
+  }
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('radio', { name: 'Guitar' })).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(heading(page)).toHaveText('Learn piano');
+  await expect(page.getByRole('button', { name: 'Find C' })).toBeVisible();
 
+  // On a phone the next stop is All stages. On the desktop it is the open lesson.
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Home' })).toBeFocused();
-  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: inHeader ? /^Start/ : 'All stages' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('link', { name: 'Settings' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(heading(page)).toHaveText('Your piano path');
+  await expect(heading(page)).toHaveText('Settings');
   await expect(page.getByRole('main')).toBeFocused();
 });
 
@@ -214,7 +229,7 @@ test('the skip link moves focus past the navigation', async ({ page }) => {
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Go to the home page' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Go to Learn' })).toBeFocused();
 });
 
 test.describe('movement', () => {

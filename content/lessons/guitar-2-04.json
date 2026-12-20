@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "The D chord",
+  "summary": "Three fingers, four strings.",
   "teaches": ["chord:D"],
   "steps": [
     {

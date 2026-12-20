@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 5,
   "title": "A flowing pattern",
+  "summary": "Eight notes that never stop.",
   "teaches": ["technique:picking-pattern"],
   "steps": [
     {

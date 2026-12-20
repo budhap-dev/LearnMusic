@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
-import { guitarShape, lesson, path, pianoVoicing, song, tune } from '../content/schema.ts';
+import { guitarShape, lesson, path, pianoVoicing, song, tune, type Lesson, type LessonCard } from '../content/schema.ts';
 import { shapeName } from '../src/music/guitar.ts';
 import {
   checkGuitarShape,
@@ -70,6 +70,14 @@ ${lines.join('\n')}
   );
 }
 
+/** What the Learn page shows of a lesson. A lesson about a single chord shows that chord. */
+function card({ instrument, title, summary, teaches }: Lesson): LessonCard {
+  const chords = teaches.filter((item) => item.startsWith('chord:')).map((item) => item.slice(6));
+  const chord = chords.length === 1 ? chords[0] : undefined;
+  const shape = instrument === 'guitar' ? guitarShapes.find((item) => shapeName(item) === chord) : undefined;
+  return { title, summary, chord, shape };
+}
+
 mkdirSync(new URL('src/generated/', root), { recursive: true });
 write('content', ['GuitarShape', 'PianoVoicing'], {
   guitarShapes: ['GuitarShape[]', guitarShapes],
@@ -90,12 +98,9 @@ write('songs', ['Song'], {
   ],
 });
 // Small enough to load with the first page.
-write('paths', ['LearningPath'], {
+write('paths', ['LearningPath', 'LessonCard'], {
   paths: ['LearningPath[]', paths],
-  lessonTitles: [
-    'Record<string, string>',
-    Object.fromEntries(lessons.map(({ id, title }) => [id, title])),
-  ],
+  lessonCards: ['Record<string, LessonCard>', Object.fromEntries(lessons.map((item) => [item.id, card(item)]))],
 });
 
 console.log(

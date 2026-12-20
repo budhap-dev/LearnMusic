@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "The G chord",
+  "summary": "Three fingers, six strings.",
   "teaches": ["chord:G"],
   "steps": [
     {

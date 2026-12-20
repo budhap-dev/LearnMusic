@@ -5,7 +5,7 @@ export function NotFoundPage() {
   return (
     <Page title="Page not found">
       <Link to="/" className="btn btn-primary">
-        Go to the home page
+        Go to Learn
       </Link>
     </Page>
   );

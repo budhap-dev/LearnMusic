@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "Use a capo",
+  "summary": "Raise every string at once.",
   "teaches": ["technique:capo"],
   "steps": [
     {

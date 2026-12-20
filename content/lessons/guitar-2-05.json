@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 2,
   "title": "Make every string ring",
+  "summary": "Find a buzz, and fix it.",
   "teaches": ["technique:clean-notes"],
   "steps": [
     {

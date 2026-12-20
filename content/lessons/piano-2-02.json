@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 2,
   "title": "The F chord",
+  "summary": "Three keys: F, A and C.",
   "teaches": ["chord:F"],
   "steps": [
     {

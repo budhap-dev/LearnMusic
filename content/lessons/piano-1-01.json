@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Sit and shape your hands",
+  "summary": "Feet, elbows and curved fingers.",
   "teaches": ["technique:piano-posture"],
   "steps": [
     {

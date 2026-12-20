@@ -3,6 +3,7 @@
   "instrument": "piano",
   "stage": 1,
   "title": "Ode to Joy",
+  "summary": "Your first tune, with the right hand.",
   "teaches": ["technique:first-tune"],
   "steps": [
     {

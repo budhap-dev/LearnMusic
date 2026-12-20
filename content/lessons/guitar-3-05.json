@@ -3,6 +3,7 @@
   "instrument": "guitar",
   "stage": 3,
   "title": "The Dm chord",
+  "summary": "Three fingers, four strings.",
   "teaches": ["chord:Dm"],
   "steps": [
     {
