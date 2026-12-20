@@ -32,8 +32,11 @@ export function checkGuitarShape({ chord, frets, fingers, barre }: GuitarShape):
   const { notes, bass } = parseChord(chord);
   const sounding = shapeNotes(frets);
 
-  if (!sameNotes(sounding, notes)) {
-    problems.push(`${chord}: sounds ${sounding.join(' ')}, but needs ${notes.join(' ')}`);
+  // A slash chord may add its bass note. A seventh chord may leave out its fifth, as the usual C7 does.
+  const needed = notes.includes(bass) ? notes : [...notes, bass];
+  const withoutFifth = notes.length === 4 && needed.filter((note) => note !== notes[2]);
+  if (!sameNotes(sounding, needed) && !(withoutFifth && sameNotes(sounding, withoutFifth))) {
+    problems.push(`${chord}: sounds ${sounding.join(' ')}, but needs ${needed.join(' ')}`);
   }
   if (!sounding[0] || chroma(sounding[0]) !== chroma(bass)) {
     problems.push(`${chord}: the lowest string must sound ${bass}`);

@@ -15,7 +15,7 @@ export const guitarShape = z.strictObject({
   barre: z
     .strictObject({ fret: z.int().min(1), from: z.int().min(1).max(6), to: z.int().min(1).max(6) })
     .optional(),
-  /** The stage that first uses it. */
+  /** The stage that first uses it, or how hard it is when no lesson teaches it. */
   level,
 });
 

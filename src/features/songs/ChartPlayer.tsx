@@ -14,7 +14,9 @@ import { isBlackKey, midi, noteFromMidi } from '../../music/notes.ts';
 import { leftHand, rightHand } from '../../music/piano.ts';
 import { isPicking } from '../../music/picking.ts';
 import type { Instrument } from '../../storage/preferences.ts';
-import { hasShape, isBarre, shapeOf } from '../chords.ts';
+import { findShape, hasShape, isBarre, shapeOf } from '../chords.ts';
+import type { SheetLine } from '../import/chordpro.ts';
+import { Sheet } from '../import/Sheet.tsx';
 import { ChordScreen } from '../player/ChordScreen.tsx';
 import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
 import { FollowControls } from '../player/FollowControls.tsx';
@@ -57,14 +59,26 @@ interface Props {
   startDrums?: DrumId;
   /** The close button and title, when the song has a page of its own. */
   title?: ReactNode;
+  /** The words and chords of a student's own file, with the chords as they sound. */
+  sheet?: SheetLine[];
 }
+
+/** Shapes for some chords. In a student's own file, a few may have no picture. */
+const shapesFor = (song: ChordChart, sounding: string[], choice: { shift: number; capo: number; easy: boolean }) =>
+  guitarShapesFor(song, sounding, choice, hasShape) ?? guitarShapesFor(song, sounding, choice, () => true)!;
+
+/** The strings of a shape, or only the notes of a chord that has no picture. */
+const soundOf = (chord: string) => {
+  const shape = findShape(chord);
+  return shape ? shapeNotes(shape.frets) : rightHand(chord).notes;
+};
 
 const signed = (number: number) => `${number > 0 ? '+' : '−'}${Math.abs(number)}`;
 
 const handOf = (chord: string) => ({ hand: 'right' as const, ...rightHand(chord) });
 
 /** A chord chart to play along with. The choices in Set up change how it is played. */
-export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums, title }: Props) {
+export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums, title, sheet }: Props) {
   const guitar = instrument === 'guitar';
   const beatsPerBar = Number(song.timeSignature[0]);
   const bpm = song.bpm ?? PRACTICE_BPM;
@@ -74,7 +88,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
   const [capo, setCapo] = useState(song.guitar.capo);
   const [easy, setEasy] = useState(true);
   const [bass, setBass] = useState(true);
-  const [rhythmId, setRhythmId] = useState<RhythmId>(startRhythm);
+  const [chosenRhythm, setRhythmId] = useState<RhythmId>(startRhythm);
   /** Which section goes round, or -1 for the whole song. */
   const [only, setOnly] = useState(-1);
   /** Playing with the official recording. `left` after that, so that Play can take the focus. */
@@ -84,20 +98,25 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
   const sections = useMemo(() => sectionsOf(song), [song]);
   useDrums(startDrums);
 
-  const { track, bars, starts } = useMemo(() => {
+  const { track, bars, starts, rhythmId, canPick } = useMemo(() => {
     const chosen = only < 0 ? sections : [sections[only]!];
     const sounding = chosen.flatMap((section) => section.chords);
     const shown = guitar
-      ? guitarShapesFor(song, sounding, { shift, capo, easy }, hasShape)!
+      ? shapesFor(song, sounding, { shift, capo, easy })
       : transposeChords(sounding, song.key, shift);
+    // Picking needs to know the strings of every chord.
+    const canPick = !guitar || shown.every(hasShape);
+    const rhythmId = isPicking(chosenRhythm) && !canPick ? 'hold' : chosenRhythm;
     const played = shown.map((chord) =>
       guitar
-        ? { notes: withCapo(shapeNotes(shapeOf(chord).frets), capo) }
+        ? { notes: withCapo(soundOf(chord), capo) }
         : { notes: rightHand(chord).notes, bass: bass ? leftHand(chord) : undefined },
     );
     return {
       bars: shown,
       starts: firstBars(chosen),
+      rhythmId,
+      canPick,
       track: {
         instrument,
         beatsPerBar,
@@ -106,7 +125,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
           : eventsFor(played, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar),
       } satisfies Track,
     };
-  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, rhythmId, beatsPerBar]);
+  }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, chosenRhythm, beatsPerBar]);
   useTrack(track, bpm);
 
   // Left and right arrows choose a section, unless a control is using them.
@@ -162,7 +181,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
 
   const rhythmSelect = (chip?: boolean) => (
     <Select label="Rhythm" chip={chip} value={rhythmId} onChange={(value) => setRhythmId(value as RhythmId)}>
-      {rhythmNames[instrument].map(([id, name]) => (
+      {rhythmNames[instrument].filter(([id]) => canPick || !isPicking(id)).map(([id, name]) => (
         <option key={id} value={id}>
           {name}
         </option>
@@ -202,7 +221,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     guitar &&
     capo > 0 && (
       <Select label="Capo" chip={chip} value={capo} onChange={(value) => setCapo(Number(value))}>
-        {capoChoices(song, shift, easy, hasShape).map(
+        {[...new Set([...capoChoices(song, shift, easy, hasShape), capo])].sort((a, b) => a - b).map(
           (fret) =>
             fret > 0 && (
               <option key={fret} value={fret}>
@@ -369,6 +388,16 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
         }
       />
       {setUp.panel}
+      {sheet && (
+        <div className="mx-auto max-w-2xl px-safe pt-5">
+          <Sheet
+            lines={sheet}
+            show={(chord) =>
+              guitar ? shapesFor(song, [chord], { shift, capo, easy })[0]! : transposeChords([chord], song.key, shift)[0]!
+            }
+          />
+        </div>
+      )}
     </>
   );
 }

@@ -39,6 +39,14 @@ describe('checkGuitarShape', () => {
     expect(checkGuitarShape(f)).toEqual([]);
   });
 
+  it('lets a seventh chord leave out its fifth, and a slash chord add its bass', () => {
+    const c7: GuitarShape = { chord: 'C7', frets: ['x', 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], level: 4 };
+    expect(checkGuitarShape(c7)).toEqual([]);
+    expect(checkGuitarShape({ ...c7, frets: ['x', 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] })).toHaveLength(1);
+    const overG: GuitarShape = { chord: 'Am/G', frets: [3, 0, 2, 2, 1, 0], fingers: [4, 0, 2, 3, 1, 0], level: 4 };
+    expect(checkGuitarShape(overG)).toEqual([]);
+  });
+
   it('finds a wrong note, a wrong bass note and a misplaced finger', () => {
     expect(checkGuitarShape({ ...c, frets: ['x', 3, 2, 0, 1, 1] })).toContainEqual(
       expect.stringContaining('needs C E G'),

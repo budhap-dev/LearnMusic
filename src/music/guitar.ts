@@ -20,5 +20,15 @@ export function shapeNotes(frets: readonly (number | 'x')[]): string[] {
   return frets.flatMap((fret, index) => (fret === 'x' ? [] : [noteAt(6 - index, fret)]));
 }
 
+/** Where to play a note with the hand by the nut. One finger for each fret. Null if it is too low or too high. */
+export function firstPosition(note: string): { string: number; fret: number; finger?: number } | null {
+  const pitch = midi(note);
+  const string = [1, 2, 3, 4, 5, 6].find((number) => midi(openString(number)) <= pitch);
+  if (!string) return null;
+  const fret = pitch - midi(openString(string));
+  if (fret > 12) return null;
+  return { string, fret, ...(fret > 0 && fret < 5 && { finger: fret }) };
+}
+
 /** What lessons and songs call a shape. */
 export const shapeName = ({ name, chord }: { name?: string; chord: string }) => name ?? chord;

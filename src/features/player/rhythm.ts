@@ -51,7 +51,7 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
 }
 
 /** One bar of a rhythm for the lane, as strums or as the strings to pluck in a shape. */
-export function barPattern(id: RhythmId, beatsPerBar: number, shape?: GuitarShape): Pattern {
+export function barPattern(id: RhythmId, beatsPerBar: number, shape?: GuitarShape, guitar = Boolean(shape)): Pattern {
   if (shape && isPicking(id)) {
     const steps = pickingSteps(id, beatsPerBar).map((fingers) =>
       fingers.map((finger) => ({ finger, string: pickedString(finger, shape.frets) })),
@@ -60,7 +60,7 @@ export function barPattern(id: RhythmId, beatsPerBar: number, shape?: GuitarShap
   }
   const steps = rhythm(id, beatsPerBar);
   // A pianist has no up strums.
-  return shape ? { kind: 'strum', steps } : { kind: 'rhythm', steps: steps.map((step) => (step === 'up' ? 'down' : step)) };
+  return guitar ? { kind: 'strum', steps } : { kind: 'rhythm', steps: steps.map((step) => (step === 'up' ? 'down' : step)) };
 }
 
 /** Turns bars of chord shapes and a picking pattern into things to sound. Each chord rings until the next. */

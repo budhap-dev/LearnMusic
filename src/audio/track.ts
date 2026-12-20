@@ -27,7 +27,8 @@ export interface Track {
 /** The number of beats, rounded up to whole bars. */
 export function trackLength({ events, beatsPerBar }: Track): number {
   const end = Math.max(0, ...events.map((event) => event.beat + event.length));
-  return Math.ceil(end / beatsPerBar) * beatsPerBar;
+  // Triplets do not add up exactly, and must not make an extra bar.
+  return Math.max(0, Math.ceil(end / beatsPerBar - 1e-6)) * beatsPerBar;
 }
 
 /** The index of the event sounding at a beat, or -1. */

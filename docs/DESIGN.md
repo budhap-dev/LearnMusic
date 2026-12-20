@@ -161,6 +161,8 @@ Songs are in bands across the page, one for each group in [PRODUCT.md](PRODUCT.m
 
 - **Chords:** a solid block is learned, and a dashed outline is still to learn. The label says which for screen readers.
 - **Under the title:** the artist, the capo if there is one, and "Not checked yet". Then anything else to learn, in words.
+- **Your own songs** come last, with the button to add a file. They have no stage, so they are not in a band.
+- **Words and chords** from a student's file are in a panel below the player. Each chord stands above the word it belongs to and shows the shape being played, so it follows the capo and the key.
 - **Search** opens from the button beside the heading. Closing it clears it, so it never hides songs.
 
 ### The tuner

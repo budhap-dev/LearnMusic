@@ -57,7 +57,7 @@ src/
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
   diagrams/       ChordName, Neck, ChordDiagram, ChordBox, Fretboard, Keys, Lane
-  features/       path, lesson, songs, score, player, tools, settings, lab
+  features/       path, lesson, songs, import, score, player, tools, settings, lab
   storage/        settings, progress and imported files
   worker/         keeps the app on the device
 e2e/              browser and accessibility tests
@@ -126,7 +126,7 @@ Not tried yet: a real phone.
 
 The song format is in [SONG_CONTENT.md](SONG_CONTENT.md).
 
-`npm run content` checks `content/` and writes `src/generated/content.ts`. It runs before development, tests and builds. Besides the schema, it checks that every chord shape sounds the right notes. The app imports only types from the schema, so Zod is not downloaded by students.
+`npm run content` checks `content/` and writes `src/generated/content.ts`. It runs before development, tests and builds. Besides the schema, it checks that every chord shape sounds the right notes. Only the fifth of a seventh chord may be missing, as in the usual C7. The app imports only types from the schema, so Zod is not downloaded by students.
 
 ```ts
 type Instrument = 'guitar' | 'piano';
@@ -175,6 +175,22 @@ Lessons are JSON, not Markdown, because every step needs a picture that can be c
 A finished lesson is saved first (`useFinish`). Its id then goes to the Learn page in the router's state, which the page clears as soon as it has read it (`useLanding`), so the note lands once.
 
 Song unlocks are worked out by comparing a song's `requires` with the `teaches` of completed lessons. They are never stored.
+
+## The student's own files
+
+`src/features/import/` reads files. Nothing else in the app knows about file formats.
+
+| File | Job |
+|---|---|
+| `read.ts` | Looks inside a file to find its format, and turns it into music |
+| `chordpro.ts`, `chart.ts` | ChordPro to a chord chart. With a capo, ChordPro writes shapes, and the app stores chords as they sound |
+| `musicxml.ts` | MusicXML to a tune, with places on the neck |
+| `unzip.ts` | Opens `.mxl` files with the browser's own `DecompressionStream` |
+
+- The whole text is kept in a database of its own, `learnmusic-files`, and read again each time the song opens. A later version can then read more from the same file, and nothing here can harm the student's progress.
+- Files are untrusted. At most 10 MB is read or unpacked, files with XML entities are refused, and all text is shown as plain text.
+- A problem the student can understand is a `FileProblem`, and its message is shown as it is.
+- Only a student's own file can have a chord with no shape. Use `findShape` where that can happen, and `shapeOf` for our own content.
 
 ## Working offline
 

@@ -35,6 +35,7 @@ Do this on an iPhone and an Android phone before the first release, and after an
 - [ ] In *Morning Road*, the highlight moves with the sound. Try it through Bluetooth headphones too.
 - [ ] Drums stay in time and sound clear on the phone's speaker.
 - [ ] In *Yellow*, open **Set up → Play with the recording** and play the recording on another device. The chart follows the taps, and the app makes no sound.
+- [ ] On the Songs page, **Add a song file** lets you choose a ChordPro and an `.mxl` file, and both play.
 - [ ] The tuner asks for the microphone, agrees with another tuner on all six strings, and stops when you leave the page.
 - [ ] Held sideways, a song fits on the screen, and the screen stays awake while it plays.
 - [ ] After visiting Settings, turn on flight mode, close the app and open it again. A lesson and a song still play.

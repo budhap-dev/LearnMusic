@@ -129,19 +129,21 @@ const plain = (text: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
+/** Whether a title and artist hold every word of a search. */
+export const matches = ({ title, artist }: { title: string; artist: string }, text: string) =>
+  plain(text).split(/\s+/).filter(Boolean).every((word) => plain(`${title} ${artist}`).includes(word));
+
 export function search(
   songs: Song[],
   { text, stage, kind }: Filters,
   instrument: Instrument,
 ): Song[] {
-  const words = plain(text).split(/\s+/).filter(Boolean);
   return songs
     .filter((song) => {
       const part = song[instrument];
-      const haystack = plain(`${song.title} ${song.artist}`);
       return (
         part !== undefined &&
-        words.every((word) => haystack.includes(word)) &&
+        matches(song, text) &&
         (stage === 0 || part.stage === stage) &&
         (kind === 'all' || song.kind === kind)
       );
