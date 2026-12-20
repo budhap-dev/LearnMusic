@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ChordChart } from '../../../content/schema.ts';
 import { Select } from '../../app/components/Select.tsx';
+import { Switch } from '../../app/components/Switch.tsx';
 import { useTrack } from '../../audio/hooks.ts';
 import type { Track } from '../../audio/track.ts';
 import { setBpm } from '../../audio/transport.ts';
@@ -11,13 +12,13 @@ import { isBlackKey, midi, noteFromMidi } from '../../music/notes.ts';
 import { leftHand, rightHand } from '../../music/piano.ts';
 import { isPicking } from '../../music/picking.ts';
 import type { Instrument } from '../../storage/preferences.ts';
-import { hasShape, shapeOf } from '../chords.ts';
+import { hasShape, isBarre, shapeOf } from '../chords.ts';
 import { ChordScreen } from '../player/ChordScreen.tsx';
 import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
 import { ClickBox, PlayerControls } from '../player/PlayerControls.tsx';
 import { SongParts } from '../player/SongParts.tsx';
 import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
-import { capoChoices, firstBars, guitarShapesFor, keyChoices, sectionsOf } from './arrange.ts';
+import { capoChoices, firstBars, guitarShapesFor, keyChoices, missingWithoutCapo, sectionsOf, suggestCapo } from './arrange.ts';
 import { useSetUp } from './SetUp.tsx';
 
 /** A comfortable speed for practice when the song's own is not confirmed. */
@@ -112,15 +113,18 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     return () => window.removeEventListener('keydown', onKey);
   }, [sections]);
 
+  // A new key may have no diagrams for the capo as it is. Then the song moves to a fret that has.
+  const keepCapo = (nextShift: number, nextEasy: boolean) => {
+    if (capoChoices(song, nextShift, nextEasy, hasShape).includes(capo)) return;
+    setCapo(suggestCapo(song, nextShift, nextEasy, { hasShape, isBarre }) ?? 0);
+  };
   const changeKey = (nextShift: number) => {
     setShift(nextShift);
-    const choices = capoChoices(song, nextShift, easy, hasShape);
-    if (guitar && !choices.includes(capo)) setCapo(choices[0]!);
+    if (guitar) keepCapo(nextShift, easy);
   };
   const changeEasy = (nextEasy: boolean) => {
     setEasy(nextEasy);
-    const choices = capoChoices(song, shift, nextEasy, hasShape);
-    if (!choices.includes(capo)) setCapo(choices[0]!);
+    keepCapo(shift, nextEasy);
   };
 
   const top = guitar ? 0 : Math.max(midi('E5'), ...bars.flatMap((name) => rightHand(name).notes.map(midi)));
@@ -162,14 +166,28 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
       ))}
     </Select>
   );
-  const capoSelect = (chip?: boolean) =>
+  // Turning the capo off keeps the key, so the shapes change.
+  const missing = guitar ? missingWithoutCapo(song, shift, easy, hasShape) : [];
+  const suggested = guitar ? suggestCapo(song, shift, easy, { hasShape, isBarre }) : undefined;
+  const stuck = capo > 0 ? missing.length > 0 : suggested === undefined;
+  const capoSwitch = (className?: string, withFret?: boolean) =>
     guitar && (
+      <Switch on={capo > 0} onChange={(on) => setCapo(on ? suggested! : 0)} disabled={stuck} className={className}>
+        With capo{withFret && capo > 0 && <span className="block">on fret {capo}</span>}
+      </Switch>
+    );
+  const capoSelect = (chip?: boolean) =>
+    guitar &&
+    capo > 0 && (
       <Select label="Capo" chip={chip} value={capo} onChange={(value) => setCapo(Number(value))}>
-        {capoChoices(song, shift, easy, hasShape).map((fret) => (
-          <option key={fret} value={fret}>
-            {fret === 0 ? 'No capo' : `Fret ${fret}`}
-          </option>
-        ))}
+        {capoChoices(song, shift, easy, hasShape).map(
+          (fret) =>
+            fret > 0 && (
+              <option key={fret} value={fret}>
+                Fret {fret}
+              </option>
+            ),
+        )}
       </Select>
     );
 
@@ -181,6 +199,18 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
         {keySelect()}
         {capoSelect()}
       </div>
+      {guitar && (
+        <div>
+          {capoSwitch()}
+          <p className="text-muted">
+            {stuck
+              ? capo > 0
+                ? `This key needs a capo. The app has no picture yet for ${missing.join(' or ')} without one.`
+                : 'The app has no pictures for this key with a capo.'
+              : 'The song sounds the same with or without it. Only the shapes change.'}
+          </p>
+        </div>
+      )}
       {song.bpm !== null && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Speed compared with the song">
           {[50, 75, 100].map((percent) => (
@@ -222,9 +252,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
     </>,
   );
 
-  const note = guitar
-    ? capo > 0 && `Capo on fret ${capo}`
-    : shift !== 0 && `Playing in ${keys.find((key) => key.shift === shift)!.name}`;
+  const note = !guitar && shift !== 0 && `Playing in ${keys.find((key) => key.shift === shift)!.name}`;
 
   return (
     <>
@@ -268,6 +296,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
             : undefined
         }
         note={note ? () => note : undefined}
+        choice={capoSwitch('justify-end short:gap-1.5', true)}
         choices={
           title && (
             <>
@@ -281,6 +310,7 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
               <div className="ml-auto hidden grow basis-0 flex-wrap items-center justify-end gap-2.5 roomy:flex">
                 {rhythmSelect(true)}
                 <DrumSelect chip />
+                {capoSwitch('min-h-14 rounded-xl bg-tint px-4 font-bold')}
                 {capoSelect(true)}
                 {keySelect(true)}
                 <button type="button" onClick={setUp.open} className="btn btn-quiet min-h-14 px-4 text-base">

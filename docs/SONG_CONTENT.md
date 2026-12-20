@@ -66,7 +66,7 @@ A song of our own may also have a rhythm to start with: `"rhythm"` inside `guita
 - Each section has a `label`, a `progression` and a number of `bars`. Labels are limited to names such as "Verse 1" and "Chorus", so words from a song cannot be used.
 - While `sections` is empty, the player loops the first progression, one bar for each chord, and says that it is for practice.
 - While `bpm` is null, the player starts at a comfortable practice speed and does not offer "full speed".
-- The player offers only the capo positions where the app has a diagram for every chord. Chord shapes are in `content/chords/guitar.json`.
+- The player offers only the capo positions where the app has a diagram for every chord. A test checks that every song can be played with and without a capo in its own key, so a new song may need new shapes. Chord shapes are in `content/chords/guitar.json`.
 - `stage` is when a student has learned everything in `requires`. The app works out whether a song is ready from the lessons a student has finished.
 - `npm run content` checks that the capo, keys, shapes and chords all agree.
 - The schema has no `lyrics` or `melody` field for `chord-chart`, so the build fails if one is added.

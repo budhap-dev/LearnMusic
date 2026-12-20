@@ -51,7 +51,8 @@ describe('routes', () => {
     await waitFor(() => expect(pageHeading()).toHaveTextContent('Songs'));
     expect(nav.getByRole('link', { name: 'Songs' })).toHaveAttribute('aria-current', 'page');
     expect(nav.getByRole('link', { name: 'Learn' })).not.toHaveAttribute('aria-current');
-    expect(screen.getByRole('main')).toHaveFocus();
+    // The focus moves just after the page is drawn.
+    await waitFor(() => expect(screen.getByRole('main')).toHaveFocus());
   });
 });
 

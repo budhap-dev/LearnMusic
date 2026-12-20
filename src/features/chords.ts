@@ -9,5 +9,7 @@ export const shapeOf = (chord: string): GuitarShape =>
 
 export const hasShape = (chord: string) => guitarShapes.some((shape) => shapeName(shape) === chord);
 
+export const isBarre = (chord: string) => Boolean(shapeOf(chord).barre);
+
 export const voicingOf = (chord: string, hand: 'left' | 'right'): PianoVoicing =>
   pianoVoicings.find((voicing) => voicing.chord === chord && voicing.hand === hand)!;

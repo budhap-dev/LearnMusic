@@ -144,7 +144,51 @@ test('on a computer, the choices are also beside the chord', async ({ page }, in
   await open(page, 'yellow', 'guitar');
   const capo = page.getByRole('combobox', { name: 'Capo' });
   if (info.project.name === 'phone') return expect(capo).toHaveCount(0);
+  await expect(page.getByRole('switch', { name: 'With capo' })).toBeChecked();
   await capo.selectOption({ label: 'Fret 2' });
   await setUp.open(page);
   await expect(setUp.choice(page, 'Capo')).toHaveValue('2');
+});
+
+test('with the capo off, the song keeps its key and shows the shapes for it', async ({ page }) => {
+  await open(page, 'yellow', 'guitar');
+  const capo = page.getByRole('switch', { name: 'With capo' });
+  await expect(capo).toBeChecked();
+  await expect(lane(page)).toHaveAccessibleName('Chords in order: G, D, C');
+  await capo.click();
+  await expect(capo).not.toBeChecked();
+  await expect(lane(page)).toHaveAccessibleName('Chords in order: B, F#, E');
+  await setUp.open(page);
+  await expect(setUp.choice(page, 'Key it sounds in')).toHaveValue('0');
+  await expect(setUp.choice(page, 'Capo')).toHaveCount(0);
+  await setUp.close(page);
+
+  await capo.press('Space');
+  await expect(lane(page)).toHaveAccessibleName('Chords in order: G, D, C');
+});
+
+test('a song written without a capo can be played with one', async ({ page }) => {
+  await open(page, 'morning-road', 'guitar');
+  const capo = page.getByRole('switch', { name: 'With capo' });
+  await expect(capo).not.toBeChecked();
+  await capo.click();
+  await setUp.open(page);
+  await expect(setUp.choice(page, 'Capo')).toHaveValue('5');
+  await expect(lane(page)).toHaveAttribute('aria-label', /^Chords in order: D, A, Bm7, G/);
+});
+
+test('a key with no pictures without a capo says so, and keeps the capo', async ({ page }) => {
+  await open(page, 'yellow', 'guitar');
+  await setUp.open(page);
+  await setUp.choice(page, 'Key it sounds in').selectOption({ label: 'Bb major' });
+  await expect(page.getByText(/This key needs a capo\. The app has no picture yet for/)).toBeVisible();
+  const capo = page.getByRole('dialog').getByRole('switch', { name: 'With capo' });
+  await expect(capo).toBeChecked();
+  await expect(capo).toBeDisabled();
+});
+
+test('piano has no capo', async ({ page }) => {
+  await open(page, 'yellow', 'piano');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yellow');
+  await expect(page.getByRole('switch')).toHaveCount(0);
 });

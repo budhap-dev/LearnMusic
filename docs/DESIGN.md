@@ -150,6 +150,7 @@ Beside each stage are its number, its name, its `goal` and how far the student i
 - **The neck** shows four frets upright on a phone, and five sideways from 640 px wide or on a phone held sideways. `useBox` measures the space, and the picture is drawn to fill it.
 - **The keys** show the right hand. From 640 px wide the left hand's key is there too, marked `L`. Below that, its name is in words.
 - **Song parts** are as wide as their number of bars, and the current one fills as it plays. Pressing one repeats it, and pressing it again goes back to the whole song. A song with no confirmed parts has no strip.
+- **With capo** is a switch under the next chord, with the fret beside it. On a computer it is one of the buttons beside the chord. Shapes too far apart for one picture, such as E and C#m, are shown one after the other, with no slide.
 - **Set up** holds every other choice. From 1024 px wide the rhythm, drums, capo and key are also beside the chord.
 - **Held sideways,** the chord, Set up and Play are on the left. The parts, the neck and the lane are on the right.
 

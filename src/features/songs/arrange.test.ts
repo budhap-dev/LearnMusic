@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { ChordChart } from '../../../content/schema.ts';
 import { guitarShapes } from '../../generated/content.ts';
+import { songs } from '../../generated/songs.ts';
+import { hasShape, isBarre } from '../chords.ts';
 import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars } from '../player/rhythm.ts';
-import { capoChoices, guitarShapesFor, sectionsOf } from './arrange.ts';
+import { capoChoices, guitarShapesFor, missingWithoutCapo, sectionsOf, suggestCapo } from './arrange.ts';
 
 // An invented chart.
 const song: ChordChart = {
@@ -54,8 +56,32 @@ describe('guitar shapes', () => {
   });
 
   it('offers only capo positions with a diagram for every chord', () => {
-    expect(capoChoices(song, 0, true, has)).toContain(2);
-    expect(capoChoices(song, 0, true, has)).not.toContain(0); // C#m has no diagram.
+    const noCsharp = (chord: string) => chord !== 'C#m' && has(chord);
+    expect(capoChoices(song, 0, true, noCsharp)).toContain(2);
+    expect(capoChoices(song, 0, true, noCsharp)).not.toContain(0);
+    expect(missingWithoutCapo(song, 0, true, noCsharp)).toEqual(['C#m']);
+    expect(missingWithoutCapo(song, 0, true, has)).toEqual([]);
+  });
+
+  it('suggests the capo the song has, and in another key the fret with the fewest barre chords', () => {
+    const known = { hasShape, isBarre };
+    expect(suggestCapo(song, 0, true, known)).toBe(2);
+    for (let shift = -6; shift <= 5; shift++) {
+      const fret = suggestCapo(song, shift, true, known)!;
+      const barres = (capo: number) =>
+        guitarShapesFor(song, all, { shift, capo, easy: true }, hasShape)!.filter(isBarre).length;
+      const choices = capoChoices(song, shift, true, hasShape).filter((capo) => capo > 0);
+      expect(barres(fret), `shift ${shift}`).toBe(Math.min(...choices.map(barres)));
+    }
+    expect(suggestCapo(song, 0, true, { hasShape: () => false, isBarre })).toBeUndefined();
+  });
+
+  it('can show every song with and without a capo, in its own key', () => {
+    for (const chart of songs) {
+      if (chart.kind !== 'chord-chart') continue;
+      expect(missingWithoutCapo(chart, 0, true, hasShape), chart.id).toEqual([]);
+      expect(suggestCapo(chart, 0, true, { hasShape, isBarre }), chart.id).toBeGreaterThan(0);
+    }
   });
 
   it('finds at least one capo position in every key', () => {
