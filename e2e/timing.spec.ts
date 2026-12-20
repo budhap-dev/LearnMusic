@@ -7,7 +7,7 @@ test('diagrams stay on the beat through a speed change, a pause and a stalled sc
   page,
 }) => {
   await page.goto('/lab');
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(() => beat(page)).toBeLessThan(0); // Count-in.
   await expect.poll(() => beat(page), { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
 
@@ -34,7 +34,7 @@ test('diagrams stay on the beat through a speed change, a pause and a stalled sc
   const paused = await beat(page);
   await page.waitForTimeout(400);
   expect(await beat(page)).toBe(paused);
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(() => beat(page)).not.toBe(paused);
 
   expect(await gap(page)).toBeLessThan(25);
@@ -43,7 +43,7 @@ test('diagrams stay on the beat through a speed change, a pause and a stalled sc
 test('the music loops back to the start without a second count-in', async ({ page }) => {
   await page.goto('/lab');
   for (let i = 0; i < 16; i++) await page.getByRole('button', { name: 'Faster' }).click();
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(() => beat(page), { timeout: 15_000, intervals: [40] }).toBe(15);
   await expect.poll(() => beat(page), { intervals: [40] }).toBeLessThan(5);
   expect(await beat(page)).toBeGreaterThanOrEqual(0);

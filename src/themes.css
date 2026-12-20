@@ -224,6 +224,14 @@
     background: var(--lane);
     color: var(--text);
   }
+  /* The lightest band on a page, the same with the lights up or down, so its ink is always dark. */
+  .pearl {
+    --text: var(--lane);
+    --muted: var(--lane);
+    --on-text: var(--pearl);
+    background: var(--pearl);
+    color: var(--text);
+  }
   svg.ground {
     padding: 0.75rem;
   }

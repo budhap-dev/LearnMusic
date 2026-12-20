@@ -16,6 +16,8 @@ export function useTuner(chosen: number | null) {
   const [status, setStatus] = useState<TunerStatus>(() => (hasMicrophone() ? 'off' : 'missing'));
   const [reading, setReading] = useState<Reading | null>(null);
   const [tuned, setTuned] = useState<readonly number[]>([]);
+  /** A number for each string, which goes up each time a new note is heard on it. */
+  const [ringing, setRinging] = useState<Readonly<Partial<Record<number, number>>>>({});
   const microphone = useRef<Microphone>(undefined);
   const onPage = useRef(true);
 
@@ -62,6 +64,7 @@ export function useTuner(chosen: number | null) {
     let lastLook = 0;
     let lastHeard = 0;
     let steady = 0;
+    let sounding = false;
     let frame = requestAnimationFrame(function look(now) {
       frame = requestAnimationFrame(look);
       if (now - lastLook < EVERY) return;
@@ -70,23 +73,32 @@ export function useTuner(chosen: number | null) {
       const heard = detectPitch(samples, open.sampleRate);
       if (heard === null) {
         if (now - lastHeard > HOLD) setReading(null);
-        if (now - lastHeard > 400) recent = [];
+        if (now - lastHeard > 400) {
+          recent = [];
+          sounding = false;
+        }
         steady = 0;
         return;
       }
       lastHeard = now;
       // A jump means a new string, so forget the old one.
       const last = recent.at(-1);
-      if (last && Math.abs(Math.log2(heard / last)) > 0.15) recent = [];
+      if (last && Math.abs(Math.log2(heard / last)) > 0.15) {
+        recent = [];
+        sounding = false;
+      }
       recent = [...recent.slice(-4), heard];
       const next = readingOf(recent, chosen);
       if (!next) return;
       setReading(next);
+      // The first reading of a note, because older ones are forgotten when a string is plucked.
+      if (!sounding) setRinging((all) => ({ ...all, [next.string]: (all[next.string] ?? 0) + 1 }));
+      sounding = true;
       steady = Math.abs(next.cents) <= IN_TUNE ? steady + 1 : 0;
       if (steady >= STEADY) setTuned((all) => (all.includes(next.string) ? all : [...all, next.string]));
     });
     return () => cancelAnimationFrame(frame);
   }, [status, chosen]);
 
-  return { status, reading, tuned, start, stop };
+  return { status, reading, tuned, ringing, start, stop };
 }

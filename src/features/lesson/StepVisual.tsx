@@ -24,6 +24,7 @@ import { SongMap } from '../songs/SongMap.tsx';
 import { Tuner } from '../tools/Tuner.tsx';
 import { FindFrets, FindKeys } from './FindGame.tsx';
 import { StringButtons } from './StringButtons.tsx';
+import { useStrings } from './useStrings.ts';
 
 function HearButton({ onClick, children }: { onClick: () => void; children: string }) {
   return (
@@ -51,21 +52,6 @@ function useFlash<T>() {
       timer.current = window.setTimeout(() => setValue(null), 900);
     },
   ] as const;
-}
-
-/** The strings that ring after a touch, and the ones that are lit for a moment. */
-function useStrings() {
-  const [ringing, setRinging] = useState<Partial<Record<number, number>>>({});
-  const [lit, setLit] = useState<number[]>([]);
-  const timer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const ring = (strings: readonly number[]) => {
-    setRinging((now) => ({ ...now, ...Object.fromEntries(strings.map((string) => [string, (now[string] ?? 0) + 1])) }));
-    setLit((now) => [...new Set([...now, ...strings])]);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setLit([]), 900);
-  };
-  return { ringing, lit, ring };
 }
 
 /** How tall the neck and the keys are. The step sets `--neck`. */

@@ -93,6 +93,18 @@
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 
+/* A band across the whole page. What is in it stays in line with the rest. Matches `main` in Layout. */
+@utility bleed {
+  --left: max(1rem, env(safe-area-inset-left));
+  --right: max(1rem, env(safe-area-inset-right));
+  margin-inline: calc(-1 * var(--left)) calc(-1 * var(--right));
+  padding-inline: var(--left) var(--right);
+  @variant md {
+    --left: 2rem;
+    --right: 2rem;
+  }
+}
+
 /* The words of a lesson, in the middle of a wide screen. */
 @utility column {
   width: 100%;

@@ -16,6 +16,8 @@ import { Page } from '../../app/components/Page.tsx';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { SongParts } from '../player/SongParts.tsx';
 import { barPattern, type RhythmId } from '../player/rhythm.ts';
+import { TunerMeter } from '../../diagrams/TunerMeter.tsx';
+import { StringButtons } from '../lesson/StringButtons.tsx';
 import { TimingLab } from './TimingLab.tsx';
 
 const rhythms: RhythmId[] = ['folk', 'muted', 'accents', 'pick', 'pick-flow', 'pick-pinch'];
@@ -105,6 +107,13 @@ export function LabPage() {
         notes={pressed ? [{ ...pressed, active: true, label: noteAt(pressed.string, pressed.fret) }] : []}
         onPress={(string, fret) => setPressed({ string, fret })}
       />
+
+      <h2>The open strings and the tuner</h2>
+      <StringButtons />
+      <div className="ground grid gap-4 p-4 sm:grid-cols-2">
+        <TunerMeter cents={-30} inTune={false} />
+        <TunerMeter cents={2} inTune />
+      </div>
 
       <h2>Keys</h2>
       <Keys
