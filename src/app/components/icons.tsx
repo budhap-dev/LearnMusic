@@ -28,6 +28,7 @@ const shapes = {
   play: { body: 'M7 4l13 8-13 8z', full: true },
   pause: { body: 'M6 4h4v16H6zM14 4h4v16h-4z', full: true },
   close: { line: 'M6 6l12 12M18 6L6 18' },
+  search: { body: dot(10.5, 10.5, 6.5), line: 'M15.5 15.5L21 21' },
   check: { line: 'M5 13l5 5 9-11' },
   star: { body: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z', full: true },
   sound: { body: 'M4 9.5v5h3.5l5 4v-13l-5 4z', line: 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11' },

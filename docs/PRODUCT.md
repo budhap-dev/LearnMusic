@@ -19,7 +19,7 @@ Beginners, including teenagers, learning guitar or piano at home with or without
 | All stages | Sees the whole course on one neck or row of keys, what each stage leads to, and how far they are. Opens any stage |
 | Lesson | Follows short steps: see it, hear it, try it slowly, play it in time. Can go to any of them. Plays the strings in the picture by touch |
 | Stage check | Ticks off "ready to move on" statements after trying them |
-| Songs | Searches and filters. Sees which songs are ready to play |
+| Songs | Sees which songs are ready, which are close and which are further along, and what each one still needs. Opens the search to find a song or filter by type and stage |
 | Song | Plays along with a chord chart or full score. The chord, the neck or keys and the lane fill the screen. Presses a part to repeat it, and opens Set up to change the rhythm, drums, key, capo, shapes or speed |
 | Every page with the Guitar and Piano switch | Chooses the instrument, and hears one very short string or key |
 | Tools | Guitar tuner, by microphone or by ear. Later, a metronome and a chord finder |
@@ -60,6 +60,16 @@ Each lesson takes 5 to 10 minutes.
 ## Unlocking songs
 
 A song is marked "ready to play" when the student has finished the lessons for every chord and technique it needs. Nothing is hidden: other songs can still be opened and show what is left to learn.
+
+The Songs page groups them by how close the student is:
+
+| Group | Things left to learn |
+|---|---|
+| Ready to play | None |
+| One or two things to learn | 1 or 2 |
+| Further along the neck, or the keys | 3 or more |
+
+A chord song shows its chords, marked as learned or still to learn. An easier shape that the student knows counts as learned. Anything else it needs is in words, such as "Also learn: using a capo".
 
 | Song | Guitar needs | Ready at | Piano, easy key | Ready at |
 |---|---|---|---|---|

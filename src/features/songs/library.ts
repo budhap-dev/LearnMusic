@@ -8,7 +8,6 @@ export interface Filters {
   /** 0 shows every stage. */
   stage: number;
   kind: Song['kind'] | 'all';
-  readyOnly: boolean;
 }
 
 /** What a song needs that the student has not learned yet. Null if it has no part for this instrument. */
@@ -65,6 +64,64 @@ export const inWords = (thing: string) =>
     ? `${thing.slice(6)} chord`
     : thing.replace(/^\w+:/, '').replaceAll('-', ' '));
 
+const isChord = (thing: string) => thing.startsWith('chord:');
+
+/** The chords a song needs, and whether the student knows each one or an easier shape for it. */
+export function chordsIn(
+  song: Song,
+  instrument: Instrument,
+  missing: readonly string[],
+): { name: string; learned: boolean }[] {
+  if (song.kind !== 'chord-chart') return [];
+  return song[instrument].requires
+    .filter(isChord)
+    .map((thing) => ({ name: thing.slice(6), learned: !missing.includes(thing) }));
+}
+
+/** "a, b and c". With a comma before the last one if an item has its own "and". */
+const listed = (items: string[]) =>
+  [items.slice(0, -1).join(', '), ...items.slice(-1)]
+    .filter(Boolean)
+    .join(items.some((item) => item.includes(' and ')) ? ', and ' : ' and ');
+
+/** The notes and skills still to learn, as a short line. The chords of a chord song are shown, not listed here. */
+export function restToLearn(song: Song, missing: readonly string[]): string | undefined {
+  let things = missing.filter((thing) => song.kind === 'full-score' || !isChord(thing));
+  if (things.length === 0) return undefined;
+  const strings = ['notes:guitar-strings-1-2', 'notes:guitar-strings-3-4'];
+  const everyString = strings.every((notes) => things.includes(notes));
+  if (everyString) things = things.filter((thing) => !strings.includes(thing));
+  const words = things.map((thing) => {
+    const name = inWords(thing);
+    if (isChord(thing)) return `the ${name}`;
+    if (thing === 'technique:three-beats') return 'how to count three beats';
+    const small = name.charAt(0).toLowerCase() + name.slice(1);
+    return thing.startsWith('notes:') || thing === 'technique:five-finger-position' ? `the ${small}` : small;
+  });
+  const list = listed(everyString ? ['the notes on strings 1 to 4', ...words] : words);
+  return song.kind === 'chord-chart' ? `Also learn: ${list}` : `Learn ${list}`;
+}
+
+export type GroupId = 'ready' | 'close' | 'far';
+
+const groupNames = (instrument: Instrument): Record<GroupId, string> => ({
+  ready: 'Ready to play',
+  close: 'One or two things to learn',
+  far: `Further along the ${instrument === 'guitar' ? 'neck' : 'keys'}`,
+});
+
+/** Songs by how close the student is to playing them, closest first. Empty groups are left out. */
+export function grouped(songs: Song[], instrument: Instrument, missing: (song: Song) => readonly string[]) {
+  const of = (song: Song): GroupId => {
+    const left = missing(song).length;
+    return left === 0 ? 'ready' : left <= 2 ? 'close' : 'far';
+  };
+  const names = groupNames(instrument);
+  return (Object.keys(names) as GroupId[])
+    .map((id) => ({ id, title: names[id], songs: songs.filter((song) => of(song) === id) }))
+    .filter((group) => group.songs.length > 0);
+}
+
 /** Lower case with accents removed, so "fur" finds "Für". */
 const plain = (text: string) =>
   text
@@ -74,9 +131,8 @@ const plain = (text: string) =>
 
 export function search(
   songs: Song[],
-  { text, stage, kind, readyOnly }: Filters,
+  { text, stage, kind }: Filters,
   instrument: Instrument,
-  isReady: (song: Song) => boolean,
 ): Song[] {
   const words = plain(text).split(/\s+/).filter(Boolean);
   return songs
@@ -87,8 +143,7 @@ export function search(
         part !== undefined &&
         words.every((word) => haystack.includes(word)) &&
         (stage === 0 || part.stage === stage) &&
-        (kind === 'all' || song.kind === kind) &&
-        (!readyOnly || isReady(song))
+        (kind === 'all' || song.kind === kind)
       );
     })
     .sort(

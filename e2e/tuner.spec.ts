@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -41,6 +41,9 @@ test('the tuner says which way to turn the peg, and ticks strings in tune', asyn
   await play(page, 107);
   await expect(advice).toHaveText('Too low: tighten the string');
   await expect(page.getByText('String 5', { exact: true }).first()).toBeVisible();
+  // The string that is heard is the only one that lights up and rings.
+  await expect(page.locator('[data-lit]')).toHaveAttribute('data-string', '5');
+  await expect(page.locator('rect.animate-ring-across')).toHaveAttribute('data-string', '5');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 
@@ -57,6 +60,36 @@ test('the tuner says which way to turn the peg, and ticks strings in tune', asyn
   await play(page, 0);
   await expect(advice).toHaveText('Listening…');
 });
+
+for (const hand of ['right', 'left']) {
+  test(`each string to choose is over its string on the neck, ${hand}-handed`, async ({ page }) => {
+    await page.addInitScript(
+      (guitarHand) => localStorage.setItem('learnmusic:preferences', JSON.stringify({ instrument: 'guitar', guitarHand })),
+      hand,
+    );
+    await fakeMicrophone(page);
+    await page.goto('/tools');
+    const middle = async (part: Locator) => {
+      const box = (await part.boundingBox())!;
+      return box.x + box.width / 2;
+    };
+    const check = async (control: (string: number) => Locator) => {
+      for (const string of [1, 2, 3, 4, 5, 6]) {
+        const apart = (await middle(control(string))) - (await middle(page.locator(`[data-string="${string}"]`)));
+        expect(Math.abs(apart)).toBeLessThan(4);
+      }
+    };
+    await check((string) => page.getByRole('button', { name: `Play string ${string}` }));
+    await page.getByRole('button', { name: 'Start the tuner' }).click();
+    await page.getByRole('radio', { name: 'Any string' }).waitFor();
+    await check((string) => page.getByRole('radio', { name: `String ${string}` }));
+
+    // The arrow keys move along the neck from one string to the next.
+    await page.getByRole('radio', { name: 'String 4, D' }).check();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('radio', { name: hand === 'left' ? 'String 5, A' : 'String 3, G' })).toBeChecked();
+  });
+}
 
 test('the microphone closes when the student stops or leaves', async ({ page }) => {
   await fakeMicrophone(page);

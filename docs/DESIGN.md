@@ -112,7 +112,8 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Chord box | The chord that comes next | Small, in the colour of the text, with no finger numbers. The name is beside it |
 | Stage | The lessons of a stage as the frets of a neck, or as white keys from C | See "The Learn page" below |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
-| Tuner meter | How far a string is from its note | "In tune" is in the middle, too low on the left. Always paired with words that say which way to turn the peg |
+| Tuner meter | How far a string is from its note | On the lane. "In tune" is in the middle, too low on the left. In tune, the middle turns `ok` and gets a tick. Always paired with words that say which way to turn the peg |
+| Open strings | The six strings to tune | The top of a neck, upright, with the number and note of each string on its head. The whole string can be pressed (`StringNeck`) |
 | Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
 
 The neck and the keys have square corners. Frets get narrower along the neck, as on a real guitar, and a finger sits just behind its fret wire. The wood and the dark paint are close in lightness, so always draw the nut or the bone edges.
@@ -148,6 +149,18 @@ Beside each stage are its number, its name, its `goal` and how far the student i
 - **The chord name stands beside the words.** Then come the neck or keys from edge to edge, the tip, and Back and Next. Everything else keeps to the `column`.
 - **The strings can be played.** Touching the neck or dragging across it sounds each string and makes it ring. Muted strings stay silent. The page still scrolls along the strings. Anything a finger can play also has a button, for people who use a keyboard.
 - On a phone held sideways the words are on the left and the picture is on the right. The phase buttons move up beside the title.
+
+### Songs
+
+Songs are in bands across the page, one for each group in [PRODUCT.md](PRODUCT.md#unlocking-songs). The closer the group, the lighter its band: `pearl`, then `surface`, then the page itself. The `pearl` class also sets dark ink, because that band is the same with the lights up or down. An empty group is left out.
+
+- **Chords:** a solid block is learned, and a dashed outline is still to learn. The label says which for screen readers.
+- **Under the title:** the artist, the capo if there is one, and "Not checked yet". Then anything else to learn, in words.
+- **Search** opens from the button beside the heading. Closing it clears it, so it never hides songs.
+
+### The tuner
+
+The meter is on the lane and the strings are on the neck below it, as in a song. The string being tuned is `now`, and rings each time it is plucked. Pressing a string tunes only that one, and its label turns into a `pearl` block. "Any string" goes back to working it out from the sound. A string that has been in tune keeps a tick. Held sideways, the meter is on the left and the neck on the right.
 
 ### Where music plays
 

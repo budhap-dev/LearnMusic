@@ -116,7 +116,7 @@ Added on 19 December 2026. The design is in [REDESIGN.md](REDESIGN.md), with pic
 - [x] **PR 34. Lessons** (`feat/lesson-look`)
   Phase buttons, Next buttons that say what comes next, and strings that can be played by touch.
   *Done when:* every lesson opens with its steps in the right order, including `guitar-1-06` and `piano-1-02`.
-- [ ] **PR 35. Songs and tuner** (`feat/songs-and-tuner`)
+- [x] **PR 35. Songs and tuner** (`feat/songs-and-tuner`)
   Songs grouped by how close the student is, with chords shown as learned or still to learn. The tuner on the neck.
   *Done when:* the groups match the finished lessons on both instruments, and unchecked songs still say so.
 - [ ] **PR 36. Theme animations and stage tunes** (`feat/theme-animations`)

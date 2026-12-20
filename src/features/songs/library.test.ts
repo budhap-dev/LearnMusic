@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Song } from '../../../content/schema.ts';
-import { inWords, lessonFor, search, stillToLearn, type Filters } from './library.ts';
+import { songs as library, teaches as lessons } from '../../generated/songs.ts';
+import { chordsIn, grouped, inWords, lessonFor, restToLearn, search, stillToLearn, type Filters } from './library.ts';
 
 // Invented songs. The filters need more variety than the real library has yet.
 const base = {
@@ -68,9 +69,9 @@ describe('stillToLearn', () => {
 });
 
 describe('search', () => {
-  const all: Filters = { text: '', stage: 0, kind: 'all', readyOnly: false };
+  const all: Filters = { text: '', stage: 0, kind: 'all' };
   const find = (filters: Partial<Filters>, instrument: 'guitar' | 'piano' = 'piano') =>
-    search(songs, { ...all, ...filters }, instrument, (song) => song.id === 'score').map(({ id }) => id);
+    search(songs, { ...all, ...filters }, instrument).map(({ id }) => id);
 
   it('puts easier songs first and leaves out songs without a part', () => {
     expect(find({})).toEqual(['score', 'chart']);
@@ -83,10 +84,78 @@ describe('search', () => {
     expect(find({ text: 'nothing' })).toEqual([]);
   });
 
-  it('filters by stage, type and readiness', () => {
+  it('filters by stage and type', () => {
     expect(find({ stage: 3 })).toEqual(['chart']);
     expect(find({ kind: 'full-score' })).toEqual(['score']);
-    expect(find({ readyOnly: true })).toEqual(['score']);
+  });
+});
+
+describe('grouped', () => {
+  /** The real library, after finishing some lessons. */
+  const after = (instrument: 'guitar' | 'piano', done: string[]) =>
+    Object.fromEntries(
+      grouped(
+        search(library, { text: '', stage: 0, kind: 'all' }, instrument),
+        instrument,
+        (song) => stillToLearn(song, instrument, new Set(done), lessons) ?? [],
+      ).map(({ id, songs }) => [id, songs.map((song) => song.id)]),
+    );
+
+  it('follows the finished guitar lessons', () => {
+    const start = after('guitar', []);
+    expect(start.ready).toBeUndefined();
+    expect(start.close).toEqual(['ode-to-joy', 'twinkle-twinkle']);
+    expect(start.far).toContain('morning-road');
+
+    const strings = Object.keys(lessons).find((id) => lessons[id]!.includes('notes:guitar-strings-1-2'))!;
+    const later = after('guitar', [strings, 'guitar-2-02']);
+    expect(later.ready).toEqual(['ode-to-joy']);
+    expect(later.close).toContain('thinking-out-loud');
+    expect(later.far).toContain('yellow');
+
+    const all = after('guitar', Object.keys(lessons));
+    expect(Object.keys(all)).toEqual(['ready']);
+  });
+
+  it('follows the finished piano lessons, and not the guitar ones', () => {
+    const guitarOnly = after('piano', Object.keys(lessons).filter((id) => id.startsWith('guitar-')));
+    expect(guitarOnly.ready).toBeUndefined();
+    expect(guitarOnly.close).toEqual(['ode-to-joy']);
+
+    const three = after('piano', ['piano-1-05', 'piano-2-01', 'piano-2-02', 'piano-2-03']);
+    expect(three.ready).toEqual(['ode-to-joy', 'yellow']);
+    expect(three.close).toContain('photograph');
+  });
+
+  it('shows a group only when it has songs', () => {
+    expect(grouped([], 'guitar', () => [])).toEqual([]);
+  });
+
+  it('names the groups for the instrument', () => {
+    const title = (instrument: 'guitar' | 'piano') => grouped([chart], instrument, () => ['a', 'b', 'c'])[0]!.title;
+    expect(title('guitar')).toBe('Further along the neck');
+    expect(title('piano')).toBe('Further along the keys');
+  });
+});
+
+describe('what is left to learn', () => {
+  it('marks each chord as learned or not, and counts an easier shape', () => {
+    const missing = stillToLearn(chart, 'guitar', new Set(['guitar-4-01']), teaches)!;
+    expect(chordsIn(chart, 'guitar', missing)).toEqual([
+      { name: 'D', learned: false },
+      { name: 'Bm', learned: true },
+    ]);
+    expect(chordsIn(score, 'piano', [])).toEqual([]);
+  });
+
+  it('puts everything else in words', () => {
+    expect(restToLearn(chart, ['chord:D', 'technique:capo'])).toBe('Also learn: using a capo');
+    expect(restToLearn(chart, ['chord:D'])).toBeUndefined();
+    expect(restToLearn(score, [])).toBeUndefined();
+    expect(restToLearn(score, ['notes:guitar-strings-3-4'])).toBe('Learn the notes on strings 3 and 4');
+    expect(restToLearn(score, ['notes:guitar-strings-1-2', 'notes:guitar-strings-3-4', 'notes:guitar-sharps', 'technique:three-beats'])).toBe(
+      'Learn the notes on strings 1 to 4, the sharps on strings 3 and 4, and how to count three beats',
+    );
   });
 });
 

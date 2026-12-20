@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Song } from '../../../content/schema.ts';
 import { Icon } from '../../app/components/icons.tsx';
 import { Page } from '../../app/components/Page.tsx';
 import { RadioGroup } from '../../app/components/RadioGroup.tsx';
+import { ChordName } from '../../diagrams/ChordName.tsx';
 import { songs } from '../../generated/songs.ts';
-import { search, type Filters } from './library.ts';
+import type { Instrument } from '../../storage/preferences.ts';
+import { chordsIn, grouped, restToLearn, search, type Filters, type GroupId } from './library.ts';
 import { useReadiness } from './useSongs.ts';
 
 const kinds = [
@@ -14,34 +16,50 @@ const kinds = [
   { value: 'chord-chart', label: 'Chords' },
 ] as const;
 
-const everything: Filters = { text: '', stage: 0, kind: 'all', readyOnly: false };
+const everything: Filters = { text: '', stage: 0, kind: 'all' };
 const field = 'field text-lg';
 
-function Card({ song, stage, missing }: { song: Song; stage: number; missing: number }) {
-  const ready = missing === 0;
+/** The closer the song, the lighter the band behind it. */
+const bands: Record<GroupId, string> = { ready: 'pearl', close: 'bg-surface', far: '' };
+
+/** A solid block is a chord the student knows. A dashed one is still to learn. */
+function Chord({ name, learned }: { name: string; learned: boolean }) {
   return (
-    <Link
-      to={`/songs/${song.id}`}
-      className="card lift flex min-h-24 overflow-hidden"
+    <span
+      className={`grid h-8.5 min-w-10 place-items-center rounded-lg border-2 px-1.5 text-[1.0625rem] ${
+        learned ? 'border-text bg-text text-on-text' : 'border-dashed border-text'
+      }`}
     >
-      <span className="grid w-16 shrink-0 place-content-center bg-text text-on-text text-center">
-        <span className="text-sm font-semibold">Stage</span>
-        <span className="font-heading text-3xl leading-none font-[850] font-stretch-[130%]">{stage}</span>
+      <span className="sr-only">
+        {name}, {learned ? 'learned' : 'still to learn'}.
       </span>
-      <span className="flex min-w-0 grow flex-col justify-center px-4 py-3">
-        <span className="text-xl leading-tight font-bold">{song.title}</span>
-        <span className="text-muted">{song.artist}</span>
-        <span className="mt-1 flex flex-wrap gap-x-3 font-semibold">
-          <span>
-            {ready ? '✓ Ready to play' : `${missing} ${missing === 1 ? 'thing' : 'things'} to learn first`}
-          </span>
-          {song.status === 'draft' && <span className="text-muted">Not checked yet</span>}
+      <span aria-hidden="true">
+        <ChordName list>{name}</ChordName>
+      </span>
+    </span>
+  );
+}
+
+function Row({ song, instrument, missing }: { song: Song; instrument: Instrument; missing: string[] }) {
+  const chords = chordsIn(song, instrument, missing);
+  const rest = restToLearn(song, missing);
+  const capo = instrument === 'guitar' && song.kind === 'chord-chart' ? song.guitar.capo : 0;
+  const line = [song.artist, capo > 0 && `Capo on fret ${capo}`, song.status === 'draft' && 'Not checked yet'];
+  return (
+    <Link to={`/songs/${song.id}`} className="lift flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg py-3">
+      {/* The chords go below the words where there is no room beside them. */}
+      <span className="min-w-0 grow basis-44 leading-snug">
+        <span className="block text-xl leading-tight font-bold">{song.title}</span>
+        <span className="block">{line.filter(Boolean).join(' · ')}</span>
+        {rest && <span className="block">{rest}</span>}
+      </span>
+      {chords.length > 0 && (
+        <span className="flex flex-wrap gap-1.25">
+          {chords.map((chord) => (
+            <Chord key={chord.name} {...chord} />
+          ))}
         </span>
-      </span>
-      <Icon
-        name={song.kind === 'full-score' ? 'songs' : 'chords'}
-        className="mr-4 size-8 self-center"
-      />
+      )}
     </Link>
   );
 }
@@ -49,68 +67,104 @@ function Card({ song, stage, missing }: { song: Song; stage: number; missing: nu
 export function SongsPage() {
   const { instrument, missing } = useReadiness();
   const [filters, setFilters] = useState(everything);
+  const [searching, setSearching] = useState(false);
+  const box = useRef<HTMLInputElement>(null);
+  const panel = useId();
   const change = (next: Partial<Filters>) => setFilters({ ...filters, ...next });
-  const found = search(songs, filters, instrument, (song) => missing(song).length === 0);
+  const found = search(songs, filters, instrument);
 
   return (
-    <Page title="Songs" className="max-w-5xl space-y-5">
-      <form role="search" onSubmit={(event) => event.preventDefault()} className="space-y-4">
-        <label className="block max-w-xl font-semibold">
-          <span className="mb-2 block">Song or artist</span>
-          <input
-            type="search"
-            value={filters.text}
-            onChange={(event) => change({ text: event.target.value })}
-            className={`${field} w-full`}
-          />
-        </label>
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-          <RadioGroup legend="Type" options={kinds} value={filters.kind} onChange={(kind) => change({ kind })} />
-          <label className="font-semibold">
-            <span className="mb-2 block">Stage</span>
-            <select
-              value={filters.stage}
-              onChange={(event) => change({ stage: Number(event.target.value) })}
-              className={field}
-            >
-              <option value={0}>Any</option>
-              {[1, 2, 3, 4, 5].map((stage) => (
-                <option key={stage}>{stage}</option>
-              ))}
-            </select>
-          </label>
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 font-semibold">
-            <input
-              type="checkbox"
-              checked={filters.readyOnly}
-              onChange={(event) => change({ readyOnly: event.target.checked })}
-              className="size-6 accent-(--text)"
-            />
-            Only songs I am ready for
-          </label>
-        </div>
-      </form>
-
-      <p role="status" className="font-semibold">
-        {found.length} {found.length === 1 ? 'song' : 'songs'} for {instrument}
-      </p>
-      {found.length > 0 ? (
-        <ul className="grid gap-3 md:grid-cols-2">
-          {found.map((song, i) => (
-            <li key={song.id} className="decor animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
-              <Card song={song} stage={song[instrument]!.stage} missing={missing(song).length} />
-            </li>
-          ))}
-        </ul>
-      ) : (
+    <Page title="Songs" hideTitle className="space-y-4">
+      <div className="flex max-w-6xl items-center justify-between">
+        <h1>Songs</h1>
         <button
           type="button"
-          onClick={() => setFilters(everything)}
-          className="btn btn-primary"
+          aria-expanded={searching}
+          aria-controls={panel}
+          aria-label={searching ? 'Close search' : 'Search songs'}
+          onClick={() => {
+            // A closed search never hides songs.
+            setFilters(everything);
+            setSearching(!searching);
+          }}
+          className="-mr-1.5 grid size-11 cursor-pointer place-items-center rounded-xl"
         >
-          Show every song
+          <Icon name={searching ? 'close' : 'search'} className="size-7" />
         </button>
-      )}
+      </div>
+
+      <form id={panel} role="search" hidden={!searching} onSubmit={(event) => event.preventDefault()} className="max-w-5xl space-y-4">
+        {searching && (
+          <>
+            <label className="block max-w-xl font-semibold">
+              <span className="mb-2 block">Song or artist</span>
+              <input
+                ref={box}
+                type="search"
+                autoFocus
+                value={filters.text}
+                onChange={(event) => change({ text: event.target.value })}
+                className={`${field} w-full`}
+              />
+            </label>
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
+              <RadioGroup legend="Type" options={kinds} value={filters.kind} onChange={(kind) => change({ kind })} />
+              <label className="font-semibold">
+                <span className="mb-2 block">Stage</span>
+                <select
+                  value={filters.stage}
+                  onChange={(event) => change({ stage: Number(event.target.value) })}
+                  className={field}
+                >
+                  <option value={0}>Any</option>
+                  {[1, 2, 3, 4, 5].map((stage) => (
+                    <option key={stage}>{stage}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p role="status" className="font-semibold">
+              {found.length} {found.length === 1 ? 'song' : 'songs'} for {instrument}
+            </p>
+            {found.length === 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFilters(everything);
+                  box.current?.focus();
+                }}
+                className="btn btn-primary"
+              >
+                Show every song
+              </button>
+            )}
+          </>
+        )}
+      </form>
+
+      <div>
+        {grouped(found, instrument, missing).map((group) => (
+          <section key={group.id} aria-labelledby={`songs-${group.id}`} className={`bleed pt-3.5 pb-4 ${bands[group.id]}`}>
+            <h2
+              id={`songs-${group.id}`}
+              className="flex max-w-6xl justify-between gap-4 font-sans text-base leading-normal font-semibold font-stretch-normal"
+            >
+              {group.title}
+              <span>
+                {group.songs.length}
+                <span className="sr-only"> {group.songs.length === 1 ? 'song' : 'songs'}</span>
+              </span>
+            </h2>
+            <ul className="grid max-w-6xl gap-x-16 lg:grid-cols-2">
+              {group.songs.map((song) => (
+                <li key={song.id}>
+                  <Row song={song} instrument={instrument} missing={missing(song)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </Page>
   );
 }
