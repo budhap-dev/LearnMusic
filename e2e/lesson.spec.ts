@@ -99,6 +99,32 @@ test('dragging across the strings plays each one, and a muted string stays silen
   expect(await sounds()).toBe(11);
 });
 
+test('a finger plays across the strings, and scrolls the page along them', async ({ page, context, hasTouch }) => {
+  test.skip(!hasTouch, 'Needs a touch screen.');
+  await recordSounds(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/learn/guitar-1-04'); // E minor, where every string sounds.
+  const box = (await page.getByRole('img', { name: /^E minor/ }).boundingBox())!;
+  const touch = await context.newCDPSession(page);
+  /** Real touches, because a browser may take a drag for scrolling. Mouse events never do that. */
+  const drag = async (from: { x: number; y: number }, to: { x: number; y: number }) => {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+    for (let i = 1; i <= 12; i++) {
+      const at = { x: from.x + ((to.x - from.x) * i) / 12, y: from.y + ((to.y - from.y) * i) / 12 };
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [at] });
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const scrolled = () => page.evaluate(() => window.scrollY);
+
+  await drag({ x: box.x + 10, y: box.y + 120 }, { x: box.x + box.width - 8, y: box.y + 120 });
+  await expect.poll(() => page.evaluate(() => window.started.length)).toBe(6);
+  expect(await scrolled()).toBe(0);
+
+  await drag({ x: box.x + 150, y: box.y + 160 }, { x: box.x + 150, y: box.y + 20 });
+  await expect.poll(scrolled).toBeGreaterThan(50);
+});
+
 test('a stage check needs every box ticked', async ({ page }) => {
   await page.goto('/learn/guitar-1-check');
   const ready = page.getByRole('button', { name: 'I am ready' });

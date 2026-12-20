@@ -152,7 +152,9 @@ export function Neck({
       aria-label={description}
       aria-hidden={description ? undefined : true}
       viewBox={sideways ? `0 0 ${length} ${breadth}` : `0 0 ${breadth} ${length}`}
-      className={`neck ${className ?? ''}`}
+      // The page still scrolls along the strings. Across them, the finger plays. Chrome takes
+      // `touch-action` from the picture itself, and not from a shape inside it.
+      className={`neck ${onPluck ? `select-none touch-pinch-zoom ${sideways ? 'touch-pan-x' : 'touch-pan-y'}` : ''} ${className ?? ''}`}
       fontWeight="700"
       textAnchor="middle"
     >
@@ -221,8 +223,7 @@ export function Neck({
           width={sideways ? length : breadth}
           height={sideways ? breadth : length}
           fill="transparent"
-          // The page still scrolls along the strings. Across them, the finger plays.
-          className={`cursor-pointer select-none ${sideways ? 'touch-pan-x' : 'touch-pan-y'} touch-pinch-zoom`}
+          className="cursor-pointer"
           onPointerDown={(event) => {
             if (event.button === 0) pluckAt(event, true);
           }}
