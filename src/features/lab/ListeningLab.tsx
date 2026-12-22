@@ -7,7 +7,7 @@ import { Keys } from '../../diagrams/Keys.tsx';
 import { pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { partNames, promptsFor, report, tally, verdictFor, type PartId, type Prompt, type Result } from './listening.ts';
-import { useTrial } from './useTrial.ts';
+import { useListening } from '../listen/useListening.ts';
 
 const partIds = Object.keys(partNames) as PartId[];
 
@@ -98,7 +98,7 @@ function Trial({ instrument }: { instrument: Instrument }) {
   const prompt = prompts[answers.length];
   const results = answers.filter((answer) => answer !== null);
 
-  const { status, on, sampleRate, meter, start, stop } = useTrial(
+  const { status, on, sampleRate, meter, start, stop } = useListening(
     prompt ? (prompt.part === 'notes' ? 'note' : 'chord') : null,
     (heard) => {
       if (prompt) setAnswers([...answers, { part: prompt.part, play: prompt.play, wanted: prompt.wanted, heard }]);

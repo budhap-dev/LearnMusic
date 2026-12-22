@@ -2,45 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { guitarShapes } from '../src/generated/content.ts';
 import { shapeNotes } from '../src/music/guitar.ts';
-import { frequency } from '../src/music/notes.ts';
+import { fakeGuitar, pluck } from './microphone.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-/** Replaces the microphone with strings that `window.pluck` plays, over a quiet hum. */
-const fakeGuitar = (page: Page) =>
-  page.addInitScript(() => {
-    const tracks: MediaStreamTrack[] = [];
-    navigator.mediaDevices.getUserMedia = () => {
-      const context = new AudioContext();
-      const out = context.createMediaStreamDestination();
-      const hum = new OscillatorNode(context, { frequency: 50 });
-      hum.connect(new GainNode(context, { gain: 0.0005 })).connect(out);
-      hum.start();
-      tracks.push(...out.stream.getTracks());
-      Object.assign(window, {
-        tracks,
-        pluck: (pitches: number[], seconds: number) => {
-          for (const hertz of pitches) {
-            const string = new OscillatorNode(context, { type: 'triangle', frequency: hertz });
-            const volume = new GainNode(context, { gain: 0 });
-            volume.gain.setValueAtTime(0.12, context.currentTime);
-            volume.gain.setTargetAtTime(0, context.currentTime + seconds, 0.03);
-            string.connect(volume).connect(out);
-            string.start();
-            string.stop(context.currentTime + seconds + 0.4);
-          }
-        },
-      });
-      return Promise.resolve(out.stream);
-    };
-  });
-
-const pluck = (page: Page, notes: string[], seconds = 0.9) =>
-  page.evaluate(
-    ([pitches, long]) =>
-      (window as unknown as { pluck: (pitches: number[], seconds: number) => void }).pluck(pitches, long),
-    [notes.map(frequency), seconds] as const,
-  );
 const strum = (page: Page, chord: string) => pluck(page, shapeNotes(guitarShapes.find((shape) => shape.chord === chord)!.frets));
 const says = (page: Page) => page.getByRole('status');
 const start = async (page: Page) => {

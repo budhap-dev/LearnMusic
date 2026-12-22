@@ -30,14 +30,14 @@ describe('counting', () => {
   it('accepts a note within half a fret, and says so when it did not hear one', () => {
     expect(verdictFor('C4', { level: 1, pitch: 60.3 })).toBe('matched');
     expect(verdictFor('C4', { level: 1, pitch: 61 })).toBe('try again');
-    expect(verdictFor('C4', { level: 1, pitch: 72 })).toBe('try again');
+    expect(verdictFor('C4', { level: 1, pitch: 72 })).toBe('not sure');
     expect(verdictFor('C4', { level: 1, pitch: null })).toBe('not sure');
   });
 
   it('counts right answers, and how often another note would have passed', () => {
     // The second is heard an octave too high, so it would pass for the wrong E.
-    const results = [note('E4', midi('E4')), note('E3', midi('E4')), note('G3', null)];
-    expect(tally(results, 'notes', 'guitar')).toMatchObject({ played: 3, matched: 1, unsure: 1, missed: 1, fooled: 1, checks: 18 });
+    const results = [note('E4', midi('E4')), note('E3', midi('E4')), note('G3', null), note('A3', midi('A#3'))];
+    expect(tally(results, 'notes', 'guitar')).toMatchObject({ played: 4, matched: 1, unsure: 2, missed: 1, fooled: 2, checks: 24 });
   });
 
   it('counts chords, and wrong fingers apart from them', () => {

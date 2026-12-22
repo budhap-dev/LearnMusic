@@ -3,7 +3,7 @@ import { pianoNote, pluckedString } from '../audio/tones.ts';
 import { guitarShapes } from '../generated/content.ts';
 import { parseChord } from './chords.ts';
 import { shapeNotes } from './guitar.ts';
-import { CHORD_SAMPLES, fitChord, LOWEST_NOTE, NOTES, strengthsOf } from './hearing.ts';
+import { CHORD_SAMPLES, fitChord, LOWEST_NOTE, noteVerdict, NOTES, strengthsOf, triedOnGuitar } from './hearing.ts';
 import { frequency, midi } from './notes.ts';
 import { rightHand } from './piano.ts';
 
@@ -45,4 +45,27 @@ describe('hearing a chord', () => {
   });
 
   it('hears nothing in silence', () => expect(strengthsOf(new Float32Array(CHORD_SAMPLES), RATE)).toBeNull());
+});
+
+describe('hearing a note', () => {
+  it('accepts a note within half a fret', () => {
+    expect(noteVerdict('C4', 60.3)).toBe('matched');
+    expect(noteVerdict('C4', 59.6)).toBe('matched');
+    expect(noteVerdict('C4', 61)).toBe('try again');
+    expect(noteVerdict('C4', 58.9)).toBe('try again');
+  });
+
+  it('is not sure when it heard nothing clear, or the note whole octaves out', () => {
+    expect(noteVerdict('C4', null)).toBe('not sure');
+    expect(noteVerdict('C4', undefined)).toBe('not sure');
+    // In the trial, open string 1 was heard as E2.
+    expect(noteVerdict('E4', 39.92)).toBe('not sure');
+    expect(noteVerdict('C4', 72.2)).toBe('not sure');
+    expect(noteVerdict('C4', 73)).toBe('try again');
+  });
+
+  it('knows which notes the trial on a guitar covered', () => {
+    expect(['E2', 'C4', 'G4'].every(triedOnGuitar)).toBe(true);
+    expect(['D#2', 'G#4', 'E5'].some(triedOnGuitar)).toBe(false);
+  });
 });

@@ -1,7 +1,7 @@
 import type { GuitarShape } from '../../../content/schema.ts';
 import { parseChord } from '../../music/chords.ts';
 import { noteAt } from '../../music/guitar.ts';
-import { fitChord, type Verdict } from '../../music/hearing.ts';
+import { fitChord, noteVerdict, type Heard, type Verdict } from '../../music/hearing.ts';
 import { midi, noteFromMidi } from '../../music/notes.ts';
 import { rightHand } from '../../music/piano.ts';
 import type { Instrument } from '../../storage/preferences.ts';
@@ -24,16 +24,6 @@ export interface Prompt {
   shape?: GuitarShape;
   /** The piano keys to press. */
   keys?: { note: string; finger?: number }[];
-}
-
-/** What was heard. Only numbers: no sound is kept. */
-export interface Heard {
-  /** How loud it was, from 0 to 1. */
-  level: number;
-  /** For a note: its number, where 60 is middle C and 0.5 is half a fret. Null if it was not clear. */
-  pitch?: number | null;
-  /** For a chord: how strongly each note sounds, from E2 up. */
-  strengths?: number[];
 }
 
 export interface Result {
@@ -128,9 +118,7 @@ export function promptsFor(instrument: Instrument): Prompt[] {
 
 /** What the app would tell a student who should have played `wanted`. */
 export function verdictFor(wanted: string, { pitch, strengths }: Heard): Verdict {
-  if (strengths) return fitChord(strengths, parseChord(wanted).notes).verdict;
-  if (pitch === null || pitch === undefined) return 'not sure';
-  return Math.abs(pitch - midi(wanted)) < 0.5 ? 'matched' : 'try again';
+  return strengths ? fitChord(strengths, parseChord(wanted).notes).verdict : noteVerdict(wanted, pitch);
 }
 
 export interface Tally {

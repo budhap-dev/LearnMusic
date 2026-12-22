@@ -88,9 +88,9 @@ Each item below is one pull request. Work from top to bottom, because later item
   MusicXML and ChordPro, stored only on the user's device. A ChordPro file becomes a chord song with its words. A MusicXML file becomes a melody. 27 more guitar shapes, such as G7 and Cadd9, so that most songs have a picture for every chord.
 - [x] **PR 21. Guitar tuner** (`feat/tuner`)
   Shows the note, and whether to tighten or loosen the string. Microphone pitch detection, processed on the device.
-- [ ] **PR 24. Listen to the student** (`feat/listen`)
+- [x] **PR 24. Listen to the student** (`feat/listen`)
   Uses the tuner's pitch detection to check what the student plays, as described in [PRODUCT.md](PRODUCT.md#listening-to-the-student). Start with a trial: record how often it is right for single notes and for chords, on a real guitar and a real piano. Then build only the parts that are reliable.
-  The trial is built, at `/lab/listening`. Next, the owner plays through it on a real guitar and sends the results. The piano can follow later.
+  The owner played the guitar trial on 22 December 2026. Single notes were reliable and chords were not, so only single notes are built: "Listen as I play" on a guitar full score, at the student's own pace. The piano trial is under "Later".
   *Done when:* the trial results are in [ARCHITECTURE.md](ARCHITECTURE.md), and a student can play *Ode to Joy* and see which notes matched.
 
 ## Phase 5: Redesign
@@ -143,6 +143,8 @@ Ideas go here, not into a current pull request: a metronome and a chord finder o
 
 For a student's own files: chords that last half a bar or two bars, a choice of part in a MusicXML file, its chord names, and 9 or 12 beats in a bar.
 
+Listening, after PR 24: run the trial on a piano, and add the piano part. Make the trial ignore a small sound before a strum, then try chords again on a guitar. Measure the microphone's delay, then check timing while the music plays. Listen in lessons that play a melody, such as `guitar-1-07`.
+
 Wider piano keys to tap on a phone in *Find C* (`piano-1-02`). It shows two octaves, so a white key is about 24 px wide there and a black one 16 px.
 
 More full scores, after the first five. Check each one's rights as described in [SONG_CONTENT.md](SONG_CONTENT.md) before adding it.
@@ -175,5 +177,5 @@ More full scores, after the first five. Check each one's rights as described in 
 | Copyrighted material gets in | Schema has no lyrics or melody fields for chord charts, and the pull request checklist asks |
 | Full score library is heavy | Loaded only on full score pages. It adds about 617 kB there |
 | Sound blocked on phones | Audio starts only after a tap, and is tested on a real iPhone |
-| The app says a correct note is wrong | Trial before building PR 24. When it is not sure, it says so and never marks the note wrong |
+| The app says a correct note is wrong | The trial for PR 24 decided what to build. When it is not sure, it says so and never marks the note wrong. A note whole octaves out is "not sure" |
 | Scope grows | The release line is the end of Phase 3 |

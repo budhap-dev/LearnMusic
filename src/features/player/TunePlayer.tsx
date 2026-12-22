@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import type { Tune } from '../../../content/schema.ts';
 import { useBeat, useTrack } from '../../audio/hooks.ts';
 import { eventAt, trackLength, type Track } from '../../audio/track.ts';
@@ -9,6 +9,7 @@ import { midi, noteFromMidi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { ScoreStrip } from '../score/ScoreStrip.tsx';
+import { cut } from './melody.ts';
 import { PlayerControls } from './PlayerControls.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
 import { filled, Stage } from './Stage.tsx';
@@ -20,21 +21,13 @@ interface Props {
   instrument: Instrument;
   /** Shows the written music in place of the lane. */
   score?: { songKey: string; timeSignature: string };
-}
-
-/** The notes of some bars, without the rests, with the beat each one starts on. */
-function cut({ notes, beatsPerBar }: Tune, bars?: [number, number]) {
-  const from = bars ? (bars[0] - 1) * beatsPerBar : 0;
-  const to = bars ? bars[1] * beatsPerBar : Infinity;
-  const close = 1e-4; // Triplets do not add up exactly.
-  let beat = 0;
-  return notes.flatMap(({ note, ...rest }) => {
-    const start = beat;
-    beat += rest.length;
-    if (!note || start < from - close || start >= to - close) return [];
-    // A note held over the end of these bars is cut there.
-    return [{ ...rest, note, beat: start - from, length: Math.min(rest.length, to - start) }];
-  });
+  /**
+   * The student plays at their own pace, and the app waits on this note, counted without rests,
+   * in place of following the clock. Past the last note, nothing is lit.
+   */
+  waitingOn?: number;
+  /** Take the place of Play and speed, which have nothing to do while the app waits. */
+  controls?: ReactNode;
 }
 
 /** One of each thing, in the order first seen. */
@@ -42,7 +35,7 @@ const distinct = <T,>(items: T[], key: (item: T) => unknown) =>
   items.filter((item, i) => items.findIndex((other) => key(other) === key(item)) === i);
 
 /** A melody to play along with: what comes next, and where to put your fingers now. */
-export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
+export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, controls }: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
   const notes = useMemo(() => cut(tune, bars), [tune, bars]);
@@ -57,7 +50,8 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
   useTrack(track, bpm);
 
   // With reduced motion the picture steps from half-beat to half-beat.
-  const beat = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
+  const clock = useBeat((b) => (b === null ? null : reduced ? Math.floor(b * 2) / 2 : b));
+  const beat = waitingOn === undefined ? clock : (notes[waitingOn]?.beat ?? null);
   const index = beat === null ? -1 : eventAt(notes, beat);
   const now = notes[index];
 
@@ -80,7 +74,7 @@ export function TunePlayer({ tune, bars, bpm, instrument, score }: Props) {
   );
 
   return (
-    <PlayerLayout controls={<PlayerControls />}>
+    <PlayerLayout controls={controls ?? <PlayerControls />}>
       {score && (
         <ScoreStrip
           {...score}

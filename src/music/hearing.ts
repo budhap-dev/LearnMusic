@@ -71,6 +71,35 @@ const key = (places: readonly number[]) => [...new Set(places)].sort((a, b) => a
 
 export type Verdict = 'matched' | 'not sure' | 'try again';
 
+/** What was heard. Only numbers: no sound is kept. */
+export interface Heard {
+  /** How loud it was, from 0 to 1. */
+  level: number;
+  /** For a note: its number, where 60 is middle C and 0.5 is half a fret. Null if it was not clear. */
+  pitch?: number | null;
+  /** For a chord: how strongly each note sounds, from E2 up. */
+  strengths?: number[];
+}
+
+/**
+ * Compares the pitch that was heard with the note that should be played.
+ * Whole octaves out is "not sure": in the trial on a real guitar, open string 1 was once heard
+ * two octaves low, because string 6 rang along. A student almost never plays a note that far off.
+ */
+export function noteVerdict(wanted: string, pitch: number | null | undefined): Verdict {
+  if (pitch === null || pitch === undefined) return 'not sure';
+  const off = pitch - midi(wanted);
+  const octaves = Math.round(off / 12);
+  if (Math.abs(off) < 0.5) return 'matched';
+  return octaves !== 0 && Math.abs(off - octaves * 12) < 0.5 ? 'not sure' : 'try again';
+}
+
+/**
+ * True for notes from the lowest to the highest that the trial on a real guitar recognised,
+ * on 22 December 2026. Listening is offered only for music inside them. See ARCHITECTURE.md.
+ */
+export const triedOnGuitar = (note: string) => midi(note) >= midi('E2') && midi(note) <= midi('G4');
+
 export interface ChordFit {
   verdict: Verdict;
   /** How well the sound fits the chord, from 0 to 1. */
