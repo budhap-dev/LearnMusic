@@ -108,18 +108,21 @@ Guitar requirements are for the easier versions in [SONG_CONTENT.md](SONG_CONTEN
 
 ## Listening to the student
 
-Planned for after the first release. The app uses the device's microphone to hear whether the student is playing the right thing.
+The app uses the device's microphone to hear whether the student is playing the right thing. A trial on a real guitar decided what it does. The results are in [ARCHITECTURE.md](ARCHITECTURE.md#listening-to-the-student).
 
-| What it checks | How far to trust it |
+| What it checks | Where it stands |
 |---|---|
-| One note at a time: tuning, melodies, scales | Reliable in a quiet room |
-| Timing of each note | Good, once the device's delay has been measured |
-| Chords | Less certain. It can tell whether the expected chord is likely, but not always which string or finger is wrong |
+| One note at a time, on guitar | Built. On a full score, "Listen as I play" waits for each note at the student's own pace |
+| Timing of each note | Not yet. The device's delay has to be measured first |
+| Chords | Not yet. In the trial it was right only about half the time |
+| Which string or finger is wrong | Not yet. In the trial it noticed a wrong finger 6 times in 10, and cannot say which |
+| Piano | Not yet. Needs a trial of its own |
 | Posture, hand shape and finger choice | Not possible from sound |
 
 - It is always optional, and starts only when the student turns it on.
 - It shows "matched", "not sure" or "try again". There are no scores, and it never blocks a lesson.
-- The app's own sound can confuse it, so it suggests headphones or plays only a visual beat.
+- The app's own sound would confuse it, so the music stops while it listens.
+- On a full score, the note it waits on is lit as when the music plays. Only "matched" moves on to the next note. "Not sure" and "try again" wait, and the student can skip a note at any time. A list shows how each note went, with a symbol and a word.
 - Sound is processed on the device. It is never recorded, saved or sent anywhere.
 
 ## Not in the first release

@@ -57,7 +57,7 @@ src/
   music/          notes, chords, transposing, capo (pure functions)
   audio/          transport, metronome, instruments
   diagrams/       ChordName, Neck, ChordDiagram, ChordBox, Fretboard, Keys, Lane
-  features/       path, lesson, songs, import, score, player, tools, settings, lab
+  features/       path, lesson, songs, import, score, player, listen, tools, settings, lab
   storage/        settings, progress and imported files
   worker/         keeps the app on the device
 e2e/              browser and accessibility tests
@@ -79,7 +79,7 @@ This is the part most likely to go wrong, so it has firm rules.
 - The tune at the end of a stage is in `src/audio/tune.ts`. It schedules its notes on the same audio clock and tells the Learn page which one is being heard, without the transport. `useFinish` gets the sounds ready in the tap that ends the stage, because a browser allows sound only from a tap.
 - Components read the position with the `useBeat` hook in `src/audio/hooks.ts`.
 - The tuner reads the microphone in `src/audio/microphone.ts` and finds the note with the McLeod pitch method in `src/music/pitch.ts`. Tests check that it is within 4 cents on all six strings, using generated sound. It is for one note at a time and cannot read chords. Browsers allow the microphone only on HTTPS pages and on `localhost`.
-- Chords are checked in `src/music/hearing.ts`. It measures how strongly each note from E2 to E6 sounds, compares that with what 24 major and minor chords would give, and answers "matched", "not sure" or "try again". On generated guitar and piano sounds it accepts the right chord and no wrong one among the ten tested, but it often misses one wrong finger. Its limits are first guesses until the trial below.
+- Chords are checked in `src/music/hearing.ts`. It measures how strongly each note from E2 to E6 sounds, compares that with what 24 major and minor chords would give, and answers "matched", "not sure" or "try again". On generated guitar and piano sounds it accepts the right chord and no wrong one among the ten tested, but it often misses one wrong finger. On a real guitar it was not reliable enough for lessons, as [Listening to the student](#listening-to-the-student) explains.
 - `/lab/listening` is a trial on a real instrument. It asks for notes, chords and chords with one finger wrong, and gives results as numbers to copy or save. The numbers are raw, so new limits can be tried on them without playing again. It does not measure timing.
 - A recording plays outside the app, so the student's taps say where it is. `src/audio/follow.ts` turns taps into a speed and a position with pure functions, in seconds on the audio clock. While following, the transport schedules nothing, and `beatNow()` works out the beat from the last tap. Diagrams notice no difference. A tap counts from the moment the finger goes down.
 - Drum beats are data in `src/music/drums.ts`. The transport schedules them one beat at a time on the audio clock, so they can change while the music plays.
@@ -123,6 +123,33 @@ VexFlow is smaller, at 184 kB compressed before its font, but leaves line layout
 How it is built, in `src/features/score/`: `tex.ts` turns a tune into alphaTex, `engrave.ts` is the only file that loads alphaTab, and `ScoreStrip.tsx` slides the drawing and lights the current note. If the library cannot be loaded, the lane shows the notes instead.
 
 Not tried yet: a real phone.
+
+## Listening to the student
+
+**Trial on 22 December 2026:** the owner played through `/lab/listening` once on a real guitar, with a laptop's microphone in a quiet room. Each thing was played twice. These are the app's answers at the time, before the octave rule below.
+
+| Part | Played | Right | Not sure | Wrong | Would have passed for a wrong one |
+|---|---|---|---|---|---|
+| Single notes, E2 to G4 | 23 | 20 | 1 | 2 | 1 of 138 checks |
+| Chords: Em, G, C, D, A, E, Am, Dm | 16 | 8 | 2 | 6 | 2 of 112 checks |
+| Chords with one finger wrong | 10 | 6 noticed | 3 | 1 accepted | |
+
+What the numbers show:
+
+- **Single notes are reliable.** Every note that matched was within 13 cents. Of the two called wrong, open string 1 (E4) was heard as E2, two octaves low, most likely because string 6 rang along. The other, A3, was heard as A♯3, which may have been the finger.
+- **Chords are not reliable yet.** Three sounds were about ten times quieter than any strum, at a level of 0.004 to 0.006 against 0.023 to 0.081, and look like noise: the trial most likely started listening on a small sound, such as a hand on the strings, and moved on. Neither Dm held the notes of Dm, though the shape shown was right. Of the clean strums, Em, C, A, E and Am always matched, G was once too close to Em to call, and D was once just under the limit.
+- **A wrong finger cannot be named.** A sus2 chord is one note from the minor chord, and Em7 is one note from Em, so these are close calls.
+- Notes as quiet as the noise above, at 0.006, were still recognised. A loudness limit would not have kept the noise out without losing notes.
+
+Rules that follow from it:
+
+- Listen for single notes only, on guitar, and only between E2 and G4, the notes the trial covered. `triedOnGuitar` in `src/music/hearing.ts` says which notes those are. All five full scores fit.
+- A note heard a whole number of octaves away is "not sure", never "try again". `noteVerdict` in `src/music/hearing.ts` decides, for the trial and for songs alike.
+- The student plays at their own pace and the app waits on each note. Only "matched" moves on, so a knock heard as "not sure" cannot take a student's place. Timing is not checked, because the delay of the microphone has not been measured.
+- No chords and no wrong fingers in lessons until the trial is run again with a fix for the noise.
+- Piano needs a trial of its own first.
+
+How it is built, in `src/features/listen/`: `useListening.ts` opens the microphone, notices each pluck and measures it, for the trial and for songs. `ownPace.ts` is the pure logic of waiting on each note. On a full score, "Listen as I play" stops the music, puts the controls of `Listening.tsx` in place of Play, and lights the note it waits on through `TunePlayer`'s `waitingOn`, so the score, neck and lane show it as they would while playing.
 
 ## Data
 
@@ -207,7 +234,7 @@ Song unlocks are worked out by comparing a song's `requires` with the `teaches` 
 
 The built page carries a content security policy, also written by `scripts/release.ts`. It allows scripts, files and requests only from the app's own address, so nothing can be loaded from or sent to another site. `vercel.json` adds the other security headers.
 
-No accounts, cookies, analytics or third-party trackers. A link to a recording is an ordinary link to another site, which sees a visit only if the student presses it. Microphone access is used only by the tuner and the listening trial and, later, by listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
+No accounts, cookies, analytics or third-party trackers. A link to a recording is an ordinary link to another site, which sees a visit only if the student presses it. Microphone access is used only by the tuner, the listening trial and listening to the student. It starts only when the student asks, stops when the page is left or hidden, and sound is processed on the device and never saved. Imported files are untrusted: limit their size, parse them without running anything, and show their text as plain text.
 
 ## Tests
 

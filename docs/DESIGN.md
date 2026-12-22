@@ -116,6 +116,7 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Stage | The lessons of a stage as the frets of a neck, or as white keys from C | See "The Learn page" below |
 | Staff | Notes to read | Treble clef, with note names when they are being taught |
 | Tuner meter | How far a string is from its note | On the lane. "In tune" is in the middle, too low on the left. In tune, the middle turns `ok` and gets a tick. Always paired with words that say which way to turn the peg |
+| Note marks | How each note went while the app listened | A box for each note in order, with its name. A tick for matched, `?` for not sure, a turning arrow for try again and a dash for skipped, with a key below and the word for screen readers. The note the app waits on has a border in the colour of the text, because `now` stays on the lane and the neck. No score or total |
 | Open strings | The six strings to tune | The top of a neck, upright, with the number and note of each string on its head. The whole string can be pressed (`StringNeck`) |
 | Tab | Strings and frets | String 1 at the top, the same way up as the fretboard |
 

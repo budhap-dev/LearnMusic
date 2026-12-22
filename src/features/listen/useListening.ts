@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { hasMicrophone, MIC_SAMPLES, openMicrophone, type Microphone } from '../../audio/microphone.ts';
-import { CHORD_SAMPLES, strengthsOf } from '../../music/hearing.ts';
+import { CHORD_SAMPLES, strengthsOf, type Heard } from '../../music/hearing.ts';
 import { frequency } from '../../music/notes.ts';
 import { detectPitch } from '../../music/pitch.ts';
-import type { Heard } from './listening.ts';
 
-export type TrialStatus = 'off' | 'asking' | 'room' | 'waiting' | 'hearing' | 'refused' | 'missing';
+export type ListenStatus = 'off' | 'asking' | 'room' | 'waiting' | 'hearing' | 'refused' | 'missing';
 
 /** How long to listen to the empty room first, to know how loud it is. In milliseconds. */
 const ROOM = 1200;
@@ -24,9 +23,10 @@ const middleOf = (numbers: number[]) => [...numbers].sort((a, b) => a - b)[Math.
 /**
  * Waits for a sound, measures it, and hands over the numbers. The sound itself is forgotten.
  * It stops when there is nothing left to listen for, and `kind` is null.
+ * Used by the listening trial and by songs played at the student's own pace.
  */
-export function useTrial(kind: 'note' | 'chord' | null, onHeard: (heard: Heard) => void) {
-  const [status, setStatus] = useState<TrialStatus>(() => (hasMicrophone() ? 'off' : 'missing'));
+export function useListening(kind: 'note' | 'chord' | null, onHeard: (heard: Heard) => void) {
+  const [status, setStatus] = useState<ListenStatus>(() => (hasMicrophone() ? 'off' : 'missing'));
   const [sampleRate, setSampleRate] = useState(0);
   const microphone = useRef<Microphone>(undefined);
   const onPage = useRef(true);
