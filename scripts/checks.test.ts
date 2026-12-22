@@ -97,6 +97,14 @@ describe('checkTune', () => {
     expect(checkTune({ ...tune, notes: [e] })[0]).toContain('not full');
     expect(checkTune({ ...tune, notes: [e, { ...f, length: 6 }] })[0]).toContain('bar line');
   });
+
+  it('checks the left hand against the right', () => {
+    const c3 = { note: 'C3', length: 4, finger: 5 };
+    expect(checkTune({ ...tune, left: [c3] })).toEqual([]);
+    expect(checkTune({ ...tune, left: [{ ...c3, length: 2 }] }).join()).toContain('not as long');
+    expect(checkTune({ ...tune, left: [{ note: 'C3', length: 4 }] })[0]).toContain('needs a finger');
+    expect(checkTune({ ...tune, left: [{ ...c3, note: 'G4' }] })[0]).toContain('too far');
+  });
 });
 
 describe('checkLessons', () => {
@@ -134,9 +142,9 @@ describe('checkLessons', () => {
   it('finds missing lessons, chords, tunes, bars, fingerings and keys', () => {
     expect(checkLessons({ ...library, lessons: [] })).toHaveLength(1);
     expect(withStep({ type: 'chord', chord: 'B7', hand: 'right' })).toHaveLength(1);
-    expect(withStep({ type: 'play-tune', tune: 'missing', bpm: 60 })).toHaveLength(1);
+    expect(withStep({ type: 'play-tune', tune: 'missing', hands: 'right', bpm: 60 })).toHaveLength(1);
     expect(withStep({ type: 'play-song', rhythm: 'hold', song: 'missing' })).toHaveLength(1);
-    expect(withStep({ type: 'play-tune', tune: 'test', bars: [1, 2], bpm: 60 })).toHaveLength(1);
+    expect(withStep({ type: 'play-tune', tune: 'test', hands: 'right', bars: [1, 2], bpm: 60 })).toHaveLength(1);
     expect(
       withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),
     ).toHaveLength(1);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Tune } from '../../../content/schema.ts';
 import type { Instrument } from '../../storage/preferences.ts';
+import type { Hands } from '../player/melody.ts';
 import type { Engraving } from './engrave.ts';
 import { ticksPerBeat, toTex } from './tex.ts';
 
@@ -13,6 +14,8 @@ interface Props {
   timeSignature: string;
   instrument: Instrument;
   bars?: [number, number];
+  /** On piano, the hands being played. The highlight follows their staves. */
+  hands?: Hands;
   /** Where the music is now, from the first bar shown. Null when stopped. */
   beat: number | null;
   description: string;
@@ -27,6 +30,7 @@ export function ScoreStrip({
   timeSignature,
   instrument,
   bars,
+  hands = 'right',
   beat,
   description,
   fallback,
@@ -43,6 +47,8 @@ export function ScoreStrip({
       tab: instrument === 'guitar',
       ticksPerBeat: ticksPerBeat(timeSignature),
       bars: to === undefined ? undefined : ([from, to] as [number, number]),
+      // The left hand has the bass staff, below the melody.
+      staves: !tune.left || hands === 'right' ? [0] : hands === 'left' ? [1] : [0, 1],
     };
     import('./engrave.ts')
       .then(({ engrave }) => (gone ? undefined : engrave(page.current!, tex, options)))
@@ -59,7 +65,7 @@ export function ScoreStrip({
       drawn?.remove();
       setEngraving(null);
     };
-  }, [tune, songKey, timeSignature, instrument, from, to]);
+  }, [tune, songKey, timeSignature, instrument, from, to, hands]);
 
   const offset = (from - 1) * tune.beatsPerBar;
   const at = Math.max(0, beat ?? 0) + offset + 1e-6;
@@ -68,12 +74,12 @@ export function ScoreStrip({
   const now = places[index];
   const next = places[index + 1];
   const playing = beat !== null && beat >= 0;
-  const sounding = playing ? now?.className : undefined;
+  const sounding = playing ? now?.classNames.join(' ') : undefined;
 
   // The current note is drawn by alphaTab, so React cannot set its class.
   useEffect(() => {
     if (!sounding) return;
-    const marked = [...page.current!.getElementsByClassName(sounding)];
+    const marked = sounding.split(' ').flatMap((name) => [...page.current!.getElementsByClassName(name)]);
     marked.forEach((element) => element.classList.add('now'));
     return () => marked.forEach((element) => element.classList.remove('now'));
   }, [sounding]);

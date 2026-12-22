@@ -8,9 +8,12 @@ import type { Instrument } from '../../storage/preferences.ts';
 import { ListenControls, NoteMarks } from '../listen/Listening.tsx';
 import { useOwnPace } from '../listen/useOwnPace.ts';
 import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
-import { cut } from '../player/melody.ts';
+import { cut, handsOf, type Hands } from '../player/melody.ts';
 import { TunePlayer } from '../player/TunePlayer.tsx';
+import { useLearned } from '../songs/useSongs.ts';
 import { parts } from './parts.ts';
+
+const handNames: Record<Hands, string> = { both: 'Both hands', right: 'Right hand', left: 'Left hand' };
 
 interface Props {
   song: Pick<FullScore, 'key' | 'bpm' | 'drums'> & { timeSignature: string };
@@ -27,6 +30,10 @@ export function ScorePlayer({ song, tune, instrument, written = true }: Props) {
   const choices = useMemo(() => parts(tune), [tune]);
   const bars = choices[chosen];
   useDrums(song.drums);
+  const handChoices = instrument === 'piano' ? handsOf(tune) : [];
+  // Until a lesson has put the hands together, the music starts with the right hand alone.
+  const together = useLearned('technique:hands-together');
+  const [hands, setHands] = useState<Hands>(together ? (handChoices[0] ?? 'right') : 'right');
 
   const notes = useMemo(() => cut(tune, bars), [tune, bars]);
   // Only what the trial on a real guitar showed can be heard reliably. See ARCHITECTURE.md.
@@ -47,6 +54,7 @@ export function ScorePlayer({ song, tune, instrument, written = true }: Props) {
         bars={bars}
         bpm={song.bpm ?? 60}
         instrument={instrument}
+        hands={hands}
         score={written ? { songKey: song.key, timeSignature: song.timeSignature } : undefined}
         waitingOn={listen ? listening.pace.at : undefined}
         controls={listen ? <ListenControls listening={listening} onLeave={() => setListen(false)} /> : undefined}
@@ -66,6 +74,15 @@ export function ScorePlayer({ song, tune, instrument, written = true }: Props) {
               {choices.map(([first, last], i) => (
                 <option key={first} value={i}>
                   Bars {first} to {last}
+                </option>
+              ))}
+            </Select>
+          )}
+          {handChoices.length > 1 && (
+            <Select label="Hands" value={hands} onChange={(value) => setHands(handChoices.find((choice) => choice === value) ?? hands)}>
+              {handChoices.map((choice) => (
+                <option key={choice} value={choice}>
+                  {handNames[choice]}
                 </option>
               ))}
             </Select>

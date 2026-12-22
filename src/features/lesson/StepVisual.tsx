@@ -293,6 +293,7 @@ function Picture({ show, instrument }: Props) {
           bars={show.bars}
           bpm={show.bpm}
           instrument={instrument}
+          hands={show.hands}
         />
       );
     case 'play-chords':

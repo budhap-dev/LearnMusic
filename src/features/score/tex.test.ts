@@ -31,6 +31,16 @@ describe('toTex', () => {
     expect(lines).toContain('\\tuning piano \\displaytranspose 0');
     expect(lines.at(-1)).toBe('r.2 E4.4 | F#4.4{d} G4.8 B3.4');
   });
+
+  it('puts the left hand on a bass staff below', () => {
+    const left = [{ note: 'E3', length: 3, finger: 1 }, { note: null, length: 1 }, { note: 'B2', length: 2, finger: 4 }];
+    const lines = toTex({ ...score, tune: { ...tune, left }, instrument: 'piano' }).split('\n');
+    expect(lines.filter((line) => line === '\\staff {score}')).toHaveLength(2);
+    expect(lines).toContain('\\clef F4');
+    expect(lines.at(-1)).toBe('E3.2{d} | r.4 B2.2');
+    // Guitar has no left hand.
+    expect(toTex({ ...score, tune: { ...tune, left }, instrument: 'guitar' })).not.toContain('clef');
+  });
 });
 
 it('counts an eighth note as one beat in 6/8', () => {

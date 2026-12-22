@@ -19,8 +19,8 @@ export interface Place {
   beat: number;
   /** The middle of the note, in pixels. */
   x: number;
-  /** The class that alphaTab gives to everything it draws for this note. */
-  className: string;
+  /** The classes that alphaTab gives to everything it draws for the notes that start here. */
+  classNames: string[];
 }
 
 export interface Engraving {
@@ -35,6 +35,8 @@ interface Options {
   ticksPerBeat: number;
   /** First and last bar, counted from 1. */
   bars?: [number, number];
+  /** The staves whose notes are played, counted from 0 at the top. */
+  staves?: number[];
 }
 
 const hidden = [
@@ -49,7 +51,7 @@ const hidden = [
 export function engrave(
   element: HTMLElement,
   tex: string,
-  { tab, ticksPerBeat, bars }: Options,
+  { tab, ticksPerBeat, bars, staves: followed = [0] }: Options,
 ): Promise<Engraving> {
   const settings = new Settings();
   settings.core.useWorkers = false;
@@ -93,10 +95,14 @@ export function engrave(
       if (!system) return;
       const places = new Map<number, Place>();
       for (const { bars: staves } of system.bars) {
-        for (const { beat, onNotesX } of staves[0]!.beats) {
-          if (beat.isRest) continue;
-          const at = beat.absolutePlaybackStart / ticksPerBeat;
-          places.set(at, { beat: at, x: onNotesX, className: `b${beat.id}` });
+        for (const staff of followed) {
+          for (const { beat, onNotesX } of staves[staff]?.beats ?? []) {
+            if (beat.isRest) continue;
+            const at = beat.absolutePlaybackStart / ticksPerBeat;
+            const place = places.get(at);
+            if (place) place.classNames.push(`b${beat.id}`);
+            else places.set(at, { beat: at, x: onNotesX, classNames: [`b${beat.id}`] });
+          }
         }
       }
       resolve({

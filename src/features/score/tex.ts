@@ -34,24 +34,39 @@ interface Score {
   instrument: Instrument;
 }
 
-export function toTex({ tune, songKey, timeSignature, instrument }: Score): string {
-  const guitar = instrument === 'guitar';
+/** Notes as bars of alphaTex, with `write` for each note and `r` for a rest. */
+function barsOf(notes: { note: string | null; length: number }[], beatsPerBar: number, timeSignature: string, write: (index: number) => string) {
   const bars: string[][] = [];
   let beat = 0;
-  for (const { note, length, guitar: place } of tune.notes) {
-    const bar = Math.floor(beat / tune.beatsPerBar);
-    const what = note === null ? 'r' : guitar ? `${place!.fret}.${place!.string}` : note;
-    (bars[bar] ??= []).push(`${what}.${writtenLength(length, timeSignature)!}`);
+  notes.forEach(({ note, length }, index) => {
+    const bar = Math.floor(beat / beatsPerBar);
+    (bars[bar] ??= []).push(`${note === null ? 'r' : write(index)}.${writtenLength(length, timeSignature)!}`);
     beat += length;
-  }
+  });
+  return bars.map((bar) => bar.join(' ')).join(' | ');
+}
+
+export function toTex({ tune, songKey, timeSignature, instrument }: Score): string {
+  const guitar = instrument === 'guitar';
+  const melody = barsOf(tune.notes, tune.beatsPerBar, timeSignature, (i) => {
+    const { note, guitar: place } = tune.notes[i]!;
+    return guitar ? `${place!.fret}.${place!.string}` : note!;
+  });
 
   const [tonic, mode] = songKey.split(' ') as [string, string];
-  return [
+  const lines = [
     `\\track "${guitar ? 'Guitar' : 'Piano'}"`,
     guitar ? '\\staff {score tabs}' : '\\staff {score}',
     // Guitar music is written an octave higher than it sounds. Piano music is not.
     guitar ? '\\tuning E4 B3 G3 D3 A2 E2' : '\\tuning piano \\displaytranspose 0',
     `\\ts ${timeSignature.replace('/', ' ')} \\ks ${tonic}${mode === 'minor' ? 'minor' : ''}`,
-    bars.map((bar) => bar.join(' ')).join(' | '),
-  ].join('\n');
+    melody,
+  ];
+  // The left hand goes on a bass staff below, joined to the one above.
+  if (!guitar && tune.left) {
+    const left = tune.left;
+    lines.push('\\staff {score}', '\\tuning piano \\displaytranspose 0', '\\clef F4');
+    lines.push(barsOf(left, tune.beatsPerBar, timeSignature, (i) => left[i]!.note!));
+  }
+  return lines.join('\n');
 }

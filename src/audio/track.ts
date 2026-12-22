@@ -14,6 +14,8 @@ export interface TrackEvent {
   touch?: 'mute' | 'loud' | 'soft';
   /** Lets the notes before it keep ringing, as in fingerpicking. */
   ring?: boolean;
+  /** On piano with both hands: stops only the notes of the same hand. */
+  hand?: 'left' | 'right';
 }
 
 export interface Track {
