@@ -37,7 +37,8 @@ interface Props {
   rhythm: RhythmId;
   /** On piano, how to play a chord, the lowest and highest keys, and a note for the left hand. */
   piano?: {
-    handOf: (chord: string) => Hand;
+    /** The bar counts from 0, for a chord that comes back in another inversion. */
+    handOf: (chord: string, bar: number) => Hand;
     from: string;
     to: string;
     bassOf?: (chord: string) => string;
@@ -135,7 +136,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
               </p>
             );
           }
-          const hand = piano.handOf(chord);
+          const hand = piano.handOf(chord, bar);
           const marks: KeyMark[] = hand.notes.map((name, i) => ({ note: name, finger: hand.fingers[i], active: sounding }));
           // The left hand's key is an octave lower. There is room for it on a wide screen only.
           const both = bass !== undefined && box.width >= 640;

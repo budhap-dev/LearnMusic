@@ -1,0 +1,56 @@
+{
+  "id": "piano-4-05",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "The sustain pedal",
+  "summary": "Let the sound ring on between chords.",
+  "teaches": ["technique:sustain-pedal"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "The pedal on the right",
+      "text": "The right pedal keeps notes ringing after your fingers let go. Keep your heel on the floor, and press with the ball of your foot.",
+      "tip": "A keyboard may need a pedal plugged in at the back.",
+      "show": {
+        "type": "picture",
+        "name": "piano-posture"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Down after the chord",
+      "text": "Play C, then press the pedal. Lift your hands: the sound goes on.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "hand": "both",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Change with the chord",
+      "text": "At each new chord, lift the pedal as your fingers go down, then press it again just after.",
+      "tip": "If the sound turns muddy, the pedal went down too early.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "inversions": [0, 2, 1, 0],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Pedal in time",
+      "text": "Lift on 1, press again on the 'and' after it.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "hand": "both",
+        "inversions": [0, 1, 2, 1],
+        "bpm": 60
+      }
+    }
+  ]
+}

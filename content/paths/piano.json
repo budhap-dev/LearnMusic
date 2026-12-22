@@ -61,8 +61,20 @@
       "stage": 4,
       "title": "Fuller playing",
       "goal": "Play a song that uses inversions",
-      "lessons": [],
-      "check": ["I can play a song that uses inversions at 75% speed."]
+      "lessons": [
+        "piano-4-01",
+        "piano-4-02",
+        "piano-4-03",
+        "piano-4-04",
+        "piano-4-05",
+        "piano-4-06",
+        "piano-4-07"
+      ],
+      "check": [
+        "I can change between C, F and G with my hand nearly still.",
+        "I can play D, A, E and Bm.",
+        "I can play a song that uses inversions at 75% speed."
+      ]
     },
     {
       "stage": 5,

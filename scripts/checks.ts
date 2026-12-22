@@ -158,22 +158,41 @@ export function checkLessons({
     if (!listed.includes(id)) problems.push(`${id} is not in a path`);
     if (!id.startsWith(`${instrument}-${stage}-`)) problems.push(`${id} does not match its stage`);
 
-    const hasChord = (chord: string, hand: 'left' | 'right') =>
+    // A left hand has one voicing of each chord. A right hand needs the inversion asked for.
+    const hasChord = (chord: string, hand: 'left' | 'right', inversion = 0) =>
       instrument === 'guitar'
         ? guitarShapes.some((shape) => shapeName(shape) === chord)
-        : pianoVoicings.some((voicing) => voicing.chord === chord && voicing.hand === hand);
+        : pianoVoicings.some(
+            (voicing) =>
+              voicing.chord === chord && voicing.hand === hand && (hand === 'left' || voicing.inversion === inversion),
+          );
 
     steps.forEach(({ show }, index) => {
       const where = `${id}, step ${index + 1}`;
-      if (show.type === 'chord' && !hasChord(show.chord, show.hand)) {
+      if (show.type === 'chord' && !hasChord(show.chord, show.hand, show.inversion)) {
         problems.push(`${where}: no shape for ${show.chord}`);
       }
       if (show.type === 'play-chords') {
         const hands = show.hand === 'both' ? (['left', 'right'] as const) : [show.hand];
-        for (const chord of show.chords) {
-          if (!hands.every((hand) => hasChord(chord, hand))) problems.push(`${where}: no shape for ${chord}`);
-        }
+        show.chords.forEach((chord, bar) => {
+          const inversion = show.inversions?.[bar];
+          if (!hands.every((hand) => hasChord(chord, hand, inversion))) {
+            problems.push(`${where}: no shape for ${chord}${inversion ? `, inversion ${inversion}` : ''}`);
+          }
+        });
         if (show.hand !== 'right' && instrument === 'guitar') problems.push(`${where}: only a piano has two hands`);
+        if (show.inversions && (instrument === 'guitar' || show.inversions.length !== show.chords.length)) {
+          problems.push(`${where}: give one inversion for each chord, on piano`);
+        }
+      }
+      if (show.type === 'staff' || (show.type === 'find-keys' && show.ask === 'staff')) {
+        // The staff draws natural notes only, from C4 to A5 on the treble staff and E2 to C4 on the bass staff.
+        const [low, high] = show.clef === 'bass' ? ['E2', 'C4'] : ['C4', 'A5'];
+        for (const note of show.notes) {
+          if (/[#b]/.test(note) || midi(note) < midi(low) || midi(note) > midi(high)) {
+            problems.push(`${where}: ${note} cannot be drawn on the ${show.clef} staff`);
+          }
+        }
       }
       if ((show.type === 'play-chords' || show.type === 'play-song') && instrument === 'piano' && isPicking(show.rhythm)) {
         problems.push(`${where}: picking patterns are for guitar`);

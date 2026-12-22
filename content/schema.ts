@@ -95,11 +95,17 @@ export const visual = z.discriminatedUnion('type', [
     marks: z.array(keyPlace),
     names: z.literal(['all', 'marked', 'none']).default('marked'),
   }),
-  z.strictObject({ type: z.literal('staff'), notes: z.array(noteName).min(1) }),
+  z.strictObject({
+    type: z.literal('staff'),
+    notes: z.array(noteName).min(1),
+    clef: z.literal(['treble', 'bass']).default('treble'),
+  }),
   z.strictObject({
     type: z.literal('chord'),
     chord: z.string(),
     hand: z.literal(['left', 'right']).default('right'),
+    /** On piano: 1 or 2 puts the lowest one or two notes at the top. */
+    inversion: z.literal([0, 1, 2]).default(0),
   }),
   /** A game: find each note in turn. */
   z.strictObject({
@@ -108,6 +114,8 @@ export const visual = z.discriminatedUnion('type', [
     to: noteName,
     notes: z.array(noteName).min(2),
     ask: z.literal(['name', 'staff']).default('name'),
+    /** For `staff`: the staff the note is shown on. */
+    clef: z.literal(['treble', 'bass']).default('treble'),
   }),
   z.strictObject({ type: z.literal('find-frets'), places: z.array(fretPlace).min(2) }),
   /** Play along with a tune from content/tunes. */
@@ -126,6 +134,8 @@ export const visual = z.discriminatedUnion('type', [
     chords: z.array(z.string()).min(1),
     /** On piano. `both` plays the chord in the right hand and its bass note in the left. */
     hand: z.literal(['left', 'right', 'both']).default('right'),
+    /** On piano, the inversion of each chord in the right hand. Root position when left out. */
+    inversions: z.array(z.literal([0, 1, 2])).optional(),
     rhythm: rhythmId.default('hold'),
     /** Bars with no sound and no click, counted from 1, to test the student's own timing. */
     quietBars: z.array(z.int().min(1)).default([]),

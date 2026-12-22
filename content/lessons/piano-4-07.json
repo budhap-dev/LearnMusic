@@ -1,0 +1,49 @@
+{
+  "id": "piano-4-07",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "A song with inversions",
+  "summary": "Play Quiet River from start to end.",
+  "teaches": ["chord:G/B"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Quiet River",
+      "text": "We wrote Quiet River for this stage. G/B means a G chord with B as its lowest note.",
+      "show": {
+        "type": "song-map",
+        "song": "quiet-river"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The verse, right hand",
+      "text": "C, G/B, Am and F, each one near the last. Your thumb goes from C to B and back.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G/B", "Am", "F"],
+        "inversions": [0, 1, 1, 2],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One part at a time",
+      "text": "Press Verse 1 above the chord to repeat it, then Chorus. To slow the song down, open Set up and press 75%.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From start to finish",
+      "text": "Now the whole song, with both hands. Keep going, whatever happens.",
+      "tip": "The pedal helps here: change it with every chord.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river"
+      }
+    }
+  ]
+}

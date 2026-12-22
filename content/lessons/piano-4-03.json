@@ -1,0 +1,59 @@
+{
+  "id": "piano-4-03",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "D and A",
+  "summary": "Major chords with a black key.",
+  "teaches": ["chord:D", "chord:A"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "D major",
+      "text": "D, F sharp and A. Your middle finger goes on the black key.",
+      "show": {
+        "type": "chord",
+        "chord": "D"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Dm to D",
+      "text": "Only your middle finger moves, up one key to the black key. Minor becomes major.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Dm", "D"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "see",
+      "title": "A major",
+      "text": "A, C sharp and E. The middle note is on a black key again.",
+      "show": {
+        "type": "chord",
+        "chord": "A"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Am to A",
+      "text": "The same move: your middle finger goes up to the black key.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Am", "A"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "D, A and G",
+      "text": "With both hands. The left hand plays D, A and G.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "A", "D", "G"],
+        "hand": "both",
+        "bpm": 55
+      }
+    }
+  ]
+}

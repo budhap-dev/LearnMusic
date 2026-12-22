@@ -1,0 +1,82 @@
+{
+  "id": "piano-4-06",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "The bass staff",
+  "summary": "Read the notes for your left hand.",
+  "teaches": ["technique:bass-staff"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Low notes have their own staff",
+      "text": "The bass staff shows the low notes. The two dots of its sign sit either side of the line for F.",
+      "show": {
+        "type": "staff",
+        "clef": "bass",
+        "notes": ["C3", "D3", "E3", "F3", "G3"]
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Under your left hand",
+      "text": "The same five notes: C with finger 5, up to G with your thumb.",
+      "show": {
+        "type": "keyboard",
+        "from": "C3",
+        "to": "B3",
+        "marks": [
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "D3",
+            "finger": 4,
+            "hand": "left"
+          },
+          {
+            "note": "E3",
+            "finger": 3,
+            "hand": "left"
+          },
+          {
+            "note": "F3",
+            "finger": 2,
+            "hand": "left"
+          },
+          {
+            "note": "G3",
+            "finger": 1,
+            "hand": "left"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "The five lines",
+      "text": "From the bottom line up: G, B, D, F and A.",
+      "tip": "Good Boys Do Fine Always.",
+      "show": {
+        "type": "staff",
+        "clef": "bass",
+        "notes": ["G2", "B2", "D3", "F3", "A3"]
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Which key is this?",
+      "text": "Find each note from the bass staff.",
+      "show": {
+        "type": "find-keys",
+        "from": "C3",
+        "to": "B3",
+        "notes": ["C3", "G3", "E3", "F3", "D3", "A3", "C3"],
+        "ask": "staff",
+        "clef": "bass"
+      }
+    }
+  ]
+}

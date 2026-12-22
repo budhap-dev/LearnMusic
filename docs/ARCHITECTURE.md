@@ -176,7 +176,7 @@ interface PianoVoicing {
   hand: 'left' | 'right';
   notes: string[];                // ["C4", "E4", "G4"]
   fingers: (1 | 2 | 3 | 4 | 5)[];
-  inversion: 0 | 1 | 2;
+  inversion: 0 | 1 | 2;            // a right hand may have all three; a left hand has one
   level: 1 | 2 | 3 | 4 | 5;
 }
 
