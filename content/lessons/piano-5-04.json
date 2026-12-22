@@ -1,0 +1,55 @@
+{
+  "id": "piano-5-04",
+  "instrument": "piano",
+  "stage": 5,
+  "title": "Play along with others",
+  "summary": "Listen, count, then join in.",
+  "teaches": ["technique:playing-along"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Find the beat first",
+      "text": "Press Play and keep your hands in your lap. Tap your foot, then count 1, 2, 3, 4 out loud.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "rhythm": "accents",
+        "bpm": 70
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Start with one chord a bar",
+      "text": "Come in on beat 1 and hold. Add more only when this feels easy.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "bpm": 70
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Listen while you play",
+      "text": "Play a little quieter than the sound you follow. If you cannot hear it, you are too loud.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "rhythm": "beats",
+        "bpm": 70
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Leave the click behind",
+      "text": "Untick \"Click on each beat\". Follow the piano alone, as you would with another player.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "beats"
+      }
+    }
+  ]
+}

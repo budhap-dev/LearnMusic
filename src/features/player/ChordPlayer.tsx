@@ -8,7 +8,7 @@ import { keysFor } from '../../music/piano.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { ChordScreen } from './ChordScreen.tsx';
 import { PlayerControls } from './PlayerControls.tsx';
-import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars, type RhythmId } from './rhythm.ts';
+import { brokenEvents, eventsFor, pickingEvents, rhythm, withCapo, withQuietBars, type RhythmId } from './rhythm.ts';
 
 interface Props {
   chords: string[];
@@ -39,17 +39,20 @@ export function ChordPlayer({
 }: Props) {
   const guitar = instrument === 'guitar';
   const track = useMemo<Track>(() => {
-    const bars = chords.map((chord, bar) => ({
-      notes: guitar
-        ? withCapo(shapeNotes(shapeOf(chord).frets), capo)
-        : hand === 'both'
-          ? [...voicingOf(chord, 'left').notes, ...voicingOf(chord, 'right', inversions[bar]).notes]
-          : voicingOf(chord, hand, inversions[bar]).notes,
-    }));
+    const bars = chords.map((chord, bar) =>
+      guitar
+        ? { notes: withCapo(shapeNotes(shapeOf(chord).frets), capo) }
+        : {
+            notes: voicingOf(chord, hand === 'left' ? 'left' : 'right', inversions[bar]).notes,
+            bass: hand === 'both' ? voicingOf(chord, 'left').notes[0] : undefined,
+          },
+    );
     const events =
       guitar && isPicking(rhythmId)
         ? pickingEvents(chords.map(shapeOf), rhythmId, beatsPerBar, capo)
-        : eventsFor(bars, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar);
+        : !guitar && rhythmId === 'broken'
+          ? brokenEvents(bars, beatsPerBar)
+          : eventsFor(bars, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar);
     return { instrument, beatsPerBar, events: withQuietBars(events, quietBars, beatsPerBar), quietBars };
   }, [instrument, guitar, chords, hand, inversions, rhythmId, beatsPerBar, capo, quietBars]);
   useTrack(track, bpm);

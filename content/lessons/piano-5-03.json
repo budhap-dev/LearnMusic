@@ -1,0 +1,56 @@
+{
+  "id": "piano-5-03",
+  "instrument": "piano",
+  "stage": 5,
+  "title": "Loud and soft",
+  "summary": "Use the touch of your fingers.",
+  "teaches": ["technique:dynamics"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Loud and soft",
+      "text": "Press faster for a louder sound and slower for a softer one. The keys go down just as far.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "rhythm": "accents",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Soft, loud, soft, loud",
+      "text": "Soft on 1 and 3, louder on 2 and 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "rhythm": "accents",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Loud on 1",
+      "text": "In three, the first beat is loud and the other two are soft.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "G", "C"],
+        "hand": "both",
+        "rhythm": "accents",
+        "beatsPerBar": 3,
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "A quiet verse, a loud chorus",
+      "text": "Play the verses softly and the choruses louder. The app stays the same, so this is all you.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "beats"
+      }
+    }
+  ]
+}

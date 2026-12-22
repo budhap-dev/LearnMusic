@@ -1,0 +1,56 @@
+{
+  "id": "piano-5-01",
+  "instrument": "piano",
+  "stage": 5,
+  "title": "Broken chords",
+  "summary": "A chord one note at a time.",
+  "teaches": ["technique:broken-chords"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One note at a time",
+      "text": "A broken chord plays its notes one after another: low, middle, high, middle.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Listen first",
+      "text": "Two notes on every beat. Each one rings on while the next plays.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "rhythm": "broken",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Change chords",
+      "text": "Keep your hand over all three keys, even when only one is playing.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "inversions": [0, 2, 1, 0],
+        "rhythm": "broken",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "With the bass",
+      "text": "The left hand plays once, on 1, and holds.",
+      "tip": "The sustain pedal makes this sound smooth. Change it with each chord.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "hand": "both",
+        "inversions": [0, 1, 2, 1],
+        "rhythm": "broken",
+        "bpm": 65
+      }
+    }
+  ]
+}
