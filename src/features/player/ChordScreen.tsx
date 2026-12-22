@@ -36,7 +36,14 @@ interface Props {
   bars: string[];
   rhythm: RhythmId;
   /** On piano, how to play a chord, the lowest and highest keys, and a note for the left hand. */
-  piano?: { handOf: (chord: string) => Hand; from: string; to: string; bassOf?: (chord: string) => string };
+  piano?: {
+    handOf: (chord: string) => Hand;
+    from: string;
+    to: string;
+    bassOf?: (chord: string) => string;
+    /** The left hand's finger, where a lesson gives one. */
+    bassFingerOf?: (chord: string) => number;
+  };
   /** A song has the whole screen. */
   page?: boolean;
   head?: ReactNode;
@@ -134,7 +141,7 @@ export function ChordScreen({ track, bars, rhythm, piano, page, head, parts, not
           const both = bass !== undefined && box.width >= 640;
           if (both) {
             marks.forEach((mark) => (mark.hand = 'right'));
-            marks.push({ note: bass, hand: 'left', active: sounding });
+            marks.push({ note: bass, finger: piano.bassFingerOf?.(chord), hand: 'left', active: sounding });
           }
           return (
             <Keys

@@ -41,8 +41,21 @@
       "stage": 3,
       "title": "First songs",
       "goal": "Play one whole song at 75% speed",
-      "lessons": [],
-      "check": ["I can play one whole song at 75% speed."]
+      "lessons": [
+        "piano-3-01",
+        "piano-3-02",
+        "piano-3-03",
+        "piano-3-04",
+        "piano-3-05",
+        "piano-3-06",
+        "piano-3-07",
+        "piano-3-08"
+      ],
+      "check": [
+        "I can play C, F and G with both hands together.",
+        "I can play Dm and Em with both hands.",
+        "I can play one whole song at 75% speed."
+      ]
     },
     {
       "stage": 4,

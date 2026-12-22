@@ -169,9 +169,11 @@ export function checkLessons({
         problems.push(`${where}: no shape for ${show.chord}`);
       }
       if (show.type === 'play-chords') {
+        const hands = show.hand === 'both' ? (['left', 'right'] as const) : [show.hand];
         for (const chord of show.chords) {
-          if (!hasChord(chord, show.hand)) problems.push(`${where}: no shape for ${chord}`);
+          if (!hands.every((hand) => hasChord(chord, hand))) problems.push(`${where}: no shape for ${chord}`);
         }
+        if (show.hand !== 'right' && instrument === 'guitar') problems.push(`${where}: only a piano has two hands`);
       }
       if ((show.type === 'play-chords' || show.type === 'play-song') && instrument === 'piano' && isPicking(show.rhythm)) {
         problems.push(`${where}: picking patterns are for guitar`);

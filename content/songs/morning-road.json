@@ -21,7 +21,7 @@
     "easyKey": "C major",
     "keyboardTranspose": -5,
     "rhythm": "beats",
-    "requires": ["chord:C", "chord:G", "chord:Am", "chord:F"]
+    "requires": ["chord:C", "chord:G", "chord:Am", "chord:F", "technique:song-map"]
   },
   "progressions": {
     "verse": ["G", "D", "Em", "C"],

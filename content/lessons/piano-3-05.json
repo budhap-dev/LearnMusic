@@ -1,0 +1,56 @@
+{
+  "id": "piano-3-05",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "Count three beats",
+  "summary": "Some songs count to three.",
+  "teaches": ["technique:three-beats"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "One, two, three",
+      "text": "Some songs count 1, 2, 3 and start again. Beat 1 is the strongest.",
+      "tip": "Say the numbers out loud, and lean on 1.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C"],
+        "beatsPerBar": 3,
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Chords in threes",
+      "text": "Play on 1, and hold for 2 and 3.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "beatsPerBar": 3,
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Amazing Grace, right hand",
+      "text": "It starts on beat 3, before the first full bar. Count 1, 2, then play.",
+      "show": {
+        "type": "play-tune",
+        "tune": "amazing-grace",
+        "bars": [1, 4],
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Amazing Grace, both hands",
+      "text": "The left hand plays one note a bar: G, C or D.",
+      "show": {
+        "type": "play-tune",
+        "tune": "amazing-grace",
+        "hands": "both",
+        "bpm": 60
+      }
+    }
+  ]
+}

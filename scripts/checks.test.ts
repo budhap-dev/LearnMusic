@@ -149,6 +149,12 @@ describe('checkLessons', () => {
       withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),
     ).toHaveLength(1);
   });
+
+  it('lets only a piano play chords with two hands', () => {
+    const both = { type: 'play-chords' as const, chords: ['C'], rhythm: 'hold' as const, quietBars: [], beatsPerBar: 4 as const, capo: 0, bpm: 60 };
+    expect(withStep({ ...both, hand: 'both' })[0]).toContain('two hands');
+    expect(withStep({ ...both, hand: 'right' })).toEqual([]);
+  });
 });
 
 describe('checkSong', () => {

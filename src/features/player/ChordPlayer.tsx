@@ -11,7 +11,8 @@ import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars, type RhythmI
 
 interface Props {
   chords: string[];
-  hand: 'left' | 'right';
+  /** On piano. `both` is the chord in the right hand and its bass note in the left. */
+  hand: 'left' | 'right' | 'both';
   bpm: number;
   instrument: Instrument;
   rhythm: RhythmId;
@@ -35,7 +36,11 @@ export function ChordPlayer({
   const guitar = instrument === 'guitar';
   const track = useMemo<Track>(() => {
     const bars = chords.map((chord) => ({
-      notes: guitar ? withCapo(shapeNotes(shapeOf(chord).frets), capo) : voicingOf(chord, hand).notes,
+      notes: guitar
+        ? withCapo(shapeNotes(shapeOf(chord).frets), capo)
+        : hand === 'both'
+          ? [...voicingOf(chord, 'left').notes, ...voicingOf(chord, 'right').notes]
+          : voicingOf(chord, hand).notes,
     }));
     const events =
       guitar && isPicking(rhythmId)
@@ -51,7 +56,17 @@ export function ChordPlayer({
       track={track}
       bars={chords}
       rhythm={rhythmId}
-      piano={guitar ? undefined : { handOf: (chord) => voicingOf(chord, hand), from: from, to: to }}
+      piano={
+        guitar
+          ? undefined
+          : {
+              handOf: (chord) => voicingOf(chord, hand === 'left' ? 'left' : 'right'),
+              from,
+              to,
+              bassOf: hand === 'both' ? (chord) => voicingOf(chord, 'left').notes[0]! : undefined,
+              bassFingerOf: (chord) => voicingOf(chord, 'left').fingers[0]!,
+            }
+      }
       note={
         quietBars.length > 0
           ? ({ bar, playing }) =>
