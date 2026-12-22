@@ -210,6 +210,21 @@ describe('checkSong', () => {
     expect(checkSong({ ...ours, piano: { ...chart.piano, rhythm: 'pick' } }, [])[0]).toContain('for guitar');
   });
 
+  it('keeps a piano melody from middle C up', () => {
+    const score = {
+      ...chart,
+      kind: 'full-score' as const,
+      score: 'test',
+      guitar: undefined,
+      piano: { stage: 1 as const, requires: ['technique:five-finger-position'] },
+    };
+    const fingered = { ...tune, notes: tune.notes.map((note) => ({ ...note, pianoFinger: 1 })) };
+    expect(checkSong(score, [fingered])).toEqual([]);
+    const low = { ...fingered, notes: fingered.notes.map((note) => ({ ...note, note: 'B3' })) };
+    expect(checkSong(score, [low])[0]).toContain('below middle C');
+    expect(checkSong(score, [{ ...low, pianoOctave: 1 }])).toEqual([]);
+  });
+
   it('does not let an unfinished song be verified', () => {
     expect(checkSong({ ...chart, status: 'verified' }, [])).toHaveLength(4);
     expect(checkSong({ ...chart, toVerify: [] }, [])).toHaveLength(1);

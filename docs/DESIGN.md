@@ -177,7 +177,7 @@ The meter is on the lane and the strings are on the neck below it, as in a song.
 - **A song has the whole screen.** The neck or the keys take the height that is left, so nothing from the title to Play needs scrolling. What to learn first and what nobody has checked come after it. "Not checked yet" beside the title leads there.
 - **The chord** is 120 px, 196 px on a computer and up to 100 px on a phone held sideways. A long name is smaller, so that nothing below it moves when the chord changes.
 - **The neck** shows four frets upright on a phone, and five sideways from 640 px wide or on a phone held sideways. `useBox` measures the space, and the picture is drawn to fill it.
-- **The keys** show the right hand. From 640 px wide the left hand's key is there too, marked `L`. Below that, its name is in words.
+- **The keys** show the right hand. From 640 px wide the left hand's key is there too, marked `L`. Below that, its name is in words. A melody for both hands works the same way, with the left hand's note and finger in a line under the keys. The lit key shows the finger for that moment, as a key can be played with another finger later on.
 - **Song parts** are as wide as their number of bars, and the current one fills as it plays. Pressing one repeats it, and pressing it again goes back to the whole song. A song with no confirmed parts has no strip.
 - **With capo** is a switch under the next chord, with the fret beside it. On a computer it is one of the buttons beside the chord. Shapes too far apart for one picture, such as E and C#m, are shown one after the other, with no slide.
 - **Set up** holds every other choice. From 1024 px wide the rhythm, drums, capo and key are also beside the chord.

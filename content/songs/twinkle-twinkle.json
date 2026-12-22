@@ -4,11 +4,12 @@
   "artist": "Traditional French",
   "kind": "full-score",
   "status": "draft",
-  "toVerify": ["played through by a person on guitar"],
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
   "key": "G major",
   "timeSignature": "4/4",
   "bpm": 80,
   "score": "twinkle-twinkle",
   "guitar": { "stage": 3, "requires": ["notes:guitar-strings-1-2", "notes:guitar-strings-3-4"] },
+  "piano": { "stage": 3, "requires": ["technique:five-finger-position", "technique:hands-together"] },
   "links": { "recording": null, "sheetMusic": null }
 }

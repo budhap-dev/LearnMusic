@@ -72,6 +72,7 @@ A song of our own may also have a rhythm to start with: `"rhythm"` inside `guita
 - `npm run content` checks that the capo, keys, shapes and chords all agree.
 - The schema has no `lyrics` or `melody` field for `chord-chart`, so the build fails if one is added.
 - Full scores have `score`, the id of a melody in `content/tunes/`, which records its source. In a tune, a `note` of `null` is a rest. Use rests to fill the first bar when a tune starts before beat 1. Every length must be one that can be written as a single note. There are no tied notes, so a note cannot cross a bar line.
+- A tune's notes are where a guitar sounds them. If that is below middle C, set `pianoOctave` to 1, so that a piano plays the melody an octave higher, on the treble staff. The build checks this for every song with a piano part.
 - A tune may have `left`, the piano's left hand: our own simple part, with a finger for every note, between C2 and C4. It must fill exactly as many bars as the melody. The score page starts with the right hand alone until the student has finished a lesson that teaches `technique:hands-together`. A lesson plays the hands it names in `hands`.
 
 ### Status

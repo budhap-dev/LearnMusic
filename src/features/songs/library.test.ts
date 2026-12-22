@@ -120,7 +120,8 @@ describe('grouped', () => {
   it('follows the finished piano lessons, and not the guitar ones', () => {
     const guitarOnly = after('piano', Object.keys(lessons).filter((id) => id.startsWith('guitar-')));
     expect(guitarOnly.ready).toBeUndefined();
-    expect(guitarOnly.close).toEqual(['ode-to-joy']);
+    // Twinkle also needs both hands together on piano.
+    expect(guitarOnly.close).toEqual(['ode-to-joy', 'twinkle-twinkle']);
 
     const three = after('piano', ['piano-1-05', 'piano-2-01', 'piano-2-02', 'piano-2-03']);
     expect(three.ready).toEqual(['ode-to-joy', 'yellow']);

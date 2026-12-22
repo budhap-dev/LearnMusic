@@ -51,6 +51,21 @@ test('on piano, the left hand is on a bass staff and can be played with the righ
       .locator('.score .now')
       .evaluateAll((all) => new Set(all.flatMap((element) => [...element.classList].filter((name) => /^b\d+$/.test(name)))).size);
   await expect.poll(litBeats, { timeout: 12_000, intervals: [50] }).toBe(2);
+  // A phone has no room for the keys of both hands, so the left hand's note is in words.
+  const inWords = page.locator('p', { hasText: /^Left hand C\s*finger 5$/ });
+  if ((page.viewportSize()?.width ?? 0) < 640) await expect(inWords).toBeVisible();
+  else await expect(inWords).toHaveCount(0);
+});
+
+test('a melody below middle C on guitar is an octave higher on piano', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('learnmusic:preferences', '{"instrument":"piano"}'));
+  await page.goto('/songs/twinkle-twinkle');
+  await ready(page);
+  const keys = page.getByRole('img', { name: 'Which key and finger to use for each note' });
+  await expect(keys).toBeVisible();
+  // Twinkle starts on G below middle C on guitar, and on the G above it on piano.
+  await expect(page.locator('select', { hasText: 'Both hands' })).toBeVisible();
+  await expect(score(page)).toHaveAccessibleName(/^Notes in order: G, G, D, D, E, E, D/);
 });
 
 // Long scores are drawn in pieces, so the end is worth checking as well as the start.

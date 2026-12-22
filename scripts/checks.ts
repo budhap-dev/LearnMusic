@@ -14,6 +14,7 @@ import {
   shapesWithCapo,
   transposeKey,
 } from '../src/music/chords.ts';
+import { forPiano } from '../src/features/player/melody.ts';
 import { writtenLength } from '../src/features/score/tex.ts';
 import { noteAt, shapeName, shapeNotes } from '../src/music/guitar.ts';
 import { chroma, midi } from '../src/music/notes.ts';
@@ -257,6 +258,10 @@ export function checkSong(song: Song, tunes: Tune[]): string[] {
     }
     if (song.guitar && !notes.every((note) => note.guitar)) say('the tune has no guitar fingering');
     if (song.piano && !notes.every((note) => note.pianoFinger)) say('the tune has no piano fingering');
+    // The right hand plays from middle C up, on the treble staff.
+    if (song.piano && forPiano(tune).notes.some(({ note }) => note !== null && midi(note) < midi('C4'))) {
+      say('the melody is below middle C on piano. Set pianoOctave');
+    }
     if (Number(song.timeSignature[0]) !== tune.beatsPerBar) say('the time signature does not match the tune');
     return problems;
   }

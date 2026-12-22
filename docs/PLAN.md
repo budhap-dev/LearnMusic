@@ -51,7 +51,7 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 10. Full score player** (`feat/full-score-player`)
   Notation with guitar tab, drawn by alphaTab and moved by our own clock. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Piano showed the right hand only until PR 41 added the left.
 - [x] **PR 11. First five full scores** (`content/first-full-scores`)
-  Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday. The last four have a guitar part only. All are drafts until the owner has played them through.
+  Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday. The last four had a guitar part only until PR 42. All are drafts until the owner has played them through.
 
 ## Phase 3: Learning paths
 
@@ -87,8 +87,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 - [x] **PR 41. Left hand in full scores** (`feat/piano-left-hand`)
   A tune can have a left hand, drawn on a bass staff. On piano the student plays the right hand, the left or both, and the keys mark each hand. *Ode to Joy* gets a left hand of our own, one low note a bar.
   *Done when:* both hands sound together, each note ends at its own time, and the written music lights the notes of the hands being played.
-- [ ] **PR 42. Piano parts for four scores** (`content/piano-scores`)
-  Right-hand fingers and a simple left hand for *Twinkle Twinkle Little Star*, *Amazing Grace*, *Greensleeves* and *Happy Birthday*. They stay drafts until the owner has played them.
+- [x] **PR 42. Piano parts for four scores** (`content/piano-scores`)
+  Right-hand fingers and a simple left hand for *Twinkle Twinkle Little Star*, *Amazing Grace*, *Greensleeves* and *Happy Birthday*, an octave higher than on guitar. They stay drafts until the owner has played them. Three are ready at piano stage 3 and *Greensleeves* at stage 4, after the lessons that teach hands together, counting three beats and the bass staff.
 - [ ] **PR 43. Piano stage 3** (`content/piano-stage-3`)
   Hands together, simple left-hand patterns, Dm and Em, the transpose button, a song map and a first whole song.
 - [ ] **PR 44. Piano stage 4** (`content/piano-stage-4`)
