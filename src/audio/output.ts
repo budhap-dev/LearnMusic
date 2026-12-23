@@ -8,7 +8,8 @@ import type { TrackEvent } from './track.ts';
 
 /** Undefined until the first tap that makes a sound. */
 export let output: AudioContext;
-let ringing: GainNode[] = [];
+/** What is sounding now, with the hand that plays it when a piano plays with both. */
+let ringing: { gain: GainNode; hand?: 'left' | 'right' }[] = [];
 const buffers = new Map<string, AudioBuffer>();
 
 /** Browsers allow sound only after a tap or key press, so call this from one. */
@@ -75,15 +76,21 @@ function playNotes(
   );
 }
 
-/** Fades everything that is ringing. */
-export function hush(time: number) {
-  ringing.forEach((gain) => fade(gain, time));
-  ringing = [];
+/** Fades everything that is ringing, or only what one hand plays. */
+export function hush(time: number, hand?: 'left' | 'right') {
+  const stopping = ringing.filter((item) => !hand || item.hand === hand);
+  stopping.forEach(({ gain }) => fade(gain, time));
+  ringing = ringing.filter((item) => !stopping.includes(item));
 }
 
 /** Plays notes, and keeps them so that `hush` can stop them. */
-export function ring(instrument: Instrument, event: Parameters<typeof playNotes>[1], time: number, into: AudioNode) {
-  ringing.push(...playNotes(instrument, event, time, into));
+export function ring(
+  instrument: Instrument,
+  event: Parameters<typeof playNotes>[1] & Pick<TrackEvent, 'hand'>,
+  time: number,
+  into: AudioNode,
+) {
+  ringing.push(...playNotes(instrument, event, time, into).map((gain) => ({ gain, hand: event.hand })));
 }
 
 /** Plays notes straight away, outside any track. Call it from a tap or key press. */
@@ -104,12 +111,12 @@ export function pluck(note: string) {
   const before = plucked.get(note);
   if (before) {
     fade(before, time);
-    ringing = ringing.filter((gain) => gain !== before);
+    ringing = ringing.filter(({ gain }) => gain !== before);
   }
   // Quiet enough for six strings at once.
   const gain = play(noteBuffer('guitar', note), time, 0.28, output.destination);
   plucked.set(note, gain);
-  ringing.push(gain);
+  ringing.push({ gain });
 }
 
 /** How long the sound of an instrument lasts, in seconds, before it fades. */
@@ -131,7 +138,7 @@ export function playSample(instrument: Instrument) {
     hush(time);
     const gain = play(sound, time, 0.4, output.destination);
     fade(gain, time + SHORT);
-    ringing.push(gain);
+    ringing.push({ gain });
   } catch {
     // No sound on this device.
   }

@@ -82,20 +82,42 @@ export function checkUnique(names: string[], what: string): string[] {
   return repeated.map((name) => `${what} "${name}" appears twice`);
 }
 
-export function checkTune({ id, notes, beatsPerBar }: Tune): string[] {
+/** Checks that notes fill whole bars and never cross a bar line. */
+function checkBars(notes: { length: number }[], beatsPerBar: number, what: string): string[] {
   const problems: string[] = [];
   let beat = 0;
-  notes.forEach(({ note, length, guitar }, index) => {
+  notes.forEach(({ length }, index) => {
+    const bar = Math.floor(beat / beatsPerBar);
+    beat += length;
+    if (beat > (bar + 1) * beatsPerBar) problems.push(`${what} ${index + 1} crosses a bar line`);
+  });
+  if (beat % beatsPerBar !== 0) problems.push(`${what}: the last bar is not full`);
+  return problems;
+}
+
+const beatsOf = (notes: { length: number }[]) => notes.reduce((sum, { length }) => sum + length, 0);
+
+export function checkTune({ id, notes, beatsPerBar, left }: Tune): string[] {
+  const problems: string[] = [];
+  notes.forEach(({ note, guitar }, index) => {
     if (guitar && note && midi(noteAt(guitar.string, guitar.fret)) !== midi(note)) {
       problems.push(
         `${id}: note ${index + 1} is ${note}, but string ${guitar.string} fret ${guitar.fret} sounds ${noteAt(guitar.string, guitar.fret)}`,
       );
     }
-    const bar = Math.floor(beat / beatsPerBar);
-    beat += length;
-    if (beat > (bar + 1) * beatsPerBar) problems.push(`${id}: note ${index + 1} crosses a bar line`);
   });
-  if (beat % beatsPerBar !== 0) problems.push(`${id}: the last bar is not full`);
+  problems.push(...checkBars(notes, beatsPerBar, `${id}: note`));
+  if (left) {
+    problems.push(...checkBars(left, beatsPerBar, `${id}: left-hand note`));
+    if (beatsOf(left) !== beatsOf(notes)) problems.push(`${id}: the left hand is not as long as the right`);
+    left.forEach(({ note, finger }, index) => {
+      if (note && !finger) problems.push(`${id}: left-hand note ${index + 1} needs a finger`);
+      // The bass staff, from two octaves below middle C to the C above it.
+      if (note && (midi(note) < midi('C2') || midi(note) > midi('C4'))) {
+        problems.push(`${id}: left-hand note ${index + 1} is too far from middle C`);
+      }
+    });
+  }
   return problems;
 }
 
@@ -185,6 +207,9 @@ export function checkLessons({
           note.note === null || (instrument === 'guitar' ? note.guitar : note.pianoFinger),
         );
         if (!playable) problems.push(`${where}: ${tune.title} has no ${instrument} fingering`);
+        if (show.hands !== 'right' && (instrument === 'guitar' || !tune.left)) {
+          problems.push(`${where}: ${tune.title} has no left hand`);
+        }
       }
     });
   }
@@ -227,7 +252,7 @@ export function checkSong(song: Song, tunes: Tune[]): string[] {
     }
     if (!song.guitar && !song.piano) say('needs at least one instrument');
     const notes = tune.notes.filter(({ note }) => note !== null);
-    for (const length of new Set(tune.notes.map((note) => note.length))) {
+    for (const length of new Set([...tune.notes, ...(tune.left ?? [])].map((note) => note.length))) {
       if (!writtenLength(length, song.timeSignature)) say(`a length of ${length} beats cannot be written as one note`);
     }
     if (song.guitar && !notes.every((note) => note.guitar)) say('the tune has no guitar fingering');

@@ -111,7 +111,7 @@ function schedule(next: Track) {
   for (const event of next.events) {
     transport.schedule((time) => {
       if (!bus) return;
-      if (!event.ring) hush(time);
+      if (!event.ring) hush(time, event.hand);
       ring(next.instrument, event, time, bus);
     }, ticks(event.beat + countIn));
   }

@@ -122,6 +122,8 @@ VexFlow is smaller, at 184 kB compressed before its font, but leaves line layout
 
 How it is built, in `src/features/score/`: `tex.ts` turns a tune into alphaTex, `engrave.ts` is the only file that loads alphaTab, and `ScoreStrip.tsx` slides the drawing and lights the current note. If the library cannot be loaded, the lane shows the notes instead.
 
+On piano, a tune with a `left` part is drawn on two staves, with the left hand on the bass staff. The student plays the right hand, the left or both, and the light follows the staves of the hands being played. Each piano event names its hand, so a new note stops only the last note of the same hand and a long note in the other hand rings on.
+
 Not tried yet: a real phone.
 
 ## Listening to the student

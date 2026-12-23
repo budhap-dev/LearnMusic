@@ -114,6 +114,8 @@ export const visual = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('play-tune'),
     tune: z.string(),
+    /** On piano, the hand or hands to play. `left` and `both` need the tune's left hand. */
+    hands: z.literal(['right', 'left', 'both']).default('right'),
     /** First and last bar, counted from 1. */
     bars: z.tuple([z.int().min(1), z.int().min(1)]).optional(),
     bpm: z.int().min(30).max(160),
@@ -204,6 +206,19 @@ export const tune = z.strictObject({
       }),
     )
     .min(1),
+  /** The piano's left hand, on the bass staff, as long as the notes above. Our own arrangement. */
+  left: z
+    .array(
+      z.strictObject({
+        /** null is a rest. */
+        note: noteName.nullable(),
+        /** In beats. */
+        length: z.number().positive(),
+        finger: z.int().min(1).max(5).optional(),
+      }),
+    )
+    .min(1)
+    .optional(),
 });
 
 export type Visual = z.infer<typeof visual>;

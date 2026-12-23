@@ -12,6 +12,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 **Guitar first, from 19 December 2026:** the owner wants the guitar side nearly finished before more piano work. New piano lessons and piano parts wait.
 
+**Piano again, from 22 December 2026:** the owner asked for the piano work. PR 25 is split into PRs 41 to 45, built in that order.
+
 ## Phase 0: Foundations
 
 - [x] **PR 1. Project setup** (`chore/project-setup`)
@@ -47,7 +49,7 @@ Each item below is one pull request. Work from top to bottom, because later item
   All three are in the app as drafts, as a practice loop of the main chords.
   *Done when:* the owner has played each one against the recording and marked it `verified`.
 - [x] **PR 10. Full score player** (`feat/full-score-player`)
-  Notation with guitar tab, drawn by alphaTab and moved by our own clock. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Piano shows the right hand only. The left hand comes with the next piano work.
+  Notation with guitar tab, drawn by alphaTab and moved by our own clock. The trial is in [ARCHITECTURE.md](ARCHITECTURE.md#full-scores). Piano showed the right hand only until PR 41 added the left.
 - [x] **PR 11. First five full scores** (`content/first-full-scores`)
   Ode to Joy, Twinkle Twinkle Little Star, Amazing Grace, Greensleeves, Happy Birthday. The last four have a guitar part only. All are drafts until the owner has played them through.
 
@@ -80,8 +82,19 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 - [x] **PR 17. Guitar stage 4** (`content/guitar-stage-4`)
 - [x] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
-- [ ] **PR 25. Piano stages 3 to 5** (`content/piano-stages-3-5`)
-  Waits until the owner is ready to go back to piano. Includes the left hand in full scores, and piano parts for the four scores that have none.
+- [ ] **PR 25. Piano stages 3 to 5**
+  Split into PRs 41 to 45 on 22 December 2026. Ticked when they are all done.
+- [x] **PR 41. Left hand in full scores** (`feat/piano-left-hand`)
+  A tune can have a left hand, drawn on a bass staff. On piano the student plays the right hand, the left or both, and the keys mark each hand. *Ode to Joy* gets a left hand of our own, one low note a bar.
+  *Done when:* both hands sound together, each note ends at its own time, and the written music lights the notes of the hands being played.
+- [ ] **PR 42. Piano parts for four scores** (`content/piano-scores`)
+  Right-hand fingers and a simple left hand for *Twinkle Twinkle Little Star*, *Amazing Grace*, *Greensleeves* and *Happy Birthday*. They stay drafts until the owner has played them.
+- [ ] **PR 43. Piano stage 3** (`content/piano-stage-3`)
+  Hands together, simple left-hand patterns, Dm and Em, the transpose button, a song map and a first whole song.
+- [ ] **PR 44. Piano stage 4** (`content/piano-stage-4`)
+  Inversions, smooth changes, D, A, E and Bm, the sustain pedal and the bass staff.
+- [ ] **PR 45. Piano stage 5** (`content/piano-stage-5`)
+  Broken chords, rhythm patterns, dynamics, playing along and a set of three songs.
 - [x] **PR 19. Play along with a recording** (`feat/play-along`)
   Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time. The speed of the three songs is not confirmed yet, so the student taps it first. This also helps the owner to check them for PR 9.
 - [x] **PR 20. Import your own files** (`feat/import`)

@@ -1,7 +1,7 @@
 import type { Tune } from '../../../content/schema.ts';
 
 /** The notes of some bars, without the rests, with the beat each one starts on. */
-export function cut({ notes, beatsPerBar }: Tune, bars?: [number, number]) {
+function cutNotes<N extends { note: string | null; length: number }>(notes: N[], beatsPerBar: number, bars?: [number, number]) {
   const from = bars ? (bars[0] - 1) * beatsPerBar : 0;
   const to = bars ? bars[1] * beatsPerBar : Infinity;
   const close = 1e-4; // Triplets do not add up exactly.
@@ -15,4 +15,17 @@ export function cut({ notes, beatsPerBar }: Tune, bars?: [number, number]) {
   });
 }
 
+/** The tune's melody, which the right hand plays on piano. */
+export const cut = ({ notes, beatsPerBar }: Tune, bars?: [number, number]) => cutNotes(notes, beatsPerBar, bars);
+
+/** The piano's left hand, or nothing if the tune has none. */
+export const cutLeft = ({ left, beatsPerBar }: Tune, bars?: [number, number]) =>
+  left ? cutNotes(left, beatsPerBar, bars) : [];
+
 export type MelodyNote = ReturnType<typeof cut>[number];
+export type LeftNote = ReturnType<typeof cutLeft>[number];
+
+export type Hands = 'right' | 'left' | 'both';
+
+/** The hands a tune can be played with on piano, best first. */
+export const handsOf = (tune: Tune): Hands[] => (tune.left ? ['both', 'right', 'left'] : ['right']);

@@ -9,7 +9,7 @@ import { midi, noteFromMidi, pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { ScoreStrip } from '../score/ScoreStrip.tsx';
-import { cut } from './melody.ts';
+import { cut, cutLeft, type Hands } from './melody.ts';
 import { PlayerControls } from './PlayerControls.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
 import { filled, Stage } from './Stage.tsx';
@@ -19,6 +19,8 @@ interface Props {
   bars?: [number, number];
   bpm: number;
   instrument: Instrument;
+  /** On piano, the hand or hands to play. The tune must have a left hand for `left` and `both`. */
+  hands?: Hands;
   /** Shows the written music in place of the lane. */
   score?: { songKey: string; timeSignature: string };
   /**
@@ -35,18 +37,27 @@ const distinct = <T,>(items: T[], key: (item: T) => unknown) =>
   items.filter((item, i) => items.findIndex((other) => key(other) === key(item)) === i);
 
 /** A melody to play along with: what comes next, and where to put your fingers now. */
-export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, controls }: Props) {
+export function TunePlayer({ tune, bars, bpm, instrument, hands = 'right', score, waitingOn, controls }: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
-  const notes = useMemo(() => cut(tune, bars), [tune, bars]);
-  const track = useMemo<Track>(
-    () => ({
+  const piano = instrument === 'piano';
+  const melody = useMemo(() => cut(tune, bars), [tune, bars]);
+  const bass = useMemo(() => (piano && hands !== 'right' ? cutLeft(tune, bars) : []), [piano, hands, tune, bars]);
+  // The notes that the lane names, and that the student follows: the left hand's when it plays alone.
+  const notes = bass.length > 0 && hands === 'left' ? bass : melody;
+  const both = bass.length > 0 && hands === 'both';
+  const track = useMemo<Track>(() => {
+    const events = (list: { beat: number; length: number; note: string }[], hand?: 'left' | 'right') =>
+      list.map(({ beat, length, note }) => ({ beat, length, notes: [note], hand }));
+    return {
       instrument,
       beatsPerBar: tune.beatsPerBar,
-      events: notes.map(({ beat, length, note }) => ({ beat, length, notes: [note] })),
-    }),
-    [instrument, tune, notes],
-  );
+      // Each hand stops only its own notes, so that a long one in the other hand rings on.
+      events: both
+        ? [...events(melody, 'right'), ...events(bass, 'left')].sort((a, b) => a.beat - b.beat)
+        : events(notes),
+    };
+  }, [instrument, tune, notes, melody, bass, both]);
   useTrack(track, bpm);
 
   // With reduced motion the picture steps from half-beat to half-beat.
@@ -54,13 +65,15 @@ export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, cont
   const beat = waitingOn === undefined ? clock : (notes[waitingOn]?.beat ?? null);
   const index = beat === null ? -1 : eventAt(notes, beat);
   const now = notes[index];
+  const nowPlace = now && 'guitar' in now ? now.guitar : undefined;
+  const nowLow = both && beat !== null ? bass[eventAt(bass, beat)] : undefined;
 
   // As few keys and frets as the notes need, so that each one is large.
-  const pitches = notes.map(({ note }) => midi(note));
+  const pitches = [...notes, ...(both ? bass : [])].map(({ note }) => midi(note));
   const low = Math.min(midi('C4'), Math.floor(Math.min(...pitches) / 12) * 12);
   const high = Math.max(...pitches);
   const top = high <= midi('G4') ? 'G4' : noteFromMidi(Math.ceil(high / 12) * 12);
-  const frets = Math.max(4, ...notes.map(({ guitar }) => guitar?.fret ?? 0));
+  const frets = Math.max(4, ...melody.map(({ guitar }) => guitar?.fret ?? 0));
 
   const description = `Notes in order: ${notes.map(({ note }) => pitchClass(note)).join(', ')}`;
   const lane = (
@@ -81,6 +94,7 @@ export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, cont
           tune={tune}
           bars={bars}
           instrument={instrument}
+          hands={piano ? hands : undefined}
           beat={beat}
           description={description}
           fallback={lane}
@@ -97,11 +111,11 @@ export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, cont
               breadth={box.height}
               description="Where to put your fingers for each note"
               notes={distinct(
-                notes.flatMap(({ guitar }) => (guitar ? [guitar] : [])),
+                melody.flatMap(({ guitar }) => (guitar ? [guitar] : [])),
                 ({ string, fret }) => `${string}-${fret}`,
               ).map((place) => ({
                 ...place,
-                active: now?.guitar?.string === place.string && now.guitar.fret === place.fret,
+                active: nowPlace?.string === place.string && nowPlace.fret === place.fret,
               }))}
               className={filled}
             />
@@ -111,11 +125,20 @@ export function TunePlayer({ tune, bars, bpm, instrument, score, waitingOn, cont
               to={top}
               box={box}
               description="Which key and finger to use for each note"
-              marks={distinct(notes, ({ note }) => note).map(({ note, pianoFinger }) => ({
-                note,
-                finger: pianoFinger,
-                active: now?.note === note,
-              }))}
+              marks={[
+                ...(notes === bass ? [] : distinct(melody, ({ note }) => note)).map(({ note, pianoFinger }) => ({
+                  note,
+                  finger: pianoFinger,
+                  hand: both ? ('right' as const) : undefined,
+                  active: now?.note === note,
+                })),
+                ...distinct(bass, ({ note }) => note).map(({ note, finger }) => ({
+                  note,
+                  finger,
+                  hand: 'left' as const,
+                  active: (both ? nowLow : now)?.note === note,
+                })),
+              ]}
               className={filled}
             />
           )

@@ -33,6 +33,26 @@ test('a few bars can be practised on their own', async ({ page }) => {
   await expect.poll(() => lit(page), { timeout: 12_000, intervals: [50] }).toContain('0');
 });
 
+test('on piano, the left hand is on a bass staff and can be played with the right', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('learnmusic:preferences', '{"instrument":"piano"}'));
+  await page.goto('/songs/ode-to-joy');
+  await ready(page);
+  const hands = page.getByRole('combobox', { name: 'Hands' });
+  // Before hands together is learned, the right hand starts alone.
+  await expect(hands).toHaveValue('right');
+  await hands.selectOption({ label: 'Left hand' });
+  await expect(score(page)).toHaveAccessibleName('Notes in order: C, G, C, G, C, G, C, G, C');
+  await hands.selectOption({ label: 'Both hands' });
+  await ready(page);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  // The first beat lights a note in each hand: the right hand's E and the left hand's C.
+  const litBeats = () =>
+    page
+      .locator('.score .now')
+      .evaluateAll((all) => new Set(all.flatMap((element) => [...element.classList].filter((name) => /^b\d+$/.test(name)))).size);
+  await expect.poll(litBeats, { timeout: 12_000, intervals: [50] }).toBe(2);
+});
+
 // Long scores are drawn in pieces, so the end is worth checking as well as the start.
 for (const id of ['twinkle-twinkle', 'happy-birthday', 'amazing-grace', 'greensleeves']) {
   test(`the last bars of ${id} can be played`, async ({ page }) => {

@@ -3,7 +3,7 @@
   "title": "Ode to Joy",
   "rights": {
     "basis": "public-domain",
-    "source": "Ludwig van Beethoven (1770-1827), Symphony No. 9, fourth movement, 1824. First eight bars of the theme, moved from D major to C major for beginners. Our own arrangement."
+    "source": "Ludwig van Beethoven (1770-1827), Symphony No. 9, fourth movement, 1824. First eight bars of the theme, moved from D major to C major for beginners. Our own arrangement, with a left hand of one low note a bar."
   },
   "beatsPerBar": 4,
   "notes": [
@@ -142,5 +142,16 @@
       "guitar": { "string": 2, "fret": 1, "finger": 1 },
       "pianoFinger": 1
     }
+  ],
+  "left": [
+    { "note": "C3", "length": 4, "finger": 5 },
+    { "note": "G3", "length": 4, "finger": 1 },
+    { "note": "C3", "length": 4, "finger": 5 },
+    { "note": "G3", "length": 4, "finger": 1 },
+    { "note": "C3", "length": 4, "finger": 5 },
+    { "note": "G3", "length": 4, "finger": 1 },
+    { "note": "C3", "length": 4, "finger": 5 },
+    { "note": "G3", "length": 2, "finger": 1 },
+    { "note": "C3", "length": 2, "finger": 5 }
   ]
 }
