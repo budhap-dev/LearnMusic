@@ -1,0 +1,61 @@
+{
+  "id": "piano-4-01",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "Inversions",
+  "summary": "The same chord in another order.",
+  "teaches": ["technique:inversions"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Same notes, new order",
+      "text": "C is C, E and G. An inversion plays the same three notes in another order, so it is still C.",
+      "show": {
+        "type": "chord",
+        "chord": "C"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "First inversion",
+      "text": "Move C to the top: E, G and C. Use fingers 1, 2 and 5.",
+      "show": {
+        "type": "chord",
+        "chord": "C",
+        "inversion": 1
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Second inversion",
+      "text": "Move E to the top as well: G, C and E. Use fingers 1, 3 and 5.",
+      "show": {
+        "type": "chord",
+        "chord": "C",
+        "inversion": 2
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Up through C",
+      "text": "A new inversion each bar. Listen: it still sounds like C.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C", "C"],
+        "inversions": [0, 1, 2],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Up and back",
+      "text": "Keep the shape of each one in your hand before you press.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "C", "C", "C"],
+        "inversions": [0, 1, 2, 1],
+        "bpm": 55
+      }
+    }
+  ]
+}

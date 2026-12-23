@@ -1,0 +1,65 @@
+{
+  "id": "piano-4-02",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "Smooth changes",
+  "summary": "Move your hand as little as you can.",
+  "teaches": ["technique:smooth-changes"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "F, near to C",
+      "text": "Instead of jumping up to F, keep your thumb on C: C, F and A. Two fingers move, one key each.",
+      "show": {
+        "type": "chord",
+        "chord": "F",
+        "inversion": 2
+      }
+    },
+    {
+      "phase": "see",
+      "title": "G, near to C",
+      "text": "B, D and G. Your thumb goes down one key, to B.",
+      "show": {
+        "type": "chord",
+        "chord": "G",
+        "inversion": 1
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "C, F, G and C",
+      "text": "Your hand hardly moves. That is the point.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "inversions": [0, 2, 1, 0],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "With the bass note",
+      "text": "The left hand still jumps from C to F to G. The right hand stays put.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "inversions": [0, 2, 1, 0],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Add Am",
+      "text": "Am is C, E and A here, so your thumb stays on C.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "F", "G"],
+        "hand": "both",
+        "inversions": [0, 1, 2, 1],
+        "bpm": 60
+      }
+    }
+  ]
+}

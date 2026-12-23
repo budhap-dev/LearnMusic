@@ -1,0 +1,59 @@
+{
+  "id": "piano-4-04",
+  "instrument": "piano",
+  "stage": 4,
+  "title": "E and Bm",
+  "summary": "Two more chords with black keys.",
+  "teaches": ["chord:E", "chord:Bm"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "E major",
+      "text": "E, G sharp and B. Again, the middle note is on a black key.",
+      "show": {
+        "type": "chord",
+        "chord": "E"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From Em to E",
+      "text": "Your middle finger goes up one key, to G sharp.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["Em", "E"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "see",
+      "title": "B minor",
+      "text": "B, D and F sharp. Now the black key is on top, under finger 5.",
+      "show": {
+        "type": "chord",
+        "chord": "Bm"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From D to Bm",
+      "text": "Move your whole hand up, so that your thumb is on B, the white key just below the next C.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "Bm"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Four chords in D",
+      "text": "D, Bm, G and A, with both hands.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["D", "Bm", "G", "A"],
+        "hand": "both",
+        "bpm": 55
+      }
+    }
+  ]
+}

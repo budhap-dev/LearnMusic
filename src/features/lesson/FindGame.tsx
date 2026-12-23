@@ -72,9 +72,10 @@ interface FindKeysProps {
   to: string;
   notes: string[];
   ask: 'name' | 'staff';
+  clef: 'treble' | 'bass';
 }
 
-export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
+export function FindKeys({ from, to, notes, ask, clef }: FindKeysProps) {
   const game = useGame(notes);
   const [last, setLast] = useState<{ note: string; ok: boolean }>();
   const { target } = game;
@@ -85,6 +86,7 @@ export function FindKeys({ from, to, notes, ask }: FindKeysProps) {
       {ask === 'staff' && (
         <Staff
           notes={[target ?? notes.at(-1)!]}
+          clef={clef}
           description={`A note on the staff: ${pitchClass(target ?? notes.at(-1)!)}`}
           className="mx-auto w-56 short:w-36"
         />

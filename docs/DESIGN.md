@@ -114,7 +114,7 @@ Both are open source and served from the app. Page headings are 31 px on a phone
 | Lane | What to play and when | Blocks move past a fixed marker. Below them is the number of each beat, with what the hand does: arrows for down and up, larger for loud and smaller for soft, a cross for muted, or the letters p, i, m and a. The block being played is `pearl`, and only the current beat is `now`. It counts during the count-in too |
 | Chord box | The chord that comes next | Small, in the colour of the text, with no finger numbers. The name is beside it |
 | Stage | The lessons of a stage as the frets of a neck, or as white keys from C | See "The Learn page" below |
-| Staff | Notes to read | Treble clef, with note names when they are being taught |
+| Staff | Notes to read | Treble clef, or bass clef for the left hand, with note names when they are being taught |
 | Tuner meter | How far a string is from its note | On the lane. "In tune" is in the middle, too low on the left. In tune, the middle turns `ok` and gets a tick. Always paired with words that say which way to turn the peg |
 | Note marks | How each note went while the app listened | A box for each note in order, with its name. A tick for matched, `?` for not sure, a turning arrow for try again and a dash for skipped, with a key below and the word for screen readers. The note the app waits on has a border in the colour of the text, because `now` stays on the lane and the neck. No score or total |
 | Open strings | The six strings to tune | The top of a neck, upright, with the number and note of each string on its head. The whole string can be pressed (`StringNeck`) |

@@ -121,7 +121,7 @@ describe('checkLessons', () => {
     title: 'Lesson',
     summary: 'Summary',
     teaches: ['chord:C'],
-    steps: [step({ type: 'chord', chord: 'C', hand: 'right' })],
+    steps: [step({ type: 'chord', chord: 'C', hand: 'right', inversion: 0 })],
   };
   const path: LearningPath = {
     instrument: 'guitar',
@@ -141,12 +141,12 @@ describe('checkLessons', () => {
 
   it('finds missing lessons, chords, tunes, bars, fingerings and keys', () => {
     expect(checkLessons({ ...library, lessons: [] })).toHaveLength(1);
-    expect(withStep({ type: 'chord', chord: 'B7', hand: 'right' })).toHaveLength(1);
+    expect(withStep({ type: 'chord', chord: 'B7', hand: 'right', inversion: 0 })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'missing', hands: 'right', bpm: 60 })).toHaveLength(1);
     expect(withStep({ type: 'play-song', rhythm: 'hold', song: 'missing' })).toHaveLength(1);
     expect(withStep({ type: 'play-tune', tune: 'test', hands: 'right', bars: [1, 2], bpm: 60 })).toHaveLength(1);
     expect(
-      withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name' }),
+      withStep({ type: 'find-keys', from: 'C4', to: 'G4', notes: ['C4', 'A4'], ask: 'name', clef: 'treble' }),
     ).toHaveLength(1);
   });
 

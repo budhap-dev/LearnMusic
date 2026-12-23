@@ -91,8 +91,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   Right-hand fingers and a simple left hand for *Twinkle Twinkle Little Star*, *Amazing Grace*, *Greensleeves* and *Happy Birthday*, an octave higher than on guitar. They stay drafts until the owner has played them. Three are ready at piano stage 3 and *Greensleeves* at stage 4, after the lessons that teach hands together, counting three beats and the bass staff.
 - [x] **PR 43. Piano stage 3** (`content/piano-stage-3`)
   Eight lessons: hands together, simple left-hand patterns, Dm and Em, counting three beats, the transpose button, a song map and a first whole song, *Morning Road*. Chord practice can use both hands: the chord in the right and its bass note in the left.
-- [ ] **PR 44. Piano stage 4** (`content/piano-stage-4`)
-  Inversions, smooth changes, D, A, E and Bm, the sustain pedal and the bass staff.
+- [x] **PR 44. Piano stage 4** (`content/piano-stage-4`)
+  Seven lessons: inversions, smooth changes, D and A, E and Bm, the sustain pedal, the bass staff and a song with inversions, *Quiet River*. Chord practice can name the inversion of each chord, and the staff has a bass clef.
 - [ ] **PR 45. Piano stage 5** (`content/piano-stage-5`)
   Broken chords, rhythm patterns, dynamics, playing along and a set of three songs.
 - [x] **PR 19. Play along with a recording** (`feat/play-along`)

@@ -14,5 +14,8 @@ export const hasShape = (chord: string) => findShape(chord) !== undefined;
 
 export const isBarre = (chord: string) => Boolean(shapeOf(chord).barre);
 
-export const voicingOf = (chord: string, hand: 'left' | 'right'): PianoVoicing =>
-  pianoVoicings.find((voicing) => voicing.chord === chord && voicing.hand === hand)!;
+/** A left hand has one voicing of each chord. A right hand can have all three inversions. */
+export const voicingOf = (chord: string, hand: 'left' | 'right', inversion = 0): PianoVoicing =>
+  pianoVoicings.find(
+    (voicing) => voicing.chord === chord && voicing.hand === hand && (hand === 'left' || voicing.inversion === inversion),
+  )!;

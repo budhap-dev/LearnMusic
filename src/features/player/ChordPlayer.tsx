@@ -4,6 +4,7 @@ import type { Track } from '../../audio/track.ts';
 import { shapeNotes } from '../../music/guitar.ts';
 import { isPicking } from '../../music/picking.ts';
 import type { Instrument } from '../../storage/preferences.ts';
+import { keysFor } from '../../music/piano.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { ChordScreen } from './ChordScreen.tsx';
 import { PlayerControls } from './PlayerControls.tsx';
@@ -13,6 +14,8 @@ interface Props {
   chords: string[];
   /** On piano. `both` is the chord in the right hand and its bass note in the left. */
   hand: 'left' | 'right' | 'both';
+  /** On piano, the right hand's inversion of each chord. */
+  inversions?: readonly number[];
   bpm: number;
   instrument: Instrument;
   rhythm: RhythmId;
@@ -26,6 +29,7 @@ interface Props {
 export function ChordPlayer({
   chords,
   hand,
+  inversions = [],
   bpm,
   instrument,
   rhythm: rhythmId,
@@ -35,22 +39,29 @@ export function ChordPlayer({
 }: Props) {
   const guitar = instrument === 'guitar';
   const track = useMemo<Track>(() => {
-    const bars = chords.map((chord) => ({
+    const bars = chords.map((chord, bar) => ({
       notes: guitar
         ? withCapo(shapeNotes(shapeOf(chord).frets), capo)
         : hand === 'both'
-          ? [...voicingOf(chord, 'left').notes, ...voicingOf(chord, 'right').notes]
-          : voicingOf(chord, hand).notes,
+          ? [...voicingOf(chord, 'left').notes, ...voicingOf(chord, 'right', inversions[bar]).notes]
+          : voicingOf(chord, hand, inversions[bar]).notes,
     }));
     const events =
       guitar && isPicking(rhythmId)
         ? pickingEvents(chords.map(shapeOf), rhythmId, beatsPerBar, capo)
         : eventsFor(bars, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar);
     return { instrument, beatsPerBar, events: withQuietBars(events, quietBars, beatsPerBar), quietBars };
-  }, [instrument, guitar, chords, hand, rhythmId, beatsPerBar, capo, quietBars]);
+  }, [instrument, guitar, chords, hand, inversions, rhythmId, beatsPerBar, capo, quietBars]);
   useTrack(track, bpm);
 
-  const [from, to] = hand === 'left' ? ['C3', 'B3'] : ['C4', 'E5'];
+  const right = (chord: string, bar: number) => voicingOf(chord, hand === 'left' ? 'left' : 'right', inversions[bar]);
+  const [from, to] = guitar
+    ? ['C4', 'E5']
+    : keysFor(
+        chords.flatMap((chord, bar) => right(chord, bar).notes),
+        hand === 'left' ? 'C3' : 'C4',
+        hand === 'left' ? 'B3' : 'E5',
+      );
   return (
     <ChordScreen
       track={track}
@@ -60,7 +71,7 @@ export function ChordPlayer({
         guitar
           ? undefined
           : {
-              handOf: (chord) => voicingOf(chord, hand === 'left' ? 'left' : 'right'),
+              handOf: right,
               from,
               to,
               bassOf: hand === 'both' ? (chord) => voicingOf(chord, 'left').notes[0]! : undefined,

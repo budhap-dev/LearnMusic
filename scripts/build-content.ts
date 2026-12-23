@@ -45,7 +45,7 @@ const problems = [
   ...guitarShapes.flatMap(checkGuitarShape),
   ...pianoVoicings.flatMap(checkPianoVoicing),
   ...checkUnique(guitarShapes.map(shapeName), 'Guitar chord'),
-  ...checkUnique(pianoVoicings.map((v) => `${v.chord} ${v.hand}`), 'Piano chord'),
+  ...checkUnique(pianoVoicings.map((v) => `${v.chord} ${v.hand} ${v.hand === 'left' ? 0 : v.inversion}`), 'Piano chord'),
   ...tunes.flatMap(checkTune),
   ...songs.flatMap((item) => checkSong(item, tunes)),
   ...checkLessons({ lessons, paths, tunes, songs, guitarShapes, pianoVoicings }),

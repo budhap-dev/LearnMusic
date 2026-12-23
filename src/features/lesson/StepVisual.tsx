@@ -15,6 +15,7 @@ import { songs } from '../../generated/songs.ts';
 import { noteAt, shapeNotes } from '../../music/guitar.ts';
 import { pitchClass } from '../../music/notes.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
+import { keysFor } from '../../music/piano.ts';
 import { shapeOf, voicingOf } from '../chords.ts';
 import { ChordPlayer } from '../player/ChordPlayer.tsx';
 import { filled, Stage } from '../player/Stage.tsx';
@@ -105,16 +106,17 @@ function GuitarChord({ chord }: Of<'chord'>) {
   );
 }
 
-function PianoChord({ chord, hand }: Of<'chord'>) {
+function PianoChord({ chord, hand, inversion }: Of<'chord'>) {
   const [on, flash] = useFlash<boolean>();
-  const voicing = voicingOf(chord, hand);
+  const voicing = voicingOf(chord, hand, inversion);
+  const [from, to] = keysFor(voicing.notes, hand === 'left' ? 'C3' : 'C4', hand === 'left' ? 'B3' : 'E5');
   return (
     <div className="space-y-3">
       <Stage height={NECK}>
         {(box) => (
           <Keys
-            from={hand === 'left' ? 'C3' : 'C4'}
-            to={hand === 'left' ? 'B3' : 'E5'}
+            from={from}
+            to={to}
             box={box}
             description={describeVoicing(voicing)}
             marks={voicing.notes.map((note, i) => ({ note, hand, finger: voicing.fingers[i], active: Boolean(on) }))}
@@ -275,6 +277,7 @@ function Picture({ show, instrument }: Props) {
       return (
         <Staff
           notes={show.notes}
+          clef={show.clef}
           showNames
           description={`Notes on the staff: ${show.notes.map(pitchClass).join(', ')}`}
           className={picture}
@@ -301,6 +304,7 @@ function Picture({ show, instrument }: Props) {
         <ChordPlayer
           chords={show.chords}
           hand={show.hand}
+          inversions={show.inversions}
           bpm={show.bpm}
           instrument={instrument}
           rhythm={show.rhythm}
