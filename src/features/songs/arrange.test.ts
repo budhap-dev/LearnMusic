@@ -3,7 +3,7 @@ import type { ChordChart } from '../../../content/schema.ts';
 import { guitarShapes } from '../../generated/content.ts';
 import { songs } from '../../generated/songs.ts';
 import { hasShape, isBarre } from '../chords.ts';
-import { eventsFor, pickingEvents, rhythm, withCapo, withQuietBars } from '../player/rhythm.ts';
+import { brokenEvents, eventsFor, pickingEvents, rhythm, withCapo, withQuietBars } from '../player/rhythm.ts';
 import { capoChoices, guitarShapesFor, missingWithoutCapo, sectionsOf, suggestCapo } from './arrange.ts';
 
 // An invented chart.
@@ -151,5 +151,21 @@ describe('rhythm', () => {
     expect(eventsFor([{ notes: ['C4', 'E4'], bass: 'C3' }], rhythm('hold', 4), 4, false)).toEqual([
       { beat: 0, length: 4, notes: ['C3', 'C4', 'E4'] },
     ]);
+  });
+});
+
+describe('brokenEvents', () => {
+  it('plays low, middle, high, middle on the half beats, with the bass first', () => {
+    const events = brokenEvents([{ notes: ['C4', 'E4', 'G4'], bass: 'C3' }], 4);
+    expect(events.map(({ notes }) => notes.join('+'))).toEqual(['C3+C4', 'E4', 'G4', 'E4', 'C4', 'E4', 'G4', 'E4']);
+    expect(events.map(({ beat }) => beat)).toEqual([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]);
+    // Each chord rings on, and the next one stops it.
+    expect(events.map(({ ring }) => ring)).toEqual([false, true, true, true, true, true, true, true]);
+  });
+
+  it('fits three beats in a bar', () => {
+    const events = brokenEvents([{ notes: ['A4', 'C5', 'E5'] }, { notes: ['F4', 'A4', 'C5'] }], 3);
+    expect(events).toHaveLength(12);
+    expect(events[6]).toMatchObject({ beat: 3, notes: ['F4'], ring: false });
   });
 });

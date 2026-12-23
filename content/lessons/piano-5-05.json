@@ -1,0 +1,59 @@
+{
+  "id": "piano-5-05",
+  "instrument": "piano",
+  "stage": 5,
+  "title": "Build a set of three songs",
+  "summary": "Three songs, ready to play for others.",
+  "teaches": ["technique:set-of-three"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Choose three that differ",
+      "text": "A good set has a steady song, a stronger one and a calm one. Ours has three. Swap in any song you like.",
+      "show": {
+        "type": "song-map",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 1: start with an easy one",
+      "text": "Begin with the song you know best. It settles your hands.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "beats"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 2: your strongest one",
+      "text": "Breathe, find the first chord, and count one bar in your head before you start.",
+      "show": {
+        "type": "play-song",
+        "song": "evening-train",
+        "rhythm": "long-short"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Song 3: finish calmly",
+      "text": "Broken chords and the pedal. End on the last chord and let it ring until it is gone.",
+      "show": {
+        "type": "play-song",
+        "song": "quiet-river",
+        "rhythm": "broken"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Now play them for someone",
+      "text": "Play all three without stopping in between. One listener is enough, even a friend on the phone.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road",
+        "rhythm": "beats"
+      }
+    }
+  ]
+}

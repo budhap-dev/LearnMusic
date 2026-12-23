@@ -62,6 +62,8 @@ const rhythmId = z.literal([
   'long-short',
   'muted',
   'accents',
+  /** Piano: the notes of each chord one at a time, on every half beat. */
+  'broken',
   'pick',
   'pick-flow',
   'pick-pinch',

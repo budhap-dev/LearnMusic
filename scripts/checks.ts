@@ -197,6 +197,9 @@ export function checkLessons({
       if ((show.type === 'play-chords' || show.type === 'play-song') && instrument === 'piano' && isPicking(show.rhythm)) {
         problems.push(`${where}: picking patterns are for guitar`);
       }
+      if ((show.type === 'play-chords' || show.type === 'play-song') && instrument === 'guitar' && show.rhythm === 'broken') {
+        problems.push(`${where}: broken chords are for piano`);
+      }
       if (show.type === 'play-chords' && show.quietBars.some((bar) => bar > show.chords.length)) {
         problems.push(`${where}: a quiet bar is past the end`);
       }
@@ -253,6 +256,12 @@ const rhythmNeeds: Partial<Record<NonNullable<ChordChart['guitar']['rhythm']>, s
   'pick-pinch': 'technique:pinch',
 };
 
+/** The same for a piano. */
+const pianoRhythmNeeds: Partial<Record<NonNullable<ChordChart['piano']['rhythm']>, string>> = {
+  broken: 'technique:broken-chords',
+  accents: 'technique:dynamics',
+};
+
 export function checkSong(song: Song, tunes: Tune[]): string[] {
   const problems: string[] = [];
   const say = (problem: string) => problems.push(`${song.id}: ${problem}`);
@@ -292,9 +301,12 @@ export function checkSong(song: Song, tunes: Tune[]): string[] {
 
   const need = guitar.rhythm && rhythmNeeds[guitar.rhythm];
   if (need && !guitar.requires.includes(need)) say(`the rhythm "${guitar.rhythm}" needs ${need}`);
-  if (piano.rhythm && !['hold', 'beats', 'eighths', 'long-short'].includes(piano.rhythm)) {
+  if (guitar.rhythm === 'broken') say('broken chords are for piano');
+  if (piano.rhythm && !['hold', 'beats', 'eighths', 'long-short', 'accents', 'broken'].includes(piano.rhythm)) {
     say(`the rhythm "${piano.rhythm}" is for guitar`);
   }
+  const pianoNeed = piano.rhythm && pianoRhythmNeeds[piano.rhythm];
+  if (pianoNeed && !piano.requires.includes(pianoNeed)) say(`the rhythm "${piano.rhythm}" needs ${pianoNeed} on piano`);
   // We cannot know the real rhythm of a recording, so a song by someone else does not suggest one.
   if (song.rights.basis !== 'original' && (guitar.rhythm || piano.rhythm || song.drums)) {
     say('only a song of our own can have a rhythm or drums to start with');

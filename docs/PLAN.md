@@ -82,8 +82,8 @@ Each item below is one pull request. Work from top to bottom, because later item
 
 - [x] **PR 17. Guitar stage 4** (`content/guitar-stage-4`)
 - [x] **PR 18. Guitar stage 5** (`content/guitar-stage-5`)
-- [ ] **PR 25. Piano stages 3 to 5**
-  Split into PRs 41 to 45 on 22 December 2026. Ticked when they are all done.
+- [x] **PR 25. Piano stages 3 to 5**
+  Split into PRs 41 to 45 on 22 December 2026, and done with them.
 - [x] **PR 41. Left hand in full scores** (`feat/piano-left-hand`)
   A tune can have a left hand, drawn on a bass staff. On piano the student plays the right hand, the left or both, and the keys mark each hand. *Ode to Joy* gets a left hand of our own, one low note a bar.
   *Done when:* both hands sound together, each note ends at its own time, and the written music lights the notes of the hands being played.
@@ -93,8 +93,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   Eight lessons: hands together, simple left-hand patterns, Dm and Em, counting three beats, the transpose button, a song map and a first whole song, *Morning Road*. Chord practice can use both hands: the chord in the right and its bass note in the left.
 - [x] **PR 44. Piano stage 4** (`content/piano-stage-4`)
   Seven lessons: inversions, smooth changes, D and A, E and Bm, the sustain pedal, the bass staff and a song with inversions, *Quiet River*. Chord practice can name the inversion of each chord, and the staff has a bass clef.
-- [ ] **PR 45. Piano stage 5** (`content/piano-stage-5`)
-  Broken chords, rhythm patterns, dynamics, playing along and a set of three songs.
+- [x] **PR 45. Piano stage 5** (`content/piano-stage-5`)
+  Five lessons: broken chords, rhythm patterns, loud and soft, playing along and a set of three songs. Broken chords are a new piano rhythm, in lessons and in the songs' Set up, with "Soft and loud" beside it.
 - [x] **PR 19. Play along with a recording** (`feat/play-along`)
   Link to the official recording. Tap on the first beat to start the chart, and tap again to bring it back in time. The speed of the three songs is not confirmed yet, so the student taps it first. This also helps the owner to check them for PR 9.
 - [x] **PR 20. Import your own files** (`feat/import`)

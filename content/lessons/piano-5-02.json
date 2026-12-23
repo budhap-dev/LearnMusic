@@ -1,0 +1,59 @@
+{
+  "id": "piano-5-02",
+  "instrument": "piano",
+  "stage": 5,
+  "title": "Rhythm patterns",
+  "summary": "Play chords in a rhythm.",
+  "teaches": ["technique:piano-rhythms"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Every beat",
+      "text": "Both hands play on every beat. Lift your hands just a little between them.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "rhythm": "beats",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Long, short, short",
+      "text": "A long chord on 1, then short ones on 3 and 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "rhythm": "long-short",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Twice on every beat",
+      "text": "Count 1 and 2 and 3 and 4 and. Keep your wrist loose.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "rhythm": "eighths",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "In three",
+      "text": "Three beats in a bar: long on 1, short on 3.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "rhythm": "long-short",
+        "beatsPerBar": 3,
+        "bpm": 70
+      }
+    }
+  ]
+}

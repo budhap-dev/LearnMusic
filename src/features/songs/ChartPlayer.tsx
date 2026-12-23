@@ -22,7 +22,7 @@ import { DrumSelect, useDrums } from '../player/DrumSelect.tsx';
 import { FollowControls } from '../player/FollowControls.tsx';
 import { ClickBox, PlayerControls } from '../player/PlayerControls.tsx';
 import { SongParts } from '../player/SongParts.tsx';
-import { eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
+import { brokenEvents, eventsFor, pickingEvents, rhythm, withCapo, type RhythmId } from '../player/rhythm.ts';
 import { capoChoices, firstBars, guitarShapesFor, keyChoices, missingWithoutCapo, sectionsOf, suggestCapo } from './arrange.ts';
 import { useSetUp } from './SetUp.tsx';
 
@@ -48,6 +48,8 @@ const rhythmNames: Record<Instrument, [RhythmId, string][]> = {
     ['beats', 'Play on every beat'],
     ['long-short', 'Long, short, short'],
     ['eighths', 'Twice on every beat'],
+    ['accents', 'Soft and loud'],
+    ['broken', 'Broken chords'],
   ],
 };
 
@@ -122,7 +124,9 @@ export function ChartPlayer({ song, instrument, startRhythm = 'hold', startDrums
         beatsPerBar,
         events: guitar && isPicking(rhythmId)
           ? pickingEvents(shown.map(shapeOf), rhythmId, beatsPerBar, capo)
-          : eventsFor(played, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar),
+          : !guitar && rhythmId === 'broken'
+            ? brokenEvents(played, beatsPerBar)
+            : eventsFor(played, rhythm(rhythmId, beatsPerBar), beatsPerBar, guitar),
       } satisfies Track,
     };
   }, [song, instrument, guitar, sections, only, shift, capo, easy, bass, chosenRhythm, beatsPerBar]);

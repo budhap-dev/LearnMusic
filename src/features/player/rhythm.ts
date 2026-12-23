@@ -23,6 +23,7 @@ export type RhythmId =
   | 'long-short'
   | 'muted'
   | 'accents'
+  | 'broken'
   | PickingId;
 
 /** Our own patterns, not copied from any recording. */
@@ -37,6 +38,8 @@ export function rhythm(id: RhythmId, beatsPerBar: number): Strum[] {
       ? ['down', null, 'down', 'up', 'down', null, 'down', 'up']
       : Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 === 0 ? 'down' : i === beatsPerBar * 2 - 1 ? 'up' : null));
   }
+  // A broken chord sounds one note on every half beat. brokenEvents chooses the notes.
+  if (id === 'broken') return Array<Strum>(beatsPerBar * 2).fill('down');
   if (id === 'offbeat') return Array.from({ length: beatsPerBar * 2 }, (_, i) => (i % 2 ? 'up' : null));
   if (id === 'long-short') return Array.from({ length: beatsPerBar }, (_, i) => (i === 1 ? null : 'down'));
   if (id === 'muted') return Array.from({ length: beatsPerBar }, (_, i) => (i % 2 ? 'mute' : 'down'));
@@ -79,6 +82,27 @@ export function pickingEvents(
         return noteAt(string, frets[6 - string] as number);
       });
       return { beat: bar * beatsPerBar + step * length, length, notes: withCapo(notes, capo), ring: step > 0 };
+    }),
+  );
+}
+
+/** Low, middle, high, middle: the order a pianist breaks a chord in. */
+const BROKEN = [0, 1, 2, 1];
+
+/**
+ * Piano chords played one note at a time, on every half beat. The bass note sounds with the
+ * first, and every note rings on until the next chord, as with the sustain pedal.
+ */
+export function brokenEvents(bars: { notes: string[]; bass?: string }[], beatsPerBar: number): TrackEvent[] {
+  return bars.flatMap(({ notes, bass }, bar) =>
+    Array.from({ length: beatsPerBar * 2 }, (_, step) => {
+      const note = notes[BROKEN[step % BROKEN.length]! % notes.length]!;
+      return {
+        beat: bar * beatsPerBar + step / 2,
+        length: 0.5,
+        notes: step === 0 && bass ? [bass, note] : [note],
+        ring: step > 0,
+      };
     }),
   );
 }

@@ -80,8 +80,18 @@
       "stage": 5,
       "title": "Confident player",
       "goal": "Play three songs at full speed",
-      "lessons": [],
-      "check": ["I can play three songs at full speed."]
+      "lessons": [
+        "piano-5-01",
+        "piano-5-02",
+        "piano-5-03",
+        "piano-5-04",
+        "piano-5-05"
+      ],
+      "check": [
+        "I can play broken chords with both hands.",
+        "I can play loud and soft on purpose.",
+        "I can play three songs at full speed."
+      ]
     }
   ]
 }
