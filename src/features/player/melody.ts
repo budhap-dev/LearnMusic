@@ -15,6 +15,17 @@ function cutNotes<N extends { note: string | null; length: number }>(notes: N[],
   });
 }
 
+/** The tune as a piano plays it: the melody an octave higher, when the tune says so. */
+export const forPiano = (tune: Tune): Tune =>
+  tune.pianoOctave
+    ? {
+        ...tune,
+        notes: tune.notes.map((item) =>
+          item.note ? { ...item, note: item.note.replace(/\d$/, (octave) => String(Number(octave) + tune.pianoOctave!)) } : item,
+        ),
+      }
+    : tune;
+
 /** The tune's melody, which the right hand plays on piano. */
 export const cut = ({ notes, beatsPerBar }: Tune, bars?: [number, number]) => cutNotes(notes, beatsPerBar, bars);
 

@@ -193,6 +193,11 @@ export const tune = z.strictObject({
     source: z.string().min(1),
   }),
   beatsPerBar: z.int().min(2).max(6),
+  /**
+   * The notes are where a guitar sounds them. 1 plays the melody an octave higher on piano, in the
+   * treble staff, where the right hand plays.
+   */
+  pianoOctave: z.literal(1).optional(),
   notes: z
     .array(
       z.strictObject({

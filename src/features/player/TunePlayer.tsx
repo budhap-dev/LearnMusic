@@ -5,11 +5,12 @@ import { eventAt, trackLength, type Track } from '../../audio/track.ts';
 import { Fretboard } from '../../diagrams/Fretboard.tsx';
 import { Keys } from '../../diagrams/Keys.tsx';
 import { Lane } from '../../diagrams/Lane.tsx';
-import { midi, noteFromMidi, pitchClass } from '../../music/notes.ts';
+import { isBlackKey, midi, noteFromMidi, pitchClass } from '../../music/notes.ts';
+import { useMedia } from '../../app/useMedia.ts';
 import { usePreferences, type Instrument } from '../../storage/preferences.ts';
 import { useReducedMotion } from '../../storage/useReducedMotion.ts';
 import { ScoreStrip } from '../score/ScoreStrip.tsx';
-import { cut, cutLeft, type Hands } from './melody.ts';
+import { cut, cutLeft, forPiano, type Hands } from './melody.ts';
 import { PlayerControls } from './PlayerControls.tsx';
 import { PlayerLayout } from './PlayerLayout.tsx';
 import { filled, Stage } from './Stage.tsx';
@@ -37,10 +38,11 @@ const distinct = <T,>(items: T[], key: (item: T) => unknown) =>
   items.filter((item, i) => items.findIndex((other) => key(other) === key(item)) === i);
 
 /** A melody to play along with: what comes next, and where to put your fingers now. */
-export function TunePlayer({ tune, bars, bpm, instrument, hands = 'right', score, waitingOn, controls }: Props) {
+export function TunePlayer({ tune: given, bars, bpm, instrument, hands = 'right', score, waitingOn, controls }: Props) {
   const leftHanded = usePreferences().guitarHand === 'left';
   const reduced = useReducedMotion();
   const piano = instrument === 'piano';
+  const tune = useMemo(() => (piano ? forPiano(given) : given), [piano, given]);
   const melody = useMemo(() => cut(tune, bars), [tune, bars]);
   const bass = useMemo(() => (piano && hands !== 'right' ? cutLeft(tune, bars) : []), [piano, hands, tune, bars]);
   // The notes that the lane names, and that the student follows: the left hand's when it plays alone.
@@ -68,11 +70,28 @@ export function TunePlayer({ tune, bars, bpm, instrument, hands = 'right', score
   const nowPlace = now && 'guitar' in now ? now.guitar : undefined;
   const nowLow = both && beat !== null ? bass[eventAt(bass, beat)] : undefined;
 
+  // The left hand's note now, whether it plays alone or with the right.
+  const lowNow = both ? nowLow : notes === bass ? now : undefined;
+
+  // Both hands need the keys of both. On a phone they would be too narrow to read, so there the
+  // keys show the right hand, and the left hand's note is in words, as in a chord song.
+  const roomy = useMedia('(min-width: 40rem)');
+  const twoHands = both && roomy;
+  const leftInWords = both && !roomy ? (nowLow ?? bass[0]) : undefined;
+
   // As few keys and frets as the notes need, so that each one is large.
-  const pitches = [...notes, ...(both ? bass : [])].map(({ note }) => midi(note));
-  const low = Math.min(midi('C4'), Math.floor(Math.min(...pitches) / 12) * 12);
+  const pitches = [...notes, ...(twoHands ? bass : [])].map(({ note }) => midi(note));
+  const lowest = Math.min(...pitches);
   const high = Math.max(...pitches);
-  const top = high <= midi('G4') ? 'G4' : noteFromMidi(Math.ceil(high / 12) * 12);
+  // Two hands are far apart, so their keys start and end at the notes. One hand starts on a C.
+  const from = twoHands
+    ? noteFromMidi(isBlackKey(noteFromMidi(lowest)) ? lowest - 1 : lowest)
+    : noteFromMidi(Math.min(midi('C4'), Math.floor(lowest / 12) * 12));
+  const top = twoHands
+    ? noteFromMidi(isBlackKey(noteFromMidi(high)) ? high + 1 : high)
+    : high <= midi('G4')
+      ? 'G4'
+      : noteFromMidi(Math.ceil(high / 12) * 12);
   const frets = Math.max(4, ...melody.map(({ guitar }) => guitar?.fret ?? 0));
 
   const description = `Notes in order: ${notes.map(({ note }) => pitchClass(note)).join(', ')}`;
@@ -121,22 +140,23 @@ export function TunePlayer({ tune, bars, bpm, instrument, hands = 'right', score
             />
           ) : (
             <Keys
-              from={noteFromMidi(low)}
+              from={from}
               to={top}
               box={box}
               description="Which key and finger to use for each note"
               marks={[
+                // A key can be played with another finger later on. The lit key has the finger for now.
                 ...(notes === bass ? [] : distinct(melody, ({ note }) => note)).map(({ note, pianoFinger }) => ({
                   note,
-                  finger: pianoFinger,
-                  hand: both ? ('right' as const) : undefined,
+                  finger: now?.note === note && 'pianoFinger' in now ? now.pianoFinger : pianoFinger,
+                  hand: twoHands ? ('right' as const) : undefined,
                   active: now?.note === note,
                 })),
-                ...distinct(bass, ({ note }) => note).map(({ note, finger }) => ({
+                ...distinct(both && !twoHands ? [] : bass, ({ note }) => note).map(({ note, finger }) => ({
                   note,
-                  finger,
+                  finger: lowNow?.note === note && 'finger' in lowNow ? lowNow.finger : finger,
                   hand: 'left' as const,
-                  active: (both ? nowLow : now)?.note === note,
+                  active: lowNow?.note === note,
                 })),
               ]}
               className={filled}
@@ -144,6 +164,12 @@ export function TunePlayer({ tune, bars, bpm, instrument, hands = 'right', score
           )
         }
       </Stage>
+      {leftInWords && (
+        <p className="ground flex items-baseline gap-2 rounded-none px-4 py-1 font-bold short:hidden">
+          Left hand <span className="font-heading text-xl font-extrabold">{pitchClass(leftInWords.note)}</span>
+          {leftInWords.finger && <span className="font-semibold">finger {leftInWords.finger}</span>}
+        </p>
+      )}
       {/* Written music has its own place for the notes, so the lane only counts. */}
       {score ? <Lane length={trackLength(track)} beatsPerBar={tune.beatsPerBar} beat={beat} /> : lane}
     </PlayerLayout>

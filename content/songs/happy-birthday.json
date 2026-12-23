@@ -4,11 +4,12 @@
   "artist": "Patty and Mildred Hill",
   "kind": "full-score",
   "status": "draft",
-  "toVerify": ["played through by a person on guitar"],
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
   "key": "C major",
   "timeSignature": "3/4",
   "bpm": 90,
   "score": "happy-birthday",
   "guitar": { "stage": 3, "requires": ["notes:guitar-strings-1-2", "notes:guitar-strings-3-4", "technique:three-beats"] },
+  "piano": { "stage": 3, "requires": ["technique:five-finger-position", "technique:hands-together", "technique:three-beats"] },
   "links": { "recording": null, "sheetMusic": null }
 }

@@ -4,11 +4,12 @@
   "artist": "Traditional English",
   "kind": "full-score",
   "status": "draft",
-  "toVerify": ["played through by a person on guitar"],
+  "toVerify": ["played through by a person on guitar", "played through by a person on piano"],
   "key": "A minor",
   "timeSignature": "3/4",
   "bpm": 100,
   "score": "greensleeves",
   "guitar": { "stage": 4, "requires": ["notes:guitar-strings-1-2", "notes:guitar-strings-3-4", "notes:guitar-sharps", "technique:three-beats"] },
+  "piano": { "stage": 4, "requires": ["technique:five-finger-position", "technique:hands-together", "technique:three-beats", "technique:bass-staff"] },
   "links": { "recording": null, "sheetMusic": null }
 }

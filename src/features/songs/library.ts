@@ -47,6 +47,8 @@ export function lessonFor(
 const names: Record<string, string> = {
   'technique:capo': 'Using a capo',
   'technique:five-finger-position': 'Five-finger position',
+  'technique:hands-together': 'Hands together',
+  'technique:bass-staff': 'Reading the bass staff',
   'notes:guitar-strings-1-2': 'Notes on strings 1 and 2',
   'notes:guitar-strings-3-4': 'Notes on strings 3 and 4',
   'notes:guitar-sharps': 'Sharps on strings 3 and 4',
