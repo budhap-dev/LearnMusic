@@ -1,0 +1,53 @@
+{
+  "id": "piano-3-07",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "Read a song map",
+  "summary": "See a whole song at a glance.",
+  "teaches": ["technique:song-map"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Songs are built from blocks",
+      "text": "Each box is one bar. Verses and choruses come back, so there is less to learn than it seems.",
+      "tip": "Find the two verses. They are exactly the same.",
+      "show": {
+        "type": "song-map",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The verse",
+      "text": "Four chords, then the same four again.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The chorus",
+      "text": "It starts on F, so it feels different from the verse.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["F", "C", "G", "C"],
+        "hand": "both",
+        "bpm": 55
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From the verse into the chorus",
+      "text": "The last bar of the verse and the first bar of the chorus are both F.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F", "F", "C", "G", "C"],
+        "hand": "both",
+        "bpm": 65
+      }
+    }
+  ]
+}

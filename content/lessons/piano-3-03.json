@@ -1,0 +1,60 @@
+{
+  "id": "piano-3-03",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "The Dm chord",
+  "summary": "D, F and A: a darker sound.",
+  "teaches": ["chord:Dm"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "D minor",
+      "text": "Put your thumb on D, the white key between the two black keys. The shape is the same as C, one key higher.",
+      "show": {
+        "type": "chord",
+        "chord": "Dm"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press and listen",
+      "text": "Play D, F and A together. Minor chords sound darker than major ones.",
+      "show": {
+        "type": "chord",
+        "chord": "Dm"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From C to Dm",
+      "text": "Every finger moves up one white key.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Dm"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Add the bass note",
+      "text": "The left hand plays D with finger 4.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Dm"],
+        "hand": "both",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Dm in a song pattern",
+      "text": "C, Am, Dm and G is a pattern many songs use.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Am", "Dm", "G"],
+        "hand": "both",
+        "bpm": 55
+      }
+    }
+  ]
+}

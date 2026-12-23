@@ -124,7 +124,8 @@ export const visual = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('play-chords'),
     chords: z.array(z.string()).min(1),
-    hand: z.literal(['left', 'right']).default('right'),
+    /** On piano. `both` plays the chord in the right hand and its bass note in the left. */
+    hand: z.literal(['left', 'right', 'both']).default('right'),
     rhythm: rhythmId.default('hold'),
     /** Bars with no sound and no click, counted from 1, to test the student's own timing. */
     quietBars: z.array(z.int().min(1)).default([]),

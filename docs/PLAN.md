@@ -89,8 +89,8 @@ Each item below is one pull request. Work from top to bottom, because later item
   *Done when:* both hands sound together, each note ends at its own time, and the written music lights the notes of the hands being played.
 - [x] **PR 42. Piano parts for four scores** (`content/piano-scores`)
   Right-hand fingers and a simple left hand for *Twinkle Twinkle Little Star*, *Amazing Grace*, *Greensleeves* and *Happy Birthday*, an octave higher than on guitar. They stay drafts until the owner has played them. Three are ready at piano stage 3 and *Greensleeves* at stage 4, after the lessons that teach hands together, counting three beats and the bass staff.
-- [ ] **PR 43. Piano stage 3** (`content/piano-stage-3`)
-  Hands together, simple left-hand patterns, Dm and Em, the transpose button, a song map and a first whole song.
+- [x] **PR 43. Piano stage 3** (`content/piano-stage-3`)
+  Eight lessons: hands together, simple left-hand patterns, Dm and Em, counting three beats, the transpose button, a song map and a first whole song, *Morning Road*. Chord practice can use both hands: the chord in the right and its bass note in the left.
 - [ ] **PR 44. Piano stage 4** (`content/piano-stage-4`)
   Inversions, smooth changes, D, A, E and Bm, the sustain pedal and the bass staff.
 - [ ] **PR 45. Piano stage 5** (`content/piano-stage-5`)

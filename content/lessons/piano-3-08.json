@@ -1,0 +1,39 @@
+{
+  "id": "piano-3-08",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "Your first whole song",
+  "summary": "Play Morning Road from start to end.",
+  "teaches": ["technique:first-song"],
+  "steps": [
+    {
+      "phase": "hear",
+      "title": "Listen and follow the map",
+      "text": "We wrote Morning Road for this moment. Press Play and follow the chords with your eyes.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "One part at a time",
+      "text": "Press Verse 1 above the chord to repeat it, then Chorus. To slow the song down, open Set up and press 75%.",
+      "tip": "Right hand alone is fine at first. Add the left hand when the changes feel easy.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "From start to finish",
+      "text": "Now play the whole song, to the end, with both hands. Keep going, whatever happens.",
+      "tip": "Missed a chord? Wait for the next bar and join in again.",
+      "show": {
+        "type": "play-song",
+        "song": "morning-road"
+      }
+    }
+  ]
+}

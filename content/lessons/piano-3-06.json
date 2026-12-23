@@ -1,0 +1,59 @@
+{
+  "id": "piano-3-06",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "The transpose button",
+  "summary": "Play in C, and sound in the song's key.",
+  "teaches": ["technique:transpose"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Every key moves",
+      "text": "Many songs are in keys with black keys. A keyboard's transpose button moves every key, so you can play in C and hear the song's own key.",
+      "tip": "A piano has no transpose button. Then play in C without the recording.",
+      "show": {
+        "type": "keyboard",
+        "from": "C4",
+        "to": "C5",
+        "marks": [
+          {
+            "note": "C4",
+            "finger": 1,
+            "hand": "right"
+          },
+          {
+            "note": "E4",
+            "finger": 3,
+            "hand": "right"
+          },
+          {
+            "note": "G4",
+            "finger": 5,
+            "hand": "right"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Morning Road is in G",
+      "text": "You play it in C, with C, G, Am and F. Set transpose to −5, and your C sounds as G.",
+      "show": {
+        "type": "song-map",
+        "song": "morning-road"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "The chords in C",
+      "text": "Whatever the transpose button says, your fingers play these.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "G", "Am", "F"],
+        "hand": "both",
+        "bpm": 55
+      }
+    }
+  ]
+}

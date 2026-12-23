@@ -50,5 +50,7 @@
   { "chord": "C", "hand": "left", "notes": ["C3"], "fingers": [5], "inversion": 0, "level": 2 },
   { "chord": "F", "hand": "left", "notes": ["F3"], "fingers": [2], "inversion": 0, "level": 2 },
   { "chord": "G", "hand": "left", "notes": ["G3"], "fingers": [1], "inversion": 0, "level": 2 },
-  { "chord": "Am", "hand": "left", "notes": ["A3"], "fingers": [1], "inversion": 0, "level": 2 }
+  { "chord": "Am", "hand": "left", "notes": ["A3"], "fingers": [1], "inversion": 0, "level": 2 },
+  { "chord": "Dm", "hand": "left", "notes": ["D3"], "fingers": [4], "inversion": 0, "level": 3 },
+  { "chord": "Em", "hand": "left", "notes": ["E3"], "fingers": [3], "inversion": 0, "level": 3 }
 ]

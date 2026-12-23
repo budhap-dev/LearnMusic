@@ -1,0 +1,119 @@
+{
+  "id": "piano-3-02",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "Left-hand patterns",
+  "summary": "Move the bass while the right hand holds.",
+  "teaches": ["technique:left-hand-patterns"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Twice a bar",
+      "text": "Now the left hand plays its note twice in each bar: on 1 and on 3.",
+      "show": {
+        "type": "keyboard",
+        "from": "C3",
+        "to": "B3",
+        "marks": [
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "F3",
+            "finger": 2,
+            "hand": "left"
+          },
+          {
+            "note": "G3",
+            "finger": 1,
+            "hand": "left"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Left hand alone",
+      "text": "C, F, G and C, two notes in each bar. Count 1, 2, 3, 4 out loud.",
+      "show": {
+        "type": "play-tune",
+        "tune": "left-patterns",
+        "hands": "left",
+        "bars": [1, 4],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Add the right hand",
+      "text": "The right hand holds one key for the whole bar, while the left plays twice.",
+      "show": {
+        "type": "play-tune",
+        "tune": "left-patterns",
+        "hands": "both",
+        "bars": [1, 4],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "see",
+      "title": "Low, then high",
+      "text": "Another pattern: the note that names the chord, then the fifth white key, counting that note as one. For C, that is C then G.",
+      "tip": "For the G chord, move your hand down so that finger 5 is on G.",
+      "show": {
+        "type": "keyboard",
+        "from": "G2",
+        "to": "G3",
+        "marks": [
+          {
+            "note": "G2",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "D3",
+            "finger": 1,
+            "hand": "left"
+          },
+          {
+            "note": "G3",
+            "finger": 1,
+            "hand": "left"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Low, then high, alone",
+      "text": "C and G, then G and D. Let your hand move between bars.",
+      "show": {
+        "type": "play-tune",
+        "tune": "left-patterns",
+        "hands": "left",
+        "bars": [5, 8],
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "The whole exercise",
+      "text": "Both patterns, with both hands.",
+      "show": {
+        "type": "play-tune",
+        "tune": "left-patterns",
+        "hands": "both",
+        "bpm": 60
+      }
+    }
+  ]
+}

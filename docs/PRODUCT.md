@@ -80,7 +80,7 @@ Each lesson takes 5 to 10 minutes.
 |---|---|---|
 | **1. First sounds** | Posture and hand shape; finding C; note names; finger numbers; five-finger position; reading the treble staff; *Ode to Joy* | Play *Ode to Joy* with the right hand without stopping |
 | **2. First chords** | C; F; G; Am; chords in the right hand; bass notes in the left; counting four beats | Change between C, F and G every four beats at 60 bpm |
-| **3. First songs** | Hands together; simple left-hand patterns; Dm and Em; transpose button; reading a song map; first full song | Play one whole song at 75% speed |
+| **3. First songs** | Hands together; simple left-hand patterns; Dm and Em; counting three beats; transpose button; reading a song map; first full song | Play one whole song at 75% speed |
 | **4. Fuller playing** | Inversions; smooth changes; D, A, E and Bm; sustain pedal; bass staff | Play a song using inversions at 75% speed |
 | **5. Confident player** | Broken chords; rhythm patterns; dynamics; playing along; building a set of three songs | Play three songs at full speed |
 

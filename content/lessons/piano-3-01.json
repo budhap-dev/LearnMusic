@@ -1,0 +1,100 @@
+{
+  "id": "piano-3-01",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "Hands together",
+  "summary": "Chord on top, bass note below.",
+  "teaches": ["technique:hands-together"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "Two hands, one chord",
+      "text": "Your right hand plays the chord. Your left hand plays the note that names it, lower down.",
+      "show": {
+        "type": "keyboard",
+        "from": "C3",
+        "to": "B4",
+        "marks": [
+          {
+            "note": "C3",
+            "finger": 5,
+            "hand": "left"
+          },
+          {
+            "note": "C4",
+            "finger": 1,
+            "hand": "right"
+          },
+          {
+            "note": "E4",
+            "finger": 3,
+            "hand": "right"
+          },
+          {
+            "note": "G4",
+            "finger": 5,
+            "hand": "right"
+          }
+        ],
+        "names": "marked"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Listen to both",
+      "text": "Press Play and listen. Both hands play on 1, at the same moment.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "C and F",
+      "text": "Press both hands down together, and hold them for the whole bar.",
+      "tip": "If it falls apart, play the left hand alone first, then add the right.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "C", "F"],
+        "hand": "both",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Add G",
+      "text": "The left hand plays C, F and G with fingers 5, 2 and 1, as in stage 2.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "bpm": 50
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "At speed 60",
+      "text": "Keep going round until both hands land together without thinking.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "F", "G", "C"],
+        "hand": "both",
+        "bpm": 60
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Ode to Joy with both hands",
+      "text": "The left hand plays one low note a bar, C or G, while the right hand plays the tune.",
+      "tip": "The left hand only moves at the start of a bar.",
+      "show": {
+        "type": "play-tune",
+        "tune": "ode-to-joy",
+        "hands": "both",
+        "bpm": 50
+      }
+    }
+  ]
+}

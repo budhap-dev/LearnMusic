@@ -1,0 +1,60 @@
+{
+  "id": "piano-3-04",
+  "instrument": "piano",
+  "stage": 3,
+  "title": "The Em chord",
+  "summary": "E, G and B: one key above Dm.",
+  "teaches": ["chord:Em"],
+  "steps": [
+    {
+      "phase": "see",
+      "title": "E minor",
+      "text": "Thumb on E. The same shape again, one white key above Dm.",
+      "show": {
+        "type": "chord",
+        "chord": "Em"
+      }
+    },
+    {
+      "phase": "hear",
+      "title": "Press and listen",
+      "text": "Play E, G and B together.",
+      "show": {
+        "type": "chord",
+        "chord": "Em"
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "From C to Em",
+      "text": "C and Em share two keys, E and G. The whole hand moves up two white keys.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Em"],
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "slow",
+      "title": "Add the bass note",
+      "text": "The left hand plays E with finger 3.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Em"],
+        "hand": "both",
+        "bpm": 45
+      }
+    },
+    {
+      "phase": "in-time",
+      "title": "Every chord you know",
+      "text": "Eight bars, with both hands.",
+      "show": {
+        "type": "play-chords",
+        "chords": ["C", "Em", "F", "G", "Am", "Dm", "G", "C"],
+        "hand": "both",
+        "bpm": 55
+      }
+    }
+  ]
+}
