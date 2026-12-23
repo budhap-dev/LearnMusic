@@ -106,14 +106,6 @@ test('links from before the redesign still work', async ({ page }) => {
   await expect(heading(page)).toHaveText('First songs');
 });
 
-test('a stage that is not written yet says so', async ({ page }) => {
-  await open(page, '/stages/5', { instrument: 'piano' });
-  await expect(page.getByText('Stage 5 of 5. Coming later.')).toBeVisible();
-  await page.getByRole('link', { name: 'All stages' }).click();
-  await page.getByRole('link', { name: /Fuller playing/ }).click();
-  await expect(page).toHaveURL(/\/stages\/4$/);
-});
-
 const stage = (instrument: string, number: number, lessons: number) => [
   ...Array.from({ length: lessons }, (_, i) => `${instrument}-${number}-${String(i + 1).padStart(2, '0')}`),
   `${instrument}-${number}-check`,
@@ -217,11 +209,11 @@ test('finishing a stage leads to the next one', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Carry on/ })).toBeVisible();
 });
 
-test('the end of the path, and of what is written, leads to songs', async ({ page }) => {
+test('the end of the path leads to songs', async ({ page }) => {
   await open(page, '/', { done: [7, 7, 11, 9, 8].flatMap((lessons, i) => stage('guitar', i + 1, lessons)) });
   await expect(page.getByText('You have finished the whole path.')).toBeVisible();
-  await open(page, '/', { instrument: 'piano', done: [7, 7, 8, 7].flatMap((lessons, i) => stage('piano', i + 1, lessons)) });
-  await expect(page.getByText('Stage 5. Coming later.')).toBeVisible();
+  await open(page, '/', { instrument: 'piano', done: [7, 7, 8, 7, 5].flatMap((lessons, i) => stage('piano', i + 1, lessons)) });
+  await expect(page.getByText('You have finished the whole path.')).toBeVisible();
   await page.getByRole('link', { name: 'Choose a song' }).click();
   await expect(heading(page)).toHaveText('Songs');
 });
